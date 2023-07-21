@@ -2,7 +2,6 @@ package bo.gob.bja.suppv.implement;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,9 +40,9 @@ public class SuppvDTOServiceImpl implements ISuppvDTOService{
 
 	@Override
     @Transactional(readOnly = true)
-	public List<BeneficiarioSuppvDTO> getAllBeneficiarioSuppv(String gestion, String codigo) {
+	public List<BeneficiarioSuppvDTO> getAllBeneficiarioSuppv(String gestion, String codigo, String busqueda) {
 		
-		List<Object[]> listBeneficiarioSuppv= suppvDTODao.getAllBeneficiarioSuppv(gestion, codigo);    	
+		List<Object[]> listBeneficiarioSuppv= suppvDTODao.getAllBeneficiarioSuppv(gestion, codigo, busqueda);    	
     	List<BeneficiarioSuppvDTO> beneficiarioSuppvDTO = new ArrayList<BeneficiarioSuppvDTO>(); 
     	
     	for( Object[]  listbeneficiario : listBeneficiarioSuppv ) {	    		

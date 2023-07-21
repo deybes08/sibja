@@ -40,14 +40,14 @@ public class SuppvDTORestCtrl {
         return suppvDTOService.getAllGestionSuppv();
     }
     
-    @GetMapping("/suppvDTO/beneficiariosSuppv/{page}/{gestion}/{codigo}")
-    public ResponseEntity<?> findAllBeneficiariosSuppv(@PathVariable Integer page, @PathVariable String gestion, @PathVariable String codigo){
+    @GetMapping("/suppvDTO/beneficiariosSuppv/{page}/{gestion}/{codigo}/{busqueda}")
+    public ResponseEntity<?> findAllBeneficiariosSuppv(@PathVariable Integer page, @PathVariable String gestion, @PathVariable String codigo, @PathVariable String busqueda){
 
     	List<BeneficiarioSuppvDTO> beneficiariosSuppv = null;		
         Map<String, Object> response = new HashMap<>();
 
         try {
-        	beneficiariosSuppv = suppvDTOService.getAllBeneficiarioSuppv(gestion, codigo);
+        	beneficiariosSuppv = suppvDTOService.getAllBeneficiarioSuppv(gestion, codigo, busqueda);
             
             if (beneficiariosSuppv==null) {
                 response.put("mensaje", "El Codigo de establecimiento: ".concat(codigo.toString()).concat(" no tiene registros en la gestion".concat(gestion)));

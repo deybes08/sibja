@@ -16,18 +16,8 @@ public interface ISuppvDTODao extends JpaRepository<Suppv, Integer>{
     		+ "group by year(ms.FechaRegistro)"  ,nativeQuery = true)
     List<Object[]> getAllGestionSuppv(); 
     
-    @Query(value = "select mad.id as idMadre , mad.NombreCompleto, mad.DocumentoIdentidad, cast(mad.FechaNacimiento as Date) as fechaNacimiento, coalesce(count(*),null,0)  as embarazos, formulariosPendientes = STUFF(\n"
-    		+ "		(select '-' + cast(NroFormulario as varchar(10))   AS [text()]\n"
-    		+ "		  from (\n"
-    		+ "			  select m.DocumentoIdentidad,ms.IdMadre,ms.FUM,ms.NroFormulario, MIN(h.FechaHabilitacion) as FechaHabilitacion\n"
-    		+ "			  from BJACENTRAL.dbo.Habilitacion_SUPPV h\n"
-    		+ "			  inner join BJACENTRAL.dbo.Madres_SUPPV ms on ms.Id=h.IdMadreSUPPV and h.IdMadre=ms.IdMadre\n"
-    		+ "			  inner join BJACENTRAL.dbo.Madres m on m.Id=ms.IdMadre\n"
-    		+ "			  inner join BJACENTRAL.dbo.EstablecimientosSalud es on es.Id=ms.IdEstablecimientoSalud\n"
-    		+ "			  where m.DocumentoIdentidad = mad.DocumentoIdentidad and ms.EstadoRegistro!=2 and h.EstadoRegistro!=2 and m.EstadoRegistro!=2\n"
-    		+ "			  group by m.DocumentoIdentidad,ms.IdMadre, ms.FUM, ms.NroFormulario\n"
-    		+ "	      ) unico\n"
-    		+ "		  where cast(year(unico.FechaHabilitacion) as varchar(10)) = :gestion FOR XML PATH('') ), 1, 1, ' ') , habilitados.id as idestablecimiento, habilitados.Codigo  as codigo \n"
+    @Query(value = "select mad.id as idMadre , mad.NombreCompleto, mad.DocumentoIdentidad, cast(mad.FechaNacimiento as Date) as fechaNacimiento, coalesce(count(*),null,0)  as embarazos, ' ' as formulariosPendientes \n"
+    		+ " , habilitados.id as idestablecimiento, habilitados.Codigo  as codigo \n"
     		+ "from (  \n"
     		+ "		select formulario.IdMadre, formulario.DocumentoIdentidad,  \n"
     		+ "		formulario.FUM,min(formulario.IdMadreSUPPV) IdMadreSUPPV ,min(formulario.FechaHabilitacion) as FechaHabilitacion , \n"
@@ -54,9 +44,10 @@ public interface ISuppvDTODao extends JpaRepository<Suppv, Integer>{
     		+ "  ) habilitados\n"
     		+ "  inner join BJACENTRAL.dbo.Madres_SUPPV sub on sub.Id=habilitados.IdMadreSUPPV and sub.IdMadre=habilitados.IdMadre\n"
     		+ "  inner join BJACENTRAL.dbo.Madres mad on mad.Id=sub.IdMadre\n"
+    		+ "  where concat(replace(mad.NombreCompleto, ' ', '%'),'*', mad.DocumentoIdentidad)  like concat('%',replace(:busqueda, ' ', '%'),'%')"
     		+ "  group by mad.id, mad.NombreCompleto, mad.DocumentoIdentidad, mad.FechaNacimiento, habilitados.id, habilitados.Codigo\n"
     		+ "  order by mad.Id asc",nativeQuery = true)
-    List<Object[]> getAllBeneficiarioSuppv(String gestion, String codigo); 
+    List<Object[]> getAllBeneficiarioSuppv(String gestion, String codigo, String busqueda); 
     
     @Query(value = "select sub.Id as idSuppv, NroFormulario= STUFF((SELECT '-' + cast(NroFormulario as varchar(10)) AS [text()]\n"
     		+ "	  from (\n"

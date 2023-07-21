@@ -104,4 +104,28 @@ export class PaqueteHabilitadoService {
     );
   }
 
+  createPaqueteHabilitadoSaneamiento(paqueteHabilitado: PaqueteHabilitadoDTO): Observable<any> {
+    return this.http.post<any>(`${this.host}/saneamiento`, paqueteHabilitado).pipe(
+      catchError(e => {
+        swal.fire('Error al Crear', e.error.mensaje, 'error');
+        if(e.error.codigo==2){
+          this.router.navigate(
+            [`/administradorSuppv/${paqueteHabilitado.idPersona}`]
+          );
+        }  
+        return throwError(e);
+      })
+    );
+  }
+
+  createPaqueteHabilitadoDetalleSanemaiento(paqueteHabilitado: PaqueteHabilitadoDTO): Observable<any> {
+    return this.http.post<any>(`${this.host}/saneamiento/detalleSubsidio`, paqueteHabilitado).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Crear', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
 }

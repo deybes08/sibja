@@ -13,15 +13,26 @@
       </div>
     </div>  
 
-    <div class="col-md-5"> 
+    <div class="col-md-3"> 
       <div class="input-group">
         <label class="col-form-label text-right p-r-5">Centro de Salud : </label>
         <nz-select nzShowSearch nzPlaceHolder="Seleccione un Centro de Salud" name="centroSalud" [(ngModel)]="dcentroSalud"
-        (ngModelChange)="getAllBeneficiariosSuppv(); carga=true; mostrar=false; pagina=0 ">
+        (ngModelChange)="getAllBeneficiariosSuppv(); carga=true; mostrar=false; pagina=0">
         <nz-option *ngFor="let dato of dcentroSaluds" [nzLabel]="dato.nombreCentroSalud" [nzValue]="dato"> </nz-option>
         </nz-select>
       </div>
-    </div> 
+    </div>
+
+    <div class="col-md-5">
+      <div class="input-group">
+          <label class="col-form-label text-right ">BUSCAR :</label>
+          <input type="text" class="form-control" name="buscar" [(ngModel)] = "buscar"
+          (keyup.enter)="getAllBeneficiariosSuppv(); carga=true; mostrar=false; pagina=0">
+          <span class="input-group-append">
+              <button class="btn btn-info" type="button" (click)="getAllBeneficiariosSuppv(); carga=true; mostrar=false; pagina=0"><i class="fa fa-search"></i></button>
+          </span>
+      </div>
+  </div> 
 
   </div>
 
@@ -43,9 +54,9 @@
                   <tr>
                       <th>Nro.</th> 
                       <th>C.I.</th> 
-                      <th>Nombre Completo</th>                        
-                      <th>Nro Embarazos</th>       
-                      <th>Formularios Pendientes</th> 
+                      <th>Nombre Completo</th>   
+                      <th>Fecha Nacimiento</th>                     
+                      <th>Cantidad Beneficios</th>                           
                       <th>Opciones</th>
                   </tr>
               </thead>
@@ -54,10 +65,11 @@
                       <td>{{i + 1}}</td>
                       <td> {{beneficiarioSuppv.documentoIdentidad}}</td> 
                       <td> {{beneficiarioSuppv.nombreCompleto}}</td>  
+                      <td> {{beneficiarioSuppv.fechaNacimiento}}</td>    
                       <td> {{beneficiarioSuppv.embarazos}}</td>    
-                      <td>
+                      <!--td>
                         <span class="f-s-10 label label-warning"> {{beneficiarioSuppv.formulariosPendientes}} </span>                     
-                      </td>  
+                      </td-->  
                       <td> 
                         <a href="javascript:void(0)" class="btn btn-sm btn-success" (click)="getFormularios(beneficiarioSuppv,formulariosSuppv)" title="Elegir beneficiario"><i class="fa fa-check-circle"> Elegir</i></a>
                       </td>   
@@ -87,11 +99,14 @@
       <form class="form-horizontal form-bordered" name="beneficiario" #beneficiarioForm="ngForm">           
         <div class="form-group row">
 
-          <span class="col-md-6 p-l-5 p-r-5"><h6 class="m-b-0"> Datos de la Beneficiaria </h6></span>
-          <label class="col-md-4 col-form-label p-l-5 p-t-0 p-b-0">Establecimiento : {{dcentroSalud.nombreCentroSalud}}</label>
+          <span class="col-md-12 p-l-5 p-r-5"><h6 class="m-b-0"> Datos de la Beneficiaria </h6></span>
+          
 
           <label class="col-md-6 col-form-label p-r-5 p-l-5 p-t-0 p-b-0">Nombre Completo : {{dBeneficiarioSuppvDTO.nombreCompleto}}</label>        
           <label class="col-md-4 col-form-label p-l-5 p-t-0 p-b-0">Documento Identidad : {{dBeneficiarioSuppvDTO.documentoIdentidad}}</label>
+
+          <label class="col-md-6 col-form-label p-r-5 p-l-5 p-t-0 p-b-0">Fecha Nacimiento : {{dBeneficiarioSuppvDTO.fechaNacimiento}}</label>
+          <label class="col-md-4 col-form-label p-l-5 p-t-0 p-b-0">Establecimiento : {{dcentroSalud.nombreCentroSalud}}</label>
 
         </div>          
       </form>
@@ -162,9 +177,9 @@
                           </thead>
                           <tbody>
                               <tr>
-                                <td rowspan="3" class="p-t-40 text-center">{{i + 1}}</td>
-                                <td rowspan="3" class="p-t-40 text-center">{{formularioVerificado.nroFormulario}}</td>
-                                <td rowspan="3" class="p-t-40 text-center">{{formularioVerificado.fum}}</td>
+                                <td rowspan="3" class="align-middle text-center"><b>{{i + 1}}</b></td>
+                                <td rowspan="3" class="align-middle text-center"><b>{{formularioVerificado.nroFormulario}}</b></td>
+                                <td rowspan="3" class="align-middle text-center"><b>{{formularioVerificado.fum}}</b></td>
                                 <td class="text-center">{{formularioVerificado.nroEmbarazo}}</td>    
                                 <td class="text-center">{{formularioVerificado.departamento}}</td>
                                 <td class="text-center">{{formularioVerificado.provincia}}</td>   
@@ -188,14 +203,14 @@
                                       <b class="text-info"> Fecha Control: </b> {{paquete.fechaControl}}
                                     </li>
                                     <li>
-                                      <b>Establecimiento: </b>  <br> {{paquete.establecimiento}}
+                                      <b class="text-danger" >Establecimiento: </b>  <br> {{paquete.establecimiento}}
                                     </li>
                                     <li>
-                                      <b>Medico: </b> <br> {{paquete.medico}}
+                                      <b class="text-success" >Medico: </b> <br> {{paquete.medico}}
                                     </li>
-                                    <li>
+                                    <!--li>
                                       <b class="text-danger" >Tipo Calculo: </b> {{paquete.tipoCalculo}}
-                                    </li>                              
+                                    </!--li-->                              
                                   </ul>
                                   <ul class="p-l-5 m-b-0" *ngIf="paquete.estado == 'INACTIVO' || paquete.estado == 'PENDIENTE'">
                                     <b class="text-danger"> Paquete no Registrado </b>

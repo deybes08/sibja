@@ -533,7 +533,7 @@ export class CorrecionFormularioComponent implements OnInit{
     this.paqueteHabilitadoDTO.idControlSubsidio= this.controlSubisidio.idControlSubsidio;
     this.paqueteHabilitadoDTO.idPersona= this.beneficiario.idpersona;
     this.paqueteHabilitadoDTO.idSubsidio = this.subsidio.idSubsidio;
-    this.paqueteHabilitadoService.createPaqueteHabilitado(this.paqueteHabilitadoDTO).subscribe((response) => {
+    this.paqueteHabilitadoService.createPaqueteHabilitadoSaneamiento(this.paqueteHabilitadoDTO).subscribe((response) => {
       this.registrarTitularSuppv();
     });
   }
@@ -567,7 +567,7 @@ export class CorrecionFormularioComponent implements OnInit{
     this.paqueteHabilitadoDTO.numeroPaquete= paquete.nroPaq;
     this.paqueteHabilitadoDTO.fechaControl= paquete.fechaControl;
 
-    this.paqueteHabilitadoService.createPaqueteHabilitadoDetalle(this.paqueteHabilitadoDTO).subscribe((response)=>{        
+    this.paqueteHabilitadoService.createPaqueteHabilitadoDetalleSanemaiento(this.paqueteHabilitadoDTO).subscribe((response)=>{        
     
       if(this.dFormularioNuevoSuppv.paquetes.indexOf(paquete) === this.dFormularioNuevoSuppv.paquetes.length-1){
         this.finalizar();

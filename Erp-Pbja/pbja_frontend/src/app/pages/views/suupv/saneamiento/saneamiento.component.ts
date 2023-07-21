@@ -72,6 +72,7 @@ export class SaneamientoComponent implements OnInit {
   departamento : Departamento = new Departamento();
   paqueteHabilitado: any=[];
   subsidios:any=[];
+  buscar:string;
 
   @ViewChild('formulariosSuppv', { static: false }) modformulariosSuppv;
 
@@ -89,6 +90,7 @@ export class SaneamientoComponent implements OnInit {
 
   ngOnInit() {
     this.dusuario = JSON.parse(this.loginService.leerCookie('usuario')) as Usuario;
+    this.buscar = '*'
     this.getGestionSuppv();
     this.getAllCentroSaluds();
 
@@ -101,9 +103,6 @@ export class SaneamientoComponent implements OnInit {
 
       this.pagina = 0;
       this.dBeneficiarioSuppvDTO = params.dBeneficiarioSuppvDTO;
-      console.log('gestion', this.dgestion);
-      console.log('codEstablecimiento', this.dcodEstablecimiento);
-      console.log('dBeneficiarioSuppvDTO', this.dBeneficiarioSuppvDTO);
     }
   }
 
@@ -135,7 +134,7 @@ export class SaneamientoComponent implements OnInit {
   };
 
   getAllBeneficiariosSuppv() {
-    this.saneamientoService.getAllBeneficiariosSuppv(this.pagina,this.dgestion,this.dcentroSalud.codigo)
+    this.saneamientoService.getAllBeneficiariosSuppv(this.pagina,this.dgestion,this.dcentroSalud.codigo,this.buscar)
     .subscribe((response) => {
       this.carga = false;
       this.mostrar = true;
@@ -155,7 +154,6 @@ export class SaneamientoComponent implements OnInit {
     this.saneamientoService.getAllFormulariosSuppv(this.dgestion,this.dBeneficiarioSuppvDTO.idMadre)
     .subscribe((response) => {
       this.dBeneficiarioSuppvDTO.formularios = response.formulariosSuppv; 
-      console.log(this.dBeneficiarioSuppvDTO)
   
       this.getBeneficiario();
       this.ngModal.open(modal, this.modalOptions);
@@ -272,7 +270,6 @@ export class SaneamientoComponent implements OnInit {
       });
 
       this.dFormularioSuppvVerificadoDTOs.push(this.dFormularioSuppvVerificadoDTO);      
-      console.log('this.dFormularioSuppvVerificadoDTOs', this.dFormularioSuppvVerificadoDTOs);
     });    
   }
 
