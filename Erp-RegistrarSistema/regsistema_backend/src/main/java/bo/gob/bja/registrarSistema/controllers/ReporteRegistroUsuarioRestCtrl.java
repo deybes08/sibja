@@ -49,7 +49,7 @@ public class ReporteRegistroUsuarioRestCtrl {
     public void reportesUsuario(HttpServletResponse response, 
                                                 @PathVariable String usuarioMedico) throws JRException, IOException, SQLException {
 
-        Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();
+        Path dirlogo = Paths.get(rutalogo).resolve("logoUsuario.png").toAbsolutePath();
         Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();  
         Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath(); 
 

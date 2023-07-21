@@ -63,6 +63,7 @@
 			</exclusions>
 		</dependency>
 		<!--dependencias para jaspert report 6.20.0 -->
+
 		<dependency>
 			<groupId>net.sf.jasperreports</groupId>
 			<artifactId>jasperreports</artifactId>
@@ -88,7 +89,8 @@
 			<artifactId>jasperreports-functions</artifactId>
 			<version>6.20.0</version>
 		</dependency>
-		<!-- findependencias para jaspert report 6.20.0 -->
+
+		<!--dependecias code qr zxing google-->
 		<dependency>
 			<groupId>net.sf.barcode4j</groupId>
 			<artifactId>barcode4j</artifactId>
