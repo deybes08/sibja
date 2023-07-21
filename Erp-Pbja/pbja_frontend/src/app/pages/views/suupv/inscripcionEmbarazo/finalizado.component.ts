@@ -27,7 +27,7 @@ export class FinalizadoComponent implements OnInit {
   modalOptions: NgbModalOptions;
   modalOptionsMd: NgbModalOptions;
   tituloModal:string;
-  tituloReporte: string;
+  tituloReporte: string = 'DATOS DE LA BENEFICIARIA';;
   idpersona:number=Number(this.route.snapshot.paramMap.get("idpersona"));
   idSubsidio:number=Number(this.route.snapshot.paramMap.get("idSubsidio"));
   anulacion:any={};

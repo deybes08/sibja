@@ -31,6 +31,7 @@ export class AdministradorSuppvComponent implements OnInit {
   reporteUrl: string;
   modalOptionsPdf: NgbModalOptions;
   subsidios:any=[];
+  tituloReporte: string = 'DATOS DE LA BENEFICIARIA';
 
   constructor(
     private ngModal: NgbModal,

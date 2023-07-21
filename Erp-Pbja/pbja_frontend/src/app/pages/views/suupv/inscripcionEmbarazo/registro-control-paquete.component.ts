@@ -50,6 +50,7 @@ export class RegistroControlPaqueteComponent implements OnInit {
   controlSubsidio:ControlSubsidio= new ControlSubsidio();
   rangoPaquete: any={};
   tipoAreas: TipoArea[];
+  tituloReporte: string = 'DATOS DE LA BENEFICIARIA';
 
   constructor(
     private ngModal: NgbModal,
