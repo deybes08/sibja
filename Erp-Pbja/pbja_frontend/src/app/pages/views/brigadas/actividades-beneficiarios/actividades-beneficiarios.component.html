@@ -1,0 +1,126 @@
+<panel title="Beneficiarios por Actividad" >
+    <div class="panel-body">     
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header bg-info text-white">
+                        <h5>Actividad</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-lg-4">
+                                <p><strong><i class="fa fa-list-alt"></i> Tipo Actividad:</strong> {{actividad.tipo}}</p>
+                                <p><strong><i class="fa fa-calendar"></i> Desde:</strong> {{actividad.desde}}</p>
+                                <p><strong><i class="fa fa-calendar"></i> Hasta:</strong> {{actividad.hasta}}</p>
+                                
+                            </div>
+                            <div class="col-lg-4">
+                                <p><strong><i class="fa fa-map-marker"></i> Departamento:</strong> {{actividad.departamento}}</p>
+                                <p><strong><i class="fa fa-map-marker"></i> Municipio:</strong> {{actividad.municipio}}</p>
+                                <p><strong><i class="fa fa-map-marker"></i> Lugar:</strong> {{actividad.lugar}}</p>
+                            </div>
+                            <div class="col-lg-4">
+                                <p><strong><i class="fa fa-list-alt"></i> Observaciones:</strong> {{actividad.observacion}}</p>
+                                <div class="alert-warning" *ngIf="actividad.estadoActividad== 'PENDIENTE'">
+                                    <h5 class="p-5"><i class="fa fa-info-circle"></i> {{actividad.estadoActividad}}</h5>
+                                </div>
+                                <div class="alert-success" *ngIf="actividad.estadoActividad== 'FINALIZADO'">
+                                    <h5 class="p-5"><i class="fa fa-check"></i> {{actividad.estadoActividad}}</h5>
+                                </div>
+                                <div class="mb-2">
+                                    <a class="btn btn-sm btn-default" [routerLink]="[urlVolver]"><i class="fa fa-arrow-left"></i> Volver</a>
+                                    <a class="btn btn-info btn-sm text-white" (click)="getCargarReporte(mPdf)"><i class="fa fa-search"></i> Ver más...</a> 
+                                </div>                                 
+                            </div>
+                        </div>                
+                    </div>
+                </div>
+            </div>           
+        </div>     
+        <div class="row mt-2">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-default">
+                        <h5><i class="fa fa-search"></i> Beneficiarios Disponibles ({{beneficiariosDisponibles.length}})</h5>
+                    </div>
+                    <div class="card-body">    
+                        <div class="input-group mb-1">
+                            <input [(ngModel)]="valorBusqueda"  type="text" class="form-control form-control-sm" placeholder="Buscar por Nro. Documento, Nombres...">
+                            <a class="btn btn-sm btn-info text-white" (click)="obtenerBeneficiariosDisponibles(valorBusqueda)"><i class="fa fa-search"></i></a>
+                            <a class="btn btn-sm btn-default" (click)="valorBusqueda= ''; "><i class="fa fa-times"></i></a>
+                        </div>
+                        
+                        <table class="table table-sm table-bordered table-condensed">
+                            <thead>
+                                <tr class="table-secondary">
+                                    <th>Nro</th>
+                                    <th>Nombre</th>
+                                    <th>Nro. Documento</th>
+                                    <th>Opciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let item of beneficiariosDisponibles; let i = index ">
+                                    <td>{{i+1}}</td>
+                                    <td>{{item.nombres}}</td>
+                                    <td>{{item.nroDocumento}}</td>                                 
+                                    <td>   
+                                        <a class="btn btn-sm btn-success text-white" (click)="agregarBeneficiario(item)"><i class="fa fa-check"></i></a>                   
+                                    </td>
+                                </tr>
+                            </tbody>
+                       </table>                
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-default">
+                        <h5><i class="fa fa-check"></i> Beneficiarios Agregados ({{beneficiariosAgregados.length}})</h5>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-sm table-bordered table-condensed">
+                            <thead>
+                                <tr class="table-secondary">
+                                    <th>Nro</th>
+                                    <th>Nombre</th>
+                                    <th>Nro. Documento</th>
+                                    <th>Opciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let item of beneficiariosAgregados; let i = index ">
+                                    <td>{{i+1}}</td>
+                                    <td>{{item.nombres}}</td>
+                                    <td>{{item.nroDocumento}}</td>                                 
+                                    <td>   
+                                        <a class="btn btn-sm btn-danger text-white" (click)="quitarBeneficiario(item)"><i class="fa fa-times"></i></a>                   
+                                    </td>
+                                </tr>
+                            </tbody>
+                       </table>
+                    </div>
+                </div>
+            </div>
+        </div>   
+    </div>
+</panel>
+
+<!-- Modal reporte actividad -->
+<ng-template #mPdf let-c="close" let-d="dismiss">
+    <div class="modal-header bg-dark text-white">
+        <h4 class="modal-title text-white">Reporte Actividad</h4>
+    </div>
+    <div class="modal-body">
+        PDF
+    </div>
+    <div class="modal-footer">
+        <button 
+        class="btn btn-secondary" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cerrar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin reporte actividad -->

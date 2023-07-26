@@ -88,6 +88,8 @@ import { FullCalendarModule } from '@fullcalendar/angular';
 import { NuesvasInscritasSubsidioComponent } from './pages/views/suupv/nuesvas-inscritas-subsidio/nuesvas-inscritas-subsidio.component';
 import { SubsidioDetalleGeneralComponent } from './pages/views/suupv/subsidio-detalle-general/subsidio-detalle-general.component';
 import { ReporteNacionalGraficoComponent } from './pages/views/suupv/reporte-nacional-grafico/reporte-nacional-grafico.component';
+import { ActividadesComponent } from './pages/views/brigadas/actividades/actividades.component';
+import { ActividadesBeneficiariosComponent } from './pages/views/brigadas/actividades-beneficiarios/actividades-beneficiarios.component';
 
 @NgModule({
   declarations: [
@@ -133,6 +135,8 @@ import { ReporteNacionalGraficoComponent } from './pages/views/suupv/reporte-nac
     NuesvasInscritasSubsidioComponent,
     SubsidioDetalleGeneralComponent,
     ReporteNacionalGraficoComponent,
+    ActividadesComponent,
+    ActividadesBeneficiariosComponent,
   ],
   imports: [
     AppRoutingModule,
