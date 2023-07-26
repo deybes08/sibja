@@ -51,7 +51,7 @@ export class ActividadesBeneficiariosComponent implements OnInit {
     ];
   }  
 
-  agregarBeneficiario(){
+  agregarBeneficiario(){ 
 
   }
 
