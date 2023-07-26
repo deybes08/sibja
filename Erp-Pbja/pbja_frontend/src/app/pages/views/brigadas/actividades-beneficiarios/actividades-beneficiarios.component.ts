@@ -59,8 +59,8 @@ export class ActividadesBeneficiariosComponent implements OnInit {
 
   }
 
-  finalizar(){
-    
+  finalizar(fPdf, actividad){
+    this.ngModal.open(fPdf, this.modalOptions);
   }
 
   close() {
