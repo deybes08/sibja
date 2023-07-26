@@ -72,9 +72,6 @@
                                 <a class="btn btn-sm btn-warning text-white mr-1" (click)="amActividad(modalActividad,item)"><i class="fa fa-edit"></i></a>
                                 <a class="btn btn-sm btn-danger text-white"><i class="fa fa-times"></i></a>
                             </div>    
-                            <div *ngIf="item.estadoActividad=='EN PROCESO'">
-                                <a class="btn btn-sm btn-success text-white mr-1" (click)="verActividad(mActividad, item)"><i class="fa fa-search"></i></a>
-                            </div>   
                             <div *ngIf="item.estadoActividad=='FINALIZADO'">
                                 <a class="btn btn-sm btn-info text-white" (click)="getCargarReporte(mPdf, item)"><i class="fa fa-print"></i></a>
                             </div>                      

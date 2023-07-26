@@ -14,7 +14,7 @@ export class ActividadesComponent implements OnInit {
   modalOptions: NgbModalOptions;
   urlActividadesBeneficiarios:string = '/actividadesBeneficiarios';
   agregarActividad:Boolean=false;
-  
+
   constructor(
     private ngModal: NgbModal,
   ) {
@@ -36,7 +36,7 @@ export class ActividadesComponent implements OnInit {
       {idActividad: 1, tipo: 'BRIGADA', departamento:'ORURO', municipio:'CARACOLLO', lugar: 'COLISEO AA', desde:'21-06-2023', hasta: '22-06-2023', observacion:'Una observación', totalBeneficiarios:20, estadoActividad:'FINALIZADO'},
       {idActividad: 2, tipo: 'BRIGADA', departamento:'ORURO', municipio:'ORURO', lugar: 'PLAZA PRINCIPAL', desde:'01-08-2023', hasta: '02-08-2023', observacion:'', totalBeneficiarios:0, estadoActividad:'PENDIENTE'},
       {idActividad: 3, tipo: 'BRIGADA', departamento:'ORURO', municipio:'CARACOLLO', lugar: 'COLISEO AA', desde:'21-08-2023', hasta: '22-08-2023', observacion:'', totalBeneficiarios:55, estadoActividad:'PENDIENTE'},
-      {idActividad: 4, tipo: 'FERIA', departamento:'ORURO', municipio:'MACHACAMARCA', lugar: 'COLEGIO AA', desde:'24-07-2023', hasta: '28-07-2023', observacion:'', totalBeneficiarios:32, estadoActividad:'EN PROCESO'}
+      {idActividad: 4, tipo: 'FERIA', departamento:'ORURO', municipio:'MACHACAMARCA', lugar: 'COLEGIO AA', desde:'24-07-2023', hasta: '28-07-2023', observacion:'', totalBeneficiarios:32, estadoActividad:'PENDIENTE'}
     ];
   }
 
