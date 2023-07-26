@@ -69,7 +69,7 @@
                         <td>
                             <div *ngIf="item.estadoActividad=='PENDIENTE'">
                                 <a class="btn btn-sm btn-primary text-white mr-1" [routerLink]="[urlActividadesBeneficiarios, item.idActividad]"><i class="fa fa-user"></i></a>                                
-                                <a class="btn btn-sm btn-warning text-white mr-1"><i class="fa fa-edit"></i></a>
+                                <a class="btn btn-sm btn-warning text-white mr-1" (click)="amActividad(modalActividad,item)"><i class="fa fa-edit"></i></a>
                                 <a class="btn btn-sm btn-danger text-white"><i class="fa fa-times"></i></a>
                             </div>    
                             <div *ngIf="item.estadoActividad=='EN PROCESO'">
@@ -94,10 +94,36 @@
     <div class="modal-body">
         <div class="row">
             <div class="col-lg-6">
-                
+                <div class="form-group">
+                    <label>Mes:</label>
+                    <input type="text" class="form-control">
+                </div>  
+                <div class="form-group">
+                    <label>Tipo:</label>
+                    <input type="text" class="form-control">
+                </div>   
+                <div class="form-group">
+                    <label>Desde:</label>
+                    <input type="text" class="form-control">
+                </div>   
+                <div class="form-group">
+                    <label>Hasta:</label>
+                    <input type="text" class="form-control">
+                </div>                   
             </div>
             <div class="col-lg-6">
-
+                <div class="form-group">
+                    <label>Departamento:</label>
+                    <input type="text" class="form-control">
+                </div>   
+                <div class="form-group">
+                    <label>Municipio:</label>
+                    <input type="text" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Lugar:</label>
+                    <input type="text" class="form-control">
+                </div>                     
             </div>
         </div>
     </div>
