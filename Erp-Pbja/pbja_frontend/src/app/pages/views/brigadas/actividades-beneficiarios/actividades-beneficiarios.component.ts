@@ -59,6 +59,10 @@ export class ActividadesBeneficiariosComponent implements OnInit {
 
   }
 
+  finalizar(){
+    
+  }
+
   close() {
     this.ngModal.dismissAll();
   }
