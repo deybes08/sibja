@@ -90,6 +90,7 @@ import { SubsidioDetalleGeneralComponent } from './pages/views/suupv/subsidio-de
 import { ReporteNacionalGraficoComponent } from './pages/views/suupv/reporte-nacional-grafico/reporte-nacional-grafico.component';
 import { ActividadesComponent } from './pages/views/brigadas/actividades/actividades.component';
 import { ActividadesBeneficiariosComponent } from './pages/views/brigadas/actividades-beneficiarios/actividades-beneficiarios.component';
+import { TestSedemBrigadasComponent } from './pages/views/brigadas/testSedemBrigadas/test-sedem-brigadas.component';
 
 @NgModule({
   declarations: [
@@ -137,6 +138,7 @@ import { ActividadesBeneficiariosComponent } from './pages/views/brigadas/activi
     ReporteNacionalGraficoComponent,
     ActividadesComponent,
     ActividadesBeneficiariosComponent,
+    TestSedemBrigadasComponent,
   ],
   imports: [
     AppRoutingModule,
