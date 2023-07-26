@@ -25,7 +25,7 @@
             <div class="col-lg-3">
                 <label class="text-white">...</label><br>
                 <a class="btn btn-info text-white mr-2"><i class="fa fa-search"></i></a>                
-                <a class="btn btn-success text-white mr-2 pull-right"><i class="fa fa-plus"></i> Agregar</a>                
+                <a class="btn btn-success text-white mr-2 pull-right" (click)="amActividad(modalActividad,null)"><i class="fa fa-plus"></i> Agregar</a>                
             </div>
         </div>  
         <div class="row">
@@ -85,6 +85,46 @@
         </div>        
     </div>
 </panel>
+
+<!-- Modal am actividad -->
+<ng-template #modalActividad let-c="close" let-d="dismiss">
+    <div class="modal-header bg-dark text-white">
+        <h4 class="modal-title text-white">{{tituloModal}}</h4>
+    </div>
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-lg-6">
+                
+            </div>
+            <div class="col-lg-6">
+
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button 
+        *ngIf="agregarActividad"
+        class="btn btn-success" 
+        (click)="close()">
+            <i class="fas fa-save"></i> 
+            Registrar
+        </button>
+        <button 
+        *ngIf="!agregarActividad"
+        class="btn btn-warning" 
+        (click)="close()">
+            <i class="fas fa-edit"></i> 
+            Editar
+        </button>
+        <button 
+        class="btn btn-secondary" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cerrar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin am actividad -->
 
 <!-- Modal reporte actividad -->
 <ng-template #mPdf let-c="close" let-d="dismiss">

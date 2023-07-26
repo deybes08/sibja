@@ -9,16 +9,19 @@ import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 export class ActividadesComponent implements OnInit {
   
   actividades: any=[];
+  actividad: any={};
+  tituloModal:string = '';
   modalOptions: NgbModalOptions;
   urlActividadesBeneficiarios:string = '/actividadesBeneficiarios';
-
+  agregarActividad:Boolean=false;
+  
   constructor(
     private ngModal: NgbModal,
   ) {
     this.modalOptions = {
       backdrop: "static",
       backdropClass: "customBackdrop",
-      keyboard: false,
+      keyboard: false,      
       size: "lg",
     };
 
@@ -39,6 +42,19 @@ export class ActividadesComponent implements OnInit {
 
   close() {
     this.ngModal.dismissAll();
+  }
+
+  amActividad(modalActividad, item) {
+    if(item==null){
+      this.actividad = {};
+      this.tituloModal= 'Agregar Actividad';
+      this.agregarActividad = true;
+    }else{
+      this.actividad = item;
+      this.tituloModal= 'Editar Actividad';
+      this.agregarActividad = false;
+    }
+    this.ngModal.open(modalActividad, this.modalOptions);
   }
 
   getCargarReporte(mPdf, item) {
