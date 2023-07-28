@@ -89,45 +89,144 @@
         <h4 class="modal-title text-white">{{tituloModal}}</h4>
     </div>
     <div class="modal-body">
-        <div class="row">
-            <div class="col-lg-6">
-                <div class="form-group">
-                    <label>Mes:</label>
-                    <input type="text" class="form-control">
-                </div>  
-                <div class="form-group">
-                    <label>Tipo:</label>
-                    <input type="text" class="form-control">
-                </div>   
-                <div class="form-group">
-                    <label>Desde:</label>
-                    <input type="text" class="form-control">
-                </div>   
-                <div class="form-group">
-                    <label>Hasta:</label>
-                    <input type="text" class="form-control">
-                </div>                   
-            </div>
-            <div class="col-lg-6">
-                <div class="form-group">
-                    <label>Departamento:</label>
-                    <input type="text" class="form-control">
-                </div>   
-                <div class="form-group">
-                    <label>Municipio:</label>
-                    <input type="text" class="form-control">
+        <form #myForm="ngForm">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        <label>Mes:</label>
+                        <select 
+
+                            class="form-control small p-l-5 p-r-5" 
+                            name="mes"
+                            [(ngModel)]="actividad.mes" 
+                            #tMes="ngModel"
+                            [ngClass]="{'is-invalid animated shake': tMes?.errors && (tMes?.touched || tMes?.dirty), 'is-valid':tMes?.valid}"
+                            required>
+                                <option 
+                                *ngFor="let item of meses" 
+                                [ngValue]="item">
+                                    {{item.mes}}
+                                </option>
+                        </select>
+
+                        <div class="invalid-feedback">
+                            <strong *ngIf="tMes?.errors?.required">
+                            Campo requerido
+                            </strong>
+                        </div>
+                    </div>  
+                    <div class="form-group">
+                        <label>Tipo:</label>
+                        <select 
+
+                            class="form-control small p-l-5 p-r-5" 
+                            name="tipo"
+                            [(ngModel)]="actividad.tipo" 
+                            #tTipo="ngModel"
+                            [ngClass]="{'is-invalid animated shake': tTipo?.errors && (tTipo?.touched || tTipo?.dirty), 'is-valid':tTipo?.valid}"
+                            required>
+                                <option 
+                                *ngFor="let item of tipos" 
+                                [ngValue]="item">
+                                    {{item.tipo}}
+                                </option>
+                        </select>
+
+                        <div class="invalid-feedback">
+                            <strong *ngIf="tTipo?.errors?.required">
+                            Campo requerido
+                            </strong>
+                        </div>
+                    </div>   
+                    <div class="form-group">
+                        <label>Desde:</label>
+                        <input 
+                            type="date" 
+                            [(ngModel)]="actividad.desde" 
+                            name="desde" 
+                            class="form-control">
+                    </div>   
+                    <div class="form-group">
+                        <label>Hasta:</label>
+                        <input 
+                            type="date" 
+                            [(ngModel)]="actividad.hasta" 
+                            name="hasta" 
+                            class="form-control">
+                    </div>                   
                 </div>
-                <div class="form-group">
-                    <label>Lugar:</label>
-                    <input type="text" class="form-control">
-                </div>                     
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        <label>Departamento:</label>
+                        <select 
+
+                            class="form-control small p-l-5 p-r-5" 
+                            name="departamento"
+                            [(ngModel)]="actividad.departamento" 
+                            #tDepartamento="ngModel"
+                            [ngClass]="{'is-invalid animated shake': tDepartamento?.errors && (tDepartamento?.touched || tDepartamento?.dirty), 'is-valid':tDepartamento?.valid}"
+                            required>
+                                <option 
+                                *ngFor="let item of departamentos" 
+                                [ngValue]="item">
+                                    {{item.descripcion}}
+                                </option>
+                        </select>
+
+                        <div class="invalid-feedback">
+                            <strong *ngIf="tDepartamento?.errors?.required">
+                            Campo requerido
+                            </strong>
+                        </div>
+                    </div>   
+                    <div class="form-group">
+                        <label>Municipio:</label>
+                        <select 
+
+                            class="form-control small p-l-5 p-r-5" 
+                            name="municipio"
+                            [(ngModel)]="actividad.municipio" 
+                            #tMunicipio="ngModel"
+                            [ngClass]="{'is-invalid animated shake': tMunicipio?.errors && (tMunicipio?.touched || tMunicipio?.dirty), 'is-valid':tMunicipio?.valid}"
+                            required>
+                                <option 
+                                *ngFor="let item of municipios" 
+                                [ngValue]="item">
+                                    {{item.descripcion}}
+                                </option>
+                        </select>
+
+                        <div class="invalid-feedback">
+                            <strong *ngIf="tMunicipio?.errors?.required">
+                            Campo requerido
+                            </strong>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Lugar:</label>
+                        <input 
+                            type="text"
+                            class="form-control"
+                            name="municipio"
+                            [(ngModel)]="actividad.lugar" 
+                            #tLugar="ngModel"
+                            [ngClass]="{'is-invalid animated shake': tLugar?.errors && (tLugar?.touched || tLugar?.dirty), 'is-valid':tLugar?.valid}"
+                            required>
+                        <div class="invalid-feedback">
+                            <strong *ngIf="tLugar?.errors?.required">
+                            Campo requerido
+                            </strong>
+                        </div>
+                    </div>                     
+                </div>
             </div>
-        </div>
+        </form>
     </div>
     <div class="modal-footer">
         <button 
         *ngIf="agregarActividad"
         class="btn btn-success" 
+        [disabled]="myForm.invalid"
         (click)="close()">
             <i class="fas fa-save"></i> 
             Registrar
@@ -135,6 +234,7 @@
         <button 
         *ngIf="!agregarActividad"
         class="btn btn-warning" 
+        [disabled]="myForm.invalid"
         (click)="close()">
             <i class="fas fa-edit"></i> 
             Editar
