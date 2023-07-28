@@ -17,6 +17,8 @@ export class ActividadesComponent implements OnInit {
   actividad: Actividad;
   tituloModal:string = '';
   modalOptions: NgbModalOptions;
+  modalOptionsPDF: NgbModalOptions;
+  modalOptionsMd: NgbModalOptions;
   urlActividadesBeneficiarios:string = '/actividadesBeneficiarios';
   agregarActividad:Boolean=false;
   meses:any=[{mes:'ENERO'}, {mes:'FEBRERO'}, {mes:'MARZO'}, {mes:'ABRIL'}, {mes:'MAYO'}, {mes:'JUNIO'},
@@ -30,11 +32,23 @@ export class ActividadesComponent implements OnInit {
     private municipiosServices:MunicipioService,
     private departamentoServices: DepartamentoService
   ) {
+    this.modalOptionsPDF = {
+      backdrop: "static",
+      backdropClass: "customBackdrop",
+      keyboard: false,      
+      size: "xl",
+    };
     this.modalOptions = {
       backdrop: "static",
       backdropClass: "customBackdrop",
       keyboard: false,      
       size: "lg",
+    };
+    this.modalOptionsMd = {
+      backdrop: "static",
+      backdropClass: "customBackdrop",
+      keyboard: false,      
+      size: "md",
     };
    }
 
@@ -44,10 +58,10 @@ export class ActividadesComponent implements OnInit {
 
   listarActiviadades(){
     this.actividades = [
-      {idActividad: 1, tipo: 'BRIGADA', mes:'AGOSTO', gestion:2023, municipio:1, lugar: 'COLISEO AA', desde:'21-06-2023', hasta: '22-06-2023', observacion:'Una observación', totalBeneficiarios:20, estadoActividad:'FINALIZADO'},
-      {idActividad: 2, tipo: 'BRIGADA', mes:'AGOSTO', gestion:2023, municipio:1, lugar: 'PLAZA PRINCIPAL', desde:'01-08-2023', hasta: '02-08-2023', observacion:'', totalBeneficiarios:0, estadoActividad:'PENDIENTE'},
-      {idActividad: 3, tipo: 'BRIGADA', mes:'AGOSTO', gestion:2023, municipio:2, lugar: 'COLISEO AA', desde:'21-08-2023', hasta: '22-08-2023', observacion:'', totalBeneficiarios:55, estadoActividad:'PENDIENTE'},
-      {idActividad: 4, tipo: 'FERIA', mes:'AGOSTO', gestion:2023, municipio:3, lugar: 'COLEGIO AA', desde:'24-07-2023', hasta: '28-07-2023', observacion:'', totalBeneficiarios:32, estadoActividad:'PENDIENTE'}
+      {idActividad: 1, tipo: 'BRIGADA', mes:'AGOSTO', gestion:2023, municipio:1, lugar: 'COLISEO AA', desde:'2023-06-21', hasta: '2023-06-22', observacion:'Una observación', totalBeneficiarios:20, estadoActividad:'FINALIZADO'},
+      {idActividad: 2, tipo: 'BRIGADA', mes:'AGOSTO', gestion:2023, municipio:1, lugar: 'PLAZA PRINCIPAL', desde:'2023-08-01', hasta: '2023-08-02', observacion:'', totalBeneficiarios:0, estadoActividad:'PENDIENTE'},
+      {idActividad: 3, tipo: 'BRIGADA', mes:'AGOSTO', gestion:2023, municipio:2, lugar: 'COLISEO AA', desde:'2023-08-21', hasta: '2023-08-22', observacion:'', totalBeneficiarios:55, estadoActividad:'PENDIENTE'},
+      {idActividad: 4, tipo: 'FERIA', mes:'AGOSTO', gestion:2023, municipio:3, lugar: 'COLEGIO AA', desde:'2023-07-24', hasta: '2023-07-28', observacion:'', totalBeneficiarios:32, estadoActividad:'PENDIENTE'}
     ];
   }
 
@@ -62,6 +76,18 @@ export class ActividadesComponent implements OnInit {
     this.municipiosServices.getMunicipioXDepartamento(id).subscribe((response) => {
       this.municipios = response;
     });
+  }
+
+  compararDepartamento(o1: Departamento, o2: Departamento): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idDepartamento === o2.idDepartamento;
+  }
+
+  compararMunicipio(o1: Municipio, o2: Municipio): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idMunicipio === o2.idMunicipio;
   }
 
   close() {
@@ -82,8 +108,12 @@ export class ActividadesComponent implements OnInit {
     this.ngModal.open(modalActividad, this.modalOptions);
   }
 
+  bajaActividad(modalBajaActividad, item){
+    this.ngModal.open(modalBajaActividad, this.modalOptionsMd);
+  }
+
   getCargarReporte(mPdf, item) {
-    this.ngModal.open(mPdf, this.modalOptions);
+    this.ngModal.open(mPdf, this.modalOptionsPDF);
   }
 
   verActividad(mActividad, item) {
