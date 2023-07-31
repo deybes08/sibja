@@ -46,9 +46,9 @@
                 </thead>
                 <tbody>
                     <tr *ngFor="let item of actividades; let i = index ">
-                        <td>{{i+1}}</td>
+                        <td>{{i+1}} </td>
                         <td>{{item.tipo}}</td>
-                        <td>{{item.departamento}} - {{item.municipio}}</td>
+                        <td>{{item.municipio.provincia.departamento.descripcion}} - {{item.municipio.descripcion}}</td>
                         <td>{{item.lugar}}</td>
                         <td class="text-center">
                             <span class="btn btn-rounded btn-sm btn-secondary disabled" *ngIf="item.totalBeneficiarios==0">{{item.totalBeneficiarios}}</span>
@@ -241,7 +241,7 @@
         *ngIf="agregarActividad"
         class="btn btn-success" 
         [disabled]="myForm.invalid"
-        (click)="close()">
+        (click)="registrar()">
             <i class="fas fa-save"></i> 
             Registrar
         </button>

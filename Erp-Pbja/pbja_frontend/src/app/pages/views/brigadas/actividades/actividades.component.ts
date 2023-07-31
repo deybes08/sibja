@@ -1,15 +1,17 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import { Actividad } from '../../../../entities/brigadas/actividades';
+import { Actividad } from '../../../../entities/brigadas/actividad';
 import { Departamento } from '../../../../entities/departamento';
 import { Municipio } from '../../../../entities/municipio';
 import { MunicipioService } from '../../services/municipio/municipio.service';
 import { DepartamentoService } from '../../services/departamento/departamento.service';
+import { ActividadDTO } from '../../../../entities/brigadas/actividadDTO';
+import { ActividadService } from './actividad.service';
+import swal from "sweetalert2";
 
 @Component({
   selector: 'app-actividades',
-  templateUrl: './actividades.component.html',
-  styleUrls: ['./actividades.component.css']
+  templateUrl: './actividades.component.html'
 })
 export class ActividadesComponent implements OnInit {
   
@@ -30,7 +32,8 @@ export class ActividadesComponent implements OnInit {
   constructor(
     private ngModal: NgbModal,
     private municipiosServices:MunicipioService,
-    private departamentoServices: DepartamentoService
+    private departamentoServices: DepartamentoService,
+    private actividadService: ActividadService
   ) {
     this.modalOptionsPDF = {
       backdrop: "static",
@@ -53,16 +56,14 @@ export class ActividadesComponent implements OnInit {
    }
 
   ngOnInit() {
-    this.listarActiviadades();
+    this.listarActividades();
   }
 
-  listarActiviadades(){
-    this.actividades = [
-      {idActividad: 1, tipo: 'BRIGADA', mes:'AGOSTO', gestion:2023, municipio:1, lugar: 'COLISEO AA', desde:'2023-06-21', hasta: '2023-06-22', observacion:'Una observación', totalBeneficiarios:20, estadoActividad:'FINALIZADO'},
-      {idActividad: 2, tipo: 'BRIGADA', mes:'AGOSTO', gestion:2023, municipio:1, lugar: 'PLAZA PRINCIPAL', desde:'2023-08-01', hasta: '2023-08-02', observacion:'', totalBeneficiarios:0, estadoActividad:'PENDIENTE'},
-      {idActividad: 3, tipo: 'BRIGADA', mes:'AGOSTO', gestion:2023, municipio:2, lugar: 'COLISEO AA', desde:'2023-08-21', hasta: '2023-08-22', observacion:'', totalBeneficiarios:55, estadoActividad:'PENDIENTE'},
-      {idActividad: 4, tipo: 'FERIA', mes:'AGOSTO', gestion:2023, municipio:3, lugar: 'COLEGIO AA', desde:'2023-07-24', hasta: '2023-07-28', observacion:'', totalBeneficiarios:32, estadoActividad:'PENDIENTE'}
-    ];
+  listarActividades(){
+    this.actividadService.getAllActividad().subscribe((response) => {
+      this.actividades = response;
+      console.log(this.actividades);
+    });
   }
 
   getAllDepartamento(){
@@ -106,6 +107,19 @@ export class ActividadesComponent implements OnInit {
       this.agregarActividad = false;
     }
     this.ngModal.open(modalActividad, this.modalOptions);
+  }
+
+  registrar(){
+    console.log(this.actividad);
+    this.actividadService.createActividad(this.actividad).subscribe((response) => {
+      this.ngModal.dismissAll();
+      this.listarActividades();
+      swal.fire(
+        "Nuevo Registro",
+        `<b>${response.tipo} </b> : ${response.mensaje}`,
+        "success"
+      );
+    });
   }
 
   bajaActividad(modalBajaActividad, item){
