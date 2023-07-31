@@ -62,7 +62,7 @@ export class ActividadesComponent implements OnInit {
   listarActividades(){
     this.actividadService.getAllActividad().subscribe((response) => {
       this.actividades = response;
-      console.log(this.actividades);
+      //console.log(this.actividades);
     });
   }
 

@@ -18,23 +18,6 @@ export class ActividadService {
     return this.http.get<Actividad[]>(this.host);
   }
 
-  // getAllActividadFilter(page: number, buscar: string): Observable<any> {
-  //   return this.http.get(this.host + '/page/' + page  + '/' + buscar).pipe(
-  //     tap((response: any) => {
-  //       (response.content as Actividad[]).forEach(causa => {});
-  //     }),
-  //     map((response: any) => {
-  //       (response.content as Actividad[]).map(causa => {
-  //         return causa;
-  //       });
-  //       return response;
-  //     }),
-  //     tap(response => {
-  //       (response.content as Actividad[]).forEach(causa => {});
-  //     })
-  //   );
-  // }
-
   getActividadId(id: number): Observable<any> {
     return this.http.get<any>(`${this.host}/${id}`).pipe(
       catchError(e => {
