@@ -9,7 +9,7 @@ import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 })
 export class CalculadoraGestacionalComponent implements OnInit {
 
-  resultados:any=[];
+  detalleCalculo:any=[];
   semanaActual:number=0;
   cantidadPaquetes:number=0;
   modalOptions: NgbModalOptions;
@@ -30,7 +30,7 @@ export class CalculadoraGestacionalComponent implements OnInit {
   ngOnInit() {}
 
   listarResultados(){
-    this.resultados= [
+    this.detalleCalculo= [
       {idResultado:1, desde:'04/05/2023', hasta:'04/06/2023', primerPaquete:'1', cantidad:0},
       {idResultado:2, desde:'05/06/2023', hasta:'04/07/2023', primerPaquete:'2', cantidad:0},
       {idResultado:3, desde:'05/07/2023', hasta:'03/08/2023', primerPaquete:'3', cantidad:1},

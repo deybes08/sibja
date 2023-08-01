@@ -18,7 +18,7 @@
                 <a class="btn btn-success text-white" (click)="confirmar(mConfirmarCalculo)"><i class="fa fa-calendar"></i> Evaluar</a>
             </div>
         </div>   
-        <div class="row" *ngIf="resultados.length>0">
+        <div class="row" *ngIf="detalleCalculo.length>0">
             <div class="col-lg-9">
                 <div class="table-responsive">
                     <table class="table table-condensed table-bordered">
@@ -33,7 +33,7 @@
                             </tr>
                         </thead>
                         <tbody> 
-                            <tr *ngFor="let item of resultados; let i = index " [ngClass]="{'table-success': item.cantidad == 1}">
+                            <tr *ngFor="let item of detalleCalculo; let i = index " [ngClass]="{'table-success': item.cantidad == 1}">
                                 <td>{{i+1}}</td>
                                 <td>{{item.desde}}</td>
                                 <td>{{item.hasta}}</td>
