@@ -5,44 +5,66 @@
                 <b>Búsqueda por Beneficiaria Gestante (5° mes gestación) y Tutor autorizado</b>
             </div>
         </div>
-        <div class="row mt-2">
-            <div class="col-md-3 text-left">Total encontrados: {{total}}</div>
-            <div class="col-md-6">
-                <div class="input-group">
-                    <input
-                        type="text" 
-                        [(ngModel)]="buscarBeneficiario.nroDocumento"
-                        name="nroDocumento" 
-                        class="form-control"
-                        placeholder="Documento Identidad"
-                    >
-                    <input
-                        type="text" 
-                        [(ngModel)]="buscarBeneficiario.complemento"
-                        name="complemento" 
-                        class="form-control"
-                        placeholder="Complemento"                        
-                    >
-                    <input 
-                    type="date" 
-                    class="form-control" 
-                    name="fechanacimiento" 
-                    [(ngModel)]="buscarBeneficiario.fechaNacimiento" 
-                    placeholder="Ingrese Fecha de Nacimiento"
-                    (keyup.enter)="getBeneficiario()">
-                    <span class="input-group-append">
-                        <button 
-                        class="btn btn-info" 
-                        type="button" 
-                        (click)="getBeneficiario()"                        
-                        [disabled]="!buscarBeneficiario.fechaNacimiento || !buscarBeneficiario.nroDocumento">
-                            <i class="fa fa-search"></i>
-                        </button>
-                    </span>
-                </div>
+        <div class="row">
+            <div class="col-md-12 mt-2">
+                <b>Total encontrados: {{total}}</b>
             </div>
-            
-            <div class="col-md-3"></div>
+        </div>
+        <div class="row mt-3">
+            <div class="col-md-2">
+                <label class="font-weight-bold">
+                    Nro. documento:
+                </label>
+                <span class="text-blue-lighter ml-2">
+                    Ingrese nro. documento
+                </span>
+                <input
+                type="text" 
+                [(ngModel)]="buscarBeneficiario.nroDocumento"
+                name="nroDocumento" 
+                class="form-control"
+                placeholder="Ej.: 8643549"
+                >
+            </div>
+            <div class="col-md-2">
+                <label class="font-weight-bold">
+                    Complemento:
+                </label>
+                <span class="text-blue-lighter ml-2">
+                    Ingrese complemento
+                </span>
+                <input
+                type="text" 
+                [(ngModel)]="buscarBeneficiario.complemento"
+                name="complemento" 
+                class="form-control"
+                placeholder="Ej.: HC"                        
+                >
+            </div>
+            <div class="col-md-2">
+                <label class="font-weight-bold">
+                    Fecha nacimiento:
+                </label>
+                <span class="text-blue-lighter ml-2">
+                    Ingrese fecha
+                </span>
+                <input 
+                type="date" 
+                class="form-control" 
+                name="fechanacimiento" 
+                [(ngModel)]="buscarBeneficiario.fechaNacimiento" 
+                placeholder="Ingrese Fecha de Nacimiento"
+                (keyup.enter)="getBeneficiario()">
+            </div>
+            <div class="col-md-6 text-right">
+                <button 
+                class="btn btn-info mt-4" 
+                type="button" 
+                (click)="getBeneficiario()"                        
+                [disabled]="!buscarBeneficiario.fechaNacimiento || !buscarBeneficiario.nroDocumento">
+                    <i class="fa fa-search">Buscar</i>
+                </button>
+            </div>
 
         </div>
 
@@ -175,7 +197,7 @@
                                     </label>
                                     <div class="input-group">                                        
                                         <div class="input-group-prepend" *ngIf="verElementosExtranjero">
-                                          <span class="input-group-text">E -</span>
+                                            <span class="input-group-text">E -</span>
                                         </div>
                                         <input
                                         type="text" 
@@ -298,7 +320,7 @@
                                     [compareWith]="compararGenero" 
                                     class="form-control small p-l-5 p-r-5" 
                                     name="genero" 
-                                    [disabled]="verSubsidio"
+                                    [disabled]="!verSubsidio"
                                     [(ngModel)]="beneficiario.genero" 
                                     #sexo="ngModel" 
                                     [ngClass]="{'is-invalid animated shake': sexo?.errors && (sexo?.touched || sexo?.dirty), 'is-valid':sexo?.valid}"

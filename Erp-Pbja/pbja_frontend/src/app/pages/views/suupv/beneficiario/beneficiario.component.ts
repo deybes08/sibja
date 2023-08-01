@@ -65,6 +65,7 @@ export class BeneficiarioComponent implements OnInit {
   cargandoReporte:boolean=false;
   reporteUrl: string;
   modalOptionsPdf: NgbModalOptions;
+  tituloReporte: string = 'DATOS DE LA BENEFICIARIA';
   
   constructor(
     private ngModal: NgbModal,

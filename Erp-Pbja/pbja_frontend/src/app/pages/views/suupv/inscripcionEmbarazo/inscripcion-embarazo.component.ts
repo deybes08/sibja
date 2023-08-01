@@ -39,6 +39,7 @@ export class InscripcionEmbarazoComponent implements OnInit {
   fechaControl: string;
   tiposEmbarazos: TipoEmbarazo[] = [];
   formHabilitacionActivo=true;
+  tituloReporte: string = 'DATOS DE LA BENEFICIARIA';
 
   constructor(
     private ngModal: NgbModal,

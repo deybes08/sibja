@@ -104,7 +104,6 @@ export class PersonaComponent implements OnInit  {
       })
     ).subscribe(response => {
       this.datos = response.content as Persona[];
-      console.log('Datos:', this.datos);
       this.total = response.totalElements;
 
       this.itemsPage = response.pageable.pageSize;

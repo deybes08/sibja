@@ -64,6 +64,7 @@ export class PersonaAutorizadaComponent implements OnInit {
   modalOptionsPdf: NgbModalOptions;
   asignacionTitularSuppvDTO: AsignacionTitularSuppvDTO=new AsignacionTitularSuppvDTO(); 
   subsidio:Subsidio =new Subsidio();
+  tituloReporte: string = 'DATOS DE LA BENEFICIARIA';
 
   constructor(
     private ngModal: NgbModal,
