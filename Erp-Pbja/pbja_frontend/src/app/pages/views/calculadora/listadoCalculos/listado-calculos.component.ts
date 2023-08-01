@@ -12,6 +12,9 @@ export class ListadoCalculosComponent implements OnInit {
   calculoElegido:any={};
   urlCalculosGestacional:string = '/calculadora';
   modalOptions: NgbModalOptions;
+  resultados:any=[];
+  semanaActual:number=0;
+  cantidadPaquetes:number=0;
   
   constructor(
     private ngModal: NgbModal,
@@ -20,7 +23,7 @@ export class ListadoCalculosComponent implements OnInit {
       backdrop: "static",
       backdropClass: "customBackdrop",
       keyboard: false,      
-      size: "lg",
+      size: "xl",
     };
    }
 
@@ -40,10 +43,22 @@ export class ListadoCalculosComponent implements OnInit {
   revisarCalculo(mVerCalculo, item){
     this.calculoElegido= item;
     this.ngModal.open(mVerCalculo, this.modalOptions);
+    this.listarResultados();
   }
 
   close() {
     this.ngModal.dismissAll();
   }
-  
+
+  listarResultados(){
+    this.resultados= [
+      {idResultado:1, desde:'04/05/2023', hasta:'04/06/2023', primerPaquete:'1', cantidad:0},
+      {idResultado:2, desde:'05/06/2023', hasta:'04/07/2023', primerPaquete:'2', cantidad:0},
+      {idResultado:3, desde:'05/07/2023', hasta:'03/08/2023', primerPaquete:'3', cantidad:1},
+      {idResultado:4, desde:'04/08/2023', hasta:'15/09/2023', primerPaquete:'4', cantidad:1}
+    ];
+    this.semanaActual= 21.5;
+    this.cantidadPaquetes=2;
+  }
+
 }

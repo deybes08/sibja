@@ -53,7 +53,58 @@
         <h4 class="modal-title text-white">Ver Cálculo</h4>
     </div>
     <div class="modal-body">
-       
+        <div class="row">
+            <div class="col-lg-6">
+                <p><strong>Fecha Última Menstruación:</strong> 01/01/2023</p> 
+            </div>
+            <div class="col-lg-6">
+                <p><strong>Fecha Primer Control:</strong> 03/05/2023</p> 
+            </div>
+        </div>
+        <div class="row" *ngIf="resultados.length>0">
+            <div class="col-lg-9">
+                <div class="table-responsive">
+                    <table class="table table-condensed table-bordered">
+                        <thead>
+                            <tr class="table-secondary">
+                                <th>Nro.</th>
+                                <th>Desde</th>
+                                <th>Hasta</th>
+                                <th>1er Paquete</th>
+                                <th>Cantidad</th>
+                                <th>Corresponde</th>
+                            </tr>
+                        </thead>
+                        <tbody> 
+                            <tr *ngFor="let item of resultados; let i = index " [ngClass]="{'table-success': item.cantidad == 1}">
+                                <td>{{i+1}}</td>
+                                <td>{{item.desde}}</td>
+                                <td>{{item.hasta}}</td>
+                                <td>{{item.primerPaquete}}</td>
+                                <td>{{item.cantidad}}</td>
+                                <td class="text-center">
+                                    <span *ngIf="item.cantidad==0"><i class="fa fa-ban"></i></span>
+                                    <span *ngIf="item.cantidad==1"><i class="fa fa-check"></i></span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>               
+            </div>
+            <div class="col-lg-3">
+                <div class="alert alert-warning text-center">
+                    <h5>Semana Actual:</h5>
+                    <span class="btn btn-secondary">
+                        <h5>{{semanaActual}}</h5>
+                    </span>
+                    <hr>
+                    <h5>Cantidad Paquetes:</h5>
+                    <span class="btn btn-secondary">
+                        <h5>{{cantidadPaquetes}}</h5>
+                    </span>
+                </div>
+            </div>            
+        </div> 
     </div>
     <div class="modal-footer">        
         <button 
