@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   selector: 'app-listado-calculos',
@@ -10,8 +11,18 @@ export class ListadoCalculosComponent implements OnInit {
   calculos:any=[];
   calculoElegido:any={};
   urlCalculosGestacional:string = '/calculadora';
+  modalOptions: NgbModalOptions;
   
-  constructor() { }
+  constructor(
+    private ngModal: NgbModal,
+  ) {
+    this.modalOptions = {
+      backdrop: "static",
+      backdropClass: "customBackdrop",
+      keyboard: false,      
+      size: "lg",
+    };
+   }
 
   ngOnInit() {
     this.listarCalculos();
@@ -28,6 +39,11 @@ export class ListadoCalculosComponent implements OnInit {
 
   revisarCalculo(mVerCalculo, item){
     this.calculoElegido= item;
+    this.ngModal.open(mVerCalculo, this.modalOptions);
   }
 
+  close() {
+    this.ngModal.dismissAll();
+  }
+  
 }
