@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
+import { Calculo } from '../../../../entities/calculadora/calculo';
+import { detalleCalculo } from '../../../../entities/calculadora/detalleCalculo';
 
 @Component({
   selector: 'app-listado-calculos',
@@ -8,11 +10,11 @@ import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 })
 export class ListadoCalculosComponent implements OnInit {
 
-  calculos:any=[];
-  calculoElegido:any={};
+  calculos:Calculo[];
+  calculoElegido:Calculo;
   urlCalculosGestacional:string = '/calculadora';
   modalOptions: NgbModalOptions;
-  detalleCalculo:any=[];
+  detalleCalculo:detalleCalculo[];
   semanaActual:number=0;
   cantidadPaquetes:number=0;
   
@@ -33,10 +35,10 @@ export class ListadoCalculosComponent implements OnInit {
 
   listarCalculos(){
     this.calculos = [
-      {idCalculo: 1, fum: '2023-01-04', primerControl:'2023-01-04', primerPaquete:'2do', cantidad:3, mejor:1},
-      {idCalculo: 1, fum: '2023-01-04', primerControl:'2023-01-04', primerPaquete:'2do', cantidad:3, mejor:1},
-      {idCalculo: 1, fum: '2023-01-04', primerControl:'2023-01-04', primerPaquete:'2do', cantidad:3, mejor:1},
-      {idCalculo: 1, fum: '2023-01-04', primerControl:'2023-01-04', primerPaquete:'2do', cantidad:3, mejor:1}
+      {idCalculo: 1, fum: '2023-01-04', primerControl:'2023-01-04', primerPaquete:'2do', cantidadPaquetes:3, semanaActual:0},
+      {idCalculo: 1, fum: '2023-01-04', primerControl:'2023-01-04', primerPaquete:'2do', cantidadPaquetes:3, semanaActual:0},
+      {idCalculo: 1, fum: '2023-01-04', primerControl:'2023-01-04', primerPaquete:'2do', cantidadPaquetes:3, semanaActual:0},
+      {idCalculo: 1, fum: '2023-01-04', primerControl:'2023-01-04', primerPaquete:'2do', cantidadPaquetes:3, semanaActual:0}
     ];
   }
 
@@ -52,10 +54,10 @@ export class ListadoCalculosComponent implements OnInit {
 
   listarResultados(){
     this.detalleCalculo= [
-      {idResultado:1, desde:'04/05/2023', hasta:'04/06/2023', primerPaquete:'1', cantidad:0},
-      {idResultado:2, desde:'05/06/2023', hasta:'04/07/2023', primerPaquete:'2', cantidad:0},
-      {idResultado:3, desde:'05/07/2023', hasta:'03/08/2023', primerPaquete:'3', cantidad:1},
-      {idResultado:4, desde:'04/08/2023', hasta:'15/09/2023', primerPaquete:'4', cantidad:1}
+      {idDetalle:1, desde:'04/05/2023', hasta:'04/06/2023', primerPaquete:'1', cantidad:0},
+      {idDetalle:2, desde:'05/06/2023', hasta:'04/07/2023', primerPaquete:'2', cantidad:0},
+      {idDetalle:3, desde:'05/07/2023', hasta:'03/08/2023', primerPaquete:'3', cantidad:1},
+      {idDetalle:4, desde:'04/08/2023', hasta:'15/09/2023', primerPaquete:'4', cantidad:1}
     ];
     this.semanaActual= 21.5;
     this.cantidadPaquetes=2;

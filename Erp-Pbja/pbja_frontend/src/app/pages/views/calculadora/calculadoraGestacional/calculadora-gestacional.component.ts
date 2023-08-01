@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
+import { detalleCalculo } from '../../../../entities/calculadora/detalleCalculo';
 
 @Component({
   selector: 'app-calculadora-gestacional',
@@ -9,7 +10,7 @@ import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 })
 export class CalculadoraGestacionalComponent implements OnInit {
 
-  detalleCalculo:any=[];
+  detalleCalculo:detalleCalculo[]=[];
   semanaActual:number=0;
   cantidadPaquetes:number=0;
   modalOptions: NgbModalOptions;
@@ -31,10 +32,10 @@ export class CalculadoraGestacionalComponent implements OnInit {
 
   listarResultados(){
     this.detalleCalculo= [
-      {idResultado:1, desde:'04/05/2023', hasta:'04/06/2023', primerPaquete:'1', cantidad:0},
-      {idResultado:2, desde:'05/06/2023', hasta:'04/07/2023', primerPaquete:'2', cantidad:0},
-      {idResultado:3, desde:'05/07/2023', hasta:'03/08/2023', primerPaquete:'3', cantidad:1},
-      {idResultado:4, desde:'04/08/2023', hasta:'15/09/2023', primerPaquete:'4', cantidad:1}
+      {idDetalle:1, desde:'04/05/2023', hasta:'04/06/2023', primerPaquete:'1', cantidad:0},
+      {idDetalle:2, desde:'05/06/2023', hasta:'04/07/2023', primerPaquete:'2', cantidad:0},
+      {idDetalle:3, desde:'05/07/2023', hasta:'03/08/2023', primerPaquete:'3', cantidad:1},
+      {idDetalle:4, desde:'04/08/2023', hasta:'15/09/2023', primerPaquete:'4', cantidad:1}
     ];
     this.semanaActual= 21.5;
     this.cantidadPaquetes=2;
