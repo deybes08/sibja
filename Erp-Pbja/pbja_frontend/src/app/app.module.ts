@@ -91,6 +91,8 @@ import { ReporteNacionalGraficoComponent } from './pages/views/suupv/reporte-nac
 import { ActividadesComponent } from './pages/views/brigadas/actividades/actividades.component';
 import { ActividadesBeneficiariosComponent } from './pages/views/brigadas/actividades-beneficiarios/actividades-beneficiarios.component';
 import { TestSedemBrigadasComponent } from './pages/views/brigadas/testSedemBrigadas/test-sedem-brigadas.component';
+import { ListadoCalculosComponent } from './pages/views/calculadora/listadoCalculos/listado-calculos.component';
+import { CalculadoraGestacionalComponent } from './pages/views/calculadora/calculadoraGestacional/calculadora-gestacional.component';
 
 @NgModule({
   declarations: [
@@ -139,6 +141,8 @@ import { TestSedemBrigadasComponent } from './pages/views/brigadas/testSedemBrig
     ActividadesComponent,
     ActividadesBeneficiariosComponent,
     TestSedemBrigadasComponent,
+    ListadoCalculosComponent,
+    CalculadoraGestacionalComponent,
   ],
   imports: [
     AppRoutingModule,

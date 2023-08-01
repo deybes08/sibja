@@ -38,6 +38,8 @@ import { ReporteNacionalGraficoComponent } from './pages/views/suupv/reporte-nac
 import { ActividadesComponent } from './pages/views/brigadas/actividades/actividades.component';
 import { ActividadesBeneficiariosComponent } from './pages/views/brigadas/actividades-beneficiarios/actividades-beneficiarios.component';
 import { TestSedemBrigadasComponent } from './pages/views/brigadas/testSedemBrigadas/test-sedem-brigadas.component';
+import { CalculadoraGestacionalComponent } from './pages/views/calculadora/calculadoraGestacional/calculadora-gestacional.component';
+import { ListadoCalculosComponent } from './pages/views/calculadora/listadoCalculos/listado-calculos.component';
 
 
 const routes: Routes = [
@@ -87,6 +89,10 @@ const routes: Routes = [
   { path: 'actividades', component: ActividadesComponent, canActivate: [AuthGuard], data: { title: 'Actividades' } },
   { path: 'actividadesBeneficiarios/:idActividad', component: ActividadesBeneficiariosComponent, canActivate: [AuthGuard], data: { title: 'Actividades Beneficiarios' } },
   { path: 'testSedemBrigadas', component: TestSedemBrigadasComponent, canActivate: [AuthGuard], data: { title: 'Test SEDEM Brigadas' } },
+
+  //calculadora gestacional
+  { path: 'listadoCalculos', component: ListadoCalculosComponent, canActivate: [AuthGuard], data: { title: 'Listado Cálculos' } },
+  { path: 'calculadora', component: CalculadoraGestacionalComponent, canActivate: [AuthGuard], data: { title: 'Calculadora Gestacional' } }
 ];
 
 @NgModule({

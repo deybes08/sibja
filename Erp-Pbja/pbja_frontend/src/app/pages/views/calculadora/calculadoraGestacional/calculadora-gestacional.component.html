@@ -1,0 +1,96 @@
+<panel title="Calculadora Gestacional" >
+    <div class="panel-body">     
+        <div class="row">
+            <div class="col-lg-3">
+                <div class="form-group">
+                    <label>Fecha Última Menstruación (FUM):</label>
+                    <input type="text" class="form-control" type="date">
+                </div>                
+            </div>
+            <div class="col-lg-3">
+                <div class="form-group">
+                    <label>Fecha Primer Control:</label>
+                    <input type="text" class="form-control" type="date">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <label class="text-white">...</label><br>
+                <a class="btn btn-success text-white" (click)="confirmar(mConfirmarCalculo)"><i class="fa fa-calendar"></i> Evaluar</a>
+            </div>
+        </div>   
+        <div class="row" *ngIf="resultados.length>0">
+            <div class="col-lg-9">
+                <div class="table-responsive">
+                    <table class="table table-condensed table-bordered">
+                        <thead>
+                            <tr class="table-secondary">
+                                <th>Nro.</th>
+                                <th>Desde</th>
+                                <th>Hasta</th>
+                                <th>1er Paquete</th>
+                                <th>Cantidad</th>
+                                <th>Corresponde</th>
+                            </tr>
+                        </thead>
+                        <tbody> 
+                            <tr *ngFor="let item of resultados; let i = index " [ngClass]="{'table-success': item.cantidad == 1}">
+                                <td>{{i+1}}</td>
+                                <td>{{item.desde}}</td>
+                                <td>{{item.hasta}}</td>
+                                <td>{{item.primerPaquete}}</td>
+                                <td>{{item.cantidad}}</td>
+                                <td class="text-center">
+                                    <span *ngIf="item.cantidad==0"><i class="fa fa-ban"></i></span>
+                                    <span *ngIf="item.cantidad==1"><i class="fa fa-check"></i></span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <a class="btn btn-secondary text-white" (click)="finalizar()"><i class="fa fa-arrow-left"></i> Cerrar</a>
+            </div>
+            <div class="col-lg-3">
+                <div class="alert alert-warning text-center">
+                    <h5>Semana Actual:</h5>
+                    <span class="btn btn-secondary">
+                        <h5>{{semanaActual}}</h5>
+                    </span>
+                    <hr>
+                    <h5>Cantidad Paquetes:</h5>
+                    <span class="btn btn-secondary">
+                        <h5>{{cantidadPaquetes}}</h5>
+                    </span>
+                </div>
+            </div>            
+        </div>     
+    </div>
+</panel>
+
+<!-- Modal confirmar cálculo -->
+<ng-template #mConfirmarCalculo let-c="close" let-d="dismiss">
+    <div class="modal-header bg-dark text-white">
+        <h4 class="modal-title text-white">Confirmar Cálculo</h4>
+    </div>
+    <div class="modal-body">
+        <div class="alert alert-warning">
+            <p class="h5">
+                Se procederá a calcular con fecha <b>FUM: 07/12/2023</b> y su <b>Primer Control: 06/05/2023</b> una vez evaluado se guardará en el registro de evaluación y no se podrá eliminar
+            </p>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button 
+        class="btn btn-success" 
+        (click)="calcular()">
+            <i class="fas fa-check"></i> 
+            Calcular
+        </button>
+        <button 
+        class="btn btn-secondary" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cancelar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin confirmar cálculo -->
