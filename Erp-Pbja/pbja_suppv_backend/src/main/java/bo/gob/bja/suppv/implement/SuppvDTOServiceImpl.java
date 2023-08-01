@@ -40,9 +40,9 @@ public class SuppvDTOServiceImpl implements ISuppvDTOService{
 
 	@Override
     @Transactional(readOnly = true)
-	public List<BeneficiarioSuppvDTO> getAllBeneficiarioSuppv(String gestion, String codigo, String busqueda) {
+	public List<BeneficiarioSuppvDTO> getAllBeneficiarioSuppv(String gestion, String codigo, String busqueda, String verificado) {
 		
-		List<Object[]> listBeneficiarioSuppv= suppvDTODao.getAllBeneficiarioSuppv(gestion, codigo, busqueda);    	
+		List<Object[]> listBeneficiarioSuppv= suppvDTODao.getAllBeneficiarioSuppv(gestion, codigo, busqueda, verificado);    	
     	List<BeneficiarioSuppvDTO> beneficiarioSuppvDTO = new ArrayList<BeneficiarioSuppvDTO>(); 
     	
     	for( Object[]  listbeneficiario : listBeneficiarioSuppv ) {	    		
@@ -53,9 +53,8 @@ public class SuppvDTOServiceImpl implements ISuppvDTOService{
     		beneficiario.setDocumentoIdentidad(listbeneficiario[2].toString());
     		beneficiario.setFechaNacimiento(LocalDate.parse(listbeneficiario[3].toString()));
     		beneficiario.setEmbarazos(Integer.parseInt(listbeneficiario[4].toString()));
-    		beneficiario.setFormulariosPendientes(listbeneficiario[5].toString());
-    		beneficiario.setIdestablecimiento(Long.parseLong(listbeneficiario[6].toString()));
-    		beneficiario.setCodigo(listbeneficiario[7].toString());
+    		beneficiario.setIdestablecimiento(Long.parseLong(listbeneficiario[5].toString()));
+    		beneficiario.setCodigo(listbeneficiario[6].toString());
     		
     		beneficiarioSuppvDTO.add(beneficiario);				
     	}
@@ -78,7 +77,7 @@ public class SuppvDTOServiceImpl implements ISuppvDTOService{
     		formulario.setFum(LocalDate.parse(listformulario[3].toString()));
     		formulario.setCentroSalud(listformulario[4].toString()); 
     		formulario.setMedico(listformulario[5].toString()); 
-    		formulario.setSaneado(listformulario[6].toString());
+    		formulario.setVerificado(listformulario[6].toString());
     				
     		formularioSuppvDTO.add(formulario);	        		
     	}

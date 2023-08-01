@@ -24,7 +24,6 @@ public class BeneficiarioSuppvDTO  implements Serializable{
 	private String documentoIdentidad;
 	private LocalDate fechaNacimiento;
 	private Integer embarazos;
-	private String formulariosPendientes;
 	private Long idestablecimiento;
 	private String codigo;
 	

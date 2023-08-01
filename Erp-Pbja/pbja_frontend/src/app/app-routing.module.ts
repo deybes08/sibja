@@ -19,7 +19,7 @@ import { ParentescoComponent } from './pages/views/suupv/parentesco/parentesco.c
 import { ProductoComponent } from './pages/views/suupv/producto/producto.component';
 import { PuntoDistribucionComponent } from './pages/views/suupv/punto-distribucion/punto-distribucion.component';
 import { TipoAreaComponent } from './pages/views/suupv/tipo-area/tipo-area.component';
-import { SaneamientoComponent } from './pages/views/suupv/saneamiento/saneamiento.component';
+import { ValidacionComponent } from './pages/views/suupv/validacion/validacion.component';
 import { TipoBeneficiarioComponent } from './pages/views/suupv/tipo-beneficiario/tipo-beneficiario.component';
 import { TipoEmbarazoComponent } from './pages/views/suupv/tipo-embarazo/tipo-embarazo.component';
 import { TipoFamiliaComponent } from './pages/views/suupv/tipo-familia/tipo-familia.component';
@@ -28,7 +28,7 @@ import { TipoPuntoDistribucionComponent } from './pages/views/suupv/tipo-punto-d
 import { PerfilusuarioComponent } from './pages/views/usuario/perfilusuario.component';
 import { UsuarioComponent } from './pages/views/usuario/usuario.component';
 import { EdadGestacionalComponent } from './pages/views/suupv/edad-gestacional/edad-gestacional.component';
-import { CorrecionFormularioComponent } from './pages/views/suupv/saneamiento/correcionFormulario/correcionFormulario.component';
+import { CorrecionFormularioComponent } from './pages/views/suupv/validacion/correcionFormulario/correcionFormulario.component';
 import { CambiarTitularComponent } from './pages/views/suupv/cambiar-titular/cambiar-titular.component';
 import { ServicioSedemComponent } from './pages/views/suupv/servicio-sedem/servicio-sedem.component';
 import { TipoEdadGestacionalComponent } from './pages/views/suupv/tipo-edad-gestacional/tipo-edad-gestacional.component';
@@ -78,7 +78,7 @@ const routes: Routes = [
   { path: 'beneficiario', component: BeneficiarioComponent, canActivate: [AuthGuard], data: { title: 'Beneficiario' } },
 
 //saneamiento
-  { path: 'saneamiento', component: SaneamientoComponent, canActivate: [AuthGuard], data: { title: 'Saneamiento' } },
+  { path: 'validacion', component: ValidacionComponent, canActivate: [AuthGuard], data: { title: 'Validacion' } },
   { path: 'correcionFormulario', component: CorrecionFormularioComponent, canActivate: [AuthGuard], data: { title: 'Correccion de Formulario' } },
   
   //brigadas

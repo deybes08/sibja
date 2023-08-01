@@ -22,19 +22,19 @@ import { PaqueteHabilitadoService } from '../../services/paquete-habilitado/paqu
 import { SubsidioService } from '../../services/subsidio/subsidio.service';
 import { UsuarioService } from '../../usuario/usuario.service';
 import { BeneficiarioService } from '../beneficiario/beneficiario.service';
-import { GestionSuppvDTO } from './../../../../entities/suppv/gestionSuppvDTO';
-import { SaneamientoService } from './saneamiento.service';
+import { GestionSuppvDTO } from '../../../../entities/suppv/gestionSuppvDTO';
+import { ValidacionService } from './validacion.service';
 
 @Component({
-  selector: 'app-saneamiento',
-  templateUrl: './saneamiento.component.html',
+  selector: 'app-validacion',
+  templateUrl: './validacion.component.html',
   styles: [`nz-select {
     width: 50%;
   }`]
 })
-export class SaneamientoComponent implements OnInit { 
+export class ValidacionComponent implements OnInit { 
 
-  tituloPanel: String = "Detalle Activacion Beneficiario";
+  tituloPanel: String = "Validar Formularios";
   dgestions: GestionSuppvDTO[];
   dgestion: String;
   dcentroSaluds: CentroSalud[];
@@ -73,11 +73,13 @@ export class SaneamientoComponent implements OnInit {
   paqueteHabilitado: any=[];
   subsidios:any=[];
   buscar:string;
+  dvalidado: string;
+  dvalidados = [];
 
   @ViewChild('formulariosSuppv', { static: false }) modformulariosSuppv;
 
   constructor(private loginService : LoginService, private usuarioService: UsuarioService, private centroSaludService: CentroSaludService,
-    private saneamientoService: SaneamientoService,private ngModal:NgbModal, private router:Router,
+    private validacionService: ValidacionService,private ngModal:NgbModal, private router:Router,
     private embarazoService: EmbarazoService, private paqueteHabilitadoService: PaqueteHabilitadoService,
     private subsidioService: SubsidioService, private beneficiarioService: BeneficiarioService) { 
       this.modalOptions = {
@@ -104,10 +106,12 @@ export class SaneamientoComponent implements OnInit {
       this.pagina = 0;
       this.dBeneficiarioSuppvDTO = params.dBeneficiarioSuppvDTO;
     }
+
+    this.dvalidados = [{id:1, desc:'NO'},{id:2, desc:'SI'}];
   }
 
   getGestionSuppv() { 
-    this.saneamientoService.getGestionesSuppv()
+    this.validacionService.getGestionesSuppv()
     .subscribe((response) => {
       this.dgestions = response;
     });
@@ -134,7 +138,7 @@ export class SaneamientoComponent implements OnInit {
   };
 
   getAllBeneficiariosSuppv() {
-    this.saneamientoService.getAllBeneficiariosSuppv(this.pagina,this.dgestion,this.dcentroSalud.codigo,this.buscar)
+    this.validacionService.getAllBeneficiariosSuppv(this.pagina,this.dgestion,this.dcentroSalud.codigo,this.buscar)
     .subscribe((response) => {
       this.carga = false;
       this.mostrar = true;
@@ -151,7 +155,7 @@ export class SaneamientoComponent implements OnInit {
     this.dBeneficiarioSuppvDTO = beneficiarioSuppv;
     this.titulo = "Formularios SUPPV";
 
-    this.saneamientoService.getAllFormulariosSuppv(this.dgestion,this.dBeneficiarioSuppvDTO.idMadre)
+    this.validacionService.getAllFormulariosSuppv(this.dgestion,this.dBeneficiarioSuppvDTO.idMadre)
     .subscribe((response) => {
       this.dBeneficiarioSuppvDTO.formularios = response.formulariosSuppv; 
   

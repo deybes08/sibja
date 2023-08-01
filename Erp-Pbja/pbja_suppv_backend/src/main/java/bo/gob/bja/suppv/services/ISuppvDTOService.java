@@ -11,7 +11,7 @@ public interface ISuppvDTOService {
 
 	public List<GestionSuppvDTO> getAllGestionSuppv();
 	
-	public List<BeneficiarioSuppvDTO> getAllBeneficiarioSuppv(String gestion, String codigo, String busqueda); 
+	public List<BeneficiarioSuppvDTO> getAllBeneficiarioSuppv(String gestion, String codigo, String busqueda, String verificado); 
 	
 	public List<FormularioSuppvDTO> getAllFormularioSuppv(String gestion, Long idMadre); 
 	

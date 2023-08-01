@@ -1,4 +1,4 @@
-import { TipoEdadGestacional } from './../../../../../entities/suppv/TipoEdadGestacional';
+import { TipoEdadGestacional } from '../../../../../entities/suppv/TipoEdadGestacional';
 import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { TipoArea } from '../../../../../entities/suppv/TipoArea';
@@ -10,7 +10,7 @@ import { LoginService } from '../../../login/login.service';
 import { DepartamentoService } from '../../../services/departamento/departamento.service';
 import { MunicipioService } from '../../../services/municipio/municipio.service';
 import { TipoAreaService } from '../../tipo-area/tipo-area.service';
-import { SaneamientoService } from '../saneamiento.service';
+import { ValidacionService } from '../validacion.service';
 import swal from 'sweetalert2';
 import { BeneficiarioService } from '../../beneficiario/beneficiario.service';
 import { BeneficiarioSuppvDTO } from '../../../../../entities/suppv/beneficiarioSuppvDTO';
@@ -96,7 +96,7 @@ export class CorrecionFormularioComponent implements OnInit{
   dgestion: String;
 
   constructor(private loginService : LoginService, private ngModal: NgbModal, private departamentoService: DepartamentoService,
-    private saneamientoService: SaneamientoService, private router: Router, private municipioService: MunicipioService,
+    private validacionService: ValidacionService, private router: Router, private municipioService: MunicipioService,
     private tipoAreaService: TipoAreaService, private beneficiarioService: BeneficiarioService,
     private tipoDocumentoService: TipoDocumentoService,private generoService: GeneroService, private tipoEmbarazoService: TipoEmbarazoService,
     private paisService: PaisService, private corresponsabilidadSuppvService: CorresponsabilidadSuppvService,
@@ -131,7 +131,7 @@ export class CorrecionFormularioComponent implements OnInit{
   }
 
   getAllDetalleFormulariosSuppv(){
-    this.saneamientoService.getAllDetalleFormulariosSuppv(this.dgestion,this.dbeneficiario.idMadre)
+    this.validacionService.getAllDetalleFormulariosSuppv(this.dgestion,this.dbeneficiario.idMadre)
     .subscribe((response) => {
       this.dFormularioSuppvDTO.detalleFormulario = response.detalleFormulariosSuppv; 
       console.log(this.dFormularioSuppvDTO)
@@ -589,7 +589,7 @@ export class CorrecionFormularioComponent implements OnInit{
 
       this.subsidio.numeroFormularioSuppv = this.dFormularioNuevoSuppv.nroFormulario.toString();
 
-      this.saneamientoService.updateFormularioSuppv(this.subsidio,this.dFormularioSuppvDTO.idSuppv,"SI").subscribe((response) => {
+      this.validacionService.updateFormularioSuppv(this.subsidio,this.dFormularioSuppvDTO.idSuppv,"SI").subscribe((response) => {
       });
 
       this.router.navigate(['saneamiento'], {
