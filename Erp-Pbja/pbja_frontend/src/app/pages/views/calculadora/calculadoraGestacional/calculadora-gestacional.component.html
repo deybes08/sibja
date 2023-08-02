@@ -4,21 +4,22 @@
             <div class="col-lg-3">
                 <div class="form-group">
                     <label>Fecha Última Menstruación (FUM):</label>
-                    <input type="text" class="form-control" type="date">
+                    <input type="text" class="form-control" type="date" [(ngModel)]="fechaUltimaMenstruacion">
                 </div>                
             </div>
             <div class="col-lg-3">
                 <div class="form-group">
                     <label>Fecha Primer Control:</label>
-                    <input type="text" class="form-control" type="date">
+                    <input type="text" class="form-control" type="date" [(ngModel)]="fechaControl">
                 </div>
             </div>
             <div class="col-lg-6">
                 <label class="text-white">...</label><br>
-                <a class="btn btn-success text-white" (click)="confirmar(mConfirmarCalculo)"><i class="fa fa-calendar"></i> Evaluar</a>
+                <a class="btn btn-success text-white" (click)="confirmar(mConfirmarCalculo)"><i class="fa fa-calendar-check"></i> Evaluar</a>
+                <a class="btn btn-default pull-right" (click)="verAyuda(mAyuda)"><i class="fa fa-list"></i> Ayuda</a>
             </div>
         </div>   
-        <div class="row" *ngIf="detalleCalculo.length>0">
+        <div class="row" *ngIf="cronograma.length>0">
             <div class="col-lg-9">
                 <div class="table-responsive">
                     <table class="table table-condensed table-bordered">
@@ -29,25 +30,25 @@
                                 <th>Hasta</th>
                                 <th>1er Paquete</th>
                                 <th>Cantidad</th>
-                                <th>Corresponde</th>
+                                <th class="text-center">Corresponde</th>
                             </tr>
                         </thead>
                         <tbody> 
-                            <tr *ngFor="let item of detalleCalculo; let i = index " [ngClass]="{'table-success': item.cantidad == 1}">
+                            <tr [hidden]="item.nroPaquete==undefined" *ngFor="let item of cronograma; let i = index"  [ngClass]="{'table-success': item.fechaControl !== null}">
                                 <td>{{i+1}}</td>
-                                <td>{{item.desde}}</td>
-                                <td>{{item.hasta}}</td>
-                                <td>{{item.primerPaquete}}</td>
+                                <td>{{item.desde | date:'dd-MM-yyyy'}}</td>
+                                <td>{{item.hasta | date:'dd-MM-yyyy'}}</td>
+                                <td>{{item.nroPaquete}}</td>
                                 <td>{{item.cantidad}}</td>
                                 <td class="text-center">
-                                    <span *ngIf="item.cantidad==0"><i class="fa fa-ban"></i></span>
-                                    <span *ngIf="item.cantidad==1"><i class="fa fa-check"></i></span>
+                                    <!-- <span *ngIf="item.fechaControl== null"><i class="fa fa-ban"></i></span> -->
+                                    <span *ngIf="item.fechaControl!== null"><i class="fa fa-asterisk"></i></span>
                                 </td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
-                <a class="btn btn-secondary text-white" (click)="finalizar()"><i class="fa fa-arrow-left"></i> Cerrar</a>
+                <a class="btn btn-secondary text-white" (click)="finalizar()"><i class="fa fa-arrow-left"></i> Finalizar</a>
             </div>
             <div class="col-lg-3">
                 <div class="alert alert-warning text-center">
@@ -74,7 +75,7 @@
     <div class="modal-body">
         <div class="alert alert-warning">
             <p class="h5">
-                Se procederá a calcular con fecha <b>FUM: 07/12/2023</b> y su <b>Primer Control: 06/05/2023</b> una vez evaluado se guardará en el registro de evaluación y no se podrá eliminar
+                Se procederá a calcular con fecha <b>FUM: {{fechaUltimaMenstruacion}}</b> y su <b>Primer Control: {{fechaControl}}</b> una vez evaluado se guardará en el registro de evaluación y no se podrá eliminar
             </p>
         </div>
     </div>
@@ -94,3 +95,41 @@
     </div>
 </ng-template>
 <!-- Fin confirmar cálculo -->
+
+<!-- Modal ayuda -->
+<ng-template #mAyuda let-c="close" let-d="dismiss">
+    <div class="modal-header bg-dark text-white">
+        <h4 class="modal-title text-white">Datos de ayuda</h4>
+    </div>
+    <div class="modal-body">
+       <div class="table-responsive" style="overflow-y:scroll; height:550px;">
+        <table class="table table-condensed table-bordered table-sm">
+            <thead>
+                <tr>
+                    <th>FUM</th>
+                    <th>Fecha Control</th>
+                    <th class="text-center">Elegir</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of ejemplos; let i = index">
+                    <td>{{item.fum | date:'dd-MM-yyyy'}}</td>
+                    <td>{{item.fechaControl | date:'dd-MM-yyyy'}}</td>
+                    <td class="text-center">
+                        <a class="btn btn-default btn-sm" (click)="elegirAyuda(item)"><i class="fa fa-check"></i> </a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+       </div>
+    </div>
+    <div class="modal-footer">        
+        <button 
+        class="btn btn-secondary" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cerrar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin ayuda -->
