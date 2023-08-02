@@ -341,7 +341,7 @@ public class PaqueteHabilitadoRestCtrl {
         }
     }
     
-    @PostMapping("/paqueteHabilitado/saneamiento")
+    @PostMapping("/paqueteHabilitado/validacion")
     public ResponseEntity<?> createPaqueteSaneamiento(@RequestBody PaqueteHabilitadoDTO paqueteHabilitadoDTO) {
         Map<String, Object> response = new HashMap<>();
 
@@ -396,7 +396,7 @@ public class PaqueteHabilitadoRestCtrl {
         }
     }
     
-    @PostMapping("/paqueteHabilitado/saneamiento/detalleSubsidio")
+    @PostMapping("/paqueteHabilitado/validacion/detalleSubsidio")
     public ResponseEntity<?> paqueteHabilitadoSaneamiento(@RequestBody PaqueteHabilitadoDTO paquetehabilitadoDTO) {
         Map<String, Object> response = new HashMap<>();
 

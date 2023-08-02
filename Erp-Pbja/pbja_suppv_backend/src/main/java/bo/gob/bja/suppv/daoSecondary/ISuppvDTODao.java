@@ -201,6 +201,6 @@ public interface ISuppvDTODao extends JpaRepository<Suppv, Integer>{
     
     @Modifying
     @Transactional
-    @Query(value = "update BJACENTRAL.dbo.Madres_SUPPV  set saneado = :estado where Id = :idformulario ", nativeQuery = true)
+    @Query(value = "update BJACENTRAL.dbo.Madres_SUPPV  set verificado = :estado where Id = :idformulario ", nativeQuery = true)
     void updateFormularioSUPPV(Long idformulario, String estado);
 }

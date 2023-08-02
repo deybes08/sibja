@@ -19,8 +19,8 @@ export class ValidacionService {
       return this.http.get<GestionSuppvDTO[]>(`${this.host}/gestionSuppv`);
     }
 
-    getAllBeneficiariosSuppv(page:number,gestion:String,codigo:String,buscar:String): Observable<any> {
-      return this.http.get<any>(`${this.host}/beneficiariosSuppv/${page}/${gestion}/${codigo}/${buscar}`);
+    getAllBeneficiariosSuppv(page:number,gestion:String,codigo:String,buscar:String, verificado:String): Observable<any> {
+      return this.http.get<any>(`${this.host}/beneficiariosSuppv/${page}/${gestion}/${codigo}/${buscar}/${verificado}`);
     }
 
     getAllFormulariosSuppv(gestion:String,idmadre:number): Observable<any> {

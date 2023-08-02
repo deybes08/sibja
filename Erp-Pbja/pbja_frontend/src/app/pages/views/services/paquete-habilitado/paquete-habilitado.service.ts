@@ -104,8 +104,8 @@ export class PaqueteHabilitadoService {
     );
   }
 
-  createPaqueteHabilitadoSaneamiento(paqueteHabilitado: PaqueteHabilitadoDTO): Observable<any> {
-    return this.http.post<any>(`${this.host}/saneamiento`, paqueteHabilitado).pipe(
+  createPaqueteHabilitadoValidacion(paqueteHabilitado: PaqueteHabilitadoDTO): Observable<any> {
+    return this.http.post<any>(`${this.host}/validacion`, paqueteHabilitado).pipe(
       catchError(e => {
         swal.fire('Error al Crear', e.error.mensaje, 'error');
         if(e.error.codigo==2){
@@ -118,8 +118,8 @@ export class PaqueteHabilitadoService {
     );
   }
 
-  createPaqueteHabilitadoDetalleSanemaiento(paqueteHabilitado: PaqueteHabilitadoDTO): Observable<any> {
-    return this.http.post<any>(`${this.host}/saneamiento/detalleSubsidio`, paqueteHabilitado).pipe(
+  createPaqueteHabilitadoDetalleValidacion(paqueteHabilitado: PaqueteHabilitadoDTO): Observable<any> {
+    return this.http.post<any>(`${this.host}/validacion/detalleSubsidio`, paqueteHabilitado).pipe(
       catchError(e => {
         console.log(e.error.mensaje);
         swal.fire('Error al Crear', e.error.mensaje, 'error');

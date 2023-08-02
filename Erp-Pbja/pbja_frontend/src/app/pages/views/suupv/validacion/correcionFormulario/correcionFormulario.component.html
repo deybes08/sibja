@@ -2,24 +2,24 @@
 <panel title="{{tituloPanel}}" variant="info" panelClass="m-0" bodyClass="p-5" noDate="false" *ngIf="verFormulario">
     <form class="form-horizontal form-bordered" name="beneficiario" > 
       <div class="form-group row p-b-5">
-  
-        <span class="col-md-6 p-l-5 p-r-5"><h5 class="m-b-0"> Datos de la Beneficiaria </h5></span>
-        <label class="col-md-6 col-form-label p-5">Establecimiento : {{dbeneficiario.establecimiento}}</label>
-  
-        <label class="col-md-6 col-form-label p-5">Nombre Completo : {{dbeneficiario.nombreCompleto}}</label>
-        <label class="col-md-4 col-form-label p-5">Documento Identidad : {{dbeneficiario.documentoIdentidad}}</label>
-  
+        <span class="col-md-12 p-l-5 p-r-5"><h5 class="m-b-0"> Datos de la Beneficiaria </h5></span>        
+
+        <label class="col-md-6 col-form-label p-r-5 p-l-5 p-t-0 p-b-0">Nombre Completo : {{dbeneficiario.nombreCompleto}}</label>        
+        <label class="col-md-4 col-form-label p-l-5 p-t-0 p-b-0">Documento Identidad : {{dbeneficiario.documentoIdentidad}}</label>
+
+        <label class="col-md-6 col-form-label p-r-5 p-l-5 p-t-0 p-b-0">Fecha Nacimiento : {{dbeneficiario.fechaNacimiento}}</label>
+        <label class="col-md-4 col-form-label p-l-5 p-t-0 p-b-0">Establecimiento : {{dbeneficiario.establecimiento}}</label>
+
         <div class="col-md-2 text-right p-5">
-          <button class="btn btn-warning m-l-5 btn-sm" type="button" (click)="volver()" title="Cancelar Correccion de Formulario"><i class="fa fa-arrow-alt-circle-left"></i> </button>  
+            <button class="btn btn-warning m-l-5 btn-sm" type="button" (click)="volver()" title="Volver al Listado"><i class="fa fa-arrow-alt-circle-left"></i> Volver</button>  
         </div>     
-  
-      </div>
+
+      </div>   
     </form>
   
-    <hr class="m-b-5 m-t-0">
-    <span><h5 class="m-b-0"> Lista de Paquetes Suppv Habilitados, Agupados por: ( Nro Formulario, Embarazo, FUM) </h5></span>
-  
-    <div class="row-fluid p-t-10">
+    <span class="p-l-5"><p class="m-b-0 label label-info f-s-13"> Lista de Paquetes Suppv Habilitados, Agupados por: ( Nro Formulario, Embarazo, FUM) </p></span>
+      
+    <div class="row-fluid m-l-5">
       <div data-scrollbar="true" data-height="280px">
         <div class="table-responsive">
             <div class="alert alert-info" *ngIf="dFormularioSuppvDTO.detalleFormulario?.length == 0">
@@ -105,9 +105,9 @@
         </div>  
   
         <div class="col-md-3 p-5"> 
-          <div class="input-group">
-            <label class="col-form-label text-right p-5"><span class="text-danger">*</span> Fecha F.U.M. :  {{dFormularioNuevoSuppv.fum}} </label>
-          </div>
+            <div class="input-group">
+            <label class="col-form-label text-right p-5"><span class="text-danger">*</span> Fecha F.U.M. :  <strong>{{dFormularioNuevoSuppv.fum}}</strong> </label>
+            </div>
         </div>  
   
         <div class="col-md-3 p-5"> 
@@ -165,10 +165,8 @@
       </div>
     </form>
   
-    <hr class="m-b-5 m-t-0">
-    <span><h5 class="m-b-0"> Lista de Paquetes Suppv Corregidos: </h5></span>
-  
-    <div class="row-fluid p-t-10">
+    <span class="p-l-5"><p class="m-b-0 label label-success f-s-13"> Lista de Paquetes Suppv Corregidos:  </p></span>  
+    <div class="row-fluid m-l-5">
       <div data-scrollbar="true" data-height="280px">
         <div class="table-responsive">
             <div class="alert alert-info" *ngIf="dFormularioNuevoSuppv.paquetes?.length == 0">
@@ -218,11 +216,11 @@
   
   <!--Modal begin-->
   <ng-template #verificar let-c="close" let-d="dismiss" >
-    <div class="modal-header bg-prymary text-white">
-        <h4 class="modal-title">{{ tituloModal }}</h4>
-        <p class="text text-danger">(*) Campos Obligatorios</p>
+    <div class="modal-header bg-prymary p-10">
+        <h4 class="modal-title">{{tituloModal}}</h4>
+        <p class="text text-danger m-b-0">(*) Campos Obligatorios</p>
     </div>
-    <div class="modal-body">
+    <div class="modal-body p-t-5 p-b-5 p-l-10 p-r-10">
         <form #myForm="ngForm">
             <div class="row">
                 <div class="col-md-5">
@@ -649,7 +647,7 @@
             </div>
         </form>
     </div>
-    <div class="modal-footer">
+    <div class="modal-footer p-10">
         <button
         *ngIf="!verFormulario"
         class="btn btn-success"

@@ -119,7 +119,7 @@ export class CorrecionFormularioComponent implements OnInit{
 
     const params = history.state;
     if(params.key == undefined){
-      this.router.navigate(['saneamiento'])
+      this.router.navigate(['validacion'])
     }
     this.dFormularioSuppvDTO = params.formulario;
     this.dbeneficiario = params.beneficiario;
@@ -154,7 +154,7 @@ export class CorrecionFormularioComponent implements OnInit{
   }
 
   volver(){
-    this.router.navigate(['saneamiento']);
+    this.router.navigate(['validacion']);
   }
 
 
@@ -533,7 +533,7 @@ export class CorrecionFormularioComponent implements OnInit{
     this.paqueteHabilitadoDTO.idControlSubsidio= this.controlSubisidio.idControlSubsidio;
     this.paqueteHabilitadoDTO.idPersona= this.beneficiario.idpersona;
     this.paqueteHabilitadoDTO.idSubsidio = this.subsidio.idSubsidio;
-    this.paqueteHabilitadoService.createPaqueteHabilitadoSaneamiento(this.paqueteHabilitadoDTO).subscribe((response) => {
+    this.paqueteHabilitadoService.createPaqueteHabilitadoValidacion(this.paqueteHabilitadoDTO).subscribe((response) => {
       this.registrarTitularSuppv();
     });
   }
@@ -567,7 +567,7 @@ export class CorrecionFormularioComponent implements OnInit{
     this.paqueteHabilitadoDTO.numeroPaquete= paquete.nroPaq;
     this.paqueteHabilitadoDTO.fechaControl= paquete.fechaControl;
 
-    this.paqueteHabilitadoService.createPaqueteHabilitadoDetalleSanemaiento(this.paqueteHabilitadoDTO).subscribe((response)=>{        
+    this.paqueteHabilitadoService.createPaqueteHabilitadoDetalleValidacion(this.paqueteHabilitadoDTO).subscribe((response)=>{        
     
       if(this.dFormularioNuevoSuppv.paquetes.indexOf(paquete) === this.dFormularioNuevoSuppv.paquetes.length-1){
         this.finalizar();
@@ -576,23 +576,25 @@ export class CorrecionFormularioComponent implements OnInit{
   }
 
   finalizar(){
-    console.log('finalizo la creacion del formulario')
-    console.info('Formulario inicial',this.dFormularioSuppvDTO)
-    console.log('Estado de formulario nuevo',this.dFormularioNuevoSuppv)
-    console.log('Estado de beneficiario',this.dbeneficiario)
-    console.log('Estado de ',this.beneficiario )
+    console.log('finalizo la creacion del formulario');
+    console.info('Formulario inicial',this.dFormularioSuppvDTO);
+    console.log('Estado de formulario nuevo',this.dFormularioNuevoSuppv);
+    console.log('Estado de beneficiario',this.dbeneficiario);
 
-    this.subsidio.fechaConclusion = dfechaActual;
-    this.subsidio.motivo = 'Formulario Migrado Correctamente'
-    this.subsidioService.finalizarSubsidio(this.subsidio, 'FINALIZADO').subscribe((response) => {   
-      swal.fire('Finalizado', `El subsidio actual fue finalizado correctamente`, 'success');
 
+    let ultimoPaq = this.dFormularioNuevoSuppv.paquetes.find(data => data.nroPaq <= 4);
+    let difmeses = (new Date(dfechaActual).getMonth()+1) - (new Date(ultimoPaq.fechaControl).getMonth()+1);
+
+    if(difmeses <= 6 && ultimoPaq.nroPaq!=4){
+      console.log('es menor a 6 meses')
+
+      swal.fire('Registrado', `El subsidio actual fue registrado correctamente`, 'success');
       this.subsidio.numeroFormularioSuppv = this.dFormularioNuevoSuppv.nroFormulario.toString();
 
       this.validacionService.updateFormularioSuppv(this.subsidio,this.dFormularioSuppvDTO.idSuppv,"SI").subscribe((response) => {
       });
 
-      this.router.navigate(['saneamiento'], {
+      this.router.navigate(['validacion'], {
         state:{
           key:this.subsidio.idSubsidio,
           codEstablecimiento : this.dbeneficiario.codigo,
@@ -600,8 +602,33 @@ export class CorrecionFormularioComponent implements OnInit{
           dBeneficiarioSuppvDTO : this.dbeneficiario
         }      
       });
+      
+    }else{
+      console.log('no es menor a 6 meses')
+      this.subsidio.fechaConclusion = dfechaActual;
+      this.subsidio.motivo = 'Formulario Migrado Correctamente'
 
-    });  
+      this.subsidioService.finalizarSubsidio(this.subsidio, 'FINALIZADO').subscribe((response) => {  
+        swal.fire('Finalizado', `El subsidio actual fue finalizado correctamente`, 'success');
+
+        this.subsidio.numeroFormularioSuppv = this.dFormularioNuevoSuppv.nroFormulario.toString();
+
+        this.validacionService.updateFormularioSuppv(this.subsidio,this.dFormularioSuppvDTO.idSuppv,"SI").subscribe((response) => {
+        });
+
+        this.router.navigate(['validacion'], {
+          state:{
+            key:this.subsidio.idSubsidio,
+            codEstablecimiento : this.dbeneficiario.codigo,
+            gestion : this.dgestion,
+            dBeneficiarioSuppvDTO : this.dbeneficiario
+          }      
+        });
+
+      });  
+    }
+
+
   }
 
 

@@ -38,7 +38,7 @@ export class ValidacionComponent implements OnInit {
   dgestions: GestionSuppvDTO[];
   dgestion: String;
   dcentroSaluds: CentroSalud[];
-  dcentroSalud: CentroSalud;
+  dcentroSalud: CentroSalud = new CentroSalud();
   dusuario: Usuario = new Usuario();
   carga: boolean = false;
   mostrar: boolean = false;
@@ -138,7 +138,9 @@ export class ValidacionComponent implements OnInit {
   };
 
   getAllBeneficiariosSuppv() {
-    this.validacionService.getAllBeneficiariosSuppv(this.pagina,this.dgestion,this.dcentroSalud.codigo,this.buscar)
+    (this.dvalidado==undefined || this.dvalidado=='undefined')?this.dvalidado='NO':this.dvalidado=this.dvalidado;
+    
+    this.validacionService.getAllBeneficiariosSuppv(this.pagina,this.dgestion,this.dcentroSalud.codigo,this.buscar, this.dvalidado)
     .subscribe((response) => {
       this.carga = false;
       this.mostrar = true;
@@ -190,6 +192,7 @@ export class ValidacionComponent implements OnInit {
 
       this.beneficiarioService.getGestanteV3(this.buscarBeneficiario)
       .subscribe((response) => { 
+        console.log('tamanio',this.dFormularioSuppvVerificadoDTOs)
         if(response.origen == 'Postgres') {
           this.idPersona= response.beneficiario[0].idpersona; 
           this.listarSubsidiosAsignados();
@@ -201,10 +204,20 @@ export class ValidacionComponent implements OnInit {
     }    
   }
 
-
   listarSubsidiosAsignados() {
     this.dFormularioSuppvVerificadoDTOs = []; 
-
+    //subsisdios activos
+    this.subsidioService.verificarSubsidio(this.idPersona).subscribe((response) => {
+      this.subsidios= response;
+      response.forEach(data => {
+        const subsidio = data as any;
+        this.dFormularioSuppvVerificadoDTO = new FormulariosSuppvVerificadosDTO();
+              
+        this.dFormularioSuppvVerificadoDTO.idSubsidio = subsidio.idSubsidio
+        this.obtenerEmbarazo(this.dFormularioSuppvVerificadoDTO);
+      });      
+    });
+    // subsidios concluidos
     this.subsidioService.subsidiosAsignados(this.idPersona).subscribe((response) => {
       this.subsidios= response;
       response.forEach(data => {
@@ -213,8 +226,7 @@ export class ValidacionComponent implements OnInit {
               
         this.dFormularioSuppvVerificadoDTO.idSubsidio = subsidio.idSubsidio
         this.obtenerEmbarazo(this.dFormularioSuppvVerificadoDTO);
-      });
-      
+      });      
     });
   } 
 

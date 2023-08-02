@@ -1,8 +1,8 @@
 <!-- begin panel -->
 <panel title="{{tituloPanel}}" panelClass="m-0" bodyClass="p-5">
-    <div class="row p-b-5">
+    <div class="row p-b-10">
 
-      <div class="col-md-1 text-left">Total : {{totalElements}}</div>
+      <div class="col-md-1 text-left">Total : <strong>{{totalElements}}</strong></div>
 
       <div class="col-md-2"> 
         <div class="input-group">
@@ -28,7 +28,7 @@
       <div class="col-md-2">
         <div class="input-group">
           <label class="col-form-label text-right p-r-5 p-t-5 p-b-5">Validado : </label>
-          <select class="form-control" [(ngModel)]="dvalidado" name="dvalidado">
+          <select class="form-control" [(ngModel)]="dvalidado" name="dvalidado" (ngModelChange)="getAllBeneficiariosSuppv(); carga=true; mostrar=false; pagina=0">
             <option value="undefined" selected>Todos</option>
             <option *ngFor="let dato of dvalidados" [value]="dato.desc">{{dato.desc}}</option>
           </select>
@@ -51,41 +51,37 @@
     <div class="alert alert-info m-t-10 text-center" *ngIf="carga">
       <span class="align-bottom"><i class="fa-pulse fa-spinner fas fa-2x"></i> <b>  CARGANDO INFORMACION ...</b> </span>          
     </div>   
-    
-    <br>
-    <span><h5 *ngIf="mostrar" class="m-b-0"> Lista de Beneficiarios Suppv pendientes para verificacion </h5></span>
 
-    <div class="row-fluid p-t-10" *ngIf="mostrar">
+    <span class="p-l-5">
+      <p *ngIf="mostrar && (dvalidado=='NO' || dvalidado==undefined || dvalidado=='undefined')" class="m-b-0 label label-info f-s-13"> Lista de Beneficiarios Suppv Pendientes para verificacion </p>
+      <p *ngIf="mostrar && dvalidado=='SI'" class="m-b-0 label label-success f-s-13"> Lista de Beneficiarios Suppv Verificados para verificacion </p>
+    </span>
+
+    <div class="row-fluid" *ngIf="mostrar">
       <div data-scrollbar="true" data-height="280px">
-        <div class="table-responsive">
+        <div class="table-responsive p-5">
             <div class="alert alert-info" *ngIf="dBeneficiarioSuppvDTOs?.length == 0">
                 <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
             </div>
             <table class="table table-hover table-stripet" *ngIf="dBeneficiarioSuppvDTOs?.length>0">              
                 <thead>
-                    <tr>
-                        <th>Nro.</th> 
-                        <th>C.I.</th> 
-                        <th>Nombre Completo</th>   
-                        <th>Fecha Nacimiento</th>                     
-                        <th>Cantidad Beneficios</th>                           
-                        <th>Validado</th>     
-                        <th>Opciones</th>
+                    <tr [ngClass]="{'table-info': (dvalidado=='NO' || dvalidado==undefined || dvalidado=='undefined'),'table-success': dvalidado=='SI'}">
+                        <th class="text-center">Nro.</th> 
+                        <th class="text-left">C.I.</th> 
+                        <th class="text-left">Nombre Completo</th>   
+                        <th class="text-center">Fecha Nacimiento</th>                     
+                        <th class="text-center">Cantidad Beneficios</th>      
+                        <th class="text-center">Opciones</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr *ngFor="let beneficiarioSuppv of dBeneficiarioSuppvDTOs| slice: pageSize| slice: 0:itemsPage; let i = index">
-                        <td>{{i + 1}}</td>
-                        <td> {{beneficiarioSuppv.documentoIdentidad}}</td> 
-                        <td> {{beneficiarioSuppv.nombreCompleto}}</td>  
-                        <td> {{beneficiarioSuppv.fechaNacimiento}}</td>    
-                        <td> {{beneficiarioSuppv.embarazos}}</td>    
-                        <td>
-                          <span class="f-s-10 label " [ngClass]="{'label-danger': beneficiarioSuppv.validado == 'NO', 'label-success': beneficiarioSuppv.validado == 'SI'}">
-                            {{beneficiarioSuppv.validado}} 
-                          </span>                     
-                        </td>  
-                        <td> 
+                        <td class="text-center">{{i + 1}}</td>
+                        <td class="text-left"> {{beneficiarioSuppv.documentoIdentidad}}</td> 
+                        <td class="text-left"> {{beneficiarioSuppv.nombreCompleto}}</td>  
+                        <td class="text-center"> {{beneficiarioSuppv.fechaNacimiento}}</td>    
+                        <td class="text-center"> {{beneficiarioSuppv.embarazos}}</td>    
+                        <td class="text-center"> 
                           <a href="javascript:void(0)" class="btn btn-sm btn-success" (click)="getFormularios(beneficiarioSuppv,formulariosSuppv)" title="Elegir beneficiario"><i class="fa fa-check-circle"> Elegir</i></a>
                         </td>   
                     </tr>  
@@ -113,7 +109,7 @@
       <form class="form-horizontal form-bordered" name="beneficiario" #beneficiarioForm="ngForm">           
         <div class="form-group row">
 
-          <span class="col-md-12 p-l-5 p-r-5"><h6 class="m-b-0"> Datos de la Beneficiaria </h6></span>
+          <span class="col-md-12 p-l-5 p-r-5"><h5 class="m-b-0"> Datos de la Beneficiaria </h5></span>
           
 
           <label class="col-md-6 col-form-label p-r-5 p-l-5 p-t-0 p-b-0">Nombre Completo : {{dBeneficiarioSuppvDTO.nombreCompleto}}</label>        
@@ -128,16 +124,16 @@
       <form class="form-horizontal form-bordered" name="observacion" #observacionForm="ngForm">
       
         <br>
-        <span><h5 class="m-b-0"> Formularios del Subsidio Asignados a la Beneficiaria </h5></span>
+        <span class="p-l-5"><p class="m-b-0 label label-warning f-s-13"> Formularios del Subsidio Asignados a la Beneficiaria </p></span>
       
         <div data-scrollbar="true" data-height="280px" class="form-group row">
-          <div class="table-responsive">
+          <div class="table-responsive p-5">
               <div class="alert alert-info" *ngIf="dBeneficiarioSuppvDTO.formularios?.length == 0">
                   <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
               </div>
               <table class="table table-hover table-stripet" *ngIf="dBeneficiarioSuppvDTO.formularios?.length>0">
                   <thead>
-                      <tr class="table-info">
+                      <tr class="table-warning">
                           <th>Nro.</th>
                           <th>Nro Formulario</th>
                           <th>Nro Embarazo</th>   
@@ -155,8 +151,8 @@
                           <td>{{formulario.fum}}</td>    
                           <td>{{formulario.centroSalud}}</td>
                           <td>{{formulario.medico}}</td>    
-                          <td *ngIf="formulario.saneado !== 'SI'">
-                            <a href="javascript:void(0)" class="btn btn-sm btn-success" (click)="getVerificarFormulario(formulario)" title="Verificar Formulario SUPPV"><i class="fa fa-check-circle"> Verificar</i></a>
+                          <td *ngIf="formulario.verificado !== 'SI'">
+                            <a href="javascript:void(0)" class="btn btn-sm btn-warning" (click)="getVerificarFormulario(formulario)" title="Verificar Formulario SUPPV"><i class="fa fa-search"> Verificar</i></a>
                           </td>
                       </tr>  
                   </tbody>
@@ -165,18 +161,19 @@
         </div>     
         
         <br>
-        <span><h5 class="m-b-0"> Formularios del Subsidio Verificados</h5></span>
+        <span class="p-l-5"><p class="m-b-0 label label-success f-s-13"> Formularios del Subsidio Verificados</p></span>
       
         <div data-scrollbar="true" data-height="280px" class="form-group row">
-          <div class="table-responsive">
-              <div class="alert alert-info" *ngIf="dFormularioSuppvVerificadoDTOs?.length == 0">
+          <div class="table-responsive p-5">
+            
+              <div class="alert alert-info" *ngIf="dFormularioSuppvVerificadoDTOs?.length == 0 || dFormularioSuppvVerificadoDTOs == undefined">
                   <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
               </div>
-              <table class="table table-hover table-stripet table-bordered" *ngIf="dFormularioSuppvVerificadoDTOs?.length>0">
+              <table class="table table-hover table-stripet" *ngIf="dFormularioSuppvVerificadoDTOs?.length>0">
                 <tbody>
                     <tr *ngFor="let formularioVerificado of dFormularioSuppvVerificadoDTOs; let i = index"> 
-                      <td>
-                        <table class="table table-hover table-stripet">
+                      <td class="p-0">
+                        <table class="table table-hover table-stripet table-bordered">
                           <thead>
                               <tr class="table-success">
                                   <th class="text-center">Nro.</th>
