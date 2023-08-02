@@ -65,7 +65,7 @@ export class CalculadoraGestacionalComponent implements OnInit {
 
   finalizar(){
     this.router.navigate(
-      [`${this.urlListado}`]      
+      [this.urlListado]      
     );
   }
 
