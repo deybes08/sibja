@@ -1,3 +1,5 @@
+import { PaqueteMigradoService } from './../../../services/paqueteMigrado/paqueteMigrado.service';
+import { PaqueteMigrado } from './../../../../../entities/suppv/paqueteMigrado';
 import { TipoEdadGestacional } from '../../../../../entities/suppv/TipoEdadGestacional';
 import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
@@ -91,6 +93,7 @@ export class CorrecionFormularioComponent implements OnInit{
   dcronograma: any;
   tiposEmbarazos: TipoEmbarazo[] = [];
   dtipoEdadGestacionals : TipoEdadGestacional[];
+  dpaqueteMigrado: PaqueteMigrado = new PaqueteMigrado();
 
   @ViewChild('verificar', { static: false }) modverificar;
   dgestion: String;
@@ -103,7 +106,7 @@ export class CorrecionFormularioComponent implements OnInit{
     private embarazoService: EmbarazoService, private cronogramaGestacionalService: CronograGestacionalService,
     private asignacionTitularSuppvService: AsignacionTitularSuppvService, private subsidioService: SubsidioService,
     private paqueteHabilitadoService: PaqueteHabilitadoService, private centroSaludService: CentroSaludService,
-    private tipoEdadGestacionalService:TipoEdadGestacionalService) { 
+    private tipoEdadGestacionalService:TipoEdadGestacionalService, private paqueteMigradoService: PaqueteMigradoService) { 
 
       this.modalOptions = {
         backdrop: "static",
@@ -379,7 +382,7 @@ export class CorrecionFormularioComponent implements OnInit{
     this.dFormularioNuevoSuppv.municipio = formulario.municipio;
 
     
-    let paquete = {}; //{nroPaq:0, fechaControl:"", idCentroSalud:0, establecimiento:"", medico:"", tipoCalculo:""};
+    let paquete = {};
 
     for (let i = 0; i < this.dtipoEdadGestacionals.length; i++) {
       var cronogramaPaquete = null;
@@ -534,7 +537,9 @@ export class CorrecionFormularioComponent implements OnInit{
     this.paqueteHabilitadoDTO.idPersona= this.beneficiario.idpersona;
     this.paqueteHabilitadoDTO.idSubsidio = this.subsidio.idSubsidio;
     this.paqueteHabilitadoService.createPaqueteHabilitadoValidacion(this.paqueteHabilitadoDTO).subscribe((response) => {
+      console.log('primer paquete registrado',response)
       this.registrarTitularSuppv();
+      this.registrarPaqueteMigrado(response.paqueteHabilitado.controlSubsidio);
     });
   }
 
@@ -544,7 +549,6 @@ export class CorrecionFormularioComponent implements OnInit{
     this.asignacionTitularSuppvService.createAsignacionTitularSuppv(this.asignacionTitularSuppvDTO).subscribe((response) => {    
       this.finalizarPrimeraHabilitacion();
     });
-
   }
 
   finalizarPrimeraHabilitacion(){
@@ -568,10 +572,25 @@ export class CorrecionFormularioComponent implements OnInit{
     this.paqueteHabilitadoDTO.fechaControl= paquete.fechaControl;
 
     this.paqueteHabilitadoService.createPaqueteHabilitadoDetalleValidacion(this.paqueteHabilitadoDTO).subscribe((response)=>{        
-    
+      console.log('paquetes registrado',response)
+      this.registrarPaqueteMigrado(response.causa.controlSubsidio);
+
       if(this.dFormularioNuevoSuppv.paquetes.indexOf(paquete) === this.dFormularioNuevoSuppv.paquetes.length-1){
         this.finalizar();
       }   
+    });    
+  }
+
+  registrarPaqueteMigrado(controlSubisidio){
+    this.dpaqueteMigrado = new PaqueteMigrado();
+    this.dpaqueteMigrado.ControlSubsidio =  controlSubisidio;
+    this.dpaqueteMigrado.datosMigracion = JSON.stringify({nroFormulario:this.dFormularioNuevoSuppv.nroFormulario, idmedico: , medico:, idestablecimeinto: , establecimiento: Medico:});
+
+    this.paqueteHabilitadoDTO.idPersona= this.beneficiario.idpersona;
+
+    this.paqueteMigradoService.createPaqueteMigrado(this.paqueteMigrado).subscribe((response)=>{        
+      console.log('paquetes registrado',response)
+
     });    
   }
 
@@ -602,7 +621,7 @@ export class CorrecionFormularioComponent implements OnInit{
           dBeneficiarioSuppvDTO : this.dbeneficiario
         }      
       });
-      
+
     }else{
       console.log('no es menor a 6 meses')
       this.subsidio.fechaConclusion = dfechaActual;
