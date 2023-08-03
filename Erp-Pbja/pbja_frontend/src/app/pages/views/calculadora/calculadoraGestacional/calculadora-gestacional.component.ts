@@ -75,10 +75,16 @@ export class CalculadoraGestacionalComponent implements OnInit {
       if(response.codigo==1){
         this.cronograma = response.cronogramaGestacional;
         console.log(this.cronograma);
+        this.limpiarParametros();
       }else{
         Swal.fire('Alerta!', response.mensaje, 'warning');
       }      
     });    
+  }
+
+  limpiarParametros(){
+    this.fechaControl='';
+    this.fechaUltimaMenstruacion='';
   }
 
   ////ayuda///
