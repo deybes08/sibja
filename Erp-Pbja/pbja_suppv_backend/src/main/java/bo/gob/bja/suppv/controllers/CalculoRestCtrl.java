@@ -6,10 +6,10 @@ import bo.gob.bja.suppv.entities.DetalleCalculo;
 import bo.gob.bja.suppv.entitiesDtos.ResponseDTO;
 import bo.gob.bja.suppv.services.ICalculoService;
 import bo.gob.bja.suppv.services.IDetalleCalculoService;
-import java.time.LocalDate;
 import static java.time.temporal.ChronoUnit.DAYS;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpEntity;
@@ -18,6 +18,7 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -34,9 +35,14 @@ public class CalculoRestCtrl {
 
     @Autowired
     private ICalculoService calculoService;
-    
+
     @Autowired
     private IDetalleCalculoService detalleCalculoService;
+
+    @GetMapping("/calculo")
+    public List<Calculo> index() {
+        return calculoService.findAll();
+    }
 
     @PostMapping("/calculo")
     public ResponseEntity<?> creates(@RequestBody Calculo calculo) {
@@ -54,7 +60,7 @@ public class CalculoRestCtrl {
             ResponseEntity<ResponseDTO> respuestaServicioRest = restTemplate.exchange(request, HttpMethod.GET, entity, ResponseDTO.class);
 
             //lógica para registrar resultados por médico            
-            RegistrarCalculo( respuestaServicioRest, calculo);
+            Calculo calculoRegistrado = RegistrarCalculo(respuestaServicioRest, calculo);
             //
             //lógica para armar el response tipo detalleCalculo
             //
@@ -70,59 +76,60 @@ public class CalculoRestCtrl {
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
-    private void RegistrarCalculo(ResponseEntity<ResponseDTO> respuesta, Calculo calculo) {
-     
-        Calculo calculoNew = new Calculo();        
-        
-        try {            
-            
+    private Calculo RegistrarCalculo(ResponseEntity<ResponseDTO> respuesta, Calculo calculo) {
+
+        Calculo calculoNew = new Calculo();
+
+        try {
+
             Long diff = DAYS.between(calculo.getFum(), calculo.getPrimerControl());
-                
+
             Integer semanas = diff.intValue() / 7;
             Integer dias = diff.intValue() % 7;
-            
-            System.out.println("dias totales "+diff);    
-            System.out.println("semanas "+semanas);
-            System.out.println("dias "+dias);          
-            
+
+            System.out.println("dias totales " + diff);
+            System.out.println("semanas " + semanas);
+            System.out.println("dias " + dias);
+
             calculo.setSemanaActual(semanas);
             calculoNew = calculoService.save(calculo);
-            
+
             Integer total = respuesta.getBody().getCronogramaGestacional().size();
-                        
+
             Integer paqueteValido = 0;
             Integer totalPaquetes = 0;
-            
+
             for (int i = 0; i < total; i++) {
-                
+
                 DetalleCalculo detalleCalculoNew = new DetalleCalculo();
-                
+
                 CronogramaGestacional cronograma = respuesta.getBody().getCronogramaGestacional().get(i);
-                
+
                 detalleCalculoNew.setPrimerPaquete(Boolean.FALSE);
-                if(cronograma.getFechaControl()!=null ){
-                    paqueteValido = 1;                    
+                if (cronograma.getFechaControl() != null) {
+                    paqueteValido = 1;
                     detalleCalculoNew.setPrimerPaquete(Boolean.TRUE);
-                    calculoNew.setPrimerPaquete(i+1);
-                }      
-                if(paqueteValido>0){
-                   totalPaquetes++;
+                    calculoNew.setPrimerPaquete(i + 1);
+                }
+                if (paqueteValido > 0) {
+                    totalPaquetes++;
                 }
                 detalleCalculoNew.setDesde(cronograma.getDesde());
                 detalleCalculoNew.setHasta(cronograma.getHasta());
                 detalleCalculoNew.setCalculo(calculoNew);
                 detalleCalculoNew.setCantidad(paqueteValido);
-                
+
                 detalleCalculoService.save(detalleCalculoNew);
             }
-            
+
             calculoNew.setCantidadPaquetes(totalPaquetes);
             calculoService.save(calculoNew);
-            
+
         } catch (Exception e) {
-            System.out.println("error "+ e);
+            System.out.println("error " + e);
         }
-        
+
+        return calculoNew;
     }
 
 }
