@@ -1,7 +1,7 @@
 package bo.gob.bja.suppv.entities;
 
 import java.io.Serializable;
-import java.sql.Date;
+import java.time.LocalDate;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -21,9 +21,9 @@ public class Calculo implements Serializable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_calculo")
     private Long idCalculo;
-    private Date fum;
+    private LocalDate fum;
     @Column(name = "primer_control")
-    private Date primerControl;
+    private LocalDate primerControl;
     @Column(name = "primer_paquete")
     private String primerPaquete;
     @Column(name = "semana_actual")
