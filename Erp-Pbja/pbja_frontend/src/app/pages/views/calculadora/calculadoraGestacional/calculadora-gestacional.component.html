@@ -74,7 +74,7 @@
     <div class="modal-body">
         <div class="alert alert-warning">
             <p class="h5">
-                Se procederá a calcular con fecha <b>FUM: {{fechaUltimaMenstruacion}}</b> y su <b>Primer Control: {{fechaControl}}</b> una vez evaluado se guardará en el registro de evaluación y no se podrá eliminar
+                Se procederá a calcular con fecha <b>FUM: {{fechaUltimaMenstruacion | date:'dd-MM-yyyy'}}</b> y su <b>Primer Control: {{fechaControl | date:'dd-MM-yyyy'}}</b> una vez evaluado se guardará en el registro de evaluación y no se podrá eliminar
             </p>
         </div>
     </div>
