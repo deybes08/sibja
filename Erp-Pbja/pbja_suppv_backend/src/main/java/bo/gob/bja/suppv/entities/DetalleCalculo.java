@@ -14,7 +14,7 @@ import lombok.Data;
 @Data
 @Entity
 @Table(name = "detalle_calculo", schema = "subsidio")
-public class Detallecalculo implements Serializable {
+public class DetalleCalculo implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
@@ -26,7 +26,7 @@ public class Detallecalculo implements Serializable {
     private Long idcalculo;
     private LocalDate desde;
     private LocalDate hasta;
-    @Column(name = "primer_paquete")
-    private Integer primerPaquete;
+    @Column(name = "primer_paquete", columnDefinition = "boolean default false")
+    private Boolean primerPaquete;
     private Integer cantidad;
 }

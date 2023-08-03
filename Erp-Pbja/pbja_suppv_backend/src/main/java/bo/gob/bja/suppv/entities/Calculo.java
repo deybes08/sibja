@@ -25,7 +25,7 @@ public class Calculo implements Serializable {
     @Column(name = "primer_control")
     private LocalDate primerControl;
     @Column(name = "primer_paquete")
-    private String primerPaquete;
+    private Integer primerPaquete;
     @Column(name = "semana_actual")
     private Integer semanaActual;
     @Column(name = "cantidad_paquetes")
