@@ -2,7 +2,7 @@ export class Calculo {
     idCalculo: number;
     fum: string;
     primerControl:string;
-    primerPaquete: string;
+    primerPaquete: number;
     semanaActual:number;
     cantidadPaquetes:number;
 }

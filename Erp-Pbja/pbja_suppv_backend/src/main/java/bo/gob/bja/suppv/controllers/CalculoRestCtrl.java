@@ -110,7 +110,7 @@ public class CalculoRestCtrl {
                 }
                 detalleCalculoNew.setDesde(cronograma.getDesde());
                 detalleCalculoNew.setHasta(cronograma.getHasta());
-                detalleCalculoNew.setIdcalculo(calculoNew.getIdCalculo());
+                detalleCalculoNew.setCalculo(calculoNew);
                 detalleCalculoNew.setCantidad(paqueteValido);
                 
                 detalleCalculoService.save(detalleCalculoNew);
