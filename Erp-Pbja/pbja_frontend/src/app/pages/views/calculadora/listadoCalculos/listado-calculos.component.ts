@@ -15,13 +15,13 @@ export class ListadoCalculosComponent implements OnInit {
   calculoElegido:Calculo;
   urlCalculosGestacional:string = '/calculadora';
   modalOptions: NgbModalOptions;
-  detalleCalculo:detalleCalculo[];
+  detalleCalculo:any=[];
   semanaActual:number=0;
   cantidadPaquetes:number=0;
   
   constructor(
     private ngModal: NgbModal,
-    private calculoService: CalculoService
+    private calculoService: CalculoService,
   ) {
     this.modalOptions = {
       backdrop: "static",
@@ -52,9 +52,9 @@ export class ListadoCalculosComponent implements OnInit {
   }
 
   listarResultados(){
-    this.detalleCalculo= [
-      
-    ];
+    this.calculoService.getDetalleCalculoById(this.calculoElegido.idCalculo).subscribe((response) => {
+      this.detalleCalculo = response;
+    });
     this.semanaActual= 21.5;
     this.cantidadPaquetes=2;
   }

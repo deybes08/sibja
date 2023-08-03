@@ -5,6 +5,7 @@ import { catchError, map, tap } from 'rxjs/operators';
 import { environment } from '../../../../../environments/environment';
 import swal from 'sweetalert2';
 import { Calculo } from '../../../../entities/calculadora/calculo';
+import { detalleCalculo } from '../../../../entities/calculadora/detalleCalculo';
 @Injectable({
   providedIn: 'root'
 })
@@ -16,6 +17,10 @@ export class CalculoService {
 
   getAllCalculos(): Observable<Calculo[]> {
     return this.http.get<Calculo[]>(this.host);
+  }
+
+  getDetalleCalculoById(id: number): Observable<detalleCalculo[]> {
+    return this.http.get<detalleCalculo[]>(`${this.host}/detalleCalculo/${id}`);
   }
 
   createCalculo(calculo: Calculo): Observable<any> {
