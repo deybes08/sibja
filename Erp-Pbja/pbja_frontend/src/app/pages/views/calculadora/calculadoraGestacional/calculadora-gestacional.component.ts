@@ -2,8 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { detalleCalculo } from '../../../../entities/calculadora/detalleCalculo';
-import { CronograGestacionalService } from '../../services/cronograma-gestacional/cronograma-gestacional.service';
 import Swal from 'sweetalert2';
+import { CalculoService } from '../listadoCalculos/calculo.service';
+import { Calculo } from '../../../../entities/calculadora/calculo';
 
 @Component({
   selector: 'app-calculadora-gestacional',
@@ -17,15 +18,15 @@ export class CalculadoraGestacionalComponent implements OnInit {
   cantidadPaquetes:number=0;
   modalOptions: NgbModalOptions;
   urlListado:string='/listadoCalculos';
-  cronograma: any = [];
   fechaControl: string;
   fechaUltimaMenstruacion: string;
   ejemplos:any=[];
+  calculo:Calculo=new Calculo();
 
   constructor(
     private ngModal: NgbModal,
     private router: Router,
-    private cronogramaGestacionalService: CronograGestacionalService
+    private calculoservice:CalculoService
   ) { 
     this.modalOptions = {
       backdrop: "static",
@@ -67,11 +68,16 @@ export class CalculadoraGestacionalComponent implements OnInit {
   }
 
   generarCronograma() {    
-    this.cronograma = [];
-    this.cronogramaGestacionalService.getCronograma(this.fechaControl, this.fechaUltimaMenstruacion).subscribe((response) => {
+    
+    this.calculo.fum=this.fechaUltimaMenstruacion;
+    this.calculo.primerControl=this.fechaControl;
+
+    this.calculoservice.createCalculo(this.calculo).subscribe((response) => {
       if(response.codigo==1){
-        this.cronograma = response.cronogramaGestacional;
-        console.log(this.cronograma);
+        this.detalleCalculo = response.detalleCalculo;
+        this.semanaActual = response.calculo.semanaActual;
+        this.cantidadPaquetes = response.calculo.cantidadPaquetes;
+
         this.limpiarParametros();
       }else{
         Swal.fire('Alerta!', response.mensaje, 'warning');

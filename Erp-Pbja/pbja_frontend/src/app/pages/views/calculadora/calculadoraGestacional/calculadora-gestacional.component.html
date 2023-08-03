@@ -19,7 +19,7 @@
                 <a class="btn btn-secondary pull-right text-white" (click)="verAyuda(mAyuda)"><i class="fa fa-list"></i> Ayuda</a>
             </div>
         </div>   
-        <div class="row" *ngIf="cronograma.length>0">
+        <div class="row" *ngIf="detalleCalculo.length>0">
             <div class="col-lg-9">
                 <div class="table-responsive">
                     <table class="table table-condensed table-bordered">
@@ -34,15 +34,14 @@
                             </tr>
                         </thead>
                         <tbody> 
-                            <tr [hidden]="item.nroPaquete==undefined" *ngFor="let item of cronograma; let i = index"  [ngClass]="{'table-success': item.fechaControl !== null}">
+                            <tr *ngFor="let item of detalleCalculo; let i = index"  [ngClass]="{'table-success': item.primerPaquete}">
                                 <td>{{i+1}}</td>
                                 <td>{{item.desde | date:'dd-MM-yyyy'}}</td>
                                 <td>{{item.hasta | date:'dd-MM-yyyy'}}</td>
-                                <td>{{item.nroPaquete}}</td>
+                                <td>{{i+1}}</td>
                                 <td>{{item.cantidad}}</td>
                                 <td class="text-center">
-                                    <!-- <span *ngIf="item.fechaControl== null"><i class="fa fa-ban"></i></span> -->
-                                    <span *ngIf="item.fechaControl!== null"><i class="fa fa-asterisk"></i></span>
+                                    <span *ngIf="item.primerPaquete"><i class="fa fa-asterisk"></i></span>
                                 </td>
                             </tr>
                         </tbody>

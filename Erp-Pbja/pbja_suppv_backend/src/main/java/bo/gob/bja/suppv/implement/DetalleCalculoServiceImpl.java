@@ -37,4 +37,9 @@ public class DetalleCalculoServiceImpl implements IDetalleCalculoService {
     public void delete(Long id) {
         detalleCalculoDao.deleteById(id);
     }
+
+    @Override
+    public List<DetalleCalculo> findDetalleByIdCalculo(Long id) {
+        return detalleCalculoDao.findDetalleByIdCalculo(id);
+    }
 }

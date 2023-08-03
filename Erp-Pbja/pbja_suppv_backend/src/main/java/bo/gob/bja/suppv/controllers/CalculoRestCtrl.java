@@ -63,10 +63,12 @@ public class CalculoRestCtrl {
             Calculo calculoRegistrado = RegistrarCalculo(respuestaServicioRest, calculo);
             //
             //lógica para armar el response tipo detalleCalculo
+            List<DetalleCalculo> detalleCalculo = detalleCalculoService.findDetalleByIdCalculo(calculoRegistrado.getIdCalculo());
             //
             response.put("codigo", 1);
             response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
-            response.put("cronogramaGestacional", respuestaServicioRest.getBody().getCronogramaGestacional());
+            response.put("calculo", calculoRegistrado);
+            response.put("detalleCalculo", detalleCalculo);
 
         } catch (Exception e) {
             response.put("codigo", 0);

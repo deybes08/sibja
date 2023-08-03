@@ -12,4 +12,6 @@ public interface IDetalleCalculoService {
     public DetalleCalculo save(DetalleCalculo detalleCalculo);
 
     public void delete(Long id);
+    
+    public List<DetalleCalculo> findDetalleByIdCalculo(Long id);
 }
