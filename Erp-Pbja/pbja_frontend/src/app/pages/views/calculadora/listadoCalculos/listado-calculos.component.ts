@@ -18,6 +18,7 @@ export class ListadoCalculosComponent implements OnInit {
   detalleCalculo:any=[];
   semanaActual:number=0;
   cantidadPaquetes:number=0;
+  carga:boolean=false;
   
   constructor(
     private ngModal: NgbModal,
@@ -36,8 +37,10 @@ export class ListadoCalculosComponent implements OnInit {
   }
 
   listarCalculos(){
+    this.carga=true;
     this.calculoService.getAllCalculos().subscribe((response) => {
       this.calculos = response;
+      this.carga=false;
     });
   }  
 
@@ -52,8 +55,10 @@ export class ListadoCalculosComponent implements OnInit {
   }
 
   listarResultados(){
+    this.carga=true;
     this.calculoService.getDetalleCalculoById(this.calculoElegido.idCalculo).subscribe((response) => {
       this.detalleCalculo = response;
+      this.carga=false;
     });
   }
 

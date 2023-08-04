@@ -15,8 +15,14 @@
             <div class="col-lg-3">
                 <a class="btn btn-success text-white pull-right" [routerLink]="[urlCalculosGestacional]"><i class="fa fa-plus"></i> Agregar</a>
             </div>            
-        </div>     
-        <div class="row">
+        </div>   
+        <div class="alert alert-info m-t-10 text-center" *ngIf="carga">
+            <span class="align-bottom">
+                <i class="fa-pulse fa-spinner fas fa-2x"></i> 
+                <b class="ml-3">CARGANDO INFORMACION ...</b>
+            </span>          
+        </div>  
+        <div class="row" *ngIf="!carga">
             <div class="table-responsive">
                 <table class="table table-bordered table-condensed table-sm">
                     <thead>
@@ -54,8 +60,14 @@
     <div class="modal-header bg-dark text-white">
         <h4 class="modal-title text-white">Ver Cálculo</h4>
     </div>
-    <div class="modal-body">
-        <div class="row">
+    <div class="modal-body">         
+        <div class="alert alert-info m-t-10 text-center" *ngIf="carga">
+            <span class="align-bottom">
+                <i class="fa-pulse fa-spinner fas fa-2x"></i> 
+                <b class="ml-3">CARGANDO INFORMACION ...</b>
+            </span>          
+        </div>  
+        <div class="row" *ngIf="detalleCalculo.length>0 && !carga">
             <div class="col-lg-6">
                 <div class="alert-secondary">
                     <h5 class="p-4">Fecha Última Menstruación: {{calculoElegido.fum | date:'dd-MM-yyyy'}}</h5>
@@ -66,8 +78,8 @@
                     <h5 class="p-4">Fecha Primer Control: {{calculoElegido.primerControl | date:'dd-MM-yyyy'}}</h5>
                 </div>                            
             </div>
-        </div>   
-        <div class="row" *ngIf="detalleCalculo.length>0">
+        </div>  
+        <div class="row" *ngIf="detalleCalculo.length>0 && !carga">
             <div class="col-lg-9">
                 <div class="table-responsive">
                     <table class="table table-condensed table-bordered table-sm">

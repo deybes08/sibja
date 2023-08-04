@@ -22,6 +22,7 @@ export class CalculadoraGestacionalComponent implements OnInit {
   fechaUltimaMenstruacion: string;
   ejemplos:any=[];
   calculo:Calculo=new Calculo();
+  carga:boolean=false;
 
   constructor(
     private ngModal: NgbModal,
@@ -63,14 +64,14 @@ export class CalculadoraGestacionalComponent implements OnInit {
     
     this.calculo.fum=this.fechaUltimaMenstruacion;
     this.calculo.primerControl=this.fechaControl;
-
+    this.carga=true;
     this.calculoservice.createCalculo(this.calculo).subscribe((response) => {
       if(response.codigo==1){
         this.detalleCalculo = response.detalleCalculo;
         this.semanaActual = response.calculo.semanaActual;
         this.cantidadPaquetes = response.calculo.cantidadPaquetes;
-
         this.limpiarParametros();
+        this.carga=false;
       }else{
         Swal.fire('Alerta!', response.mensaje, 'warning');
       }      
