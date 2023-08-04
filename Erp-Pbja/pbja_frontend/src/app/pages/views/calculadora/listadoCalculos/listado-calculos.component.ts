@@ -55,8 +55,6 @@ export class ListadoCalculosComponent implements OnInit {
     this.calculoService.getDetalleCalculoById(this.calculoElegido.idCalculo).subscribe((response) => {
       this.detalleCalculo = response;
     });
-    this.semanaActual= 21.5;
-    this.cantidadPaquetes=2;
   }
 
 }

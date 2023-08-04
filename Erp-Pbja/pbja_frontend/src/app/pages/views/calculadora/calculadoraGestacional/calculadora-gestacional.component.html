@@ -32,20 +32,18 @@
         <hr>
         <div class="row" *ngIf="detalleCalculo.length>0">
             <div class="col-lg-9">
-                <div class="">
-                    <div class="row">
-                        <div class="col-lg-6">
-                            <div class="alert-secondary">
-                                <h5 class="p-4">Fecha Última Menstruación: {{calculo.fum | date:'dd-MM-yyyy'}}</h5>
-                            </div>                            
-                        </div>
-                        <div class="col-lg-6">
-                            <div class="alert-secondary">
-                                <h5 class="p-4">Fecha Primer Control: {{calculo.primerControl | date:'dd-MM-yyyy'}}</h5>
-                            </div>                            
-                        </div>
-                    </div>      
-                </div>
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="alert-secondary">
+                            <h5 class="p-4">Fecha Última Menstruación: {{calculo.fum | date:'dd-MM-yyyy'}}</h5>
+                        </div>                            
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="alert-secondary">
+                            <h5 class="p-4">Fecha Primer Control: {{calculo.primerControl | date:'dd-MM-yyyy'}}</h5>
+                        </div>                            
+                    </div>
+                </div>   
                 <div class="table-responsive">
                     <table class="table table-condensed table-bordered">
                         <thead>
