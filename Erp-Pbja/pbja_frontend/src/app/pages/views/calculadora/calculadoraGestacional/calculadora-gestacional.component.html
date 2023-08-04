@@ -4,13 +4,23 @@
             <div class="col-lg-3">
                 <div class="form-group">
                     <label>Fecha Última Menstruación (FUM):</label>
-                    <input type="text" class="form-control" type="date" [(ngModel)]="fechaUltimaMenstruacion">
+                    <input 
+                        class="form-control"
+                        type="date" 
+                        name="fechaUltimaMenstruacion"
+                        [(ngModel)]="fechaUltimaMenstruacion"
+                        (keyup.enter)="confirmar(mConfirmarCalculo)">
                 </div>                
             </div>
             <div class="col-lg-3">
                 <div class="form-group">
                     <label>Fecha Primer Control:</label>
-                    <input type="text" class="form-control" type="date" [(ngModel)]="fechaControl">
+                    <input 
+                        class="form-control" 
+                        type="date" 
+                        name="fechaControl"
+                        [(ngModel)]="fechaControl"
+                        (keyup.enter)="confirmar(mConfirmarCalculo)">
                 </div>
             </div>
             <div class="col-lg-6">
@@ -19,23 +29,36 @@
                 <a class="btn btn-secondary pull-right text-white" (click)="verAyuda(mAyuda)"><i class="fa fa-list"></i> Ayuda</a>
             </div>
         </div>   
+        <hr>
         <div class="row" *ngIf="detalleCalculo.length>0">
             <div class="col-lg-9">
+                <div class="">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="alert-secondary">
+                                <h5 class="p-4">Fecha Última Menstruación: {{calculo.fum | date:'dd-MM-yyyy'}}</h5>
+                            </div>                            
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="alert-secondary">
+                                <h5 class="p-4">Fecha Primer Control: {{calculo.primerControl | date:'dd-MM-yyyy'}}</h5>
+                            </div>                            
+                        </div>
+                    </div>      
+                </div>
                 <div class="table-responsive">
                     <table class="table table-condensed table-bordered">
                         <thead>
                             <tr class="table-secondary">
-                                <th>Nro.</th>
                                 <th>Desde</th>
                                 <th>Hasta</th>
-                                <th>1er Paquete</th>
+                                <th>Nro. Paquete</th>
                                 <th>Cantidad</th>
-                                <th class="text-center">Corresponde</th>
+                                <th class="text-center">Primer Paquete Habilitado</th>
                             </tr>
                         </thead>
                         <tbody> 
                             <tr *ngFor="let item of detalleCalculo; let i = index"  [ngClass]="{'table-success': item.primerPaquete}">
-                                <td>{{i+1}}</td>
                                 <td>{{item.desde | date:'dd-MM-yyyy'}}</td>
                                 <td>{{item.hasta | date:'dd-MM-yyyy'}}</td>
                                 <td>{{i+1}}</td>
@@ -46,11 +69,10 @@
                             </tr>
                         </tbody>
                     </table>
-                </div>
-                <a class="btn btn-secondary text-white" (click)="finalizar()"><i class="fa fa-arrow-left"></i> Finalizar</a>
+                </div>                
             </div>
             <div class="col-lg-3">
-                <div class="alert alert-warning text-center">
+                <div class="alert alert-warning text-center">                    
                     <h5>Semana Actual:</h5>
                     <span class="btn btn-secondary">
                         <h5>{{semanaActual}}</h5>
@@ -62,7 +84,8 @@
                     </span>
                 </div>
             </div>            
-        </div>     
+        </div>   
+        <a class="btn btn-secondary text-white" (click)="finalizar()"><i class="fa fa-arrow-left"></i> Finalizar</a>  
     </div>
 </panel>
 

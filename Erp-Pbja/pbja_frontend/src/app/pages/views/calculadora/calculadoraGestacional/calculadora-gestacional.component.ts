@@ -40,14 +40,6 @@ export class CalculadoraGestacionalComponent implements OnInit {
     this.listarEjemplos();
   }
 
-  listarResultados(){
-    this.detalleCalculo= [
-     
-    ];
-    this.semanaActual= 21.5;
-    this.cantidadPaquetes=2;
-  }
-
   confirmar(mConfirmarCalculo){
     this.ngModal.open(mConfirmarCalculo, this.modalOptions);
   }
