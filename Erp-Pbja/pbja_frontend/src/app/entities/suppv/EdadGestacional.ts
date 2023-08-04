@@ -5,5 +5,7 @@ export class EdadGestacional extends Parametricas{
 
     semanaInicial: number;
     semanaFinal: number;
+    diasInicial:number;
+    diasFinal: number;
     tipoEdadGestacional: TipoEdadGestacional;
 }

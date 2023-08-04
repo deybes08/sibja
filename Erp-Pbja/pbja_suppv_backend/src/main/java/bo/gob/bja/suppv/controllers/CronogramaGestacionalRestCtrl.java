@@ -91,10 +91,12 @@ public class CronogramaGestacionalRestCtrl {
                     for (EdadGestacional edadGestacional : edadesGestacional) {
                         if(edadGestacional.getDescripcion().equals("8°")){
                             fechaDesde = fum.plusWeeks(edadGestacional.getSemanaInicial()).minusDays(6);
+                            fechaDesde = fechaDesde.plusDays(edadGestacional.getDiasInicial());
                             fechaHasta = fum.plusWeeks(44);
                             cronogramaGestacional.setMesGestacion(edadGestacional.getDescripcion() + " mes gestación o más");
                         } else {
                             fechaHasta = fum.plusWeeks(edadGestacional.getSemanaFinal());
+                            fechaHasta = fechaHasta.plusDays(edadGestacional.getDiasFinal());
                             fechaDesde = fum.plusWeeks(edadGestacional.getSemanaInicial()).minusDays(6);
                             cronogramaGestacional.setMesGestacion(edadGestacional.getDescripcion() + " mes gestación");
                         }

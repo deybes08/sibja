@@ -65,7 +65,9 @@
                         <th class="text-center">ABREVIATURA</th>
                         <th class="text-center">MES GESTACION</th>
                         <th class="text-right">SEMANA INICIAL</th>
+                        <th class="text-right">DIAS INICIAL</th>
                         <th class="text-right">SEMANA FINAL</th>
+                        <th class="text-right">DIAS FINAL</th>
                         <th class="text-center">ESTADO</th>
                         <th class="text-center">OPCIONES</th>
                     </tr>
@@ -83,7 +85,13 @@
                             <b>{{ edadGestacional.semanaInicial }}</b>
                         </td>
                         <td class="text-right">
+                            <b>{{ edadGestacional.diasInicial }}</b>
+                        </td>
+                        <td class="text-right">
                             <b>{{ edadGestacional.semanaFinal }}</b>
+                        </td>
+                        <td class="text-right">
+                            <b>{{ edadGestacional.diasFinal }}</b>
                         </td>
                         <td class="text-center">
                             <span
@@ -225,6 +233,38 @@
                     required>
                     <div class="invalid-feedback">
                         <strong *ngIf="semanaFinal?.errors?.required">Campo requerido</strong>
+                    </div>
+                </div>
+
+                <div class="form-group col-md-12">
+                    <b class="text-danger">*</b><label for="dias">Dias inicial:</label>
+                    <input 
+                    type="number"
+                    [(ngModel)]="edadGestacional.diasInicial"
+                    name="diasInicial"
+                    class="form-control"
+                    placeholder="Ej.: 6"
+                    #dias="ngModel"
+                    [ngClass]="{'is-invalid': diasInicial?.errors && (diasInicial?.touched || diasInicial?.dirty), 'is-valid':diasInicial?.valid}"
+                    required>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="diasInicial?.errors?.required">Campo requerido</strong>
+                    </div>
+                </div>
+
+                <div class="form-group col-md-12">
+                    <b class="text-danger">*</b><label for="dias">Dias final:</label>
+                    <input 
+                    type="number"
+                    [(ngModel)]="edadGestacional.diasFinal"
+                    name="diasFinal"
+                    class="form-control"
+                    placeholder="Ej.: 6"
+                    #dias="ngModel"
+                    [ngClass]="{'is-invalid': diasFinal?.errors && (diasFinal?.touched || diasFinal?.dirty), 'is-valid':diasFinal?.valid}"
+                    required>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="diasFinal?.errors?.required">Campo requerido</strong>
                     </div>
                 </div>
             </div>
