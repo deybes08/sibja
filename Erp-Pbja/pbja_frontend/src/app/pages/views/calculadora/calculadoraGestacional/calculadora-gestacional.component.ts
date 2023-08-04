@@ -5,6 +5,8 @@ import { detalleCalculo } from '../../../../entities/calculadora/detalleCalculo'
 import Swal from 'sweetalert2';
 import { CalculoService } from '../listadoCalculos/calculo.service';
 import { Calculo } from '../../../../entities/calculadora/calculo';
+import { Observable, throwError } from 'rxjs';
+import { catchError, map, tap } from 'rxjs/operators';
 
 @Component({
   selector: 'app-calculadora-gestacional',
@@ -60,22 +62,24 @@ export class CalculadoraGestacionalComponent implements OnInit {
     );
   }
 
-  generarCronograma() {    
-    
+  generarCronograma() {
     this.calculo.fum=this.fechaUltimaMenstruacion;
     this.calculo.primerControl=this.fechaControl;
     this.carga=true;
+   
     this.calculoservice.createCalculo(this.calculo).subscribe((response) => {
       if(response.codigo==1){
         this.detalleCalculo = response.detalleCalculo;
         this.semanaActual = response.calculo.semanaActual;
         this.cantidadPaquetes = response.calculo.cantidadPaquetes;
         this.limpiarParametros();
-        this.carga=false;
-      }else{
-        Swal.fire('Alerta!', response.mensaje, 'warning');
-      }      
-    });    
+        this.carga=false;         
+      }
+    },(err) => {
+      this.carga=false;  
+      Swal.fire('Atención!', err.error.mensaje, 'warning');
+    });
+    
   }
 
   limpiarParametros(){

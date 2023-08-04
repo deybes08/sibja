@@ -24,13 +24,7 @@ export class CalculoService {
   }
 
   createCalculo(calculo: Calculo): Observable<any> {
-    return this.http.post<any>(`${this.host}`, calculo).pipe(
-      catchError(e => {
-        console.log(e.error.error);
-        swal.fire('Error al Crear', e.error.mensaje, 'error');
-        return throwError(e);
-      })
-    );
+    return this.http.post<any>(`${this.host}`, calculo);
   }
   
 }
