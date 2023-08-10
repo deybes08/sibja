@@ -7,7 +7,6 @@ export class BeneficiarioSuppvDTO {
     documentoIdentidad : string;
     fechaNacimiento : Date;
     embarazos: number;
-    formulariosPendientes: string;
     idestablecimiento: number;
     codigo: string;
     formularios : FormularioSuppvDTO [];

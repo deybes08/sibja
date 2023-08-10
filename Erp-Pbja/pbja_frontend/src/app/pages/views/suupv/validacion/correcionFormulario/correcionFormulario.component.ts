@@ -1,4 +1,6 @@
-import { TipoEdadGestacional } from './../../../../../entities/suppv/TipoEdadGestacional';
+import { PaqueteMigradoService } from './../../../services/paqueteMigrado/paqueteMigrado.service';
+import { PaqueteMigrado } from './../../../../../entities/suppv/paqueteMigrado';
+import { TipoEdadGestacional } from '../../../../../entities/suppv/TipoEdadGestacional';
 import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { TipoArea } from '../../../../../entities/suppv/TipoArea';
@@ -10,7 +12,7 @@ import { LoginService } from '../../../login/login.service';
 import { DepartamentoService } from '../../../services/departamento/departamento.service';
 import { MunicipioService } from '../../../services/municipio/municipio.service';
 import { TipoAreaService } from '../../tipo-area/tipo-area.service';
-import { SaneamientoService } from '../saneamiento.service';
+import { ValidacionService } from '../validacion.service';
 import swal from 'sweetalert2';
 import { BeneficiarioService } from '../../beneficiario/beneficiario.service';
 import { BeneficiarioSuppvDTO } from '../../../../../entities/suppv/beneficiarioSuppvDTO';
@@ -55,7 +57,7 @@ export class CorrecionFormularioComponent implements OnInit{
   dusuario: Usuario = new Usuario();
   dFormularioSuppvDTO: FormularioSuppvDTO;
   dbeneficiario: BeneficiarioSuppvDTO;
-  dFormularioNuevoSuppv = {nroFormulario:0, fum:"", nroEmbarazo:0, idParametrica:0, departamento:"", municipio:"",paquetes:[]};
+  dFormularioNuevoSuppv = {nroFormulario:null, fum:null, nroEmbarazo:null, idParametrica:null, departamento:null, municipio:null,paquetes:[]};
   mostrar: Boolean = false; 
   ddepartamentos: Departamento[];
   ddepartamento: Departamento;
@@ -91,19 +93,20 @@ export class CorrecionFormularioComponent implements OnInit{
   dcronograma: any;
   tiposEmbarazos: TipoEmbarazo[] = [];
   dtipoEdadGestacionals : TipoEdadGestacional[];
+  dpaqueteMigrado: PaqueteMigrado = new PaqueteMigrado();
 
   @ViewChild('verificar', { static: false }) modverificar;
   dgestion: String;
 
   constructor(private loginService : LoginService, private ngModal: NgbModal, private departamentoService: DepartamentoService,
-    private saneamientoService: SaneamientoService, private router: Router, private municipioService: MunicipioService,
+    private validacionService: ValidacionService, private router: Router, private municipioService: MunicipioService,
     private tipoAreaService: TipoAreaService, private beneficiarioService: BeneficiarioService,
     private tipoDocumentoService: TipoDocumentoService,private generoService: GeneroService, private tipoEmbarazoService: TipoEmbarazoService,
     private paisService: PaisService, private corresponsabilidadSuppvService: CorresponsabilidadSuppvService,
     private embarazoService: EmbarazoService, private cronogramaGestacionalService: CronograGestacionalService,
     private asignacionTitularSuppvService: AsignacionTitularSuppvService, private subsidioService: SubsidioService,
     private paqueteHabilitadoService: PaqueteHabilitadoService, private centroSaludService: CentroSaludService,
-    private tipoEdadGestacionalService:TipoEdadGestacionalService) { 
+    private tipoEdadGestacionalService:TipoEdadGestacionalService, private paqueteMigradoService: PaqueteMigradoService) { 
 
       this.modalOptions = {
         backdrop: "static",
@@ -119,7 +122,7 @@ export class CorrecionFormularioComponent implements OnInit{
 
     const params = history.state;
     if(params.key == undefined){
-      this.router.navigate(['saneamiento'])
+      this.router.navigate(['validacion'])
     }
     this.dFormularioSuppvDTO = params.formulario;
     this.dbeneficiario = params.beneficiario;
@@ -128,6 +131,15 @@ export class CorrecionFormularioComponent implements OnInit{
     this.getBeneficiario();
     this.getTipoEmbarazos();
     this.getAllCentroSaluds();
+  }
+
+  getAllDetalleFormulariosSuppv(){
+    this.validacionService.getAllDetalleFormulariosSuppv(this.dgestion,this.dbeneficiario.idMadre)
+    .subscribe((response) => {
+      this.dFormularioSuppvDTO.detalleFormulario = response.detalleFormulariosSuppv; 
+      console.log(this.dFormularioSuppvDTO)
+  
+    });
   }
 
   getAllCentroSaluds() {
@@ -145,7 +157,7 @@ export class CorrecionFormularioComponent implements OnInit{
   }
 
   volver(){
-    this.router.navigate(['saneamiento']);
+    this.router.navigate(['validacion']);
   }
 
 
@@ -163,6 +175,7 @@ export class CorrecionFormularioComponent implements OnInit{
         if(response.origen == 'Postgres') {
           this.verFormulario=true;
           this.beneficiario= response.beneficiario[0]; 
+          this.getAllDetalleFormulariosSuppv();
         } else {
           this.verFormulario=false;
 
@@ -173,7 +186,9 @@ export class CorrecionFormularioComponent implements OnInit{
               "warning"
             );
           }else{
+            
             this.beneficiario= response.beneficiario[0]; 
+            console.log('beneficiario', this.beneficiario);
             this.edadPersona = response.edadCadena;
             this.menorDeEdadMensaje = response.menorDeEdadMensaje;
             this.origen = response.origen;
@@ -277,11 +292,16 @@ export class CorrecionFormularioComponent implements OnInit{
     }
   }
 
+  close() {
+    this.ngModal.dismissAll();
+  }
+
   createBeneficiario(): void {
     this.beneficiarioService.createBeneficiario(this.beneficiario).subscribe((response) => {
       this.ngModal.dismissAll();
       this.verFormulario = true;
       this.beneficiario = response.beneficiario;
+      this.getAllDetalleFormulariosSuppv();
       swal.fire(
         "Nuevo Registro",
         `<b>${response.beneficiario.nombres}</b> : ${response.mensaje}`,
@@ -352,6 +372,8 @@ export class CorrecionFormularioComponent implements OnInit{
   }
 
   elegir(formulario, fechaControl, paq){
+    console.info('formulario elegido',formulario);
+    console.info('fecha control', fechaControl);
 
     this.dFormularioNuevoSuppv.nroFormulario = formulario.nroFormulario;
     this.dFormularioNuevoSuppv.fum = formulario.fum;
@@ -360,7 +382,7 @@ export class CorrecionFormularioComponent implements OnInit{
     this.dFormularioNuevoSuppv.municipio = formulario.municipio;
 
     
-    let paquete = {}; //{nroPaq:0, fechaControl:"", idCentroSalud:0, establecimiento:"", medico:"", tipoCalculo:""};
+    let paquete = {};
 
     for (let i = 0; i < this.dtipoEdadGestacionals.length; i++) {
       var cronogramaPaquete = null;
@@ -379,7 +401,9 @@ export class CorrecionFormularioComponent implements OnInit{
           }
 
         }else{
-          swal.fire('Alerta!', response.mensaje, 'warning');
+          if(i == (this.dtipoEdadGestacionals.length - 1)){
+            swal.fire('Alerta!', response.mensaje, 'warning');
+          }          
         }      
       });  
     }
@@ -430,12 +454,6 @@ export class CorrecionFormularioComponent implements OnInit{
       cancelButtonColor: "#d33",
       confirmButtonText: '<i class="fa fa-check-circle"></i> Continuar',
       cancelButtonText:  '<i class="fa fa-times-circle"> Cancelar</i>',
-      showClass: {
-        popup: 'animate__animated animate__fadeInDown'
-      },
-      hideClass: {
-        popup: 'animate__animated animate__fadeOutUp'
-      },
       width:'50%',
       allowOutsideClick: false,
       allowEscapeKey: false,
@@ -462,12 +480,25 @@ export class CorrecionFormularioComponent implements OnInit{
           this.registrarEmbarazo()
         }        
       }
-    });   
+    }); 
 
   }
   
   registrarEmbarazo() {
-    this.dpaquete = this.dFormularioNuevoSuppv.paquetes.find(data => data.nroPaq < 4)
+    console.info('paquetes registrados', this.dFormularioNuevoSuppv.paquetes);
+
+    swal.fire({
+      title: '<strong>Se esta guardando la informacion. <br> Aguarde por favor!! </strong>',
+      html:
+      "<div class='alert alert-info m-t-10 text-center'> <span class='align-bottom'><i class='fa-pulse fa-spinner fas fa-2x'></i> <b>  CARGANDO INFORMACION ...</b> </span> </div>",
+      icon: "info",
+      width:'50%',
+      allowOutsideClick: false,
+      allowEscapeKey: false,
+      allowEnterKey :false
+    })
+
+    this.dpaquete = this.dFormularioNuevoSuppv.paquetes.find(data => data.nroPaq <= 4);
 
     this.embarazo.fechaControl = this.dpaquete.fechaControl;
     this.embarazo.idPersona = this.beneficiario.idpersona;
@@ -505,8 +536,10 @@ export class CorrecionFormularioComponent implements OnInit{
     this.paqueteHabilitadoDTO.idControlSubsidio= this.controlSubisidio.idControlSubsidio;
     this.paqueteHabilitadoDTO.idPersona= this.beneficiario.idpersona;
     this.paqueteHabilitadoDTO.idSubsidio = this.subsidio.idSubsidio;
-    this.paqueteHabilitadoService.createPaqueteHabilitado(this.paqueteHabilitadoDTO).subscribe((response) => {
+    this.paqueteHabilitadoService.createPaqueteHabilitadoValidacion(this.paqueteHabilitadoDTO).subscribe((response) => {
+      console.log('primer paquete registrado',response)
       this.registrarTitularSuppv();
+      this.registrarPaqueteMigrado(response.paqueteHabilitado.controlSubsidio);
     });
   }
 
@@ -516,7 +549,6 @@ export class CorrecionFormularioComponent implements OnInit{
     this.asignacionTitularSuppvService.createAsignacionTitularSuppv(this.asignacionTitularSuppvDTO).subscribe((response) => {    
       this.finalizarPrimeraHabilitacion();
     });
-
   }
 
   finalizarPrimeraHabilitacion(){
@@ -539,40 +571,83 @@ export class CorrecionFormularioComponent implements OnInit{
     this.paqueteHabilitadoDTO.numeroPaquete= paquete.nroPaq;
     this.paqueteHabilitadoDTO.fechaControl= paquete.fechaControl;
 
-    this.paqueteHabilitadoService.createPaqueteHabilitadoDetalle(this.paqueteHabilitadoDTO).subscribe((response)=>{        
-    
+    this.paqueteHabilitadoService.createPaqueteHabilitadoDetalleValidacion(this.paqueteHabilitadoDTO).subscribe((response)=>{        
+      console.log('paquetes registrado',response)
+      this.registrarPaqueteMigrado(response.causa.controlSubsidio);
+
       if(this.dFormularioNuevoSuppv.paquetes.indexOf(paquete) === this.dFormularioNuevoSuppv.paquetes.length-1){
         this.finalizar();
       }   
     });    
   }
 
+  registrarPaqueteMigrado(controlSubisidio){
+    this.dpaqueteMigrado = new PaqueteMigrado();
+    this.dpaqueteMigrado.ControlSubsidio =  controlSubisidio;
+    this.dpaqueteMigrado.datosMigracion = JSON.stringify({nroFormulario:this.dFormularioNuevoSuppv.nroFormulario, idmedico: , medico:, idestablecimeinto: , establecimiento: Medico:});
+
+    this.paqueteHabilitadoDTO.idPersona= this.beneficiario.idpersona;
+
+    this.paqueteMigradoService.createPaqueteMigrado(this.paqueteMigrado).subscribe((response)=>{        
+      console.log('paquetes registrado',response)
+
+    });    
+  }
+
   finalizar(){
-    console.log('finalizo la creacion del formulario')
-    console.info('Formulario inicial',this.dFormularioSuppvDTO)
-    console.log('Estado de formulario nuevo',this.dFormularioNuevoSuppv)
-    console.log('Estado de beneficiario',this.dbeneficiario)
-    console.log('Estado de ',this.beneficiario )
+    console.log('finalizo la creacion del formulario');
+    console.info('Formulario inicial',this.dFormularioSuppvDTO);
+    console.log('Estado de formulario nuevo',this.dFormularioNuevoSuppv);
+    console.log('Estado de beneficiario',this.dbeneficiario);
 
-    this.subsidio.fechaConclusion = dfechaActual;
-    this.subsidio.motivo = 'Formulario Migrado Correctamente'
-    this.subsidioService.finalizarSubsidio(this.subsidio, 'FINALIZADO').subscribe((response) => {   
-      swal.fire('Finalizado', `El subsidio actual fue finalizado correctamente`, 'success');
 
+    let ultimoPaq = this.dFormularioNuevoSuppv.paquetes.find(data => data.nroPaq <= 4);
+    let difmeses = (new Date(dfechaActual).getMonth()+1) - (new Date(ultimoPaq.fechaControl).getMonth()+1);
+
+    if(difmeses <= 6 && ultimoPaq.nroPaq!=4){
+      console.log('es menor a 6 meses')
+
+      swal.fire('Registrado', `El subsidio actual fue registrado correctamente`, 'success');
       this.subsidio.numeroFormularioSuppv = this.dFormularioNuevoSuppv.nroFormulario.toString();
 
-      this.saneamientoService.updateFormularioSuppv(this.subsidio,this.dFormularioSuppvDTO.idSuppv,"SI").subscribe((response) => {
+      this.validacionService.updateFormularioSuppv(this.subsidio,this.dFormularioSuppvDTO.idSuppv,"SI").subscribe((response) => {
       });
 
-      this.router.navigate(['saneamiento'], {
+      this.router.navigate(['validacion'], {
         state:{
           key:this.subsidio.idSubsidio,
           codEstablecimiento : this.dbeneficiario.codigo,
-          gestion : this.dgestion
+          gestion : this.dgestion,
+          dBeneficiarioSuppvDTO : this.dbeneficiario
         }      
       });
 
-    });  
+    }else{
+      console.log('no es menor a 6 meses')
+      this.subsidio.fechaConclusion = dfechaActual;
+      this.subsidio.motivo = 'Formulario Migrado Correctamente'
+
+      this.subsidioService.finalizarSubsidio(this.subsidio, 'FINALIZADO').subscribe((response) => {  
+        swal.fire('Finalizado', `El subsidio actual fue finalizado correctamente`, 'success');
+
+        this.subsidio.numeroFormularioSuppv = this.dFormularioNuevoSuppv.nroFormulario.toString();
+
+        this.validacionService.updateFormularioSuppv(this.subsidio,this.dFormularioSuppvDTO.idSuppv,"SI").subscribe((response) => {
+        });
+
+        this.router.navigate(['validacion'], {
+          state:{
+            key:this.subsidio.idSubsidio,
+            codEstablecimiento : this.dbeneficiario.codigo,
+            gestion : this.dgestion,
+            dBeneficiarioSuppvDTO : this.dbeneficiario
+          }      
+        });
+
+      });  
+    }
+
+
   }
 
 
