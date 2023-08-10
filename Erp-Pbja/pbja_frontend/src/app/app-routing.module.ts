@@ -32,10 +32,14 @@ import { CorrecionFormularioComponent } from './pages/views/suupv/saneamiento/co
 import { CambiarTitularComponent } from './pages/views/suupv/cambiar-titular/cambiar-titular.component';
 import { ServicioSedemComponent } from './pages/views/suupv/servicio-sedem/servicio-sedem.component';
 import { TipoEdadGestacionalComponent } from './pages/views/suupv/tipo-edad-gestacional/tipo-edad-gestacional.component';
-import { CalendarioComponent } from './pages/views/brigadas/calendario/calendario.component';
 import { NuesvasInscritasSubsidioComponent } from './pages/views/suupv/nuesvas-inscritas-subsidio/nuesvas-inscritas-subsidio.component';
 import { SubsidioDetalleGeneralComponent } from './pages/views/suupv/subsidio-detalle-general/subsidio-detalle-general.component';
 import { ReporteNacionalGraficoComponent } from './pages/views/suupv/reporte-nacional-grafico/reporte-nacional-grafico.component';
+import { ActividadesComponent } from './pages/views/brigadas/actividades/actividades.component';
+import { ActividadesBeneficiariosComponent } from './pages/views/brigadas/actividades-beneficiarios/actividades-beneficiarios.component';
+import { TestSedemBrigadasComponent } from './pages/views/brigadas/testSedemBrigadas/test-sedem-brigadas.component';
+import { CalculadoraGestacionalComponent } from './pages/views/calculadora/calculadoraGestacional/calculadora-gestacional.component';
+import { ListadoCalculosComponent } from './pages/views/calculadora/listadoCalculos/listado-calculos.component';
 
 
 const routes: Routes = [
@@ -82,7 +86,13 @@ const routes: Routes = [
   { path: 'correcionFormulario', component: CorrecionFormularioComponent, canActivate: [AuthGuard], data: { title: 'Correccion de Formulario' } },
   
   //brigadas
-  { path: 'calendario', component: CalendarioComponent, canActivate: [AuthGuard], data: { title: 'Calendario' } },
+  { path: 'actividades', component: ActividadesComponent, canActivate: [AuthGuard], data: { title: 'Actividades' } },
+  { path: 'actividadesBeneficiarios/:idActividad', component: ActividadesBeneficiariosComponent, canActivate: [AuthGuard], data: { title: 'Actividades Beneficiarios' } },
+  { path: 'testSedemBrigadas', component: TestSedemBrigadasComponent, canActivate: [AuthGuard], data: { title: 'Test SEDEM Brigadas' } },
+
+  //calculadora gestacional
+  { path: 'listadoCalculos', component: ListadoCalculosComponent, canActivate: [AuthGuard], data: { title: 'Listado Cálculos' } },
+  { path: 'calculadora', component: CalculadoraGestacionalComponent, canActivate: [AuthGuard], data: { title: 'Calculadora Gestacional' } }
 ];
 
 @NgModule({

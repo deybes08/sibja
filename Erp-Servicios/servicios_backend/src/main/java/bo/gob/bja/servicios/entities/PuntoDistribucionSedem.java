@@ -19,12 +19,14 @@ import javax.persistence.PreUpdate;
 import javax.servlet.http.HttpServletRequest;
 
 import lombok.Data;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
 @Data
 @Entity
 @Table(name = "punto_distribucion_sedem", schema = "subsidio")
+@Transactional
 public class PuntoDistribucionSedem implements Serializable{
     
     private static final long serialVersionUID = 1L;
