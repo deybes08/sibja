@@ -584,11 +584,11 @@ export class CorrecionFormularioComponent implements OnInit{
   registrarPaqueteMigrado(controlSubisidio){
     this.dpaqueteMigrado = new PaqueteMigrado();
     this.dpaqueteMigrado.ControlSubsidio =  controlSubisidio;
-    this.dpaqueteMigrado.datosMigracion = JSON.stringify({nroFormulario:this.dFormularioNuevoSuppv.nroFormulario, idmedico: , medico:, idestablecimeinto: , establecimiento: Medico:});
+    this.dpaqueteMigrado.datosMigracion = JSON.stringify({nroFormulario:this.dFormularioNuevoSuppv.nroFormulario, idmedico: '', medico: '', idestablecimeinto: '', establecimiento: '', Medico:''});
 
     this.paqueteHabilitadoDTO.idPersona= this.beneficiario.idpersona;
 
-    this.paqueteMigradoService.createPaqueteMigrado(this.paqueteMigrado).subscribe((response)=>{        
+    this.paqueteMigradoService.createPaqueteMigrado(this.dpaqueteMigrado).subscribe((response)=>{        
       console.log('paquetes registrado',response)
 
     });    

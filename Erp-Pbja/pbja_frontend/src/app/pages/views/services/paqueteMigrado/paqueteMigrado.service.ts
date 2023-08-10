@@ -11,7 +11,7 @@ import { PaqueteMigrado } from '../../../../entities/suppv/paqueteMigrado';
   })
 export class PaqueteMigradoService {
 
-    private host = `${environment.host}/api/producto`;
+    private host = `${environment.host}/api/paqueteMigrado`;
 
     constructor(private http: HttpClient) { }
 
