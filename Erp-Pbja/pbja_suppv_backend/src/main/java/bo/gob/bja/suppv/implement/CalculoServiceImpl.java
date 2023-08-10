@@ -5,6 +5,8 @@ import bo.gob.bja.suppv.entities.Calculo;
 import bo.gob.bja.suppv.services.ICalculoService;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -36,6 +38,11 @@ public class CalculoServiceImpl implements ICalculoService {
     @Transactional
     public void delete(Long id) {
         calculoDao.deleteById(id);
+    }
+
+    @Override
+    public Page<Calculo> findCalculos(String fum, Pageable pageable) {
+        return calculoDao.findCalculos(fum, pageable);
     }
 
 }

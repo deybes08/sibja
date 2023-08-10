@@ -1,4 +1,4 @@
-<panel title="Listado Pruebas" >
+<panel title="Listado Pruebas">
     <div class="panel-body">     
         <div class="row">
             <div class="col-lg-5">
@@ -7,8 +7,11 @@
             <div class="col-lg-4">
                 <div class="form-group">
                     <div class="input-group">
-                        <input type="text" class="form-control" placeholder="Buscar">
-                        <a class="btn btn-info text-white"><i class="fa fa-search"></i></a>
+                        <input type="date" class="form-control" name="buscar" placeholder="Buscar"
+                        (keyup.enter)="listarCalculos()" [(ngModel)]="buscar"
+                        (ngModelChange)="buscar = $event.toUpperCase()">
+                        <a class="btn btn-info text-white" (click)="listarCalculos()"><i class="fa fa-search"></i></a>
+                        <a class="btn btn-default" (click)="buscar='';listarCalculos()"><i class="fa fa-times"></i></a>
                     </div>                    
                 </div>
             </div>
@@ -50,6 +53,22 @@
                         </tr>
                     </tbody>
                 </table>
+
+                <ngb-pagination
+                    class="d-flex justify-content-center table-responsive"
+                    *ngIf="calculos?.length>0"
+                    (pageChange)="cambioPagina($event)"
+                    [collectionSize]="totalElements"
+                    [(page)]="currenPage"
+                    [pageSize]="itemsPage"
+                    [maxSize]="10"
+                    [rotate]="true"
+                    [boundaryLinks]="true"
+                    >
+                    <ng-template ngbPaginationPrevious>Anterior</ng-template>
+                    <ng-template ngbPaginationNext>Siguiente</ng-template>
+                </ngb-pagination>
+
             </div>
         </div>   
     </div>

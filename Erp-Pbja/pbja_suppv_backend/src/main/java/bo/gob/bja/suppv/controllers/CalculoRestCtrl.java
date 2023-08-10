@@ -12,6 +12,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
@@ -40,9 +42,12 @@ public class CalculoRestCtrl {
     @Autowired
     private IDetalleCalculoService detalleCalculoService;
 
-    @GetMapping("/calculo")
-    public List<Calculo> index() {
-        return calculoService.findAll();
+    @GetMapping("calculo/page/{page}/{fum}")
+    public Page<Calculo> index(@PathVariable Integer page, @PathVariable String fum){  
+        if(fum.isEmpty()){
+            fum="";
+        }      
+        return calculoService.findCalculos(fum, PageRequest.of(page, 10));
     }
 
     @GetMapping("/calculo/detalleCalculo/{id}")
