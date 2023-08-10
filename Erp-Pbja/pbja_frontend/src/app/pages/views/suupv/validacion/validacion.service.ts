@@ -1,4 +1,4 @@
-import { environment } from './../../../../../environments/environment';
+import { environment } from '../../../../../environments/environment';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { GestionSuppvDTO } from '../../../../entities/suppv/gestionSuppvDTO';
@@ -9,7 +9,7 @@ import { Subsidio } from '../../../../entities/suppv/subsidio';
 @Injectable({
     providedIn: 'root'
   })
-export class SaneamientoService {
+export class ValidacionService {
 
     private host = `${environment.host}/api/suppvDTO`;
 
@@ -19,8 +19,16 @@ export class SaneamientoService {
       return this.http.get<GestionSuppvDTO[]>(`${this.host}/gestionSuppv`);
     }
 
-    getAllBeneficiariosSuppv(page:number,gestion:String,codigo:String): Observable<any> {
-      return this.http.get<any>(`${this.host}/beneficiariosSuppv/${page}/${gestion}/${codigo}`);
+    getAllBeneficiariosSuppv(page:number,gestion:String,codigo:String,buscar:String, verificado:String): Observable<any> {
+      return this.http.get<any>(`${this.host}/beneficiariosSuppv/${page}/${gestion}/${codigo}/${buscar}/${verificado}`);
+    }
+
+    getAllFormulariosSuppv(gestion:String,idmadre:number): Observable<any> {
+      return this.http.get<any>(`${this.host}/formulariosSuppv/${gestion}/${idmadre}`);
+    }
+
+    getAllDetalleFormulariosSuppv(gestion:String,idmadre:number): Observable<any> {
+      return this.http.get<any>(`${this.host}/detalleFormulariosSuppv/${gestion}/${idmadre}`);
     }
 
     updateFormularioSuppv(subsidio: Subsidio, idformulario:number, estado:string): Observable<any> {

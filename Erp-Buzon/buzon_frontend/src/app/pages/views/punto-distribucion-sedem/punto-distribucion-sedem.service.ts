@@ -11,7 +11,7 @@ import {PuntoDistribucionSedem} from '../../../entities/PuntoDistribucionSedem';
 })
 export class PuntoDistribucionService {
 
-  private host = `${environment.host_pbja}/api/puntoDistribucionSedem`;
+  private host = `${environment.host}/api/puntoDistribucionSedem`;
 
   constructor(private http: HttpClient) {
   }

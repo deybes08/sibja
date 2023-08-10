@@ -1,0 +1,162 @@
+<panel title="Calculadora Gestacional" >
+    <div class="panel-body">     
+        <div class="row">
+            <div class="col-lg-3">
+                <div class="form-group">
+                    <label>Fecha Última Menstruación (FUM):</label>
+                    <input 
+                        class="form-control"
+                        type="date" 
+                        name="fechaUltimaMenstruacion"
+                        [(ngModel)]="fechaUltimaMenstruacion"
+                        (keyup.enter)="confirmar(mConfirmarCalculo)">
+                </div>                
+            </div>
+            <div class="col-lg-3">
+                <div class="form-group">
+                    <label>Fecha Primer Control:</label>
+                    <input 
+                        class="form-control" 
+                        type="date" 
+                        name="fechaControl"
+                        [(ngModel)]="fechaControl"
+                        (keyup.enter)="confirmar(mConfirmarCalculo)">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <label class="text-white">...</label><br>
+                <button class="btn btn-success text-white" (click)="confirmar(mConfirmarCalculo)" [disabled]="!fechaControl || !fechaUltimaMenstruacion"><i class="fa fa-calendar-check"></i> Evaluar</button>
+                <a class="btn btn-secondary pull-right text-white" (click)="verAyuda(mAyuda)"><i class="fa fa-list"></i> Ayuda</a>
+            </div>
+        </div>   
+        <hr>
+        <div class="alert alert-info m-t-10 text-center" *ngIf="carga">
+            <span class="align-bottom">
+                <i class="fa-pulse fa-spinner fas fa-2x"></i> 
+                <b class="ml-3">CALCULANDO ...</b>
+            </span>          
+        </div>  
+
+        <div class="row" *ngIf="detalleCalculo.length>0 && !carga">
+            <div class="col-lg-9">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="alert-secondary">
+                            <h5 class="p-4">Fecha Última Menstruación: {{calculo.fum | date:'dd-MM-yyyy'}}</h5>
+                        </div>                            
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="alert-secondary">
+                            <h5 class="p-4">Fecha Primer Control: {{calculo.primerControl | date:'dd-MM-yyyy'}}</h5>
+                        </div>                            
+                    </div>
+                </div>   
+                <div class="table-responsive">
+                    <table class="table table-condensed table-bordered">
+                        <thead>
+                            <tr class="table-secondary">
+                                <th>Desde</th>
+                                <th>Hasta</th>
+                                <th>Nro. Paquete</th>
+                                <th>Cantidad</th>
+                                <th class="text-center">Primer Paquete Habilitado</th>
+                            </tr>
+                        </thead>
+                        <tbody> 
+                            <tr *ngFor="let item of detalleCalculo; let i = index"  [ngClass]="{'table-success': item.primerPaquete}">
+                                <td>{{item.desde | date:'dd-MM-yyyy'}}</td>
+                                <td>{{item.hasta | date:'dd-MM-yyyy'}}</td>
+                                <td>{{i+1}}</td>
+                                <td>{{item.cantidad}}</td>
+                                <td class="text-center">
+                                    <span *ngIf="item.primerPaquete"><i class="fa fa-asterisk"></i></span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>                
+            </div>
+            <div class="col-lg-3">
+                <div class="alert alert-warning text-center">                    
+                    <h5>Semana Actual:</h5>
+                    <span class="btn btn-secondary">
+                        <h5>{{semanaActual}}</h5>
+                    </span>
+                    <hr>
+                    <h5>Cantidad Paquetes:</h5>
+                    <span class="btn btn-secondary">
+                        <h5>{{cantidadPaquetes}}</h5>
+                    </span>
+                </div>
+            </div>            
+        </div>   
+        <a class="btn btn-secondary text-white" (click)="finalizar()"><i class="fa fa-arrow-left"></i> Finalizar</a>  
+    </div>
+</panel>
+
+<!-- Modal confirmar cálculo -->
+<ng-template #mConfirmarCalculo let-c="close" let-d="dismiss">
+    <div class="modal-header bg-dark text-white">
+        <h4 class="modal-title text-white">Confirmar Cálculo</h4>
+    </div>
+    <div class="modal-body">
+        <div class="alert alert-warning">
+            <p class="h5">
+                Se procederá a calcular con fecha <b>FUM: {{fechaUltimaMenstruacion | date:'dd-MM-yyyy'}}</b> y su <b>Primer Control: {{fechaControl | date:'dd-MM-yyyy'}}</b> una vez evaluado se guardará en el registro de evaluación y no se podrá eliminar
+            </p>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button 
+        class="btn btn-success" 
+        (click)="calcular()">
+            <i class="fas fa-check"></i> 
+            Calcular
+        </button>
+        <button 
+        class="btn btn-secondary" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cancelar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin confirmar cálculo -->
+
+<!-- Modal ayuda -->
+<ng-template #mAyuda let-c="close" let-d="dismiss">
+    <div class="modal-header bg-dark text-white">
+        <h4 class="modal-title text-white">Datos de ayuda</h4>
+    </div>
+    <div class="modal-body">
+       <div class="table-responsive" style="overflow-y:scroll; height:550px;">
+        <table class="table table-condensed table-bordered table-sm">
+            <thead>
+                <tr>
+                    <th>FUM</th>
+                    <th>Fecha Control</th>
+                    <th class="text-center">Elegir</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of ejemplos; let i = index">
+                    <td>{{item.fum | date:'dd-MM-yyyy'}}</td>
+                    <td>{{item.fechaControl | date:'dd-MM-yyyy'}}</td>
+                    <td class="text-center">
+                        <a class="btn btn-default btn-sm" (click)="elegirAyuda(item)"><i class="fa fa-check"></i> </a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+       </div>
+    </div>
+    <div class="modal-footer">        
+        <button 
+        class="btn btn-secondary" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cerrar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin ayuda -->

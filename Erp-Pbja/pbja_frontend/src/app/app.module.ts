@@ -76,8 +76,8 @@ import { RegistroControlPaqueteComponent } from './pages/views/suupv/inscripcion
 import { PersonaAutorizadaComponent } from './pages/views/suupv/inscripcionEmbarazo/persona-autorizada.component';
 import { FinalizadoComponent } from './pages/views/suupv/inscripcionEmbarazo/finalizado.component';
 import { EdadGestacionalComponent } from './pages/views/suupv/edad-gestacional/edad-gestacional.component';
-import { SaneamientoComponent } from './pages/views/suupv/saneamiento/saneamiento.component';
-import { CorrecionFormularioComponent } from './pages/views/suupv/saneamiento/correcionFormulario/correcionFormulario.component';
+import { ValidacionComponent } from './pages/views/suupv/validacion/validacion.component';
+import { CorrecionFormularioComponent } from './pages/views/suupv/validacion/correcionFormulario/correcionFormulario.component';
 import { CambiarTitularComponent } from './pages/views/suupv/cambiar-titular/cambiar-titular.component';
 import { ServicioSedemComponent } from './pages/views/suupv/servicio-sedem/servicio-sedem.component';
 import { TipoEdadGestacionalComponent } from './pages/views/suupv/tipo-edad-gestacional/tipo-edad-gestacional.component';
@@ -88,6 +88,11 @@ import { FullCalendarModule } from '@fullcalendar/angular';
 import { NuesvasInscritasSubsidioComponent } from './pages/views/suupv/nuesvas-inscritas-subsidio/nuesvas-inscritas-subsidio.component';
 import { SubsidioDetalleGeneralComponent } from './pages/views/suupv/subsidio-detalle-general/subsidio-detalle-general.component';
 import { ReporteNacionalGraficoComponent } from './pages/views/suupv/reporte-nacional-grafico/reporte-nacional-grafico.component';
+import { ActividadesComponent } from './pages/views/brigadas/actividades/actividades.component';
+import { ActividadesBeneficiariosComponent } from './pages/views/brigadas/actividades-beneficiarios/actividades-beneficiarios.component';
+import { TestSedemBrigadasComponent } from './pages/views/brigadas/testSedemBrigadas/test-sedem-brigadas.component';
+import { ListadoCalculosComponent } from './pages/views/calculadora/listadoCalculos/listado-calculos.component';
+import { CalculadoraGestacionalComponent } from './pages/views/calculadora/calculadoraGestacional/calculadora-gestacional.component';
 
 @NgModule({
   declarations: [
@@ -124,7 +129,7 @@ import { ReporteNacionalGraficoComponent } from './pages/views/suupv/reporte-nac
     PersonaAutorizadaComponent,
     FinalizadoComponent,
     EdadGestacionalComponent,
-    SaneamientoComponent,
+    ValidacionComponent,
     CorrecionFormularioComponent,
     CambiarTitularComponent,
     ServicioSedemComponent,
@@ -133,6 +138,11 @@ import { ReporteNacionalGraficoComponent } from './pages/views/suupv/reporte-nac
     NuesvasInscritasSubsidioComponent,
     SubsidioDetalleGeneralComponent,
     ReporteNacionalGraficoComponent,
+    ActividadesComponent,
+    ActividadesBeneficiariosComponent,
+    TestSedemBrigadasComponent,
+    ListadoCalculosComponent,
+    CalculadoraGestacionalComponent,
   ],
   imports: [
     AppRoutingModule,

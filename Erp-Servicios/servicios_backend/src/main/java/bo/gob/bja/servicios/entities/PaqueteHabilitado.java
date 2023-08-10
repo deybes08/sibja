@@ -13,11 +13,8 @@ import javax.persistence.Table;
 import java.time.LocalDateTime;
 import javax.persistence.PrePersist;
 import javax.persistence.PreUpdate;
-import javax.servlet.http.HttpServletRequest;
 
 import lombok.Data;
-import org.springframework.web.context.request.RequestContextHolder;
-import org.springframework.web.context.request.ServletRequestAttributes;
 
 @Data
 @Entity
@@ -71,20 +68,12 @@ public class PaqueteHabilitado implements Serializable {
 
     @PrePersist
     public void prePersist() {
-        HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.currentRequestAttributes())
-                .getRequest();
         fechaCreacion = LocalDateTime.now();
         estadoRegistro = true;
-        hostCreacion = request.getRemoteHost();
-        usuarioCreacion = request.getUserPrincipal().getName();
     }
 
     @PreUpdate
     public void preUpdate() {
-        HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.currentRequestAttributes())
-                .getRequest();
         fechaModificacion = LocalDateTime.now();
-        hostModificacion = request.getRemoteHost();
-        usuarioModificacion = request.getUserPrincipal().getName();
     }
 }
