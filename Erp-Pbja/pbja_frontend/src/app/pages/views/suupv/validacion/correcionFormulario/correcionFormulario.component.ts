@@ -94,6 +94,7 @@ export class CorrecionFormularioComponent implements OnInit{
   tiposEmbarazos: TipoEmbarazo[] = [];
   dtipoEdadGestacionals : TipoEdadGestacional[];
   dpaqueteMigrado: PaqueteMigrado = new PaqueteMigrado();
+  paqueteMigrado: PaqueteMigrado;
 
   @ViewChild('verificar', { static: false }) modverificar;
   dgestion: String;
@@ -584,7 +585,7 @@ export class CorrecionFormularioComponent implements OnInit{
   registrarPaqueteMigrado(controlSubisidio){
     this.dpaqueteMigrado = new PaqueteMigrado();
     this.dpaqueteMigrado.ControlSubsidio =  controlSubisidio;
-    this.dpaqueteMigrado.datosMigracion = JSON.stringify({nroFormulario:this.dFormularioNuevoSuppv.nroFormulario, idmedico: , medico:, idestablecimeinto: , establecimiento: Medico:});
+    this.dpaqueteMigrado.datosMigracion = JSON.stringify({nroFormulario:this.dFormularioNuevoSuppv.nroFormulario, idmedico: '', medico: '', idestablecimeinto: '', establecimiento:'', Medico: ''});
 
     this.paqueteHabilitadoDTO.idPersona= this.beneficiario.idpersona;
 

@@ -1,0 +1,33 @@
+<panel title="{{tituloPanel}}">
+    <div class="panel-body">
+        <div class="row">
+            <div class="col-md-2">
+                <label class="font-weight-bold">
+                    Fecha Inicial:
+                </label>
+                <span class="text-blue-lighter ml-2">
+                    Ingrese una fecha
+                </span>
+                <input 
+                type="date" 
+                class="form-control col-x4" 
+                name="fechaInicio" 
+                [(ngModel)]="nuevaInscrita.fechaInicio">
+            </div>
+            <div class="col-md-2">
+                <label class="font-weight-bold">
+                    Fecha Final:
+                </label>
+                <span class="text-blue-lighter ml-2">
+                    Ingrese una fecha
+                </span>
+                <input 
+                type="date" 
+                class="form-control col-x4" 
+                name="fechaFin"
+                max="{{fechaHasta | date:'yyyy-MM-dd'}}" 
+                [(ngModel)]="nuevaInscrita.fechaFin">
+            </div>
+        </div>
+    </div>
+</panel>

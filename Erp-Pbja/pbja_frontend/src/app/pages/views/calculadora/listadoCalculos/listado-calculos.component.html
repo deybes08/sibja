@@ -25,9 +25,10 @@
         <div class="row" *ngIf="!carga">
             <div class="table-responsive">
                 <table class="table table-bordered table-condensed table-sm">
-                    <thead>
+                    <thead class="text-center">
                         <tr class="table-secondary">
                             <th>Nro.</th>
+                            <th>Fecha Realizado <br> cálculo</th>
                             <th>FUM</th>
                             <th>1er Control</th>
                             <th>1er Paquete</th>
@@ -38,12 +39,13 @@
                     </thead>
                     <tbody>
                         <tr *ngFor="let item of calculos; let i = index ">
-                            <td>{{i+1}}</td>
-                            <td>{{item.fum | date:'dd-MM-yyyy'}}</td>
-                            <td>{{item.primerControl | date:'dd-MM-yyyy'}}</td>
-                            <td>{{item.primerPaquete}}</td>
-                            <td>{{item.cantidadPaquetes}}</td>
-                            <td>{{item.semanaActual}}</td>
+                            <td class="text-right">{{i+1}}</td>
+                            <td class="text-right">{{ item.fechaCreacion | date:'dd-MM-yyyy hh:mm:ss'}}</td>
+                            <td class="text-right">{{item.fum | date:'dd-MM-yyyy'}}</td>
+                            <td class="text-right">{{item.primerControl | date:'dd-MM-yyyy'}}</td>
+                            <td class="text-center">{{item.primerPaquete}}</td>
+                            <td class="text-right">{{item.cantidadPaquetes}}</td>
+                            <td class="text-right">{{item.semanaActual}}</td>
                             <td class="text-center">
                                 <a class="btn btn-info btn-sm text-white" (click)="revisarCalculo(mVerCalculo, item)"><i class="fa fa-search"></i></a>
                             </td>

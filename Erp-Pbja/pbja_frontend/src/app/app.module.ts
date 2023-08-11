@@ -93,6 +93,7 @@ import { ActividadesBeneficiariosComponent } from './pages/views/brigadas/activi
 import { TestSedemBrigadasComponent } from './pages/views/brigadas/testSedemBrigadas/test-sedem-brigadas.component';
 import { ListadoCalculosComponent } from './pages/views/calculadora/listadoCalculos/listado-calculos.component';
 import { CalculadoraGestacionalComponent } from './pages/views/calculadora/calculadoraGestacional/calculadora-gestacional.component';
+import { NuevasHabilitadasSubsidioNacionalComponent } from './pages/views/suupv/nuevas-habilitadas-subsidio-nacional/nuevas-habilitadas-subsidio-nacional.component';
 
 @NgModule({
   declarations: [
@@ -143,6 +144,7 @@ import { CalculadoraGestacionalComponent } from './pages/views/calculadora/calcu
     TestSedemBrigadasComponent,
     ListadoCalculosComponent,
     CalculadoraGestacionalComponent,
+    NuevasHabilitadasSubsidioNacionalComponent,
   ],
   imports: [
     AppRoutingModule,

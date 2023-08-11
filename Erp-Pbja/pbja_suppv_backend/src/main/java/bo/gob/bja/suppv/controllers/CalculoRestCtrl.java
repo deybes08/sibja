@@ -69,7 +69,7 @@ public class CalculoRestCtrl {
             if(respuestaServicioRest.getBody().getCodigo()==0){
                 response.put("codigo", 1);
                 response.put("mensaje", respuestaServicioRest.getBody().getMensaje());
-                 return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+                return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
             }else{
                 //lógica para registrar resultados por médico            
                 Calculo calculoRegistrado = RegistrarCalculo(respuestaServicioRest, calculo);
@@ -81,7 +81,7 @@ public class CalculoRestCtrl {
                 response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
                 response.put("calculo", calculoRegistrado);
                 response.put("detalleCalculo", detalleCalculo);
-                 return new ResponseEntity<>(response, HttpStatus.CREATED);
+                return new ResponseEntity<>(response, HttpStatus.CREATED);
             }
             //       
         } catch (Exception e) {

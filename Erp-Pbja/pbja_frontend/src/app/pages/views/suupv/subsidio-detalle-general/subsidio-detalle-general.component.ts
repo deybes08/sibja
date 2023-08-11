@@ -143,8 +143,4 @@ export class SubsidioDetalleGeneralComponent implements OnInit {
       reporte.click();
     }
   }
-
-  getCargarReporteExcel(tipo){
-
-  }
 }
