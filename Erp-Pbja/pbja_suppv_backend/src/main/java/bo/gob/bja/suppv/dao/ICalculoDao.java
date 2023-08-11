@@ -12,11 +12,11 @@ public interface ICalculoDao extends JpaRepository<Calculo, Long> {
             + "FROM subsidio.calculo c \n"
             + "WHERE cast(c.fum as text) like '%' || replace(?1, '*', '%') || '%' \n"
             + "group by id_calculo \n"
-            + "order by (c.fum)",
+            + "order by id_calculo desc",
             countQuery = "SELECT count(*) \n"
             + "FROM subsidio.calculo c \n"
             + "WHERE cast(c.fum as text) like concat('%', replace(?1, '*', '%'), '%') \n"
             + "group by id_calculo \n"
-            + "order by (c.fum)", nativeQuery = true)
+            + "order by id_calculo desc", nativeQuery = true)
     Page<Calculo> findCalculos(String fum, Pageable pageable);
 }
