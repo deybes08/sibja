@@ -105,17 +105,26 @@
                 Se procederá a calcular con fecha <b>FUM: {{fechaUltimaMenstruacion | date:'dd-MM-yyyy'}}</b> y su <b>Primer Control: {{fechaControl | date:'dd-MM-yyyy'}}</b> una vez evaluado se guardará en el registro de evaluación y no se podrá eliminar
             </p>
         </div>
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="form-group form-group-inline">
+                    <label>Primer paquete esperado:</label>
+                    <input type="number" class="form-control" placeholder="Primer paquete esperado" [(ngModel)]="primerPaqueteEsperado">
+                </div>
+            </div>
+        </div>
     </div>
     <div class="modal-footer">
         <button 
-        class="btn btn-success" 
-        (click)="calcular()">
+            class="btn btn-success" 
+            (click)="calcular()"
+            [disabled]="!primerPaqueteEsperado">
             <i class="fas fa-check"></i> 
             Calcular
         </button>
         <button 
-        class="btn btn-secondary" 
-        (click)="close()">
+            class="btn btn-secondary" 
+            (click)="close()">
             <i class="fas fa-times"></i> 
             Cancelar
         </button>

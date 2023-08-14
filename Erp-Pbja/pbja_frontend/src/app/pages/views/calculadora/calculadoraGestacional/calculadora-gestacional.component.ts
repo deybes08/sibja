@@ -22,6 +22,7 @@ export class CalculadoraGestacionalComponent implements OnInit {
   urlListado:string='/listadoCalculos';
   fechaControl: string;
   fechaUltimaMenstruacion: string;
+  primerPaqueteEsperado:number;
   ejemplos:any=[];
   calculo:Calculo=new Calculo();
   carga:boolean=false;
@@ -65,6 +66,7 @@ export class CalculadoraGestacionalComponent implements OnInit {
   generarCronograma() {
     this.calculo.fum=this.fechaUltimaMenstruacion;
     this.calculo.primerControl=this.fechaControl;
+    this.calculo.primerPaqueteEsperado=this.primerPaqueteEsperado;
     this.carga=true;
    
     this.calculoservice.createCalculo(this.calculo).subscribe((response) => {
