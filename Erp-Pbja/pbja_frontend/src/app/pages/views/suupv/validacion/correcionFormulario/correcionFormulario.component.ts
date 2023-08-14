@@ -57,7 +57,7 @@ export class CorrecionFormularioComponent implements OnInit{
   dusuario: Usuario = new Usuario();
   dFormularioSuppvDTO: FormularioSuppvDTO;
   dbeneficiario: BeneficiarioSuppvDTO;
-  dFormularioNuevoSuppv = {nroFormulario:null, fum:null, nroEmbarazo:null, idParametrica:null, departamento:null, municipio:null,paquetes:[]};
+  dFormularioNuevoSuppv : any = {paquetes:[]};
   mostrar: Boolean = false; 
   ddepartamentos: Departamento[];
   ddepartamento: Departamento;
@@ -94,6 +94,7 @@ export class CorrecionFormularioComponent implements OnInit{
   tiposEmbarazos: TipoEmbarazo[] = [];
   dtipoEdadGestacionals : TipoEdadGestacional[];
   dpaqueteMigrado: PaqueteMigrado = new PaqueteMigrado();
+  ddatosMigracions = [];
 
   @ViewChild('verificar', { static: false }) modverificar;
   dgestion: String;
@@ -136,9 +137,7 @@ export class CorrecionFormularioComponent implements OnInit{
   getAllDetalleFormulariosSuppv(){
     this.validacionService.getAllDetalleFormulariosSuppv(this.dgestion,this.dbeneficiario.idMadre)
     .subscribe((response) => {
-      this.dFormularioSuppvDTO.detalleFormulario = response.detalleFormulariosSuppv; 
-      console.log(this.dFormularioSuppvDTO)
-  
+      this.dFormularioSuppvDTO.detalleFormulario = response.detalleFormulariosSuppv;   
     });
   }
 
@@ -185,10 +184,8 @@ export class CorrecionFormularioComponent implements OnInit{
               `${response.mensaje}`,
               "warning"
             );
-          }else{
-            
+          }else{            
             this.beneficiario= response.beneficiario[0]; 
-            console.log('beneficiario', this.beneficiario);
             this.edadPersona = response.edadCadena;
             this.menorDeEdadMensaje = response.menorDeEdadMensaje;
             this.origen = response.origen;
@@ -372,18 +369,15 @@ export class CorrecionFormularioComponent implements OnInit{
   }
 
   elegir(formulario, fechaControl, paq){
-    console.info('formulario elegido',formulario);
-    console.info('fecha control', fechaControl);
-
     this.dFormularioNuevoSuppv.nroFormulario = formulario.nroFormulario;
     this.dFormularioNuevoSuppv.fum = formulario.fum;
     this.dFormularioNuevoSuppv.nroEmbarazo = formulario.nroEmbarazo;
     this.dFormularioNuevoSuppv.departamento = formulario.departamento;
     this.dFormularioNuevoSuppv.municipio = formulario.municipio;
 
+    this.addDatosMigracion(formulario,paq);
     
     let paquete = {};
-
     for (let i = 0; i < this.dtipoEdadGestacionals.length; i++) {
       var cronogramaPaquete = null;
       this.cronogramaGestacionalService.getCronogramaxTipo(fechaControl, formulario.fum, this.dtipoEdadGestacionals[i].nombreTipo).subscribe((response) => {
@@ -429,25 +423,42 @@ export class CorrecionFormularioComponent implements OnInit{
     }    
   }
 
-
   quitar(paquete){
     const cronogramaindex = this.cronograma.indexOf(this.cronograma.find(data => data.nroPaquete == paquete.nroPaq));
     const paqueteindex = this.dFormularioNuevoSuppv.paquetes.indexOf(paquete);
+    const datoMigracionindex = this.ddatosMigracions.indexOf(this.ddatosMigracions.find(data => data.nroPaq == paquete.nroPaq))     
     this.cronograma.splice(cronogramaindex,1);
     this.dFormularioNuevoSuppv.paquetes.splice(paqueteindex,1);
+    this.ddatosMigracions.splice(datoMigracionindex,1);
+  }
+
+  addDatosMigracion(formulario,nropaq){
+    const datoMigracionindex = this.ddatosMigracions.indexOf(this.ddatosMigracions.find(data => data.nroPaq == nropaq))     
+    if(datoMigracionindex != -1){
+      this.ddatosMigracions.splice(datoMigracionindex,1);
+      this.ddatosMigracions.splice(datoMigracionindex,0,{formulario,nroPaq:nropaq});
+    }else{
+      this.ddatosMigracions.push({formulario,nroPaq:nropaq});
+    }   
   }
 
   guardarFormulario(){
 
     swal.fire({
-      title: '<strong>Lea con Atencion!! <br> <u>DECLARACION JURADA</u> </strong>',
-      html:
-      ' <p>En calidad de servidor público dependiente del Ministerio de Salud y Deportes, declaro de manera voluntaria, '+
-      ' que los datos proporcionados, por mi persona, dentro del presente registro son fidedignos, los mismos que '+
-      ' tendrán la única finalidad de actualizar la base de datos de Recursos Humanos del Ministerio de Salud y Deportes. <br><br> '+
-      ' En el marco de las atribuciones y competencias conferidas al Ministerio de Salud y Deportes autorizo a esta '+
-      ' cartera de estado aplicar las sanciones pertinentes, si mi persona incurre en falta a la veracidad de la '+
-      ' información proporcionada.</p> ',
+      title: '<strong>Lea con Atencion!! </strong>',
+      html:"<div class='note border-warning text-warning' style='border-left: solid !important;border: 1px solid'>"+
+      "<div class='note-icon'><i class='fa fa-lightbulb fa-2x'></i></div>"+
+      "<div class='note-content'>"+
+        "<h4><b><u>DECLARACION JURADA</u></b></h4>"+
+        " <p class='text-justify'>En calidad de servidor público dependiente del Ministerio de Salud y Deportes - Programa Bono Juana Azurduy, declaro que la informacion, "+
+        " selecionada en el presente formulario de registro es fidedigna, informacion que tendrá la única finalidad de actualizar la informacion de el Subsidio Universal Prenatal por la Vida. del PBJA <br><br> "+
+        " En el marco de las atribuciones y competencias conferidas al Ministerio de Salud y Deportes autorizo a esta "+
+        " cartera de estado aplicar las sanciones pertinentes, si mi persona incurre en falta a la veracidad de la "+
+        " información proporcionada.</p> "+
+      "</div>"+
+    "</div>"
+      
+,
       icon: "warning",
       showCancelButton: true,
       confirmButtonColor: "#00acac",
@@ -485,7 +496,6 @@ export class CorrecionFormularioComponent implements OnInit{
   }
   
   registrarEmbarazo() {
-    console.info('paquetes registrados', this.dFormularioNuevoSuppv.paquetes);
 
     swal.fire({
       title: '<strong>Se esta guardando la informacion. <br> Aguarde por favor!! </strong>',
@@ -537,9 +547,8 @@ export class CorrecionFormularioComponent implements OnInit{
     this.paqueteHabilitadoDTO.idPersona= this.beneficiario.idpersona;
     this.paqueteHabilitadoDTO.idSubsidio = this.subsidio.idSubsidio;
     this.paqueteHabilitadoService.createPaqueteHabilitadoValidacion(this.paqueteHabilitadoDTO).subscribe((response) => {
-      console.log('primer paquete registrado',response)
       this.registrarTitularSuppv();
-      this.registrarPaqueteMigrado(response.paqueteHabilitado.controlSubsidio);
+      this.registrarPaqueteMigrado(response.paqueteHabilitado.controlSubsidio,this.dpaquete);
     });
   }
 
@@ -572,8 +581,7 @@ export class CorrecionFormularioComponent implements OnInit{
     this.paqueteHabilitadoDTO.fechaControl= paquete.fechaControl;
 
     this.paqueteHabilitadoService.createPaqueteHabilitadoDetalleValidacion(this.paqueteHabilitadoDTO).subscribe((response)=>{        
-      console.log('paquetes registrado',response)
-      this.registrarPaqueteMigrado(response.causa.controlSubsidio);
+      this.registrarPaqueteMigrado(response.causa.controlSubsidio, paquete);
 
       if(this.dFormularioNuevoSuppv.paquetes.indexOf(paquete) === this.dFormularioNuevoSuppv.paquetes.length-1){
         this.finalizar();
@@ -581,15 +589,15 @@ export class CorrecionFormularioComponent implements OnInit{
     });    
   }
 
-  registrarPaqueteMigrado(controlSubisidio){
+  registrarPaqueteMigrado(controlSubisidio, paquete){
     this.dpaqueteMigrado = new PaqueteMigrado();
-    this.dpaqueteMigrado.ControlSubsidio =  controlSubisidio;
-    this.dpaqueteMigrado.datosMigracion = JSON.stringify({nroFormulario:this.dFormularioNuevoSuppv.nroFormulario, idmedico: '', medico: '', idestablecimeinto: '', establecimiento: '', Medico:''});
-
+    this.dpaqueteMigrado.controlSubsidio =  controlSubisidio;
+    const datoMigracion = this.ddatosMigracions.find(data => data.nroPaq == paquete.nroPaq);
+    this.dpaqueteMigrado.datosMigracion = JSON.stringify(datoMigracion);
     this.paqueteHabilitadoDTO.idPersona= this.beneficiario.idpersona;
 
     this.paqueteMigradoService.createPaqueteMigrado(this.dpaqueteMigrado).subscribe((response)=>{        
-      console.log('paquetes registrado',response)
+     // console.log('paquetes registrado',response)
 
     });    
   }
@@ -602,6 +610,8 @@ export class CorrecionFormularioComponent implements OnInit{
 
 
     let ultimoPaq = this.dFormularioNuevoSuppv.paquetes.find(data => data.nroPaq <= 4);
+    if(ultimoPaq == undefined){ultimoPaq = this.dpaquete};
+    
     let difmeses = (new Date(dfechaActual).getMonth()+1) - (new Date(ultimoPaq.fechaControl).getMonth()+1);
 
     if(difmeses <= 6 && ultimoPaq.nroPaq!=4){
@@ -646,14 +656,12 @@ export class CorrecionFormularioComponent implements OnInit{
 
       });  
     }
-
-
   }
 
 
   cancelarFormulario(){
     this.mostrar = false;
-    this.dFormularioNuevoSuppv = {nroFormulario:0, fum:"", nroEmbarazo:0, idParametrica:0, departamento:"", municipio:"",paquetes:[]};
+    this.dFormularioNuevoSuppv = {paquetes:[]};
   }
 
 }

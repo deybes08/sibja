@@ -27,10 +27,10 @@ public class PaqueteMigradoRestCtrl {
 
 		PaqueteMigrado paqueteMigradoNew = null;
 		Map<String, Object> response = new HashMap<>();
-		
+		System.out.println(paqueteMigrado.getControlSubsidio());
 		try {
-			paqueteMigrado.setDatosMigracion(paqueteMigrado.getDatosMigracion());
-			paqueteMigrado.setControlSubsidio(paqueteMigrado.getControlSubsidio());
+			//paqueteMigrado.setDatosMigracion(paqueteMigrado.getDatosMigracion());
+			//paqueteMigrado.setControlSubsidio(paqueteMigrado.getControlSubsidio());
 			paqueteMigradoNew = paqueteMigradoService.save(paqueteMigrado);
 
 		} catch (DataAccessException e) {
