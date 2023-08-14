@@ -19,6 +19,10 @@ export class DepartamentoService {
     return this.http.get<Departamento[]>(`${this.host}/activos`);
   }
 
+  getAllDepartamentosActivosReporte(): Observable<Departamento[]> {
+    return this.http.get<Departamento[]>(`${this.host}/reporteActivos`);
+  }
+
   getAllDepartamentosUsuario(idusuario: number):Observable<any>{
     return this.http.get<any>(`${this.host}/departamentosUsuario/${idusuario}`).pipe(
       catchError(e=>{

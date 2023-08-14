@@ -43,4 +43,8 @@ export class MunicipioService {
   getAllMunicipiosAsignados(): Observable<Municipio[]> {
     return this.http.get<Municipio[]>(`${this.host}/asignados/medico`);
   }
+
+  getAllMunicipiosByDepatamento(idDepatamento: number): Observable<Municipio[]> {
+    return this.http.get<Municipio[]>(`${this.host}/reporte/${idDepatamento}`);
+  }
 }

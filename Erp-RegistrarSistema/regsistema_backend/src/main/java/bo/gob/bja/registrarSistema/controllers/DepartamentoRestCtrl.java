@@ -42,6 +42,26 @@ public class DepartamentoRestCtrl {
         return departamentoService.findByEstadoTrue();
     }
 
+    @GetMapping("/departamento/reporteActivos")
+    public List<Departamento> departamentoActivosReporte(){
+        List<Departamento> departamentos = departamentoService.findByEstadoTrue();
+        Departamento departamento = new Departamento();
+
+        departamento.setCodigo("0");
+        departamento.setIdDepartamento(0L);
+        departamento.setDescripcion("Todos");
+        departamento.setEstado(true);
+        departamento.setLatitud("0");
+        departamento.setLongitud("0");
+        departamento.setZoom(0);
+
+        departamentos.add(0, departamento);
+
+        return departamentos;
+    }
+
+    
+
     @GetMapping("/departamento/{id}")
     public ResponseEntity<?> show(@PathVariable Long id){
         

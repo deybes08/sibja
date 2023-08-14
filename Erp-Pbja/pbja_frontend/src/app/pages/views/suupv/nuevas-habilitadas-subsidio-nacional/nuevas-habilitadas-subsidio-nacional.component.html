@@ -28,6 +28,50 @@
                 max="{{fechaHasta | date:'yyyy-MM-dd'}}" 
                 [(ngModel)]="nuevaInscrita.fechaFin">
             </div>
+            <div class="col-md-2">
+                <label class="font-weight-bold">
+                    Departamento:
+                </label>
+                <span class="text-blue-lighter ml-2">
+                    Seleccione una opción
+                </span>
+                <select
+                class="form-control small p-l-5 p-r-5"
+                name="departamento"
+                [(ngModel)]="nuevaInscrita.idDepartamento"
+                (ngModelChange)="getMunicipiosByDepartamento()"
+                title="DEPARTAMENTO"
+                >
+                    <option value="undefined" disabled selected>Departamento</option>
+                    <option
+                    *ngFor="let departamento of departamentos"
+                    [ngValue]="departamento.idDepartamento"
+                    >
+                        {{ departamento.descripcion }}
+                    </option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="font-weight-bold">
+                    Municipio:
+                </label>
+                <span class="text-blue-lighter ml-2">
+                    Seleccione una opción
+                </span>
+                <nz-select
+                nzShowSearch
+                nzPlaceHolder="Seleccione el municipio"
+                name="municipio"
+                [(ngModel)]="nuevaInscrita.idMunicipio"
+                [disabled]="estadoCombo"
+                >
+                    <nz-option
+                    *ngFor="let municipio of municipios"
+                    [nzLabel]="municipio.codigo + ' - ' + municipio.descripcion"
+                    [nzValue]="municipio.idMunicipio"
+                    ></nz-option>
+                </nz-select>
+            </div>
         </div>
     </div>
 </panel>
