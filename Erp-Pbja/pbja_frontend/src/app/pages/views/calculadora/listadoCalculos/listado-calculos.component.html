@@ -32,12 +32,14 @@
                         <tr class="table-secondary">
                             <th>Nro.</th>
                             <th>FUM</th>
-                            <th>1er Control</th>
+                            <th>1er Control</th>                            
                             <th>1er Paquete</th>
                             <th>Cantidad Paquetes</th>
                             <th>Semana Actual</th>
                             <th>Usuario registro</th>
                             <th>Fecha registro</th>
+                            <th>Paquete Esperado</th>
+                            <th>Coincide</th>
                             <th>Acciones</th>
                         </tr>
                     </thead>
@@ -51,6 +53,11 @@
                             <td>{{item.semanaActual}}</td>
                             <td>{{item.usuarioCreacion}}</td>
                             <td>{{item.fechaCreacion  | date:'dd-MM-yyyy HH:mm'}}</td>
+                            <td class="text-info">[{{item.primerPaqueteEsperado}}]</td>
+                            <td class="text-center">
+                                <span *ngIf="item.primerPaquete===item.primerPaqueteEsperado"><i class="fa fa-2x fa-check-circle text-success"></i></span>
+                                <span ><i *ngIf="item.primerPaquete!==item.primerPaqueteEsperado" class="fa fa-2x fa-times-circle text-danger"></i></span>
+                            </td>
                             <td class="text-center">
                                 <a class="btn btn-info btn-sm text-white" (click)="revisarCalculo(mVerCalculo, item)"><i class="fa fa-search"></i></a>
                             </td>

@@ -36,7 +36,9 @@ public class Calculo implements Serializable {
     private Integer semanaActual;
     @Column(name = "cantidad_paquetes")
     private Integer cantidadPaquetes;
-    
+    @Column(name = "primer_paquete_esperado")
+    private Integer primerPaqueteEsperado;
+        
     /**
      * ******************AUDITORIA*******************************
      */
