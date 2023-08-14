@@ -6,5 +6,5 @@ export class PaqueteMigrado {
     fechaRegistro : Date; 
     datosMigracion : string;
     
-    ControlSubsidio : ControlSubsidio;
+    controlSubsidio : ControlSubsidio;
 }

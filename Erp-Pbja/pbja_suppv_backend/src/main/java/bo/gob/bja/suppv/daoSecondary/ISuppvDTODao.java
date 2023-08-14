@@ -165,7 +165,7 @@ public interface ISuppvDTODao extends JpaRepository<Suppv, Integer>{
     		+ "	case when (select count(*) \n"
     		+ "	from BJACENTRAL.dbo.Madres_SUPPV b \n"
     		+ "	 where b.IdMadre  = sub.IdMadre and b.fum = sub.fum and b.NroEmbarazo = sub.NroEmbarazo) > 1 \n"
-    		+ "	 then 'SI' 	else 'NO' end as trasferido, sub.saneado,\n"
+    		+ "	 then 'SI' 	else 'NO' end as trasferido, sub.verificado,\n"
     		+ "	d.Codigo as codigoDepartamento, p.Codigo as codigoProvincia, \n"
     		+ "	mun.Codigo as codigoMunicipio\n"
     		+ "	from (\n"
