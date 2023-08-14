@@ -15,6 +15,6 @@ public interface ICalculoService {
 
     public void delete(Long id);
 
-    public Page<Calculo> findCalculos(String fum, Pageable pageable);
+    public Page<Calculo> findCalculos(String fum, Pageable pageable, String usuario);
 
 }

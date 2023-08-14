@@ -41,8 +41,8 @@ public class CalculoServiceImpl implements ICalculoService {
     }
 
     @Override
-    public Page<Calculo> findCalculos(String fum, Pageable pageable) {
-        return calculoDao.findCalculos(fum, pageable);
+    public Page<Calculo> findCalculos(String fum, Pageable pageable, String usuario) {
+        return calculoDao.findCalculos(fum, pageable, usuario);
     }
 
 }

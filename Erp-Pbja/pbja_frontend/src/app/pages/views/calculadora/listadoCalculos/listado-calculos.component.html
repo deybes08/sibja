@@ -36,6 +36,8 @@
                             <th>1er Paquete</th>
                             <th>Cantidad Paquetes</th>
                             <th>Semana Actual</th>
+                            <th>Usuario registro</th>
+                            <th>Fecha registro</th>
                             <th>Acciones</th>
                         </tr>
                     </thead>
@@ -47,6 +49,8 @@
                             <td>{{item.primerPaquete}}</td>
                             <td>{{item.cantidadPaquetes}}</td>
                             <td>{{item.semanaActual}}</td>
+                            <td>{{item.usuarioCreacion}}</td>
+                            <td>{{item.fechaCreacion  | date:'dd-MM-yyyy HH:mm'}}</td>
                             <td class="text-center">
                                 <a class="btn btn-info btn-sm text-white" (click)="revisarCalculo(mVerCalculo, item)"><i class="fa fa-search"></i></a>
                             </td>
@@ -86,7 +90,7 @@
                 <b class="ml-3">CARGANDO INFORMACION ...</b>
             </span>          
         </div>  
-        <div class="row" *ngIf="detalleCalculo.length>0 && !carga">
+        <div class="row" *ngIf="detalleCalculo.length>0 && !carga">            
             <div class="col-lg-6">
                 <div class="alert-secondary">
                     <h5 class="p-4">Fecha Última Menstruación: {{calculoElegido.fum | date:'dd-MM-yyyy'}}</h5>
