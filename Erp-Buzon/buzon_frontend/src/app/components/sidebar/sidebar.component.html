@@ -38,13 +38,11 @@
     <ul class="nav">
       <li class="nav-profile  p-t-5 p-l-20 p-b-10 p-r-5">
         <a href="javascript:;">
-          <i class="text-success fas fa-lg fa-fw fa-building m-r-5"></i>
-          <div class="info">
-            {{doficina}}
+          <i class="text-success fas fa-lg fa-fw  m-r-5" [ngClass]="{'fa-building': dtipoPersonal== 'Administrativo','fa-user': dtipoPersonal== 'Medico'}"></i>
+          <div class="info">{{doficina}}
             <small>{{dinfraestructura}}</small>            
           </div>
         </a>
-
       </li>
       <li class="nav-header p-t-5">OPCIONES</li>
 
