@@ -32,6 +32,11 @@ public class GestionRestCtrl {
         return gestionService.findAll();
     }
 
+    @GetMapping("/gestion/orderDesc")
+    public List<Gestion> listOrderByDesc(){
+        return gestionService.listGestionOrderByDesc();
+    }
+
     @GetMapping("/gestion/vigente")
     public Gestion gestionVigente(){
         return gestionService.findByEstado();
