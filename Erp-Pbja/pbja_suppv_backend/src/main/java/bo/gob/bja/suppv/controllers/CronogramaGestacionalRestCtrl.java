@@ -266,11 +266,11 @@ public class CronogramaGestacionalRestCtrl {
     
                     for (EdadGestacional edadGestacional : edadesGestacional) {
                         if(edadGestacional.getDescripcion().equals("8°")){
-                            fechaDesde = fum.plusWeeks(edadGestacional.getSemanaInicial()).minusDays(6);
+                            fechaDesde = (fum.plusWeeks(edadGestacional.getSemanaInicial()).minusDays(6)).plusDays(edadGestacional.getDiasInicial());
                             fechaHasta = fum.plusWeeks(44);
                             cronogramaGestacional.setMesGestacion(edadGestacional.getDescripcion() + " mes gestación o más");
                         } else {
-                            fechaHasta = fum.plusWeeks(edadGestacional.getSemanaFinal());
+                            fechaHasta = (fum.plusWeeks(edadGestacional.getSemanaFinal())).plusDays(edadGestacional.getDiasFinal());
                             fechaDesde = fum.plusWeeks(edadGestacional.getSemanaInicial()).minusDays(6);
                             cronogramaGestacional.setMesGestacion(edadGestacional.getDescripcion() + " mes gestación");
                         }
@@ -279,8 +279,7 @@ public class CronogramaGestacionalRestCtrl {
                             cronogramaGestacional.setNroPaquete(1);
                             if (
                                 (fechaControlMedico.compareTo(fechaDesde) > 0 || fechaControlMedico.compareTo(fechaDesde) == 0) &&
-                                (fechaControlMedico.compareTo(fechaHasta) < 0 || fechaControlMedico.compareTo(fechaHasta) == 0)  
-                                
+                                (fechaControlMedico.compareTo(fechaHasta) < 0 || fechaControlMedico.compareTo(fechaHasta) == 0)                                  
                                 ) {
                                     cronogramaGestacional.setFechaControl(fechaControlMedico);
                                     superaRangoPermitido = false;
@@ -291,8 +290,7 @@ public class CronogramaGestacionalRestCtrl {
                             cronogramaGestacional.setNroPaquete(2);
                             if (
                                 (fechaControlMedico.compareTo(fechaDesde) > 0 || fechaControlMedico.compareTo(fechaDesde) == 0) &&
-                                (fechaControlMedico.compareTo(fechaHasta) < 0 || fechaControlMedico.compareTo(fechaHasta) == 0)  
-                                
+                                (fechaControlMedico.compareTo(fechaHasta) < 0 || fechaControlMedico.compareTo(fechaHasta) == 0)                                  
                                 ) { 
                                     cronogramaGestacional.setFechaControl(fechaControlMedico);
                                     superaRangoPermitido = false;
@@ -303,8 +301,7 @@ public class CronogramaGestacionalRestCtrl {
                             cronogramaGestacional.setNroPaquete(3);
                             if (
                                 (fechaControlMedico.compareTo(fechaDesde) > 0 || fechaControlMedico.compareTo(fechaDesde) == 0) &&
-                                (fechaControlMedico.compareTo(fechaHasta) < 0 || fechaControlMedico.compareTo(fechaHasta) == 0)  
-                                
+                                (fechaControlMedico.compareTo(fechaHasta) < 0 || fechaControlMedico.compareTo(fechaHasta) == 0)                                  
                                 ) {
                                     cronogramaGestacional.setFechaControl(fechaControlMedico);
                                     superaRangoPermitido = false;
@@ -312,12 +309,10 @@ public class CronogramaGestacionalRestCtrl {
                         }
     
                         if(edadGestacional.getDescripcion().equals("8°")) {
-                            cronogramaGestacional.setNroPaquete(4);
-    
+                            cronogramaGestacional.setNroPaquete(4);    
                             if (
                                 (fechaControlMedico.compareTo(fechaDesde) > 0 || fechaControlMedico.compareTo(fechaDesde) == 0) &&
-                                (fechaControlMedico.compareTo(fechaHasta) < 0 || fechaControlMedico.compareTo(fechaHasta) == 0)  
-                                
+                                (fechaControlMedico.compareTo(fechaHasta) < 0 || fechaControlMedico.compareTo(fechaHasta) == 0)                                  
                                 ) {
                                     cronogramaGestacional.setFechaControl(fechaControlMedico);
                                     superaRangoPermitido = false;
