@@ -53,7 +53,7 @@
                             <td>{{item.semanaActual}}</td>
                             <td>{{item.usuarioCreacion}}</td>
                             <td>{{item.fechaCreacion  | date:'dd-MM-yyyy HH:mm'}}</td>
-                            <td class="text-info">[{{item.primerPaqueteEsperado}}]</td>
+                            <td>[{{item.primerPaqueteEsperado}}]</td>
                             <td class="text-center">
                                 <span *ngIf="item.primerPaquete===item.primerPaqueteEsperado"><i class="fa fa-2x fa-check-circle text-success"></i></span>
                                 <span ><i *ngIf="item.primerPaquete!==item.primerPaqueteEsperado" class="fa fa-2x fa-times-circle text-danger"></i></span>

@@ -22,7 +22,7 @@ export class CalculadoraGestacionalComponent implements OnInit {
   urlListado:string='/listadoCalculos';
   fechaControl: string;
   fechaUltimaMenstruacion: string;
-  primerPaqueteEsperado:number;
+  primerPaqueteEsperado:number=0;
   ejemplos:any=[];
   calculo:Calculo=new Calculo();
   carga:boolean=false;

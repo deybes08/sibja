@@ -107,9 +107,17 @@
         </div>
         <div class="row">
             <div class="col-lg-6">
-                <div class="form-group form-group-inline">
-                    <label>Primer paquete esperado:</label>
-                    <input type="number" class="form-control" placeholder="Primer paquete esperado" [(ngModel)]="primerPaqueteEsperado">
+                <label>Primer paquete esperado:</label>
+            </div>
+            <div class="col-lg-6">
+                <div class="form-group">                   
+                    <select name="primerPaqueteEsperado" class="form-control" [(ngModel)]="primerPaqueteEsperado">
+                        <option value="0">Elegir...</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                    </select>                        
                 </div>
             </div>
         </div>
@@ -118,7 +126,7 @@
         <button 
             class="btn btn-success" 
             (click)="calcular()"
-            [disabled]="!primerPaqueteEsperado">
+            [disabled]="!primerPaqueteEsperado || primerPaqueteEsperado==0">
             <i class="fas fa-check"></i> 
             Calcular
         </button>
