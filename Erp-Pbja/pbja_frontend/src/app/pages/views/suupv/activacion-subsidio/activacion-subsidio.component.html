@@ -136,6 +136,7 @@
     </div>
 </panel>
 
+<!-- Modal registro de activación -->
 <ng-template #am let-c="close" let-d="dismiss" >
     <div class="modal-header bg-dark text-white">
         <h4 class="modal-title">{{ titulo }}</h4>
@@ -199,38 +200,108 @@
                         </div>
                     </div>
                 </div>
-                <div class="row col-md-12 mt-3 border">
-                    <div class="col-md-12 text-center mb-2">
-                        <b>Rango de activación de SUPPV</b>
-                    </div>
-                    <div class="row">
-
-                    </div>
-                    <div class="col-md-6">
-                        <label class="font-weight-bold">
-                            Fecha Inicial:
-                        </label>
-                        <span class="text-blue-lighter ml-2">
-                            Ingrese una fecha
-                        </span>
-                        <input 
-                        type="date" 
-                        class="form-control col-x4" 
-                        name="fechaInicial" 
-                        [(ngModel)]="activacion.fechaInicial">
-                    </div>
-                    <div class="col-md-6">
-                        <label class="font-weight-bold">
-                            Fecha Final:
-                        </label>
-                        <span class="text-blue-lighter ml-2">
-                            Ingrese una fecha
-                        </span>
-                        <input 
-                        type="date" 
-                        class="form-control col-x4" 
-                        name="fechaFinal" 
-                        [(ngModel)]="activacion.fechaFinal">
+                <div class="row col-md-12 mt-3">
+                    
+                    <div class="row col-md-12 ml-2 border area-background">
+                        <div class="col-md-12 text-center mb-2 mt-3">
+                            <b>Rango de activación de SUPPV</b>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="font-weight-bold">
+                                Fecha Inicial:
+                            </label>
+                            <span class="text-blue-lighter ml-2">
+                                Ingrese una fecha
+                            </span>
+                            <input 
+                            type="date" 
+                            class="form-control col-x4" 
+                            name="fechaInicial" 
+                            [(ngModel)]="activacion.fechaInicial"
+                            #fechaI="ngModel"
+                            [ngClass]="{'is-invalid animated shake': fechaI?.errors && (fechaI?.touched || fechaI?.dirty), 'is-valid':fechaI?.valid}"
+                            required>
+                            <div class="invalid-feedback">
+                                <strong *ngIf="fechaI?.errors?.required">
+                                    Campo requerido
+                                </strong>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="font-weight-bold">
+                                Fecha Final:
+                            </label>
+                            <span class="text-blue-lighter ml-2">
+                                Ingrese una fecha
+                            </span>
+                            <input 
+                            type="date" 
+                            class="form-control col-x4" 
+                            name="fechaFinal" 
+                            [(ngModel)]="activacion.fechaFinal"
+                            #fechaF="ngModel"
+                            [ngClass]="{'is-invalid animated shake': fechaF?.errors && (fechaF?.touched || fechaF?.dirty), 'is-valid':fechaF?.valid}"
+                            required>
+                            <div class="invalid-feedback">
+                                <strong *ngIf="fechaF?.errors?.required">
+                                    Campo requerido
+                                </strong>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="font-weight-bold">
+                                Días:
+                            </label>
+                            <span class="text-blue-lighter ml-2">
+                                Límite para registro
+                            </span>
+                            <input 
+                            type="number" 
+                            class="form-control col-x4" 
+                            name="diasRegistroMedico" 
+                            [(ngModel)]="activacion.diasRegistroMedico"
+                            #diaR="ngModel"
+                            pattern="^(?:[1-9]|1\d|2[0-9]|30|31)$"
+                            [ngClass]="{'is-invalid animated shake': diaR?.errors && (diaR?.touched || diaR?.dirty), 'is-valid':diaR?.valid}"
+                            required>
+                            <div class="invalid-feedback">
+                                <strong *ngIf="diaR?.errors?.required">
+                                    Campo requerido
+                                </strong>
+                            </div>
+                            <div class="invalid-feedback">
+                                <strong *ngIf="diaR?.errors?.pattern">
+                                    Ingresar números positivos entre 1 a 31
+                                </strong>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="font-weight-bold">
+                                Días:
+                            </label>
+                            <span class="text-blue-lighter ml-2">
+                                Límite para revisión
+                            </span>
+                            <input 
+                            type="number" 
+                            class="form-control col-x4" 
+                            name="diasRevision" 
+                            pattern="^(?:[1-9]|1\d|2[0-9]|30|31)$"
+                            [(ngModel)]="activacion.diasRevision"
+                            #diaRv="ngModel"
+                            [ngClass]="{'is-invalid animated shake': diaRv?.errors && (diaRv?.touched || diaRv?.dirty), 'is-valid':diaRv?.valid}"
+                            required>
+                            <div class="invalid-feedback">
+                                <strong *ngIf="diaRv?.errors?.required">
+                                    Campo requerido
+                                </strong>
+                            </div>
+                            <div class="invalid-feedback">
+                                <strong *ngIf="diaRv?.errors?.pattern">
+                                    Ingresar números positivos entre 1 a 31
+                                </strong>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -261,3 +332,4 @@
         </button>
     </div>
 </ng-template>
+<!-- Fin modal registro de activación -->

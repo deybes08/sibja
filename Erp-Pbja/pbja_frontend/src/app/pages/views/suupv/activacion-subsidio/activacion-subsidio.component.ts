@@ -48,7 +48,7 @@ export class ActivacionSubsidioComponent implements OnInit {
     this.modalOptions= {
       backdrop: 'static',
       backdropClass: 'customBackdrop',
-      size: 'lg',
+      size: 'xl',
       keyboard: false
     };
   }
