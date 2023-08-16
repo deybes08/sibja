@@ -82,7 +82,7 @@ export class SubsidioDetalleGeneralComponent implements OnInit {
     }
   }
 
-  /*getCargarReporteExcel(tipo) {
+  getCargarReporteExcel(tipo) {
     this.nuevaInscrita.tipo = tipo;
     if(this.nuevaInscrita.fechaInicio === undefined || this.nuevaInscrita.fechaFin === undefined) {
       Swal.fire('Alerta!', 'Debe seleccionar la fecha inicio y la fecha fin', 'warning');
@@ -98,7 +98,7 @@ export class SubsidioDetalleGeneralComponent implements OnInit {
         this.getReporteSubsidioMedico();
       }
     }
-  }*/
+  }
 
   deletehijo() {
     const removetag = document.getElementById('pdfvizualizador');

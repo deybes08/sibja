@@ -346,9 +346,7 @@ public class PaqueteHabilitadoRestCtrl {
         Map<String, Object> response = new HashMap<>();
 
         if (verificarPaquete(paqueteHabilitadoDTO.getIdSubsidio()) == 0) {
-            Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-            Usuario usuario = usuarioService.findByUsuario(auth.getName());
-
+        	
             List<CronogramaGestacional> cronograma = cronogramaService
                     .findRangoPaquete(paqueteHabilitadoDTO.getIdSubsidio());
             Integer nroPaquete = cronograma.get(0).getNroPaquete();
@@ -401,9 +399,7 @@ public class PaqueteHabilitadoRestCtrl {
         Map<String, Object> response = new HashMap<>();
 
         if (cambiosPermitidos(paquetehabilitadoDTO.getIdSubsidio())) {
-            Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-            Usuario usuario = usuarioService.findByUsuario(auth.getName());
-
+        	
             PaqueteHabilitado paqueteNew = null;
             ControlSubsidio controlSubsidioNew = null;
 

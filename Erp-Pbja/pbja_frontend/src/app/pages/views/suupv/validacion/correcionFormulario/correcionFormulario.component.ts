@@ -396,7 +396,8 @@ export class CorrecionFormularioComponent implements OnInit{
 
         }else{
           if(i == (this.dtipoEdadGestacionals.length - 1)){
-            swal.fire('Alerta!', response.mensaje, 'warning');
+            //swal.fire('Alerta!', response.mensaje, 'warning');
+            console.info('La fecha de control no pertenece al Cronograma:', fechaControl + '-' + this.dtipoEdadGestacionals[i].nombreTipo);
           }
         }
       });
