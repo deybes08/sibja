@@ -95,6 +95,8 @@ import { ListadoCalculosComponent } from './pages/views/calculadora/listadoCalcu
 import { CalculadoraGestacionalComponent } from './pages/views/calculadora/calculadoraGestacional/calculadora-gestacional.component';
 import { NuevasHabilitadasSubsidioNacionalComponent } from './pages/views/suupv/nuevas-habilitadas-subsidio-nacional/nuevas-habilitadas-subsidio-nacional.component';
 import { ActivacionSubsidioComponent } from './pages/views/suupv/activacion-subsidio/activacion-subsidio.component';
+import { ActivacionValidacionComponent } from './pages/views/suupv/activacion-validacion/activacion-validacion.component';
+import { ValidacionFormularioComponent } from './pages/views/suupv/activacion-validacion/validacion-formulario/validacion-formulario.component';
 
 @NgModule({
   declarations: [
@@ -147,6 +149,8 @@ import { ActivacionSubsidioComponent } from './pages/views/suupv/activacion-subs
     CalculadoraGestacionalComponent,
     NuevasHabilitadasSubsidioNacionalComponent,
     ActivacionSubsidioComponent,
+    ActivacionValidacionComponent,
+    ValidacionFormularioComponent,
   ],
   imports: [
     AppRoutingModule,
