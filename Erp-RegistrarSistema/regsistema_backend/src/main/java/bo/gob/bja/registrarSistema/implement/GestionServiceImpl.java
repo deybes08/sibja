@@ -45,4 +45,9 @@ public class GestionServiceImpl implements IGestionService{
     public Gestion findByEstado(){
         return gestionDao.findByEstado("VIGENTE");
     }
+
+    @Override
+    public List<Gestion> listGestionOrderByDesc() {
+        return gestionDao.listGestionOrderByDesc();
+    }
 }

@@ -40,7 +40,6 @@ export class NuevasHabilitadasSubsidioNacionalComponent implements OnInit {
   }
 
   getMunicipiosByDepartamento() {
-    this.nuevaInscrita.idMunicipio=0;
     this.municipioService
       .getAllMunicipiosByDepatamento(this.nuevaInscrita.idDepartamento)
       .subscribe((response) => {
@@ -55,5 +54,6 @@ export class NuevasHabilitadasSubsidioNacionalComponent implements OnInit {
     } else {
       this.estadoCombo = false;
     }
+    this.nuevaInscrita.idMunicipio=0;
   }
 }

@@ -47,16 +47,14 @@ public class MunicipioRestCtrl {
         
         List<Municipio> municipios = municipioService.findMunicipiosByDepartamento(idDepartamento);
 
-        if(!municipios.isEmpty()) {
-            Municipio municipio = new Municipio();
-            municipio.setCodigo("0");
-            municipio.setDescripcion("Todos");
-            municipio.setEstado(true);
-            municipio.setIdMunicipio(0L);
-            municipio.setProvincia(null);
+        Municipio municipio = new Municipio();
+        municipio.setCodigo("0");
+        municipio.setDescripcion("Todos");
+        municipio.setEstado(true);
+        municipio.setIdMunicipio(0L);
+        municipio.setProvincia(null);
 
-            municipios.add(0, municipio);
-        }
+        municipios.add(0, municipio);
 
         return municipios;
     }

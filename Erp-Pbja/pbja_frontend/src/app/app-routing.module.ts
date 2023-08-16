@@ -41,6 +41,7 @@ import { TestSedemBrigadasComponent } from './pages/views/brigadas/testSedemBrig
 import { CalculadoraGestacionalComponent } from './pages/views/calculadora/calculadoraGestacional/calculadora-gestacional.component';
 import { ListadoCalculosComponent } from './pages/views/calculadora/listadoCalculos/listado-calculos.component';
 import { NuevasHabilitadasSubsidioNacionalComponent } from './pages/views/suupv/nuevas-habilitadas-subsidio-nacional/nuevas-habilitadas-subsidio-nacional.component';
+import { ActivacionSubsidioComponent } from './pages/views/suupv/activacion-subsidio/activacion-subsidio.component';
 
 
 const routes: Routes = [
@@ -76,6 +77,7 @@ const routes: Routes = [
   { path: 'subsidioDetalleGeneral', component: SubsidioDetalleGeneralComponent, canActivate: [AuthGuard], data: { title: 'Subsidio detalle general' } },
   { path: 'reporteNacionalGrafico', component: ReporteNacionalGraficoComponent, canActivate: [AuthGuard], data: { title: 'Reporte habilitadas nivel nacional' } },
   { path: 'nuevasHabilitadasSubsidioNacional', component: NuevasHabilitadasSubsidioNacionalComponent, canActivate: [AuthGuard], data: { title: 'Reporte nuevas habilitadas nacional' } },
+  { path: 'activacionSubsidio', component: ActivacionSubsidioComponent, canActivate: [AuthGuard], data: { title: 'Activación subsidio' } },
 
   //test
   { path: 'testSedem', component: ServicioSedemComponent, canActivate: [AuthGuard], data: { title: 'Test SEDEM' } },
