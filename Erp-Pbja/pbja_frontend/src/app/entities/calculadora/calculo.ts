@@ -5,4 +5,5 @@ export class Calculo {
     primerPaquete: number;
     semanaActual:number;
     cantidadPaquetes:number;
+    primerPaqueteEsperado:number;
 }
