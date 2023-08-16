@@ -4,6 +4,7 @@ import { GestionService } from '../../services/gestion/gestion.service';
 import { ActivacionSubsidio } from '../../../../entities/suppv/ActivacionSubsidio';
 import { ActivacionSubsidioService } from './activacion-subsidio.service';
 import { tap } from 'rxjs/operators';
+import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   selector: 'app-activacion-subsidio',
@@ -17,10 +18,15 @@ export class ActivacionSubsidioComponent implements OnInit {
 
   tituloPanel: string = 'Activaciones de SUPPV';
   total: number = 0;
+  titulo: string;
+  nuevo: boolean = false;
+  modalOptions: NgbModalOptions;
 
   gestion: Gestion = new Gestion();
   gestiones: Gestion[];
   activaciones: ActivacionSubsidio[];
+  activacion: ActivacionSubsidio;
+  meses: any;
 
   /*******Para paginador*******/
   itemsPage:number;
@@ -36,11 +42,34 @@ export class ActivacionSubsidioComponent implements OnInit {
 
   constructor(
     private gestionService: GestionService,
-    private activacionService: ActivacionSubsidioService
-  ) { }
+    private activacionService: ActivacionSubsidioService,
+    private ngModal:NgbModal
+  ) {
+    this.modalOptions= {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
+      size: 'lg',
+      keyboard: false
+    };
+  }
 
   ngOnInit() {
     this.getAllGestion();
+
+    this.meses = [
+      {"descripcion": "ENERO"},
+      {"descripcion": "FEBRERO"},
+      {"descripcion": "MARZO"},
+      {"descripcion": "ABRIL"},
+      {"descripcion": "MAYO"},
+      {"descripcion": "JUNIO"},
+      {"descripcion": "JULIO"},
+      {"descripcion": "AGOSTO"},
+      {"descripcion": "SEPTIEMBRE"},
+      {"descripcion": "OCTUBRE"},
+      {"descripcion": "NOVIEMBRE"},
+      {"descripcion": "DICIEMBRE"}
+    ]
   }
 
   getAllGestion() {
@@ -72,5 +101,22 @@ export class ActivacionSubsidioComponent implements OnInit {
       this.totalElements = response.totalElements;
       this.totalPages = response.totalPages;
     });
+  }
+
+  amActivacionSubsidio(activacion, am){
+    this.ngModal.open(am, this.modalOptions);
+    if (activacion !== undefined) {
+      this.titulo = 'Editar activación subsidio';
+      this.activacion = activacion;
+      this.nuevo = false;
+    } else {
+      this.titulo = 'Nuevo registro de activación';
+      this.activacion = new ActivacionSubsidio();
+      this.nuevo = true;
+    }
+  }
+
+  close(): void {
+    this.ngModal.dismissAll();
   }
 }
