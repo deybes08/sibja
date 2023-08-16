@@ -82,22 +82,6 @@ export class LoginService {
     );
   }
 
-  guardarUsuario(accessToken:string):void{
-    let payload = this.obtenerDatosToken(accessToken)
-    this._usuario = new Usuario();
-    this._usuario.idusuario = payload.idu;
-    this._usuario.usuario = payload.Usuario;
-    this._usuario.persona = new Persona();
-    this._usuario.persona.idpersona = payload.idp;
-    this._usuario.persona.foto = payload.foto;
-    this._usuario.persona.nombres = payload.Nombres;
-    this._usuario.persona.primerApellido = payload.PrimerApellido;
-    this._usuario.persona.segundoApellido = payload.SegundoApellido;
-
-
-    document.cookie = 'usuario' + "=" + JSON.stringify(this._usuario)+';path=/';
-  }
-
   guardarToken(accessToken:string):void{
     this._token = accessToken;
     document.cookie = 'token' + "=" + accessToken+';path=/';

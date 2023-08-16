@@ -7,6 +7,10 @@ import { LoginService } from './login.service';
 import pageSettings from '../../../config/page-settings';
 import { Sistema } from '../../../entities/sistema';
 import { environment } from '../../../../environments/environment';
+import { Persona } from '../../../entities/persona';
+import { EmpleadoService } from '../services/empleado/empleado.service';
+import { SistemaService } from '../services/sistema/sistema.service';
+import { CondicionlaboralService } from '../services/condicionlaboral/condicionlaboral.service';
 
 @Component({
   selector: 'app-login',
@@ -26,7 +30,8 @@ export class LoginComponent implements OnInit {
   usuarioWara;
   logo;
 
-  constructor(private loginService: LoginService, private router: Router) { 
+  constructor(private loginService: LoginService, private router: Router, private empleadoService: EmpleadoService, private sistemaService: SistemaService,
+    private condicionlaboralService : CondicionlaboralService) { 
 
     this.pageSettings.pageEmpty = true;
   }
@@ -58,14 +63,6 @@ export class LoginComponent implements OnInit {
     this.getSistema();
 
     this.bucleChangeBg(this.bgList);
-    
-    /*this.usuarioWara = JSON.parse(this.loginService.leerCookie('usuarioWara'));
-    if(this.usuarioWara != null ){
-      this.usuario.usuario = this.usuarioWara.usuario;
-      this.usuario.clave = this.usuarioWara.clave;
-      this.login();
-    }*/
-
   }
 
   bucleChangeBg(listaBg){
@@ -107,11 +104,11 @@ export class LoginComponent implements OnInit {
     this.loginService.login(this.usuario,this.dsistema)
     .subscribe((response)=>{
 
-      this.loginService.guardarUsuario(response.access_token);
+      this.guardarUsuario(response.access_token);
       this.loginService.guardarToken(response.access_token);
 
-      let usuario = this.loginService.usuario;
-      window.location.href= "http://"+ this.dsistema.registeredRedirectUri+"/",true;
+     let usuario = this.loginService.usuario;
+   // window.location.href= "http://"+ this.dsistema.registeredRedirectUri+"/",true;
 
       swal.fire('Ingreso!',`Hola! ${usuario.usuario}, has iniciado sesión con éxito! `, 'success');
     },error =>{
@@ -119,5 +116,62 @@ export class LoginComponent implements OnInit {
         swal.fire('Error Login', 'Usuario o Clave incorrectas!', 'error');
       }
     });
+  }
+
+  guardarUsuario(accessToken:string):void{
+    let payload = this.loginService.obtenerDatosToken(accessToken)
+
+    this.usuario=new Usuario();
+    this.usuario = new Usuario();
+    this.usuario.idusuario = payload.idu;
+    this.usuario.usuario = payload.Usuario;
+    this.usuario.persona = new Persona();
+    this.usuario.persona.idpersona = payload.idp;
+    this.usuario.persona.foto = payload.foto;
+    this.usuario.persona.nombres = payload.Nombres;
+    this.usuario.persona.primerApellido = payload.PrimerApellido;
+    this.usuario.persona.segundoApellido = payload.SegundoApellido;
+
+    this.getEmpleado();
+    document.cookie = 'usuario' + "=" + JSON.stringify(this.usuario)+';path=/';
+  }
+
+  getEmpleado(){
+    this.empleadoService.getEmpleado(this.usuario.persona.idpersona).subscribe((response) => {
+      this.getCondicionLaboral(response.filePersonal.idFilePersonal);
+    })
+  }
+
+  getCondicionLaboral(idFilePersonal) {
+    this.condicionlaboralService.getCondicionLaboral(idFilePersonal).subscribe((response) => {
+      if(response.organigramaDetalle.cargos == undefined){
+        this.usuario.tipoPersonal = 'Administrativo';
+        this.usuario.oficina = response.oficina.descripcion;
+        this.usuario.infraestructura = response.oficina.piso.infraestructura.descripcion;
+      }else{
+        this.usuario.tipoPersonal = 'Medico';
+        this.usuario.oficina = response.organigramaDetalle.cargos.descripcion;
+        this.usuario.infraestructura = response.organigramaDetalle.unidadorganizacional.descripcion;
+      }
+      this.getSistemasUsuario();
+    })
+  }
+
+  getSistemasUsuario(){
+    this.sistemaService.getAllSistemaByUsuario(this.usuario.idusuario).subscribe((response) => {
+
+      for (const [i, sist] of response.entries()) {
+        this.usuario.sistemas.push({idsistema:sist.idsistema,
+          icono:sist.icono,
+          nombre:sist.nombre.substring(7,sist.nombre.length),
+          registeredRedirectUri:sist.registeredRedirectUri,
+          sigla:sist.sigla})        
+
+          console.log(i)
+          if(i == response.length - 1){
+            console.log('ingreso',i)
+          }
+      }
+    })
   }
 }
