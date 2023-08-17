@@ -29,7 +29,7 @@ export class HomeComponent implements OnInit {
       this.router.navigate(['login']);      
     }
 
-    this.getAll(this.loginService._usuario.idusuario);
+    //this.getAll(this.loginService._usuario.idusuario);
   }
  
   /*getAll(){
