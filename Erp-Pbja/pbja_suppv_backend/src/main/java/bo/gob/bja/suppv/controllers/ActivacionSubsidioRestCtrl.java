@@ -1,7 +1,6 @@
 package bo.gob.bja.suppv.controllers;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -26,7 +25,7 @@ import bo.gob.bja.suppv.services.IActivacionSubsidioService;
 
 @RestController
 @RequestMapping("/api")
-public class ActivacionSbusidioRestCtrl {
+public class ActivacionSubsidioRestCtrl {
     
     @Autowired
     private IActivacionSubsidioService activacionSubsidioService;
