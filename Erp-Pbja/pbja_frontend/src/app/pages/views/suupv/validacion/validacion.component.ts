@@ -192,7 +192,6 @@ export class ValidacionComponent implements OnInit {
 
       this.beneficiarioService.getGestanteV3(this.buscarBeneficiario)
       .subscribe((response) => { 
-        console.log('tamanio',this.dFormularioSuppvVerificadoDTOs)
         if(response.origen == 'Postgres') {
           this.idPersona= response.beneficiario[0].idpersona; 
           this.listarSubsidiosAsignados();

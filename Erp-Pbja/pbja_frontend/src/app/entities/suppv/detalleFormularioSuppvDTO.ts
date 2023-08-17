@@ -20,7 +20,7 @@ export class DetalleFormularioSuppvDTO {
     paquete3 : Date;
     paquete4 : Date;
     transferido : string;
-    saneado : string;
+    verificado : string;
     codigoDepartamento : string;
 	codigoProvincia : string;
 	codigoMunicipio : string;    

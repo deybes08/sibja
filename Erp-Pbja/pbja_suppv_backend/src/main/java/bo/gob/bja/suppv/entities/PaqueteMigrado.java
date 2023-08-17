@@ -31,7 +31,7 @@ public class PaqueteMigrado implements Serializable{
     private Long idPaqueteMigrado;
     @Column(name = "fecha_registro")
     private LocalDateTime fechaRegistro;
-    @Column(name = "datos_migracion")
+    @Column(name = "datos_migracion",length = 1000)
     private String datosMigracion;
     
     @JsonIgnoreProperties(value = {"paquete_migrado", "hibernateLazyInitializer", "handler"}, allowSetters = true)

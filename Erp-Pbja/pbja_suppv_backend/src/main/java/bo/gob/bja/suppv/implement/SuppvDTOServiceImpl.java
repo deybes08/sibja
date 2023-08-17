@@ -114,7 +114,7 @@ public class SuppvDTOServiceImpl implements ISuppvDTOService{
     		detalle.setPaquete3(LocalDate.parse(listdetalle[17].toString()));	
     		detalle.setPaquete4(LocalDate.parse(listdetalle[18].toString()));
     		detalle.setTransferido(listdetalle[19].toString());
-    		detalle.setSaneado(listdetalle[20].toString());
+    		detalle.setVerificado(listdetalle[20].toString());
     		detalle.setCodigoDepartamento(listdetalle[21].toString());
     		detalle.setCodigoProvincia(listdetalle[22].toString());
     		detalle.setCodigoMunicipio(listdetalle[23].toString());

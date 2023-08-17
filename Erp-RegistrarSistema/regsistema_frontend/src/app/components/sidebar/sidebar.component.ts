@@ -58,6 +58,7 @@ export class SidebarComponent implements AfterViewChecked {
   dinfraestructura: String;
   dusuario: Usuario = new Usuario();
   dsistemas = [];
+  dtipoPersonal:String;
 
   toggleNavProfile() {
     if (this.navProfileState == 'collapse') {
@@ -205,8 +206,15 @@ export class SidebarComponent implements AfterViewChecked {
 
   getCondicionLaboral(idFilePersonal) {
     this.condicionlaboralService.getCondicionLaboral(idFilePersonal).subscribe((response) => {
-      this.doficina = response.oficina.descripcion;
-      this.dinfraestructura = response.oficina.piso.infraestructura.descripcion;
+      if(response.organigramaDetalle.cargos == undefined){
+        this.dtipoPersonal = 'Administrativo';
+        this.doficina = response.oficina.descripcion;
+        this.dinfraestructura = response.oficina.piso.infraestructura.descripcion;
+      }else{
+        this.dtipoPersonal = 'Medico';
+        this.doficina = response.organigramaDetalle.cargos.descripcion;
+        this.dinfraestructura = response.organigramaDetalle.unidadorganizacional.descripcion;
+      }
     })
   }
 
