@@ -5,7 +5,7 @@ import { ActivacionSubsidio } from '../../../../entities/suppv/ActivacionSubsidi
 import { ActivacionSubsidioService } from './activacion-subsidio.service';
 import { tap } from 'rxjs/operators';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-
+import swal from 'sweetalert2';
 @Component({
   selector: 'app-activacion-subsidio',
   templateUrl: './activacion-subsidio.component.html',
@@ -112,8 +112,63 @@ export class ActivacionSubsidioComponent implements OnInit {
     } else {
       this.titulo = 'Nuevo registro de activación';
       this.activacion = new ActivacionSubsidio();
+      this.activacion.gestion = this.gestion;
       this.nuevo = true;
     }
+  }
+
+  create(): void {
+    this.activacionService.createActivacionSubsidio(this.activacion)
+    .subscribe((response) => {
+
+      if( response.status == 200) {
+        swal.fire('Alerta!', `${response.mensaje}`, 'warning');
+      } else if (response.status == 201) {
+        this.getFindActivaciones();
+        this.close();
+
+        swal.fire({
+          title: 'Nuevo Registro',
+          html:
+          `<b>${response.activacionSubsidio.descripcionActivacion}</b> : ${response.mensaje}`,
+          icon: 'success',
+          confirmButtonColor: '#3085d6',
+          confirmButtonText: 'Si'
+        })
+      } else {
+        swal.fire('Error al Editar', response.mensaje, 'error');
+      }
+    });
+  }
+
+  update(): void {
+    this.activacionService.updateActivacionSubsidio(this.activacion)
+    .subscribe((response) => {
+      this.close();
+      this.getFindActivaciones();
+      swal.fire('Actualizacion', `<b>Activación subsidio</b> : ${response.mensaje}`, 'success');
+    });
+  }
+
+  calcel(activacion) {
+    swal.fire({
+      title: 'Estás seguro?',
+      text: '¡De anular la activación!',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#00acac',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Si, anular!'
+    })
+    .then((result) => {
+      if (result.value) {
+        this.activacionService.cancelActivacionSubsidio(activacion)
+        .subscribe((response) => {
+          this.getFindActivaciones();
+          swal.fire('Baja!', `${response.mensaje}`, 'success');
+        });
+      }
+    });
   }
 
   close(): void {

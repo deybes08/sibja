@@ -46,4 +46,9 @@ public class ActivacionServiceImpl implements IActivacionSubsidioService{
     public Page<ActivacionSubsidio> findByDescripcion(String buscar, Long idGestion, Pageable pageable) {
         return activacionSubsidioDao.findByDescripcion(buscar, idGestion, pageable);
     }
+
+    @Override
+    public ActivacionSubsidio findByEstado(String estado) {
+        return activacionSubsidioDao.findByEstado(estado);
+    }
 }

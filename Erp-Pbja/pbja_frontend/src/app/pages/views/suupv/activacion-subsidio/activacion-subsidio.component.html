@@ -18,6 +18,7 @@
                 nzPlaceHolder="Seleccione una gestión"
                 name="gestion"
                 [(ngModel)]="gestion"
+                (ngModelChange)="getFindActivaciones()"
                 >
                     <nz-option
                     *ngFor="let gestion of gestiones"
@@ -97,19 +98,20 @@
                                 <td class="align-middle">
                                     <label class="label label-lime" *ngIf="activacion.estado=='ENVIADO'">ENVIADO</label>
                                     <label class="label label-yellow" *ngIf="activacion.estado=='EN PROCESO'">EN PROCESO</label>
+                                    <label class="label label-danger" *ngIf="activacion.estado=='ANULADO'">ANULADO</label>
                                 </td>
                                 <td class="text-center align-middle">
                                     <button
                                     type="button"
                                     class="btn btn-sm btn-warning m-r-1"
                                     title="Editar activación"
-                                    (click)="amTipoPermisos(tipo, am)"
+                                    (click)="amActivacionSubsidio(activacion, am)"
                                     >
                                         <i class="fa fa-edit"></i>
                                     </button>
                                     <button
                                     class="btn btn-sm btn-danger"
-                                    (click)="eliminarTipoPermiso(tipo.idLimitePermitido)"
+                                    (click)="calcel(activacion)"
                                     title="Anular activación">
                                         <i class="fa fa-trash"></i>
                                     </button>
@@ -143,7 +145,12 @@
     </div>
     <div class="modal-body">
         <div class="row">
+            <div class="col-md-6">
                 <p class="text text-danger">(*) Campos Obligatorios</p>
+            </div>
+            <div class="col-md-6 text-right">
+                <h3 class="mr-3 cssFont_1">{{'GESTION ' + gestion.gestion}}</h3>
+            </div>
         </div>
         <form #myForm="ngForm">
             <div class="form-row">
