@@ -206,7 +206,7 @@ export class SidebarComponent implements AfterViewChecked {
   }
 
   getCondicionLaboral(idFilePersonal) {
-    this.condicionlaboralService.getCondicionLaboral(idFilePersonal).subscribe((response) => {
+    this.condicionlaboralService.getCondicionLaboral(idFilePersonal).subscribe((response:any) => {
       if(response.organigramaDetalle.cargos == undefined){
         this.dusuario.tipoPersonal = 'Administrativo';
         this.dusuario.oficina = response.oficina.descripcion;
