@@ -18,4 +18,6 @@ public interface IActivacionSubsidioService {
     public void delete(Long id);
 
     public Page<ActivacionSubsidio> findByDescripcion(String buscar, Long idGestion, Pageable pageable);
+
+    public ActivacionSubsidio findByEstado(String estado);
 }

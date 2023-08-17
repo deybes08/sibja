@@ -1,4 +1,4 @@
-<panel title="Listado Pruebas" >
+<panel title="Listado Pruebas">
     <div class="panel-body">     
         <div class="row">
             <div class="col-lg-5">
@@ -7,8 +7,11 @@
             <div class="col-lg-4">
                 <div class="form-group">
                     <div class="input-group">
-                        <input type="text" class="form-control" placeholder="Buscar">
-                        <a class="btn btn-info text-white"><i class="fa fa-search"></i></a>
+                        <input type="date" class="form-control" name="buscar" placeholder="Buscar"
+                        (keyup.enter)="listarCalculos()" [(ngModel)]="buscar"
+                        (ngModelChange)="buscar = $event.toUpperCase()">
+                        <a class="btn btn-info text-white" (click)="listarCalculos()"><i class="fa fa-search"></i></a>
+                        <a class="btn btn-default" (click)="buscar='';listarCalculos()"><i class="fa fa-times"></i></a>
                     </div>                    
                 </div>
             </div>
@@ -30,10 +33,14 @@
                             <th>Nro.</th>
                             <th>Fecha Realizado <br> cálculo</th>
                             <th>FUM</th>
-                            <th>1er Control</th>
+                            <th>1er Control</th>                            
                             <th>1er Paquete</th>
                             <th>Cantidad Paquetes</th>
                             <th>Semana Actual</th>
+                            <th>Usuario registro</th>
+                            <th>Fecha registro</th>
+                            <th>Paquete Esperado</th>
+                            <th>Coincide</th>
                             <th>Acciones</th>
                         </tr>
                     </thead>
@@ -46,12 +53,35 @@
                             <td class="text-center">{{item.primerPaquete}}</td>
                             <td class="text-right">{{item.cantidadPaquetes}}</td>
                             <td class="text-right">{{item.semanaActual}}</td>
+                            <td>{{item.usuarioCreacion}}</td>
+                            <td>{{item.fechaCreacion  | date:'dd-MM-yyyy HH:mm'}}</td>
+                            <td class="text-right">[{{item.primerPaqueteEsperado}}]</td>
+                            <td class="text-center">
+                                <span *ngIf="item.primerPaquete===item.primerPaqueteEsperado"><i class="fa fa-2x fa-check-circle text-success"></i></span>
+                                <span ><i *ngIf="item.primerPaquete!==item.primerPaqueteEsperado" class="fa fa-2x fa-times-circle text-danger"></i></span>
+                            </td>
                             <td class="text-center">
                                 <a class="btn btn-info btn-sm text-white" (click)="revisarCalculo(mVerCalculo, item)"><i class="fa fa-search"></i></a>
                             </td>
                         </tr>
                     </tbody>
                 </table>
+
+                <ngb-pagination
+                    class="d-flex justify-content-center table-responsive"
+                    *ngIf="calculos?.length>0"
+                    (pageChange)="cambioPagina($event)"
+                    [collectionSize]="totalElements"
+                    [(page)]="currenPage"
+                    [pageSize]="itemsPage"
+                    [maxSize]="10"
+                    [rotate]="true"
+                    [boundaryLinks]="true"
+                    >
+                    <ng-template ngbPaginationPrevious>Anterior</ng-template>
+                    <ng-template ngbPaginationNext>Siguiente</ng-template>
+                </ngb-pagination>
+
             </div>
         </div>   
     </div>
@@ -69,7 +99,7 @@
                 <b class="ml-3">CARGANDO INFORMACION ...</b>
             </span>          
         </div>  
-        <div class="row" *ngIf="detalleCalculo.length>0 && !carga">
+        <div class="row" *ngIf="detalleCalculo.length>0 && !carga">            
             <div class="col-lg-6">
                 <div class="alert-secondary">
                     <h5 class="p-4">Fecha Última Menstruación: {{calculoElegido.fum | date:'dd-MM-yyyy'}}</h5>
