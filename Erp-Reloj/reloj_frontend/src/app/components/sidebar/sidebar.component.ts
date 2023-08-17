@@ -187,8 +187,9 @@ export class SidebarComponent implements AfterViewChecked {
   ngOnInit(): void {
     this.getDetalleMenu();
     this.dusuario = JSON.parse(this.loginService.leerCookie('usuario')) as Usuario;
-    this.getEmpleado();
-    this.getSistemasUsuario();
+    if(this.dusuario.tipoPersonal == null){
+      this.getEmpleado();
+    }
   }
 
   getDetalleMenu() {
@@ -207,26 +208,31 @@ export class SidebarComponent implements AfterViewChecked {
   getCondicionLaboral(idFilePersonal) {
     this.condicionlaboralService.getCondicionLaboral(idFilePersonal).subscribe((response) => {
       if(response.organigramaDetalle.cargos == undefined){
-        this.dtipoPersonal = 'Administrativo';
-        this.doficina = response.oficina.descripcion;
-        this.dinfraestructura = response.oficina.piso.infraestructura.descripcion;
+        this.dusuario.tipoPersonal = 'Administrativo';
+        this.dusuario.oficina = response.oficina.descripcion;
+        this.dusuario.infraestructura = response.oficina.piso.infraestructura.descripcion;
       }else{
-        this.dtipoPersonal = 'Medico';
-        this.doficina = response.organigramaDetalle.cargos.descripcion;
-        this.dinfraestructura = response.organigramaDetalle.unidadorganizacional.descripcion;
+        this.dusuario.tipoPersonal = 'Medico';
+        this.dusuario.oficina = response.organigramaDetalle.cargos.descripcion;
+        this.dusuario.infraestructura = response.organigramaDetalle.unidadorganizacional.descripcion;
       }
+      this.getSistemasUsuario();
     })
   }
 
   getSistemasUsuario(){
     this.sistemaService.getAllSistemaByUsuario(this.dusuario.idusuario).subscribe((response) => {
 
-      for (const sist of response) {
-        this.dsistemas.push({idsistema:sist.idsistema,
+      for (const [i,sist] of response.entries()) {
+        this.dusuario.sistemas.push({idsistema:sist.idsistema,
           icono:sist.icono,
           nombre:sist.nombre.substring(7,sist.nombre.length),
           registeredRedirectUri:sist.registeredRedirectUri,
-          sigla:sist.sigla})        
+          sigla:sist.sigla})       
+
+          if(i == (response.length - 1) ){
+            document.cookie = 'usuario' + "=" + JSON.stringify(this.dusuario)+';path=/';
+          }
       }
 
     })

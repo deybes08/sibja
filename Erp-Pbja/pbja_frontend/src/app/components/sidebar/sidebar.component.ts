@@ -188,14 +188,9 @@ export class SidebarComponent implements AfterViewChecked {
   ngOnInit(): void {
     this.getDetalleMenu();
     this.dusuario = JSON.parse(this.loginService.leerCookie('usuario')) as Usuario;
-    console.log("usuario", this.dusuario);
-
     if(this.dusuario.tipoPersonal == null){
-      console.log("no existe los datos ")
-      //this.loginService.deleteCookie('usuario');
       this.getEmpleado();
     }
-
   }
 
   getDetalleMenu() {
@@ -237,8 +232,6 @@ export class SidebarComponent implements AfterViewChecked {
           sigla:sist.sigla})       
 
           if(i == (response.length - 1) ){
-            console.log('termino')
-            console.log('usuario completado', this.dusuario)
             document.cookie = 'usuario' + "=" + JSON.stringify(this.dusuario)+';path=/';
           }
       }
