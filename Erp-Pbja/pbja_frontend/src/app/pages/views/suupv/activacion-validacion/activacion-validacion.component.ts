@@ -24,6 +24,8 @@ import { UsuarioService } from '../../usuario/usuario.service';
 import { BeneficiarioService } from '../beneficiario/beneficiario.service';
 import { GestionSuppvDTO } from '../../../../entities/suppv/gestionSuppvDTO';
 import { ValidacionService } from '../validacion/validacion.service'; 
+import { ActivacionSubsidioService } from '../activacion-subsidio/activacion-subsidio.service';
+import { ActivacionSubsidio } from '../../../../entities/suppv/ActivacionSubsidio';
 
 @Component({
   selector: 'app-activacion-validacion',
@@ -35,6 +37,7 @@ import { ValidacionService } from '../validacion/validacion.service';
 export class ActivacionValidacionComponent implements OnInit {
 
   tituloPanel: String = "Validar Formularios";
+  dactivacionSubsidio: ActivacionSubsidio = new ActivacionSubsidio();
   dgestions: GestionSuppvDTO[];
   dgestion: String;
   dcentroSaluds: CentroSalud[];
@@ -81,7 +84,7 @@ export class ActivacionValidacionComponent implements OnInit {
   constructor(private loginService : LoginService, private usuarioService: UsuarioService, private centroSaludService: CentroSaludService,
     private validacionService: ValidacionService,private ngModal:NgbModal, private router:Router,
     private embarazoService: EmbarazoService, private paqueteHabilitadoService: PaqueteHabilitadoService,
-    private subsidioService: SubsidioService, private beneficiarioService: BeneficiarioService) { 
+    private subsidioService: SubsidioService, private beneficiarioService: BeneficiarioService, private activacionSubsidioService: ActivacionSubsidioService) { 
       this.modalOptions = {
         backdrop: 'static',
         size:'xl',
@@ -92,22 +95,31 @@ export class ActivacionValidacionComponent implements OnInit {
 
   ngOnInit() {
     this.dusuario = JSON.parse(this.loginService.leerCookie('usuario')) as Usuario;
-    this.buscar = '*'
-    this.getGestionSuppv();
-    this.getAllCentroSaluds();
+    this.getActivacionEnProceso();
 
     const params = history.state;
-
     if(params.key != undefined){
 
       this.dcodEstablecimiento = params.codEstablecimiento;
       this.dgestion = params.gestion;
-
       this.pagina = 0;
       this.dBeneficiarioSuppvDTO = params.dBeneficiarioSuppvDTO;
     }
 
-    this.dvalidados = [{id:1, desc:'NO'},{id:2, desc:'SI'}];
+  }
+
+  getActivacionEnProceso() { 
+    this.activacionSubsidioService.getActivacionEnProceso()
+    .subscribe((response) => {
+      this.dactivacionSubsidio = response;
+
+      if(this.dactivacionSubsidio.idActivacionSubsidio = null){
+        this.buscar = '*'
+        this.getGestionSuppv();
+        this.getAllCentroSaluds();    
+        this.dvalidados = [{id:1, desc:'NO'},{id:2, desc:'SI'}];
+      }
+    });
   }
 
   getGestionSuppv() { 

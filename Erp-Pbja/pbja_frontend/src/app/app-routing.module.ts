@@ -100,7 +100,6 @@ const routes: Routes = [
   { path: 'listadoCalculos', component: ListadoCalculosComponent, canActivate: [AuthGuard], data: { title: 'Listado Cálculos' } },
   { path: 'calculadora', component: CalculadoraGestacionalComponent, canActivate: [AuthGuard], data: { title: 'Calculadora Gestacional' } },
 
-  //activacion validacion
   { path: 'activacionValidacion', component: ActivacionValidacionComponent, canActivate: [AuthGuard], data: { title: 'Activacion Validacion' } },
   { path: 'validacionFormulario', component: ValidacionFormularioComponent, canActivate: [AuthGuard], data: { title: 'Validacion Formulario' } },
 ];

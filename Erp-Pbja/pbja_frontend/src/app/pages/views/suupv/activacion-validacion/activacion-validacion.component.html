@@ -1,5 +1,11 @@
-<!-- begin panel -->      
-<panel title="{{tituloPanel}}" panelClass="m-0" bodyClass="p-5">
+<!-- begin panel -->    
+<panel title="{{tituloPanel}}" panelClass="m-0" bodyClass="p-5" *ngIf="dactivacionSubsidio.idActivacionSubsidio == null">
+    <div class="alert alert-info m-t-10 text-center" *ngIf="carga">
+        <span class="align-bottom"><i class="fa-pulse fa-spinner fas fa-2x"></i> <b>  NO EXISTE ACTUALMENTE ACTIVACION EN PROCESO </b> </span>          
+    </div> 
+</panel>
+
+<panel title="{{tituloPanel}}" panelClass="m-0" bodyClass="p-5" *ngIf="dactivacionSubsidio.idActivacionSubsidio != null">
     <div class="row p-b-10">
 
       <div class="col-md-1 text-left">Total : <strong>{{totalElements}}</strong></div>
