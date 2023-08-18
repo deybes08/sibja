@@ -183,7 +183,7 @@ export class ActivacionValidacionComponent implements OnInit {
     this.dBeneficiarioSuppvDTO.establecimiento = this.dcentroSalud.nombreCentroSalud;
     this.dBeneficiarioSuppvDTO.idestablecimiento = this.dcentroSalud.idCentroSalud;
 
-    this.router.navigate(['correcionFormulario'], {
+    this.router.navigate(['validacionFormulario'], {
       state:{
         key:this.dBeneficiarioSuppvDTO.idMadre,
         formulario: this.dFormularioSuppvDTO,

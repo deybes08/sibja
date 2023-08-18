@@ -122,7 +122,7 @@ export class ValidacionFormularioComponent implements OnInit {
 
     const params = history.state;
     if(params.key == undefined){
-      this.router.navigate(['validacion'])
+      this.router.navigate(['activacionValidacion'])
     }
     this.dFormularioSuppvDTO = params.formulario;
     this.dbeneficiario = params.beneficiario;
@@ -155,7 +155,7 @@ export class ValidacionFormularioComponent implements OnInit {
   }
 
   volver(){
-    this.router.navigate(['validacion']);
+    this.router.navigate(['activacionValidacion']);
   }
 
 
@@ -290,7 +290,7 @@ export class ValidacionFormularioComponent implements OnInit {
 
   close() {
     this.ngModal.dismissAll();
-    this.router.navigate(['validacion'], {
+    this.router.navigate(['activacionValidacion'], {
       state:{
         key:undefined,
         codEstablecimiento : null,
@@ -625,7 +625,7 @@ export class ValidacionFormularioComponent implements OnInit {
       this.validacionService.updateFormularioSuppv(this.subsidio,this.dFormularioSuppvDTO.idSuppv,"SI").subscribe((response) => {
       });
 
-      this.router.navigate(['validacion'], {
+      this.router.navigate(['activacionValidacion'], {
         state:{
           key:this.subsidio.idSubsidio,
           codEstablecimiento : this.dbeneficiario.codigo,
@@ -646,7 +646,7 @@ export class ValidacionFormularioComponent implements OnInit {
         this.validacionService.updateFormularioSuppv(this.subsidio,this.dFormularioSuppvDTO.idSuppv,"SI").subscribe((response) => {
         });
 
-        this.router.navigate(['validacion'], {
+        this.router.navigate(['activacionValidacion'], {
           state:{
             key:this.subsidio.idSubsidio,
             codEstablecimiento : this.dbeneficiario.codigo,
