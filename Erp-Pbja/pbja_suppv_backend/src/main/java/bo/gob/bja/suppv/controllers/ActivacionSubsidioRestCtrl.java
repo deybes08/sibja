@@ -1,5 +1,6 @@
 package bo.gob.bja.suppv.controllers;
 
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -24,7 +25,7 @@ import bo.gob.bja.suppv.services.IActivacionSubsidioService;
 
 @RestController
 @RequestMapping("/api")
-public class ActivacionSbusidioRestCtrl {
+public class ActivacionSubsidioRestCtrl {
     
     @Autowired
     private IActivacionSubsidioService activacionSubsidioService;
@@ -32,6 +33,11 @@ public class ActivacionSbusidioRestCtrl {
     @GetMapping("/activacionSubsidio")
     public List<ActivacionSubsidio> index() {
         return activacionSubsidioService.findAll();
+    }
+
+    @GetMapping("/activacionSubsidio/enProceso")
+    public ActivacionSubsidio enProceso() {
+        return activacionSubsidioService.findByEstado("EN PROCESO");
     }
 
     @GetMapping("/activacionSubsidio/page/{page}/{idGestion}/{buscar}")
@@ -70,22 +76,41 @@ public class ActivacionSbusidioRestCtrl {
         return new ResponseEntity<>(activacionSubsidio, HttpStatus.OK);
     }
 
-    @PostMapping("/activacionSubsido")
+    @PostMapping("/activacionSubsidio")
     public ResponseEntity<?> create(@RequestBody ActivacionSubsidio activacionSubsidio) {
 
+        ActivacionSubsidio activacionInProccess = activacionSubsidioService.findByEstado("EN PROCESO");
         ActivacionSubsidio activacionSubsidioNew = null;
         Map<String, Object> response = new HashMap<>();
 
-        try {
-            activacionSubsidioNew = activacionSubsidioService.save(activacionSubsidio);
-        } catch (DataAccessException e) {
-            response.put("mensaje", "Error al realizar la consulta en la base de datos");
-            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+        LocalDate dateSystem = LocalDate.now();
+        String year = String.valueOf(dateSystem.getYear());
+
+        if(year.equals(activacionSubsidio.getGestion().getGestion())) {
+            if(activacionInProccess != null) {
+                response.put("status", 200);
+                response.put("mensaje",
+                        "No es posible realizar el registro por que ya existe una Activación en proceso");
+                return new ResponseEntity<>(response, HttpStatus.OK);
+            } else {
+                try {
+                    activacionSubsidioNew = activacionSubsidioService.save(activacionSubsidio);
+                } catch (DataAccessException e) {
+                    response.put("mensaje", "Error al realizar la consulta en la base de datos");
+                    response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+                    return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+                }
+                response.put("status", 201);
+                response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
+                response.put("activacionSubsidio", activacionSubsidioNew);
+                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+            }
+        } else {
+            response.put("status", 200);
+            response.put("mensaje",
+                    "No es posible realizar el registro, para realizar el registro debe seleccionar la gestión actual, gracias");
+            return new ResponseEntity<>(response, HttpStatus.OK);
         }
-        response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
-        response.put("activacionSubsidio", activacionSubsidioNew);
-        return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
     @PutMapping("/activacionSubsidio/{id}")
@@ -101,8 +126,41 @@ public class ActivacionSbusidioRestCtrl {
         }
 
         try {
+            activacionSubsidioActual.setDescripcionActivacion(activacionSubsidio.getDescripcionActivacion());
+            activacionSubsidioActual.setDiasRegistroMedico(activacionSubsidio.getDiasRegistroMedico());
+            activacionSubsidioActual.setDiasRevision(activacionSubsidio.getDiasRevision());
+            activacionSubsidioActual.setFechaInicial(activacionSubsidio.getFechaInicial());
+            activacionSubsidioActual.setFechaFinal(activacionSubsidio.getFechaFinal());
+            activacionSubsidioActual.setMes(activacionSubsidio.getMes());
 
             activacionSubsidioUpdate = activacionSubsidioService.save(activacionSubsidio);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al actualizar en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
+        response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
+        response.put("activacionSubsidio", activacionSubsidioUpdate);
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
+    }
+
+    @PutMapping("/activacionSubsidio/cancel/{id}")
+    public ResponseEntity<?> cancel(@RequestBody ActivacionSubsidio activacionSubsidio, @PathVariable Long id) {
+
+        ActivacionSubsidio activacionSubsidioActual = activacionSubsidioService.findById(id);
+        ActivacionSubsidio activacionSubsidioUpdate = null;
+        Map<String, Object> response = new HashMap<>();
+
+        if (activacionSubsidioActual == null) {
+            response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
+        }
+
+        try {
+            activacionSubsidioActual.setEstado("ANULADO");
+
+            activacionSubsidioUpdate = activacionSubsidioService.save(activacionSubsidioActual);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));

@@ -18,4 +18,6 @@ public interface IActivacionSubsidioDao extends JpaRepository<ActivacionSubsidio
                     + "where descripcion_activacion like concat('%', :buscar, '%') \n"
                     + "and as2.id_gestion = :idGestion", nativeQuery = true)
     Page<ActivacionSubsidio> findByDescripcion(String buscar, Long idGestion, Pageable pageable);
+
+    ActivacionSubsidio findByEstado(String estado);
 }

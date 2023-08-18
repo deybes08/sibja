@@ -15,8 +15,21 @@ export class CalculoService {
 
   constructor(private http: HttpClient) { }
 
-  getAllCalculos(): Observable<Calculo[]> {
-    return this.http.get<Calculo[]>(this.host);
+  getAllCalculos(page: number, buscar: string): Observable<any> {
+    return this.http.get(this.host + '/page/' + page  + '/' + buscar).pipe(
+      tap((response: any) => {
+        (response.content as Calculo[]).forEach(calculo => {});
+      }),
+      map((response: any) => {
+        (response.content as Calculo[]).map(calculo => {
+          return calculo;
+        });
+        return response;
+      }),
+      tap(response => {
+        (response.content as Calculo[]).forEach(calculo => {});
+      })
+    );
   }
 
   getDetalleCalculoById(id: number): Observable<detalleCalculo[]> {

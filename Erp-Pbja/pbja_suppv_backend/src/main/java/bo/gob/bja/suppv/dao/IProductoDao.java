@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.Query;
 import bo.gob.bja.suppv.entities.Producto;
 
 public interface IProductoDao extends JpaRepository<Producto, Long> {
+    
     @Query(value = "SELECT producto.*, 0 as clazz_ \n" 
     + "FROM subsidio.producto \n" 
     + "WHERE descripcion_producto like '%' || replace(?1, '*', '%') || '%' \n" 
