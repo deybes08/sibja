@@ -1,7 +1,4 @@
-import { PaqueteMigradoService } from './../../../services/paqueteMigrado/paqueteMigrado.service';
-import { PaqueteMigrado } from './../../../../../entities/suppv/paqueteMigrado';
-import { TipoEdadGestacional } from '../../../../../entities/suppv/TipoEdadGestacional';
-import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { TipoArea } from '../../../../../entities/suppv/TipoArea';
 import { Departamento } from '../../../../../entities/departamento';
@@ -38,7 +35,9 @@ import { Subsidio } from '../../../../../entities/suppv/subsidio';
 import { ControlSubsidio } from '../../../../../entities/suppv/controlSubsidio';
 import { CentroSaludService } from '../../../services/centro-salud/centro-salud.service';
 import { CentroSalud } from '../../../../../entities/centroSalud';
-import { formatofecha } from '../../../../../config/constantes';
+import { PaqueteMigradoService } from './../../../services/paqueteMigrado/paqueteMigrado.service';
+import { PaqueteMigrado } from './../../../../../entities/suppv/paqueteMigrado';
+import { TipoEdadGestacional } from '../../../../../entities/suppv/TipoEdadGestacional';
 import { dfechaActual } from '../../../../../config/constantes';
 import { TipoEmbarazo } from '../../../../../entities/bja/tipoEmbarazo';
 import { TipoEmbarazoService } from '../../tipo-embarazo/tipo-embarazo.service';
@@ -291,6 +290,15 @@ export class CorrecionFormularioComponent implements OnInit{
 
   close() {
     this.ngModal.dismissAll();
+    this.router.navigate(['validacion'], {
+      state:{
+        key:undefined,
+        codEstablecimiento : null,
+        gestion : null,
+        dBeneficiarioSuppvDTO : null
+      }
+    });
+
   }
 
   createBeneficiario(): void {

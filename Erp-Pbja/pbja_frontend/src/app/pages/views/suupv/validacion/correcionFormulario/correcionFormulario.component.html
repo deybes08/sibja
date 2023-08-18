@@ -136,32 +136,6 @@
           </div>
         </div>  
   
-  
-        <!--div class="col-md-3 p-5"> 
-          <div class="input-group">
-            <label class="col-form-label text-right p-5">Departamento : {{dFormularioNuevoSuppv.departamento}} </label>
-            <select class="form-control" [(ngModel)]="dFormularioNuevoSuppv.departamento" name="departamento" required #departamento="ngModel"
-              (ngModelChange)="getAllMunicipios(dFormularioNuevoSuppv.departamento);"
-              [ngClass]="{'is-invalid': departamento.invalid && departamento.touched || departamento.invalid && formulario.submitted,
-              'is-valid': departamento.valid && departamento.touched || departamento.valid && formulario.submitted}">
-              <option value="*" selected>Seleccione...</option>
-              <option *ngFor="let dato of ddepartamentos" [value]="dato.idDepartamento">{{dato.descripcion}}</option>
-            </select>
-          </div>
-        </div>  
-  
-        <div-- class="col-md-3 p-5"> 
-          <div class="input-group">
-            <label class="col-form-label text-right p-5">Municipio : {{dFormularioNuevoSuppv.municipio}} </label>
-            <select class="form-control" [(ngModel)]="dFormularioNuevoSuppv.municipio" name="municipio" required #municipio="ngModel"
-              [ngClass]="{'is-invalid': municipio.invalid && municipio.touched || municipio.invalid && formulario.submitted,
-              'is-valid': municipio.valid && municipio.touched || municipio.valid && formulario.submitted}">
-              <option value="*" selected>Seleccione...</option>
-              <option *ngFor="let dato of dmunicipios" [value]="dato.idMunicipio">{{dato.descripcion}}</option>
-            </select>
-          </div>
-        </div-->  
-  
       </div>
     </form>
   

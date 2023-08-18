@@ -25,7 +25,7 @@
       </li>
       <ul class="nav nav-profile" [style.display]="(navProfileState == 'expand') ? 'block' : ''">
         <li class="nav-header p-t-5 p-b-5"><b>MODULOS BJA</b></li>
-        <li class="p-t-5 p-b-5 f-s-11"  *ngFor="let sistema of dsistemas">
+        <li class="p-t-5 p-b-5 f-s-11"  *ngFor="let sistema of dusuario.sistemas">
           <a class="p-t-0 p-b-0" href="//{{sistema.registeredRedirectUri}}">
             <i class="fa {{sistema.icono}} f-s-11"></i> {{sistema.nombre  | uppercase}}
           </a>
@@ -33,14 +33,14 @@
       </ul>
     </ul>
     <!-- end sidebar user -->
-
+    
     <!-- begin sidebar nav -->
     <ul class="nav">
       <li class="nav-profile  p-t-5 p-l-20 p-b-10 p-r-5">
         <a href="javascript:;">
-          <i class="text-success fas fa-lg fa-fw  m-r-5" [ngClass]="{'fa-building': dtipoPersonal== 'Administrativo','fa-user': dtipoPersonal== 'Medico'}"></i>
-          <div class="info">{{doficina}}
-            <small>{{dinfraestructura}}</small>            
+          <i class="text-success fas fa-lg fa-fw  m-r-5" [ngClass]="{'fa-building': dusuario.tipoPersonal== 'Administrativo','fa-user': dusuario.tipoPersonal== 'Medico'}"></i>
+          <div class="info">{{dusuario.oficina}}
+            <small>{{dusuario.infraestructura}}</small>            
           </div>
         </a>
       </li>

@@ -42,6 +42,8 @@ import { CalculadoraGestacionalComponent } from './pages/views/calculadora/calcu
 import { ListadoCalculosComponent } from './pages/views/calculadora/listadoCalculos/listado-calculos.component';
 import { NuevasHabilitadasSubsidioNacionalComponent } from './pages/views/suupv/nuevas-habilitadas-subsidio-nacional/nuevas-habilitadas-subsidio-nacional.component';
 import { ActivacionSubsidioComponent } from './pages/views/suupv/activacion-subsidio/activacion-subsidio.component';
+import { ActivacionValidacionComponent } from './pages/views/suupv/activacion-validacion/activacion-validacion.component';
+import { ValidacionFormularioComponent } from './pages/views/suupv/activacion-validacion/validacion-formulario/validacion-formulario.component';
 
 
 const routes: Routes = [
@@ -96,7 +98,11 @@ const routes: Routes = [
 
   //calculadora gestacional
   { path: 'listadoCalculos', component: ListadoCalculosComponent, canActivate: [AuthGuard], data: { title: 'Listado Cálculos' } },
-  { path: 'calculadora', component: CalculadoraGestacionalComponent, canActivate: [AuthGuard], data: { title: 'Calculadora Gestacional' } }
+  { path: 'calculadora', component: CalculadoraGestacionalComponent, canActivate: [AuthGuard], data: { title: 'Calculadora Gestacional' } },
+
+  //activacion validacion
+  { path: 'activacionValidacion', component: ActivacionValidacionComponent, canActivate: [AuthGuard], data: { title: 'Activacion Validacion' } },
+  { path: 'validacionFormulario', component: ValidacionFormularioComponent, canActivate: [AuthGuard], data: { title: 'Validacion Formulario' } },
 ];
 
 @NgModule({
