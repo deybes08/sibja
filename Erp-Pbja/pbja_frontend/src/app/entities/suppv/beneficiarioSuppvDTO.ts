@@ -9,6 +9,7 @@ export class BeneficiarioSuppvDTO {
     embarazos: number;
     idestablecimiento: number;
     codigo: string;
+    nroPaquete: number;
     formularios : FormularioSuppvDTO [];
     establecimiento: string;
 

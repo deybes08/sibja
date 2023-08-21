@@ -36,7 +36,7 @@ import { ActivacionSubsidio } from '../../../../entities/suppv/ActivacionSubsidi
 })
 export class ActivacionValidacionComponent implements OnInit {
 
-  tituloPanel: String = "Validar Formularios";
+  tituloPanel: String = "Activacion SUPPV - Validacion => ";
   dactivacionSubsidio: ActivacionSubsidio = new ActivacionSubsidio();
   dgestions: GestionSuppvDTO[];
   dgestion: String;
@@ -113,19 +113,11 @@ export class ActivacionValidacionComponent implements OnInit {
     .subscribe((response) => {
       this.dactivacionSubsidio = response;
 
-      if(this.dactivacionSubsidio.idActivacionSubsidio = null){
+      if(this.dactivacionSubsidio.idActivacionSubsidio != null){
         this.buscar = '*'
-        this.getGestionSuppv();
         this.getAllCentroSaluds();    
         this.dvalidados = [{id:1, desc:'NO'},{id:2, desc:'SI'}];
       }
-    });
-  }
-
-  getGestionSuppv() { 
-    this.validacionService.getGestionesSuppv()
-    .subscribe((response) => {
-      this.dgestions = response;
     });
   }
 
@@ -152,7 +144,7 @@ export class ActivacionValidacionComponent implements OnInit {
   getAllBeneficiariosSuppv() {
     (this.dvalidado==undefined || this.dvalidado=='undefined')?this.dvalidado='NO':this.dvalidado=this.dvalidado;
     
-    this.validacionService.getAllBeneficiariosSuppv(this.pagina,this.dgestion,this.dcentroSalud.codigo,this.buscar, this.dvalidado)
+    this.validacionService.getAllBeneficiarySuppvActivation(this.pagina,this.dactivacionSubsidio.fechaInicial,this.dactivacionSubsidio.fechaFinal,this.dcentroSalud.codigo,this.buscar, this.dvalidado)
     .subscribe((response) => {
       this.carga = false;
       this.mostrar = true;
@@ -169,7 +161,7 @@ export class ActivacionValidacionComponent implements OnInit {
     this.dBeneficiarioSuppvDTO = beneficiarioSuppv;
     this.titulo = "Formularios SUPPV";
 
-    this.validacionService.getAllFormulariosSuppv(this.dgestion,this.dBeneficiarioSuppvDTO.idMadre)
+    this.validacionService.getAllFormSuppvActivation(this.dactivacionSubsidio.fechaInicial,this.dactivacionSubsidio.fechaFinal,this.dBeneficiarioSuppvDTO.idMadre)
     .subscribe((response) => {
       this.dBeneficiarioSuppvDTO.formularios = response.formulariosSuppv; 
   

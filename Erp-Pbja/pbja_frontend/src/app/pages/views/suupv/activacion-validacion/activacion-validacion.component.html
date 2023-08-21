@@ -1,25 +1,19 @@
 <!-- begin panel -->    
-<panel title="{{tituloPanel}}" panelClass="m-0" bodyClass="p-5" *ngIf="dactivacionSubsidio.idActivacionSubsidio == null">
-    <div class="alert alert-info m-t-10 text-center" *ngIf="carga">
+<panel title="{{tituloPanel}}" panelClass="m-0" bodyClass="p-5" noDate="false" *ngIf="dactivacionSubsidio == null">
+    <div class="alert alert-info m-t-10 text-center">
         <span class="align-bottom"><i class="fa-pulse fa-spinner fas fa-2x"></i> <b>  NO EXISTE ACTUALMENTE UNA ACTIVACION EN PROCESO </b> </span>          
     </div> 
 </panel>
 
-<panel title="{{tituloPanel}}" panelClass="m-0" bodyClass="p-5" *ngIf="dactivacionSubsidio.idActivacionSubsidio != null">
+<panel title="{{tituloPanel}}" panelClass="m-0" bodyClass="p-5" noDate="false" *ngIf="dactivacionSubsidio != null">
+
+  <span header class="label label-success m-r-10 text-right"> <i class="fa fa-check-circle h5 m-0"></i> 
+    <strong class="h6"> {{dactivacionSubsidio.descripcionActivacion}} del {{dactivacionSubsidio.fechaInicial}} al {{dactivacionSubsidio.fechaFinal}}</strong> 
+  </span>
+
     <div class="row p-b-10">
 
       <div class="col-md-1 text-left">Total : <strong>{{totalElements}}</strong></div>
-
-      <div class="col-md-2"> 
-        <div class="input-group">
-          <label class="col-form-label text-right p-r-5 p-t-0 p-b-5">Gestion : </label>
-          <select class="form-control" [(ngModel)]="dgestion" name="dgestion"
-          (ngModelChange)="dcentroSalud=null">
-            <option value="undefined" selected>Todos</option>
-            <option *ngFor="let dato of dgestions" [value]="dato.gestion">{{dato.gestion}}</option>
-          </select>
-        </div>
-      </div>  
 
       <div class="col-md-3"> 
         <div class="input-group"> 
@@ -76,7 +70,7 @@
                         <th class="text-left">C.I.</th> 
                         <th class="text-left">Nombre Completo</th>   
                         <th class="text-center">Fecha Nacimiento</th>                     
-                        <th class="text-center">Cantidad Beneficios</th>      
+                        <th class="text-center">Nro Paquete</th>      
                         <th class="text-center">Opciones</th>
                     </tr>
                 </thead>
@@ -86,7 +80,7 @@
                         <td class="text-left"> {{beneficiarioSuppv.documentoIdentidad}}</td> 
                         <td class="text-left"> {{beneficiarioSuppv.nombreCompleto}}</td>  
                         <td class="text-center"> {{beneficiarioSuppv.fechaNacimiento}}</td>    
-                        <td class="text-center"> {{beneficiarioSuppv.embarazos}}</td>    
+                        <td class="text-center"> {{beneficiarioSuppv.nroPaquete}}</td>    
                         <td class="text-center"> 
                           <a href="javascript:void(0)" class="btn btn-sm btn-success" (click)="getFormularios(beneficiarioSuppv,formulariosSuppv)" title="Elegir beneficiario"><i class="fa fa-check-circle"> Elegir</i></a>
                         </td>   

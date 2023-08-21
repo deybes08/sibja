@@ -147,6 +147,7 @@ public class SuppvDTOServiceImpl implements ISuppvDTOService{
     		beneficiario.setEmbarazos(Integer.parseInt(listbeneficiario[4].toString()));
     		beneficiario.setIdestablecimiento(Long.parseLong(listbeneficiario[5].toString()));
     		beneficiario.setCodigo(listbeneficiario[6].toString());
+    		beneficiario.setNroPaquete(Integer.parseInt(listbeneficiario[7].toString()));
     		
     		beneficiarioSuppvDTO.add(beneficiario);				
     	}

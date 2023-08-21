@@ -145,7 +145,7 @@ public class SuppvDTORestCtrl {
 	        Map<String, Object> response = new HashMap<>();
 
 	        try {
-	        	beneficiariosSuppv = suppvDTOService.getAllBeneficiarySuppvActivation(LocalDate.parse(verified), LocalDate.parse(endDate), code, search, verified);
+	        	beneficiariosSuppv = suppvDTOService.getAllBeneficiarySuppvActivation(LocalDate.parse(starDate), LocalDate.parse(endDate), code, search, verified);
 	            
 	            if (beneficiariosSuppv==null) {
 	                response.put("mensaje", "El Codigo de establecimiento: ".concat(code.toString()).concat(" no tiene registros en el rango de fechas".concat(starDate).concat(" - ").concat(endDate)));
@@ -161,7 +161,7 @@ public class SuppvDTORestCtrl {
 	        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);	
 	    }
 	    
-	    @GetMapping("/suppvDTO/formSuppvActivation/{starDate}/{starDate}/{idMother}")
+	    @GetMapping("/suppvDTO/formSuppvActivation/{starDate}/{endDate}/{idMother}")
 	    public ResponseEntity<?> findAllFormSuppvActivation(@PathVariable String starDate, @PathVariable String endDate, @PathVariable Long idMother){
 
 	    	List<FormularioSuppvDTO> formulariosSuppv = null;
