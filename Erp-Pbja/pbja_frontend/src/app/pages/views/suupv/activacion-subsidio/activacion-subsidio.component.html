@@ -99,6 +99,7 @@
                                     <label class="label label-lime" *ngIf="activacion.estado=='ENVIADO'">ENVIADO</label>
                                     <label class="label label-yellow" *ngIf="activacion.estado=='EN PROCESO'">EN PROCESO</label>
                                     <label class="label label-danger" *ngIf="activacion.estado=='ANULADO'">ANULADO</label>
+                                    <label class="label label-pink" *ngIf="activacion.estado=='REVISADO'">REVISADO</label>
                                 </td>
                                 <td class="text-center align-middle">
                                     <button
@@ -106,13 +107,25 @@
                                     class="btn btn-sm btn-warning m-r-1"
                                     title="Editar activación"
                                     (click)="amActivacionSubsidio(activacion, am)"
+                                    [hidden]="activacion.estado=='REVISADO' || activacion.estado=='ANULADO' || activacion.estado=='ENVIADO'"
                                     >
                                         <i class="fa fa-edit"></i>
                                     </button>
                                     <button
+                                    type="button"
+                                    class="btn btn-sm btn-purple m-r-1"
+                                    title="Generar lista"
+                                    (click)="amActivacionSubsidio(activacion, am)"
+                                    [hidden]="activacion.estado=='EN PROCESO' || activacion.estado=='ANULADO' || activacion.estado=='ENVIADO'"
+                                    >
+                                        <i class="fa fa-th-list"></i>
+                                    </button>
+                                    <button
                                     class="btn btn-sm btn-danger"
                                     (click)="calcel(activacion)"
-                                    title="Anular activación">
+                                    title="Anular activación"
+                                    [hidden]="activacion.estado=='ENVIADO' || activacion.estado=='REVISADO' || activacion.estado=='ANULADO'"
+                                    >
                                         <i class="fa fa-trash"></i>
                                     </button>
                                 </td>
