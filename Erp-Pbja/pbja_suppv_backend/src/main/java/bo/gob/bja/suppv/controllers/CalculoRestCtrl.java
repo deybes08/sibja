@@ -122,6 +122,8 @@ public class CalculoRestCtrl {
             Integer semanas = diff.intValue() / 7;
             Integer dias = diff.intValue() % 7;
 
+            if(dias > 0) { semanas++; }
+
             calculo.setSemanaActual(semanas);
             calculoNew = calculoService.save(calculo);
 
