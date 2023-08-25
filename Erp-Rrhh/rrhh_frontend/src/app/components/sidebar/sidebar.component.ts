@@ -58,6 +58,7 @@ export class SidebarComponent implements AfterViewChecked {
   dinfraestructura: String;
   dusuario: Usuario = new Usuario();
   dsistemas = [];
+  dtipoPersonal:String;
 
   toggleNavProfile() {
     if (this.navProfileState == 'collapse') {
@@ -186,8 +187,9 @@ export class SidebarComponent implements AfterViewChecked {
   ngOnInit(): void {
     this.getDetalleMenu();
     this.dusuario = JSON.parse(this.loginService.leerCookie('usuario')) as Usuario;
-    this.getEmpleado();
-    this.getSistemasUsuario();
+    if(this.dusuario.tipoPersonal == null){
+      this.getEmpleado();
+    }
   }
 
   getDetalleMenu() {
@@ -199,26 +201,38 @@ export class SidebarComponent implements AfterViewChecked {
 
   getEmpleado() {
     this.empleadoService.getEmpleado(this.dusuario.persona.idpersona).subscribe((response) => {
-      this.getCondicionLaboral(response.filePersonal);
+      this.getCondicionLaboral(response.filePersonal.idFilePersonal);
     })
   }
 
-  getCondicionLaboral(FilePersonal) {
-    this.condicionlaboralService.getCondicionLaboral(FilePersonal).subscribe((response:any) => {
-      this.doficina = response.oficina.descripcion;
-      this.dinfraestructura = response.oficina.piso.infraestructura.descripcion;
+  getCondicionLaboral(idFilePersonal) {
+    this.condicionlaboralService.getCondicionLaboral(idFilePersonal).subscribe((response:any) => {
+      if(response.organigramaDetalle.cargos == undefined){
+        this.dusuario.tipoPersonal = 'Administrativo';
+        this.dusuario.oficina = response.oficina.descripcion;
+        this.dusuario.infraestructura = response.oficina.piso.infraestructura.descripcion;
+      }else{
+        this.dusuario.tipoPersonal = 'Medico';
+        this.dusuario.oficina = response.organigramaDetalle.cargos.descripcion;
+        this.dusuario.infraestructura = response.organigramaDetalle.unidadorganizacional.descripcion;
+      }
+      this.getSistemasUsuario();
     })
   }
 
   getSistemasUsuario(){
     this.sistemaService.getAllSistemaByUsuario(this.dusuario.idusuario).subscribe((response) => {
 
-      for (const sist of response) {
-        this.dsistemas.push({idsistema:sist.idsistema,
+      for (const [i,sist] of response.entries()) {
+        this.dusuario.sistemas.push({idsistema:sist.idsistema,
           icono:sist.icono,
           nombre:sist.nombre.substring(7,sist.nombre.length),
           registeredRedirectUri:sist.registeredRedirectUri,
-          sigla:sist.sigla})        
+          sigla:sist.sigla})       
+
+          if(i == (response.length - 1) ){
+            document.cookie = 'usuario' + "=" + JSON.stringify(this.dusuario)+';path=/';
+          }
       }
 
     })

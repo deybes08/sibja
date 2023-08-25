@@ -51,6 +51,7 @@ public interface IEdadGestacionalDao extends JpaRepository<EdadGestacional, Long
                         + "where \n"
                         + "    eg.semana_inicial >= teg.inicio_semana_calculo \n"
                         + "    and p.estado = true \n"
-                        + "    and teg.estado = 'VIGENTE'", nativeQuery = true)
+                        + "    and teg.estado = 'VIGENTE' \n"
+                        + "order by p.descripcion asc", nativeQuery = true)
         List<EdadGestacional> findEdadGestacionalMayorCuartoMes();
 }

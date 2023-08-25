@@ -89,7 +89,6 @@ export class LoginService {
       d.setDate(d.getDate() - 1);
       var expires = ";expires=" + d;
       var name = cookiename;
-      //alert(name);
       var value = "";
       document.cookie = name + "=" + value + expires + "; path=/acc/html";
   }
@@ -115,8 +114,7 @@ export class LoginService {
     return false;
   }
 
-  guardarcliente():void{
-    //sessionStorage.setItem('cliente', 'ssoadmin');    
+  guardarcliente():void{ 
     document.cookie = 'cliente' + "=" + this.sigla+';path=/'; 
   }
 }

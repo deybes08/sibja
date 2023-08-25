@@ -43,7 +43,7 @@ export class ListadoCalculosComponent implements OnInit {
       keyboard: false,      
       size: "xl",
     };
-   }
+  }
 
   ngOnInit() {
     this.listarCalculos();

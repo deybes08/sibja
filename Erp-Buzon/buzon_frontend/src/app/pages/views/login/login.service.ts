@@ -19,8 +19,7 @@ export class LoginService {
   private host_wara = `${environment.host_wara}`;
   private sigla = `${siglaSistema}`;
 
-  constructor(private http: HttpClient) {
-  }
+  constructor(private http: HttpClient) {  }
 
   public get usuario(): Usuario {
     if (this._usuario != null) {
@@ -76,9 +75,7 @@ export class LoginService {
       return true;
     } else {
       window.location.href = this.host_login;
-      return false;
-    }
-    ;
+      return false;};
 
   }
 
@@ -95,7 +92,6 @@ export class LoginService {
     d.setDate(d.getDate() - 1);
     var expires = ';expires=' + d;
     var name = cookiename;
-    //alert(name);
     var value = '';
     document.cookie = name + '=' + value + expires + '; path=/acc/html';
   }
@@ -128,15 +124,6 @@ export class LoginService {
   }
 
   guardarcliente(): void {
-    //sessionStorage.setItem('cliente', 'ssoadmin');
     document.cookie = 'cliente' + '=' + this.sigla + ';path=/';
-  }
-
-  guardarUsuarioWara(tokenwara: string): void {
-    let payload = this.obtenerDatosToken(tokenwara).sub[0];
-    let usuario = {usuario: payload.UserName, clave: payload.Password, departamento: payload.Departamento};
-
-
-    document.cookie = 'usuarioWara' + '=' + JSON.stringify(usuario) + ';path=/';
   }
 }

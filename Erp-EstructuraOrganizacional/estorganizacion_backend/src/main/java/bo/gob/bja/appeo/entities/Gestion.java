@@ -2,6 +2,7 @@ package bo.gob.bja.appeo.entities;
 
 import java.io.Serializable;
 
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
@@ -19,7 +20,10 @@ public class Gestion implements Serializable{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_gestion")
     private Long idGestion;
+    @Column(name = "gestion")
     private String gestion;
+    @Column(name = "estado")
     private String estado;
 }

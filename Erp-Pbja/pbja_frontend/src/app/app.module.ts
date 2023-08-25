@@ -76,8 +76,8 @@ import { RegistroControlPaqueteComponent } from './pages/views/suupv/inscripcion
 import { PersonaAutorizadaComponent } from './pages/views/suupv/inscripcionEmbarazo/persona-autorizada.component';
 import { FinalizadoComponent } from './pages/views/suupv/inscripcionEmbarazo/finalizado.component';
 import { EdadGestacionalComponent } from './pages/views/suupv/edad-gestacional/edad-gestacional.component';
-import { SaneamientoComponent } from './pages/views/suupv/saneamiento/saneamiento.component';
-import { CorrecionFormularioComponent } from './pages/views/suupv/saneamiento/correcionFormulario/correcionFormulario.component';
+import { ValidacionComponent } from './pages/views/suupv/validacion/validacion.component';
+import { CorrecionFormularioComponent } from './pages/views/suupv/validacion/correcionFormulario/correcionFormulario.component';
 import { CambiarTitularComponent } from './pages/views/suupv/cambiar-titular/cambiar-titular.component';
 import { ServicioSedemComponent } from './pages/views/suupv/servicio-sedem/servicio-sedem.component';
 import { TipoEdadGestacionalComponent } from './pages/views/suupv/tipo-edad-gestacional/tipo-edad-gestacional.component';
@@ -93,6 +93,10 @@ import { ActividadesBeneficiariosComponent } from './pages/views/brigadas/activi
 import { TestSedemBrigadasComponent } from './pages/views/brigadas/testSedemBrigadas/test-sedem-brigadas.component';
 import { ListadoCalculosComponent } from './pages/views/calculadora/listadoCalculos/listado-calculos.component';
 import { CalculadoraGestacionalComponent } from './pages/views/calculadora/calculadoraGestacional/calculadora-gestacional.component';
+import { NuevasHabilitadasSubsidioNacionalComponent } from './pages/views/suupv/nuevas-habilitadas-subsidio-nacional/nuevas-habilitadas-subsidio-nacional.component';
+import { ActivacionSubsidioComponent } from './pages/views/suupv/activacion-subsidio/activacion-subsidio.component';
+import { ActivacionValidacionComponent } from './pages/views/suupv/activacion-validacion/activacion-validacion.component';
+import { ValidacionFormularioComponent } from './pages/views/suupv/activacion-validacion/validacion-formulario/validacion-formulario.component';
 
 @NgModule({
   declarations: [
@@ -129,7 +133,7 @@ import { CalculadoraGestacionalComponent } from './pages/views/calculadora/calcu
     PersonaAutorizadaComponent,
     FinalizadoComponent,
     EdadGestacionalComponent,
-    SaneamientoComponent,
+    ValidacionComponent,
     CorrecionFormularioComponent,
     CambiarTitularComponent,
     ServicioSedemComponent,
@@ -143,6 +147,10 @@ import { CalculadoraGestacionalComponent } from './pages/views/calculadora/calcu
     TestSedemBrigadasComponent,
     ListadoCalculosComponent,
     CalculadoraGestacionalComponent,
+    NuevasHabilitadasSubsidioNacionalComponent,
+    ActivacionSubsidioComponent,
+    ActivacionValidacionComponent,
+    ValidacionFormularioComponent,
   ],
   imports: [
     AppRoutingModule,

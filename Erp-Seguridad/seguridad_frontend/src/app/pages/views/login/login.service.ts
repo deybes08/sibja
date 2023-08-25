@@ -94,14 +94,11 @@ export class LoginService {
     this._usuario.persona.primerApellido = payload.PrimerApellido;
     this._usuario.persona.segundoApellido = payload.SegundoApellido;
 
-
     document.cookie = 'usuario' + "=" + JSON.stringify(this._usuario)+';path=/';
-    //sessionStorage.setItem('usuario',JSON.stringify(this._usuario));
   }
 
   guardarToken(accessToken:string):void{
     this._token = accessToken;
-    //sessionStorage.setItem('token', accessToken);
     document.cookie = 'token' + "=" + accessToken+';path=/';
   }
 

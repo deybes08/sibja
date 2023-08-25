@@ -33,4 +33,6 @@ public interface IMunicipioService {
     public List<Municipio> findMunicipiosSinAsignar(Long idDepartamento, Long idOrganigramaDetalle);
     
     public List<Municipio> findMunicipiosPorDepartamento(Long idDepartamento);
+
+    public List<Municipio> findMunicipiosByDepartamento(Long idDepartamento);
 }

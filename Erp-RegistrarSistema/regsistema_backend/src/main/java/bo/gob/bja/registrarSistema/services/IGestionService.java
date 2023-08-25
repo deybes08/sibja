@@ -15,4 +15,6 @@ public interface IGestionService {
     public void delete(Long id);
 
     public Gestion findByEstado();
+
+    public List<Gestion> listGestionOrderByDesc();
 }

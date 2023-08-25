@@ -37,7 +37,7 @@ public class DetalleFormularioSuppvDTO implements Serializable{
 	private LocalDate paquete3;	
 	private LocalDate paquete4;
 	private String transferido;
-	private String saneado;
+	private String verificado;
 	private String codigoDepartamento;
 	private String codigoProvincia;
 	private String codigoMunicipio;

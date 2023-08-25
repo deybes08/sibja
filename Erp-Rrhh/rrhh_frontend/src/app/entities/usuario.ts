@@ -11,4 +11,9 @@ export class Usuario{
     fecharegistro:Date
 
     permisos:Permiso[] = [];
+
+    tipoPersonal: String;
+    oficina: String;
+    infraestructura: String;
+    sistemas = [];
 }

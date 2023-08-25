@@ -19,7 +19,7 @@ import { ParentescoComponent } from './pages/views/suupv/parentesco/parentesco.c
 import { ProductoComponent } from './pages/views/suupv/producto/producto.component';
 import { PuntoDistribucionComponent } from './pages/views/suupv/punto-distribucion/punto-distribucion.component';
 import { TipoAreaComponent } from './pages/views/suupv/tipo-area/tipo-area.component';
-import { SaneamientoComponent } from './pages/views/suupv/saneamiento/saneamiento.component';
+import { ValidacionComponent } from './pages/views/suupv/validacion/validacion.component';
 import { TipoBeneficiarioComponent } from './pages/views/suupv/tipo-beneficiario/tipo-beneficiario.component';
 import { TipoEmbarazoComponent } from './pages/views/suupv/tipo-embarazo/tipo-embarazo.component';
 import { TipoFamiliaComponent } from './pages/views/suupv/tipo-familia/tipo-familia.component';
@@ -28,7 +28,7 @@ import { TipoPuntoDistribucionComponent } from './pages/views/suupv/tipo-punto-d
 import { PerfilusuarioComponent } from './pages/views/usuario/perfilusuario.component';
 import { UsuarioComponent } from './pages/views/usuario/usuario.component';
 import { EdadGestacionalComponent } from './pages/views/suupv/edad-gestacional/edad-gestacional.component';
-import { CorrecionFormularioComponent } from './pages/views/suupv/saneamiento/correcionFormulario/correcionFormulario.component';
+import { CorrecionFormularioComponent } from './pages/views/suupv/validacion/correcionFormulario/correcionFormulario.component';
 import { CambiarTitularComponent } from './pages/views/suupv/cambiar-titular/cambiar-titular.component';
 import { ServicioSedemComponent } from './pages/views/suupv/servicio-sedem/servicio-sedem.component';
 import { TipoEdadGestacionalComponent } from './pages/views/suupv/tipo-edad-gestacional/tipo-edad-gestacional.component';
@@ -40,6 +40,10 @@ import { ActividadesBeneficiariosComponent } from './pages/views/brigadas/activi
 import { TestSedemBrigadasComponent } from './pages/views/brigadas/testSedemBrigadas/test-sedem-brigadas.component';
 import { CalculadoraGestacionalComponent } from './pages/views/calculadora/calculadoraGestacional/calculadora-gestacional.component';
 import { ListadoCalculosComponent } from './pages/views/calculadora/listadoCalculos/listado-calculos.component';
+import { NuevasHabilitadasSubsidioNacionalComponent } from './pages/views/suupv/nuevas-habilitadas-subsidio-nacional/nuevas-habilitadas-subsidio-nacional.component';
+import { ActivacionSubsidioComponent } from './pages/views/suupv/activacion-subsidio/activacion-subsidio.component';
+import { ActivacionValidacionComponent } from './pages/views/suupv/activacion-validacion/activacion-validacion.component';
+import { ValidacionFormularioComponent } from './pages/views/suupv/activacion-validacion/validacion-formulario/validacion-formulario.component';
 
 
 const routes: Routes = [
@@ -74,6 +78,8 @@ const routes: Routes = [
   { path: 'nuevasInscritasSubsidio', component: NuesvasInscritasSubsidioComponent, canActivate: [AuthGuard], data: { title: 'Nuevas Inscritas al Subsidio' } },
   { path: 'subsidioDetalleGeneral', component: SubsidioDetalleGeneralComponent, canActivate: [AuthGuard], data: { title: 'Subsidio detalle general' } },
   { path: 'reporteNacionalGrafico', component: ReporteNacionalGraficoComponent, canActivate: [AuthGuard], data: { title: 'Reporte habilitadas nivel nacional' } },
+  { path: 'nuevasHabilitadasSubsidioNacional', component: NuevasHabilitadasSubsidioNacionalComponent, canActivate: [AuthGuard], data: { title: 'Reporte nuevas habilitadas nacional' } },
+  { path: 'activacionSubsidio', component: ActivacionSubsidioComponent, canActivate: [AuthGuard], data: { title: 'Activación subsidio' } },
 
   //test
   { path: 'testSedem', component: ServicioSedemComponent, canActivate: [AuthGuard], data: { title: 'Test SEDEM' } },
@@ -81,8 +87,8 @@ const routes: Routes = [
 //rev
   { path: 'beneficiario', component: BeneficiarioComponent, canActivate: [AuthGuard], data: { title: 'Beneficiario' } },
 
-//saneamiento
-  { path: 'saneamiento', component: SaneamientoComponent, canActivate: [AuthGuard], data: { title: 'Saneamiento' } },
+//validacion
+  { path: 'validacion', component: ValidacionComponent, canActivate: [AuthGuard], data: { title: 'Validacion' } },
   { path: 'correcionFormulario', component: CorrecionFormularioComponent, canActivate: [AuthGuard], data: { title: 'Correccion de Formulario' } },
   
   //brigadas
@@ -92,7 +98,11 @@ const routes: Routes = [
 
   //calculadora gestacional
   { path: 'listadoCalculos', component: ListadoCalculosComponent, canActivate: [AuthGuard], data: { title: 'Listado Cálculos' } },
-  { path: 'calculadora', component: CalculadoraGestacionalComponent, canActivate: [AuthGuard], data: { title: 'Calculadora Gestacional' } }
+  { path: 'calculadora', component: CalculadoraGestacionalComponent, canActivate: [AuthGuard], data: { title: 'Calculadora Gestacional' } },
+
+  //activacion validacion
+  { path: 'activacionValidacion', component: ActivacionValidacionComponent, canActivate: [AuthGuard], data: { title: 'Activacion Validacion' } },
+  { path: 'validacionFormulario', component: ValidacionFormularioComponent, canActivate: [AuthGuard], data: { title: 'Validacion Formulario' } },
 ];
 
 @NgModule({

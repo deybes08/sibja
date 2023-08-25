@@ -1,0 +1,100 @@
+<panel title="{{tituloPanel}}">
+    <div class="panel-body">
+        <div class="row">
+            <div class="col-md-2">
+                <label class="font-weight-bold">
+                    Fecha Inicial:
+                </label>
+                <span class="text-blue-lighter ml-2">
+                    Ingrese una fecha
+                </span>
+                <input 
+                type="date" 
+                class="form-control col-x4" 
+                name="fechaInicio" 
+                [(ngModel)]="nuevaInscrita.fechaInicio">
+            </div>
+            <div class="col-md-2">
+                <label class="font-weight-bold">
+                    Fecha Final:
+                </label>
+                <span class="text-blue-lighter ml-2">
+                    Ingrese una fecha
+                </span>
+                <input 
+                type="date" 
+                class="form-control col-x4" 
+                name="fechaFin"
+                max="{{fechaHasta | date:'yyyy-MM-dd'}}" 
+                [(ngModel)]="nuevaInscrita.fechaFin">
+            </div>
+            <div class="col-md-2">
+                <label class="font-weight-bold">
+                    Departamento:
+                </label>
+                <span class="text-blue-lighter ml-2">
+                    Seleccione una opción
+                </span>
+                <select
+                class="form-control small p-l-5 p-r-5"
+                name="departamento"
+                [(ngModel)]="nuevaInscrita.idDepartamento"
+                (ngModelChange)="getMunicipiosByDepartamento()"
+                title="DEPARTAMENTO"
+                >
+                    <option value="undefined" disabled selected>Departamento</option>
+                    <option
+                    *ngFor="let departamento of departamentos"
+                    [ngValue]="departamento.idDepartamento"
+                    >
+                        {{ departamento.descripcion }}
+                    </option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="font-weight-bold">
+                    Municipio:
+                </label>
+                <span class="text-blue-lighter ml-2">
+                    Seleccione una opción
+                </span>
+                <nz-select
+                nzShowSearch
+                nzPlaceHolder="Seleccione el municipio"
+                name="municipio"
+                [(ngModel)]="nuevaInscrita.idMunicipio"
+                [disabled]="estadoCombo"
+                >
+                    <nz-option
+                    *ngFor="let municipio of municipios"
+                    [nzLabel]="municipio.codigo + ' - ' + municipio.descripcion"
+                    [nzValue]="municipio.idMunicipio"
+                    ></nz-option>
+                </nz-select>
+            </div>
+            <div class="col-md-3 text-right">
+                <!--button 
+                class="btn btn-info m-l-5 mt-4" 
+                type="button"  
+                title="Generar Pdf">
+                    <i class="fa fa-file-pdf"></i> 
+                    Pdf 
+                </button>   
+                <button 
+                class="btn btn-success m-l-5 mt-4" 
+                type="button"  
+                title="Generar Excel con Formato">
+                    <i class="fa fa-file-excel"></i> 
+                    Excel 
+                </button>
+                <button 
+                class="btn btn-outline-success m-l-5 mt-4" 
+                type="button"  
+                title="Generar Excel sin Formato">
+                    <i class="fa fa-file-excel"></i> 
+                    Excel 
+                </button-->
+            </div>
+        </div>
+    </div>
+</panel>

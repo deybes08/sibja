@@ -114,6 +114,8 @@ public class EdadGestacionalRestCtrl {
             edadGestacionalActual.setEstado(edadGestacional.getEstado());
             edadGestacionalActual.setSemanaInicial(edadGestacional.getSemanaInicial());
             edadGestacionalActual.setSemanaFinal(edadGestacional.getSemanaFinal());
+            edadGestacionalActual.setDiasInicial(edadGestacional.getDiasInicial());
+            edadGestacionalActual.setDiasFinal(edadGestacional.getDiasFinal());
 
             edadGestacionalUpdate = edadGestacionalService.save(edadGestacionalActual);
         } catch (DataAccessException e) {

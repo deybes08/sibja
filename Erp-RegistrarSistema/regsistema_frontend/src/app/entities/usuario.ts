@@ -15,4 +15,9 @@ export class Usuario{
     permisos:Permiso[] = [];
 
     usuarioDepartamentos: UsuarioDepartamento[] = [];
+    
+    tipoPersonal: String;
+    oficina: String;
+    infraestructura: String;
+    sistemas = [];
 }
