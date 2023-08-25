@@ -62,6 +62,9 @@ public class Subsidio implements Serializable {
 
     @Column(name = "estado_subsidio")
     private String estadoSubsidio;
+    
+    @Column(name = "id_tipo_edad_gestacional")
+    private Long idTipoEdadGestacional;
 
     /**
      * ******************AUDITORIA*******************************

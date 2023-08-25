@@ -77,7 +77,7 @@ public class CronogramaGestacionalRestCtrl {
         Map<String, Object> response = new HashMap<>();
 
         try {
-            edadesGestacional = edadGestacionalService.findEdadGestacionalMayorCuartoMes();
+            edadesGestacional = edadGestacionalService.findEdadGestacionalMayorCuartoMes(); 
 
             fecha5toMes = fum.plusWeeks(edadesGestacional.get(0).getSemanaInicial()).minusDays(6);
 
@@ -163,6 +163,7 @@ public class CronogramaGestacionalRestCtrl {
                     } else {
                         response.put("codigo", 1);
                         response.put("status", 200);
+                        response.put("tipoEdadGestacional", edadesGestacional.get(0).getTipoEdadGestacional().getIdTipoEdadGestacional() );
                         response.put("cronogramaGestacional", cronogramasGestacional);
                         response.put("mensaje", "Se generó el cronograma correctamente");
                     }
