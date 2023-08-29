@@ -170,14 +170,8 @@
         <div class="row">
 
             <div class="col-md-3" *ngFor="let item of paqueteHabilitado; let i = index">
-                <div class="panel border" *ngIf="item.estado=='PENDIENTE'">
-                    <div 
-                    class="panel-heading" 
-                    [class.heading-panel-paquete1] = "item.numeroPaquete === 1" 
-                    [class.heading-panel-paquete2] = "item.numeroPaquete === 2" 
-                    [class.heading-panel-paquete3] = "item.numeroPaquete === 3" 
-                    [class.heading-panel-paquete4] = "item.numeroPaquete === 4"
-                    >
+                <div class="panel border panel-default" *ngIf="item.estado=='PENDIENTE'">
+                    <div class="panel-heading" >
                         <div class="col-md-1">
                             <h1>{{item.numeroPaquete}}</h1>
                         </div>
@@ -188,7 +182,7 @@
                                 </div>
                                 <div class="col-md-5" *ngIf="subsidio.estadoSubsidio=='ACTIVO'">                                    
                                     <button
-                                        class="btn btn-default"
+                                        class="btn btn-white"
                                         title="Nuevo"
                                         (click)="nPaquete(item, nuevoPaquete)"
                                         >
@@ -198,22 +192,15 @@
                             </div>
                         </div>
                     </div>
-                    <div class="panel-body height-panel-paquete-habil">                        
+                    <div class="panel-body height-panel-paquete ">                        
                         <div class="text-center texto-no">
-                            <h2 
-                            class="rounded-pill" 
-                            [class.bg-text-paquete1] = "item.numeroPaquete === 1" 
-                            [class.bg-text-paquete2] = "item.numeroPaquete === 2" 
-                            [class.bg-text-paquete3] = "item.numeroPaquete === 3" 
-                            [class.bg-text-paquete4] = "item.numeroPaquete === 4">
-                                PENDIENTE
-                            </h2>
+                            <h2 class="rounded-pill bg-text-pendiente">PENDIENTE</h2>
                         </div>
                     </div>
                 </div>
 
-                <div class="panel border panel-default" *ngIf="item.estado=='INACTIVO'">
-                    <div class="panel-heading">
+                <div class="panel border" *ngIf="item.estado=='INACTIVO'">
+                    <div class="panel-heading heading-panel-paquete4">
                         <div class="col-md-3">
                             <h1>{{item.numeroPaquete}}</h1>
                         </div>
@@ -221,7 +208,7 @@
                             {{item.mesGestacion}}
                         </div>
                     </div>
-                    <div class="panel-body height-panel-paquete">                        
+                    <div class="panel-body height-panel-paquete-no-corresponde">                        
                         <div class="text-center texto-no">
                             <h2 class="bg-text-no rounded-pill">NO CORRESPONDE</h2>
                         </div>
@@ -230,10 +217,13 @@
 
                 <div class="panel border" *ngIf="item.estado=='ENTREGADO'">
                     <div class="panel-heading height-panel-paquete-entregado">
-                        <div class="col-md-3">
-                            <h1>{{item.numeroPaquete}} <i class="fa fa-check-circle text-default"></i></h1>
+                        <div class="col-md-2">
+                            <h1>{{item.numeroPaquete}} </h1>
                         </div>
-                        <div class="col-md-9 text-right">
+                        <div class="col-md-2">
+                            <h1><i class="fa fa-check-circle text-white"></i></h1>
+                        </div>
+                        <div class="col-md-8 text-right">
                             <button
                                 class="btn btn-default mr-1"
                                 title="Imprimir"
@@ -245,19 +235,15 @@
                     </div>
                     <div class="panel-body height-panel-paquete-entregado-body">                        
                         <div class="text-center texto-no">
-                            <h3 class="bg-text-no rounded-pill bg-text-paquete-entregado">ENTREGADO SEDEM</h3>
+                            <h3 class="bg-text-no rounded-pill bg-text-paquete-entregado">
+                                ENTREGADO SEDEM
+                            </h3>
                         </div>
                     </div>
                 </div>
                 
                 <div class="panel border" *ngIf="item.estado=='ACTIVO'">
-                    <div 
-                    class="panel-heading" 
-                    [class.heading-panel-paquete1] = "item.numeroPaquete === 1" 
-                    [class.heading-panel-paquete2] = "item.numeroPaquete === 2" 
-                    [class.heading-panel-paquete3] = "item.numeroPaquete === 3" 
-                    [class.heading-panel-paquete4] = "item.numeroPaquete === 4"
-                    >
+                    <div class="panel-heading heading-panel-paquete2">
                         <div class="col-md-1">
                             <h1>{{item.numeroPaquete}}</h1>
                         </div>
@@ -304,13 +290,7 @@
                                 <b class="mr-2">Fecha Control Médico:</b> {{item.controlSubsidio.fechaControl | date: 'dd-MM-yyyy'}} <br>
                             </div>                                 
                             <hr>                       
-                            <b 
-                            class="alert text-center col-md-12 mt-3" 
-                            [class.alert-success] = "item.numeroPaquete === 1" 
-                            [class.alert-warning] = "item.numeroPaquete === 2" 
-                            [class.alert-info] = "item.numeroPaquete === 3" 
-                            [class.alert-danger] = "item.numeroPaquete === 4"
-                            >
+                            <b class="alert text-center col-md-12 mt-3 alert-warning">
                                 Fecha límite de recojo del paquete: <br> 
                                 {{item.fechaVigente | date: 'dd-MM-yyyy'}}
                             </b>

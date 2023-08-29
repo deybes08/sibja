@@ -79,13 +79,7 @@
                             </thead>
                             <tbody>
                                 <tr *ngFor="let item of paquetes; let i = index ">
-                                    <td
-                                        class="text-center"
-                                        [class.heading-panel-paquete1] = "item.numero_paquete === 1" 
-                                        [class.heading-panel-paquete2] = "item.numero_paquete === 2" 
-                                        [class.heading-panel-paquete3] = "item.numero_paquete === 3" 
-                                        [class.heading-panel-paquete4] = "item.numero_paquete === 4"
-                                    >
+                                    <td class="text-center heading-panel-paquete2">
                                         <h5>{{ item.numero_paquete }}</h5>
                                     </td>
                                     <td class="text-center">
