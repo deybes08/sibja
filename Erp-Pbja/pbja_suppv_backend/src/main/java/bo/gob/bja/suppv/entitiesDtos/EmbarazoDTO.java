@@ -39,5 +39,5 @@ public class EmbarazoDTO extends Inscripcion{
     private Long idPersona;
     private Long idCorresponsabilidad;
     private LocalDate fechaControl;
-    
+    private Long idTipoEdadGestacional;
 }

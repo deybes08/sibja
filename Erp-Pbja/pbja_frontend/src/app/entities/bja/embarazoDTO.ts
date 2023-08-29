@@ -16,4 +16,5 @@ export class EmbarazoDTO extends Inscripcion{
     idCorresponsabilidad: number;
     fechaControl: string;
     diagnostico:string;
+    idTipoEdadGestacional:number;
 }

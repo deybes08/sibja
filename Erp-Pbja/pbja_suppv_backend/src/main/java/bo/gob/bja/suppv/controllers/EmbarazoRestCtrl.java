@@ -131,6 +131,7 @@ public class EmbarazoRestCtrl {
                     subsidio.setIdCorresponsabilidadMigrado(embarazoDTO.getIdCorresponsabilidad());
                     subsidio.setIdMadreSuppvMigrado(beneficiario.getIdBeneficiarioMigrado());
                     subsidio.setNumeroFormularioSuppv(obtenerNumeroFormularioSubsidio());
+                    subsidio.setIdTipoEdadGestacional(embarazoDTO.getIdTipoEdadGestacional());
 
                     subsidioNew = subsidioService.save(subsidio);
 

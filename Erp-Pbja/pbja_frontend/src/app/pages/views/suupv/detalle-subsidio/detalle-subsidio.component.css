@@ -18,6 +18,10 @@
     background: hsl(210, 24%, 90%);
 }
 
+.height-panel-paquete-no-corresponde {
+    height: 400px;
+}
+
 .height-panel-paquete-habil {
     height: 400px;
 }
@@ -48,6 +52,14 @@
 }
 
 .bg-text-no {
+    background: hsl(342, 73%, 75%);
+    padding-top: 6px;
+    padding-bottom: 6px;
+    padding-left: 40px;
+    padding-right: 40px;
+}
+
+.bg-text-pendiente {
     background: hsl(240, 2%, 78%);
     padding-top: 6px;
     padding-bottom: 6px;

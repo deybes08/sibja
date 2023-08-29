@@ -120,6 +120,7 @@ export class InscripcionEmbarazoComponent implements OnInit {
     this.cronogramaGestacionalService.getCronograma(this.fechaControl, this.embarazo.fechaUltimaMenstruacion).subscribe((response) => {
       if(response.codigo==1){
         this.cronograma = response.cronogramaGestacional;
+        this.embarazo.idTipoEdadGestacional=response.tipoEdadGestacional;
         this.verCronograma = true;
         this.formHabilitacionActivo=false;
       }else{
