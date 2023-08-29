@@ -33,7 +33,7 @@ import { ReporteDetalleSubsidioService } from '../reporte/reporte-detalle-subsid
 })
 export class DetalleSubsidioComponent implements OnInit {
 
-  tituloPanel: string = 'Detalle Subsidio';
+  tituloPanel: string = 'Detalle SUPPV';
   tituloModalPaquete: string = 'Nuevo paquete';
   tituloFinalizarSubsidio: string = 'Graduación'; 
   tituloSuspenderSubsidio: string = 'Causales de baja';
