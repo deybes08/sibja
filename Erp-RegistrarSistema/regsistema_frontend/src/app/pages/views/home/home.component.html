@@ -1,30 +1,25 @@
-<!-- begin panel -->
 <panel title="{{tituloPanel}}">
   <div class="panel-body">
       <div class="row p-b-5">
         <div class="col-md-12 text-center">
           <img class="logo_presidencia" src="./assets/img/logo/logoPresidencia.png">
         </div>
-        <div class="col-md-12 text-center"><h2>Módulos del sistema BJA</h2></div>
+        <div class="col-md-12 text-center"><h1>Módulos de la plataforma SIBJA</h1></div>
       </div>
 
-      <div class="row p-b-5" >
+      <div class="row p-b-5 ml-4 mr-4" >
         <div class="col-xl-3 col-md-6" *ngFor="let sistema of dsistemas">
-            <!--<div class="widget widget-stats bg-gradient-primary">-->
-            <a href="//{{sistema.registeredRedirectUri}}" class="link" target="_blank" >
-              <div class="widget widget-stats">
-                <!--<div class="stats-icon"><i class="fa {{sistema.icono}}"></i></div>-->
+          <a href="//{{sistema.registeredRedirectUri}}" class="link" target="_blank" >
+              <div class="widget widget-stats text-middle">
+                <div class="text-center girar ml-2 mt-4">
+                  <i class="{{sistema.icono}} fa-7x"></i>
+                </div>
                 <div class="stats-info text-center">
-                    <h3>{{sistema.nombre}}</h3>
-                    <!-- <img class="iconos_fondo" src="../../../assets/img/logo/{{sistema.sigla}}.png"/> -->
-                    <i class="{{sistema.icono}} fa-6x"></i>
-                    <!--<p>{{sistema.descripcion}}</p>-->
+                    <h2>{{sistema.nombre}}</h2>
                 </div>
               </div>
             </a>
         </div>
     </div>
   </div> 
-          
 </panel>
-<!-- end panel --> 
