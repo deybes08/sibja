@@ -1,0 +1,49 @@
+package bo.gob.bja.migrador.implement;
+
+import java.sql.Date;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import bo.gob.bja.migrador.dao.IBeneficiarioDao;
+import bo.gob.bja.migrador.entities.Beneficiario;
+import bo.gob.bja.migrador.services.IBeneficiarioService;
+
+@Service
+public class BeneficiarioServiceImpl implements IBeneficiarioService{
+    
+    @Autowired
+    private IBeneficiarioDao beneficiarioDao;
+    
+    @Override
+    @Transactional(readOnly = true)
+    public List<Beneficiario> findAll(){
+        return (List<Beneficiario>) beneficiarioDao.findAll();
+    }
+
+    @Override
+    @Transactional
+    public Beneficiario save(Beneficiario beneficario) {
+        return beneficiarioDao.save(beneficario);
+    }
+
+    @Override
+    @Transactional
+    public List<Beneficiario> findByDocumentoAndFechaNacimiento(String nroDocumento, Date fechaNacimiento) {
+        return beneficiarioDao.findByDocumentoAndFechaNacimiento(nroDocumento, fechaNacimiento);
+    }
+
+    @Override
+    @Transactional
+    public Beneficiario findById(Long id) {
+        return beneficiarioDao.findById(id).orElse(null);
+    }
+
+    @Override
+    @Transactional
+    public void delete(Long id) {
+        beneficiarioDao.deleteById(id);
+    }
+}
