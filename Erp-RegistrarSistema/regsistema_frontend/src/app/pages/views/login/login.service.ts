@@ -61,7 +61,7 @@ export class LoginService {
     if (payload != null && payload.user_name && payload.user_name.length>0) {
       return true;
     } else {
-      window.location.href = environment.host_login;
+      window.location.href = this.host;
       return false};     
   }
 
