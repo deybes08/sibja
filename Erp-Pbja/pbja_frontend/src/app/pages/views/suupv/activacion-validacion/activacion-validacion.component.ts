@@ -38,8 +38,9 @@ export class ActivacionValidacionComponent implements OnInit {
 
   tituloPanel: String = "Activacion SUPPV - Validacion => ";
   dactivacionSubsidio: ActivacionSubsidio = new ActivacionSubsidio();
-  dgestions: GestionSuppvDTO[];
-  dgestion: String;
+  ddepartamentos = [];
+  ddepartamento: string;
+  ddepartamentoUsuario;
   dcentroSaluds: CentroSalud[];
   dcentroSalud: CentroSalud = new CentroSalud();
   dusuario: Usuario = new Usuario();
@@ -99,9 +100,7 @@ export class ActivacionValidacionComponent implements OnInit {
 
     const params = history.state;
     if(params.key != undefined){
-
       this.dcodEstablecimiento = params.codEstablecimiento;
-      this.dgestion = params.gestion;
       this.pagina = 0;
       this.dBeneficiarioSuppvDTO = params.dBeneficiarioSuppvDTO;
     }
@@ -111,18 +110,52 @@ export class ActivacionValidacionComponent implements OnInit {
   getActivacionEnProceso() { 
     this.activacionSubsidioService.getActivacionEnProceso()
     .subscribe((response) => {
-      this.dactivacionSubsidio = response;
+      this.dactivacionSubsidio = null;
 
-      if(this.dactivacionSubsidio.idActivacionSubsidio != null){
+      if(response.idActivacionSubsidio != null){
+        this.dactivacionSubsidio = response;
         this.buscar = '*'
         this.getAllCentroSaluds();    
         this.dvalidados = [{id:1, desc:'NO'},{id:2, desc:'SI'}];
+        this.getDepartamentosUsuario(this.dusuario);
+      }
+    });
+  }
+
+  getDepartamentosUsuario(dusuario) {
+    this.usuarioService.getAllDepartamentosUsuario(dusuario.idusuario)
+    .subscribe((response) => {
+      this.ddepartamentos = response.departamentos;
+      this.ddepartamentoUsuario = response.departamento;
+
+      let iddepto = '0';
+
+      if(this.ddepartamentos.length == 1 || (this.ddepartamentos.length > 1 && this.ddepartamentos.length < 9)){
+        iddepto = this.ddepartamentoUsuario.codigo;
+
+        this.ddepartamento = iddepto;
       }
     });
   }
 
   getAllCentroSaluds() {
     this.centroSaludService.getAllCentrosSaludByMedico(this.dusuario.persona.idpersona)
+    .subscribe((response) => {
+      this.dcentroSaluds = response;
+      
+      if(this.dcodEstablecimiento != null){
+        this.dcentroSalud = this.dcentroSaluds.find(data => data.codigo.toString() === this.dcodEstablecimiento.toString());
+        this.getAllBeneficiariosSuppv();
+        this.getFormularios(this.dBeneficiarioSuppvDTO,this.modformulariosSuppv);
+      }
+    });
+  }
+
+  getAllHealthCentreDepartment(department) {
+    if(department === undefined || department === "undefined"){
+      department = '0';
+    }
+    this.centroSaludService.getAllHealthCenterAssignedDepartment(department)
     .subscribe((response) => {
       this.dcentroSaluds = response;
       
@@ -179,8 +212,7 @@ export class ActivacionValidacionComponent implements OnInit {
       state:{
         key:this.dBeneficiarioSuppvDTO.idMadre,
         formulario: this.dFormularioSuppvDTO,
-        beneficiario: this.dBeneficiarioSuppvDTO,
-        gestion: this.dgestion
+        beneficiario: this.dBeneficiarioSuppvDTO
       }      
     });
 
