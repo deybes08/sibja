@@ -33,12 +33,6 @@ export class LoginService {
 
   public get token():string{
     this._token = this.leerCookie('token');
-    /*if(this._token != null){
-      return this._token;
-    }else if(this._token == null && this.leerCookie('token') != null){
-      this._token = this.leerCookie('token');
-      return this._token;
-    }*/
     return this._token;
   }
 
@@ -71,11 +65,9 @@ export class LoginService {
       'Content-Type':'application/x-www-form-urlencoded',
       'Authorization':'Basic ' + btoa("ssoadmin" +':'+"n48oS94CbEt5cLdzjK3Bv52K")});
 
-
     return this.http.post<any>(this.host, params.toString(), {headers: httpHeaders}).pipe(
       catchError(e=>{
         console.log(e.error.mensaje);
-
         swal.fire('Error al Ingresar al sistema',e.error.mensaje,'error');
         return throwError(e);
       })

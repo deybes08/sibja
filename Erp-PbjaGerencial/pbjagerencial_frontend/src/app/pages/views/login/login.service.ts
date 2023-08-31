@@ -32,14 +32,6 @@ export class LoginService {
 
   public get token():string{    
     this._token = this.leerCookie('token');
-    /*if(this._token != null){
-      console.log('no es nulo ' + this._token);
-      return this._token;
-    }else if(this._token == null && this.leerCookie('token') != null){
-      this._token = this.leerCookie('token');
-      console.log('Leido ' + this._token);
-      return this._token;
-    }*/
     return this._token;
   }
 
