@@ -101,7 +101,6 @@ export class LoginService {
 
     this._token = null;
     this._usuario = null;
-    sessionStorage.clear();
 
     if (this.leerCookie('usuarioWara') != null) {
       window.location.href = this.host_wara;

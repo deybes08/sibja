@@ -72,7 +72,6 @@ export class LoginService {
   logout():void{
     this._token = null;
     this._usuario = null;
-    sessionStorage.clear();
     document.cookie.split(";").forEach(function(c) {
       if(c.substr(0,7) != 'cliente'){
         document.cookie = c.replace(/^ +/, "").replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";path=/");    

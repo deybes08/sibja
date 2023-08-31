@@ -13,7 +13,6 @@ export class LoginService {
 
   _usuario:Usuario;
   private _token:string;
-  private _autenticado:Boolean;
 
   private host_login=`${environment.host_login}`;
   private sigla = `${siglaSistema}`;
@@ -88,7 +87,6 @@ export class LoginService {
     
     this._token = null;
     this._usuario = null;
-    sessionStorage.clear();
 
     this.clearListCookies();
     window.location.href= this.host_login +"/",true;
