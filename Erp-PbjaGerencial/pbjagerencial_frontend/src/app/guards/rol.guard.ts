@@ -21,7 +21,7 @@ export class RolGuard implements CanActivate {
 
       this.loginService.guardarcliente();
       window.location.href= environment.host_login;
-      //this.router.navigate(['login']);
+      
       return false;
     }
 

@@ -13,7 +13,7 @@ export class LoginService {
   _usuario:Usuario;
   private _token:string;
 
-  private host=`${environment.host_login}/oauth/token`;
+  private host=`${environment.host_login}`;
   private sigla = `${siglaSistema}`;
 
   constructor(private http: HttpClient) { }

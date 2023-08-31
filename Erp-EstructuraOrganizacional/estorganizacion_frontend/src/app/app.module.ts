@@ -107,7 +107,7 @@ import { NzSelectModule } from 'ng-zorro-antd/select';
     MatFormFieldModule,
     MatMomentDateModule,
     MatInputModule,
-    NzSelectModule
+    NzSelectModule,
   ],
   providers: [
     Title, 

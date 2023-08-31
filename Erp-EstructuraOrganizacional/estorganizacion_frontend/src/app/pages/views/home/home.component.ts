@@ -21,11 +21,12 @@ export class HomeComponent implements OnInit {
   }
 
   ngOnInit() {
-    if(!this.loginService.isAuthenticated()){      
+  console.log("ingreso home")
+    /*if(!this.loginService.isAuthenticated()){      
       this.router.navigate(['login']);      
     }
 
-    this.getAll();
+    this.getAll();*/
   }
 
   getAll(){
