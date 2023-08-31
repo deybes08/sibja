@@ -57,17 +57,17 @@ export class LoginService {
   }
 
   isAuthenticated(): boolean{    
-      let payload = this.obtenerDatosToken(this.token);
-      if (payload != null && payload.user_name && payload.user_name.length>0) {
-        return true;
-      } else {
-        window.location.href = environment.host_login;
-        return false};     
+    let payload = this.obtenerDatosToken(this.token);
+    if (payload != null && payload.user_name && payload.user_name.length>0) {
+      return true;
+    } else {
+      window.location.href = environment.host_login;
+      return false};     
   }
 
   clearListCookies() {
     document.cookie.split(";").forEach(function(c) {
-      if(c.substr(0,7) != 'cliente'){
+      if(c.substring(0,7) != 'cliente'){
         document.cookie = c.replace(/^ +/, "").replace(/=.*/ , "=;expires=" + new Date().toUTCString() + ";path=/");    
       }
     });
