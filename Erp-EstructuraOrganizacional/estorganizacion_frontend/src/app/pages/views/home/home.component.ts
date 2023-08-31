@@ -21,18 +21,8 @@ export class HomeComponent implements OnInit {
   }
 
   ngOnInit() {
-  console.log("ingreso home")
-    /*if(!this.loginService.isAuthenticated()){      
+    if(!this.loginService.isAuthenticated()){      
       this.router.navigate(['login']);      
     }
-
-    this.getAll();*/
-  }
-
-  getAll(){
-    this.sistemaService.getAllSistema().subscribe((response) => {
-      this.dsistemas = response;
-      this.total = response.length; 
-    });
   }
 }
