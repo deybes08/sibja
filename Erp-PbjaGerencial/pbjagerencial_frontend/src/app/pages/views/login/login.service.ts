@@ -14,7 +14,7 @@ export class LoginService {
   _usuario:Usuario;
   private _token:string;
 
-  private host_login=`${environment.host_login}`;
+  private host=`${environment.host_login}`;
   private sigla = `${siglaSistema}`;
 
   constructor(private http: HttpClient) { }
@@ -61,13 +61,13 @@ export class LoginService {
       if (payload != null && payload.user_name && payload.user_name.length>0) {
         return true;
       } else {
-        window.location.href = this.host_login;
+        window.location.href = this.host;
         return false};      
   }
 
   clearListCookies() {
     document.cookie.split(";").forEach(function(c) {
-      if(c.substr(0,7) != 'cliente'){
+      if(c.substring(0,7) != 'cliente'){
         document.cookie = c.replace(/^ +/, "").replace(/=.*/ , "=;expires=" + new Date().toUTCString() + ";path=/");    
       }
     });
@@ -89,7 +89,7 @@ export class LoginService {
     this._usuario = null;
 
     this.clearListCookies();
-    window.location.href= this.host_login +"/",true;
+    window.location.href= this.host +"/",true;
     swal.fire('Login', 'Se ha cerrado la sesion', 'info');
   }
 
