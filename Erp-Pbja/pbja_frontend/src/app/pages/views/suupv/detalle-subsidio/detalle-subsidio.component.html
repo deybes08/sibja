@@ -30,8 +30,9 @@
                         </div>
                         <div class="col-md-9">
                             <div class="row text-right">
-                                <div class="col-md-11" *ngIf="subsidio.estadoSubsidio=='ACTIVO'">
+                                <div class="col-md-11">
                                     <button
+                                        *ngIf="subsidio.estadoSubsidio=='ACTIVO'"
                                         class="btn btn-default mr-1"
                                         title="Finalizar"
                                         (click)="finalizarSubsidio(mFinalizar)"
@@ -41,6 +42,7 @@
                                         </i>
                                     </button>
                                     <button
+                                        *ngIf="subsidio.estadoSubsidio=='ACTIVO'"
                                         class="btn btn-default mr-1"
                                         title="Suspender"
                                         (click)="suspenderSubsidio(mSuspender)"
@@ -51,7 +53,7 @@
                                     </button>
                                     <button
                                         class="btn btn-default"
-                                        title="Suspender"
+                                        title="Imprimir"
                                         (click)="getDetalleSubsidioReporte(detallePdf, subsidio.idSubsidio)"
                                         >
                                         <i class="fa fa-print"> 
