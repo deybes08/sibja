@@ -23,7 +23,12 @@ import { bloquearRetrocesoNavegador } from '../../../../config/constantes';
 @Component({
   selector: 'app-registro-control-paquete',
   templateUrl: './registro-control-paquete.component.html',
-  styleUrls: ['./registro-control-paquete.component.css']
+  styleUrls: ['./registro-control-paquete.component.css'],
+  styles: [
+    `nz-select {
+      width: 100%;
+    }`
+  ]
 })
 export class RegistroControlPaqueteComponent implements OnInit {
 

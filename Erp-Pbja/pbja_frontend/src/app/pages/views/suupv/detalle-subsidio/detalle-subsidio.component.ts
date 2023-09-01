@@ -29,7 +29,12 @@ import { ReporteDetalleSubsidioService } from '../reporte/reporte-detalle-subsid
 @Component({
   selector: 'app-detalle-subsidio',
   templateUrl: './detalle-subsidio.component.html',
-  styleUrls: ['./detalle-subsidio.component.css']
+  styleUrls: ['./detalle-subsidio.component.css'],
+  styles: [
+    `nz-select {
+      width: 100%;
+    }`
+  ]
 })
 export class DetalleSubsidioComponent implements OnInit {
 

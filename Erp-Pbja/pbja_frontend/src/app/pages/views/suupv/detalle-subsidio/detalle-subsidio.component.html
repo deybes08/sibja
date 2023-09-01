@@ -340,20 +340,38 @@
                                 <span class="text-danger">(*)</span>
                                 Establecimiento de salud:
                             </label>
-                            <select                            
-                            [(ngModel)]="nuevoPaqueteForm.idCentroSalud"
-                            name="idCentroSalud"
-                            class="form form-control"
-                            #centroSalud="ngModel"
-                            [ngClass]="{'is-invalid animated shake': centroSalud?.errors && (centroSalud?.touched || centroSalud?.dirty), 'is-valid':centroSalud?.valid}"
-                            required>
+                            <!-- <select                            
+                                [(ngModel)]="nuevoPaqueteForm.idCentroSalud"
+                                name="idCentroSalud"
+                                class="form form-control"
+                                #centroSalud="ngModel"
+                                [ngClass]="{'is-invalid animated shake': centroSalud?.errors && (centroSalud?.touched || centroSalud?.dirty), 'is-valid':centroSalud?.valid}"
+                                required>
+                                    <option disabled value="0">Seleccione</option>
+                                    <option 
+                                    *ngFor="let item of establecimientos" 
+                                    [ngValue]="item.idCentroSalud">
+                                        {{item.nombreCentroSalud}}
+                                    </option>
+                            </select> -->
+
+                            <nz-select                                                               
+                                nzShowSearch
+                                nzPlaceHolder="Seleccione el Establecimiento"
+                                name="idCentroSalud"
+                                [(ngModel)]="nuevoPaqueteForm.idCentroSalud"
+                                #centroSalud="ngModel"
+                                [ngClass]="{'is-invalid animated shake': centroSalud?.errors && (centroSalud?.touched || centroSalud?.dirty), 'is-valid':centroSalud?.valid}"                                                              
+                                required
+                                >
                                 <option disabled value="0">Seleccione</option>
-                                <option 
-                                *ngFor="let item of establecimientos" 
-                                [ngValue]="item.idCentroSalud">
-                                    {{item.nombreCentroSalud}}
-                                </option>
-                            </select>
+                                    <nz-option
+                                    *ngFor="let item of establecimientos"
+                                    [nzLabel]="item.nombreCentroSalud"
+                                    [nzValue]="item.idCentroSalud"
+                                    ></nz-option>
+                            </nz-select>
+
                             <div class="invalid-feedback">
                                 <strong *ngIf="centroSalud?.errors?.required">
                                     Campo requerido
@@ -501,20 +519,38 @@
                                 <span class="text-danger">(*)</span>
                                 Establecimiento de salud:
                             </label>
-                            <select                            
-                            [(ngModel)]="paquete.asignacionCentroSalud.centroSalud.idCentroSalud"
-                            name="centrolSalud"
-                            class="form form-control"
-                            #centroSalud="ngModel"
-                            [ngClass]="{'is-invalid animated shake': centroSalud?.errors && (centroSalud?.touched || centroSalud?.dirty), 'is-valid':centroSalud?.valid}"
-                            required>
+                            <!-- <select                            
+                                [(ngModel)]="paquete.asignacionCentroSalud.centroSalud.idCentroSalud"
+                                name="centrolSalud"
+                                class="form form-control"
+                                #centroSalud="ngModel"
+                                [ngClass]="{'is-invalid animated shake': centroSalud?.errors && (centroSalud?.touched || centroSalud?.dirty), 'is-valid':centroSalud?.valid}"
+                                required>
+                                    <option disabled value="0">Seleccione</option>
+                                    <option 
+                                    *ngFor="let item of establecimientos" 
+                                    [ngValue]="item.idCentroSalud">
+                                        {{item.nombreCentroSalud}}
+                                    </option>
+                            </select> -->
+
+                            <nz-select                                                               
+                                nzShowSearch
+                                nzPlaceHolder="Seleccione el Establecimiento"
+                                name="idCentroSalud"
+                                [(ngModel)]="paquete.asignacionCentroSalud.centroSalud.idCentroSalud"
+                                #centroSalud="ngModel"
+                                [ngClass]="{'is-invalid animated shake': centroSalud?.errors && (centroSalud?.touched || centroSalud?.dirty), 'is-valid':centroSalud?.valid}"                                                              
+                                required
+                                >
                                 <option disabled value="0">Seleccione</option>
-                                <option 
-                                *ngFor="let item of establecimientos" 
-                                [ngValue]="item.idCentroSalud">
-                                    {{item.nombreCentroSalud}}
-                                </option>
-                            </select>
+                                    <nz-option
+                                    *ngFor="let item of establecimientos"
+                                    [nzLabel]="item.nombreCentroSalud"
+                                    [nzValue]="item.idCentroSalud"
+                                    ></nz-option>
+                            </nz-select>
+
                             <div class="invalid-feedback">
                                 <strong *ngIf="centroSalud?.errors?.required">
                                     Campo requerido

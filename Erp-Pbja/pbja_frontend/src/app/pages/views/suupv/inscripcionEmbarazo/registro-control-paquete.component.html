@@ -123,19 +123,21 @@
                                                 <div class="row">
                                                     <div class="col-md-6"> 
                                                         <div class="form-group">
-                                                            <label for="tipo_paquete">Establecimiento:</label>
-                                                            <select 
-                                                            class="form-control" 
-                                                            name="tipo_paquete"                                                             
-                                                            [(ngModel)]="paqueteHabilitadoDTO.idCentroSalud"                                                             
-                                                            required>
-                                                                <option disabled value="0">Seleccione</option>
-                                                                <option 
-                                                                *ngFor="let item of establecimientos" 
-                                                                [ngValue]="item.idCentroSalud">
-                                                                    {{item.nombreCentroSalud}}
-                                                                </option>
-                                                            </select>
+                                                            <label for="tipo_paquete">Establecimiento:</label>  
+                                                            <nz-select                                                               
+                                                                nzShowSearch
+                                                                nzPlaceHolder="Seleccione el Establecimiento"
+                                                                name="idCentroSalud"
+                                                                [(ngModel)]="paqueteHabilitadoDTO.idCentroSalud"
+                                                                #idCentroSalud="ngModel"                                                               
+                                                                required
+                                                                >
+                                                                    <nz-option
+                                                                    *ngFor="let item of establecimientos"
+                                                                    [nzLabel]="item.nombreCentroSalud"
+                                                                    [nzValue]="item.idCentroSalud"
+                                                                    ></nz-option>
+                                                            </nz-select>
                                                         </div> 
                                                     </div>
                                                     <div class="col-md-6">
