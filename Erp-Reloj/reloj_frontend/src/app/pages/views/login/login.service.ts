@@ -98,7 +98,6 @@ export class LoginService {
     
     this._token = null;
     this._usuario = null;
-    sessionStorage.clear();
     //this.clearListCookies();
     document.cookie.split(";").forEach(function(c) {
       if(c.substr(0,7) != 'cliente'){

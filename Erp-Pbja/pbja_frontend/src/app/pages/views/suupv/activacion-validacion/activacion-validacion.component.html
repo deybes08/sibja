@@ -11,12 +11,27 @@
     <strong class="h6"> {{dactivacionSubsidio.descripcionActivacion}} del {{dactivacionSubsidio.fechaInicial}} al {{dactivacionSubsidio.fechaFinal}}</strong> 
   </span>
 
+  <span header class="label label-warning m-r-10 text-left" *ngIf="ddepartamentos.length == 1"> <i class="fa fa-home h5 m-0"></i> 
+    <strong class="h6"> {{ddepartamentoUsuario.descripcion}}</strong> 
+  </span>
+    
     <div class="row p-b-10">
 
       <div class="col-md-1 text-left">Total : <strong>{{totalElements}}</strong></div>
 
+      <div class="col-md-2">
+        <div class="form-group">
+          <label class="col-form-label text-right p-r-5 p-t-5 p-b-5">Departamentos : </label>
+          <select class="form-control" name="departamento" [(ngModel)]="ddepartamento"  
+            (ngModelChange)="getAllHealthCentreDepartment(ddepartamento);" *ngIf="ddepartamentos.length > 1">
+            <option value="undefined" selected *ngIf="ddepartamentos.length == 9">Todos</option>
+            <option *ngFor="let dato of ddepartamentos" [value]="dato.codigo">{{dato.descripcion}}</option>
+          </select>
+        </div>
+      </div>  
+
       <div class="col-md-3"> 
-        <div class="input-group"> 
+        <div class="form-group"> 
           <label class="col-form-label text-right p-r-5 p-t-0 p-b-5">Centro de Salud : </label> 
           <nz-select style="width: 60%;" nzShowSearch nzPlaceHolder="Seleccione un Centro de Salud" name="centroSalud" [(ngModel)]="dcentroSalud"
           (ngModelChange)="getAllBeneficiariosSuppv(); carga=true; mostrar=false; pagina=0">
@@ -26,7 +41,7 @@
       </div>
 
       <div class="col-md-2">
-        <div class="input-group">
+        <div class="form-group">
           <label class="col-form-label text-right p-r-5 p-t-5 p-b-5">Validado : </label>
           <select class="form-control" [(ngModel)]="dvalidado" name="dvalidado" (ngModelChange)="getAllBeneficiariosSuppv(); carga=true; mostrar=false; pagina=0">
             <option value="undefined" selected>Todos</option>
@@ -36,13 +51,15 @@
       </div> 
 
       <div class="col-md-4">
-        <div class="input-group">
+        <div class="form-group">
+          <div class="input-group">
             <label class="col-form-label text-right p-r-5 p-t-5 p-b-5">BUSCAR : </label>
             <input type="text" class="form-control" name="buscar" [(ngModel)] = "buscar"
             (keyup.enter)="getAllBeneficiariosSuppv(); carga=true; mostrar=false; pagina=0">
             <span class="input-group-append">
                 <button class="btn btn-info" type="button" (click)="getAllBeneficiariosSuppv(); carga=true; mostrar=false; pagina=0"><i class="fa fa-search"></i></button>
             </span>
+          </div>
         </div>
       </div> 
 

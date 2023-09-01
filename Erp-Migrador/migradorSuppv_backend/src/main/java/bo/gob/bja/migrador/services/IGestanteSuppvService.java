@@ -1,0 +1,20 @@
+package bo.gob.bja.migrador.services;
+
+import java.sql.Date;
+import java.util.List;
+
+import bo.gob.bja.migrador.entitiesSecondary.GestanteSuppv;
+
+public interface IGestanteSuppvService {
+    
+    public List<GestanteSuppv> buscaDatosPersonaGestanteBja(String documento, Date nacimiento);
+
+    public List<GestanteSuppv> buscaDatosPersonaGestanteBjaPic(String documento, Date nacimiento);
+
+    public List<GestanteSuppv> buscaDatosPersonaTitularGestantePic(String documento, Date nacimiento);
+
+    public List<GestanteSuppv> buscaDatosPersonaElegible(String documento, Date nacimiento);
+
+    public List<GestanteSuppv> buscaGestanteSuppv(String documento, Date nacimiento);
+
+}

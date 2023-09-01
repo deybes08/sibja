@@ -11,8 +11,9 @@ import { Usuario } from '../../../entities/usuario';
 export class LoginService {
 
   _usuario:Usuario;
-  _token:string;
-  private host=`${environment.host_login}/oauth/token`;
+  private _token:string;
+
+  private host=`${environment.host_login}`;
   private sigla = `${siglaSistema}`;
 
   constructor(private http: HttpClient) { }
@@ -29,13 +30,6 @@ export class LoginService {
 
   public get token():string{
     this._token = this.leerCookie('token');
-   /* if(this._token != null){
-      return this._token;
-    }else if(this._token == null && this.leerCookie('token') != null){
-      this._token = this.leerCookie('token');
-      return this._token;
-    }
-    return null;*/
     return this._token;
   }
 
@@ -70,16 +64,30 @@ export class LoginService {
       return  false; }
   }
 
-  logout():void{
-    this._token = null;
-    this._usuario = null;
-    sessionStorage.clear();
+  clearListCookies() {
     document.cookie.split(";").forEach(function(c) {
-      if(c.substr(0,7) != 'cliente'){
-        document.cookie = c.replace(/^ +/, "").replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";path=/");    
+      if(c.substring(0,7) != 'cliente'){
+        document.cookie = c.replace(/^ +/, "").replace(/=.*/ , "=;expires=" + new Date().toUTCString() + ";path=/");    
       }
     });
+  }
 
+  deleteCookie(cookiename) {
+    var d = new Date();
+    d.setDate(d.getDate() - 1);
+    var expires = ";expires=" + d;
+    var name = cookiename;
+    var value = "";
+    document.cookie = name + "=" + value + expires + "; path=/acc/html";
+}
+
+  logout():void{
+    console.log("Ingreso a despedirse");
+
+    this._token = null;
+    this._usuario = null;
+
+    this.clearListCookies();
     window.location.href= this.host +"/",true;
     swal.fire('Login', 'Se ha cerrado la sesion', 'info');
   }

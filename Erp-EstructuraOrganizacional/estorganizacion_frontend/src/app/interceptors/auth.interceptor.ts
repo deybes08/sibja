@@ -11,7 +11,6 @@ import { LoginService } from '../pages/views/login/login.service';
 export class AuthInterceptor implements HttpInterceptor {
 
     constructor(private loginService:LoginService, private router: Router){}
-
     intercept(req:HttpRequest<any>,next:HttpHandler):
     Observable<HttpEvent<any>>{
 
@@ -19,12 +18,11 @@ export class AuthInterceptor implements HttpInterceptor {
             catchError(e=>{
                 if(e.status == 401){
 
-                    if(this.loginService.isAuthenticated()){
+                    if(!this.loginService.isAuthenticated()){
                         this.loginService.logout();
-                    }
-                    this.loginService.guardarcliente();
+                        this.loginService.guardarcliente();
+                    }                    
                     window.location.href = environment.host_login;
-                    //this.router.navigate(['login']);
                 }
 
                 if(e.status == 403){
