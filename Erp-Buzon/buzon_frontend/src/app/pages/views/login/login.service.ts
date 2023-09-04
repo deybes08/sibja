@@ -13,10 +13,8 @@ export class LoginService {
 
   _usuario: Usuario;
   private _token: string;
-  private _autenticado: Boolean;
 
-  private host_login = `${environment.host_login}`;
-  private host_wara = `${environment.host_wara}`;
+  private host = `${environment.host_login}`;
   private sigla = `${siglaSistema}`;
 
   constructor(private http: HttpClient) {  }
@@ -33,14 +31,6 @@ export class LoginService {
 
   public get token(): string {
     this._token = this.leerCookie('token');
-    /*if(this._token != null){
-      console.log('no es nulo ' + this._token);
-      return this._token;
-    }else if(this._token == null && this.leerCookie('token') != null){
-      this._token = this.leerCookie('token');
-      console.log('Leido ' + this._token);
-      return this._token;
-    }*/
     return this._token;
   }
 
@@ -49,9 +39,7 @@ export class LoginService {
     var lista = document.cookie.split(';');
     for (let i in lista) {
       var busca = lista[i].search(nombre);
-      if (busca > -1) {
-        micookie = lista[i];
-      }
+      if (busca > -1) { micookie = lista[i]; }
     }
     if (micookie != null) {
       var igual = micookie.indexOf('=');
@@ -69,19 +57,17 @@ export class LoginService {
   }
 
   isAuthenticated(): boolean {
-
     let payload = this.obtenerDatosToken(this.token);
     if (payload != null && payload.user_name && payload.user_name.length > 0) {
       return true;
     } else {
-      window.location.href = this.host_login;
-      return false;};
-
+      window.location.href = this.host;
+      return false};
   }
 
   clearListCookies() {
     document.cookie.split(';').forEach(function (c) {
-      if (c.substr(0, 7) != 'cliente') {
+      if (c.substring(0, 7) != 'cliente') {
         document.cookie = c.replace(/^ +/, '').replace(/=.*/, '=;expires=' + new Date().toUTCString() + ';path=/');
       }
     });
@@ -101,16 +87,9 @@ export class LoginService {
 
     this._token = null;
     this._usuario = null;
-    sessionStorage.clear();
 
-    if (this.leerCookie('usuarioWara') != null) {
-      window.location.href = this.host_wara;
-    }
-
-    if (this.leerCookie('usuarioWara') == null) {
-      window.location.href = this.host_login + '/', true;
-    }
     this.clearListCookies();
+    window.location.href= this.host +"/",true;
     swal.fire('Login', 'Se ha cerrado la sesion', 'info');
   }
 

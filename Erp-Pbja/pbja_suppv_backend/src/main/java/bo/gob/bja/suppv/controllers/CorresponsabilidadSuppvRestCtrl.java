@@ -1,6 +1,7 @@
 package bo.gob.bja.suppv.controllers;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -33,12 +34,16 @@ public class CorresponsabilidadSuppvRestCtrl {
         Map<String, Object> response = new HashMap<>();
 
         List<CorresponsabilidadesSuppv> corresponsabilidades = corresponsabilidadService.buscarCorresponsabilidadesMadre(id);
-        Integer contador = 0;
+        List<CorresponsabilidadesSuppv> corresponsabilidadesExistente= new ArrayList<>();
+        Integer contador ;
         for (int i = 0; i < corresponsabilidades.size(); i++) {
             if (!(subsidioService.findSubsidiosByCorresponsabilidad(corresponsabilidades.get(i).getId())).isEmpty()) {
-                contador++;
-            }
+                corresponsabilidadesExistente.add(corresponsabilidades.get(i));  
+            } 
         }
+        corresponsabilidades.removeAll(corresponsabilidadesExistente);
+        if (corresponsabilidades.size()>=0) {contador = 0;}
+           else {contador = 1;} 
         if (contador == 0) {
             response.put("corresponsabilidades", corresponsabilidades);
             response.put("codigo", 1);

@@ -21,9 +21,7 @@ export class AuthInterceptor implements HttpInterceptor {
                         this.loginService.logout();
                         this.loginService.guardarcliente();
                     } 
-                     window.location.href = environment.host_login;
-                    
-                    //this.router.navigate(['login']);
+                     window.location.href = environment.host_login;                  
                 }
 
                 if(e.status == 403){

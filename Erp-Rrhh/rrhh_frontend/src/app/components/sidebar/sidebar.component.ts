@@ -201,12 +201,12 @@ export class SidebarComponent implements AfterViewChecked {
 
   getEmpleado() {
     this.empleadoService.getEmpleado(this.dusuario.persona.idpersona).subscribe((response) => {
-      this.getCondicionLaboral(response.filePersonal.idFilePersonal);
+      this.getCondicionLaboral(response.filePersonal);
     })
   }
 
-  getCondicionLaboral(idFilePersonal) {
-    this.condicionlaboralService.getCondicionLaboral(idFilePersonal).subscribe((response:any) => {
+  getCondicionLaboral(filePersonal) {
+    this.condicionlaboralService.getCondicionLaboral(filePersonal).subscribe((response:any) => {
       if(response.organigramaDetalle.cargos == undefined){
         this.dusuario.tipoPersonal = 'Administrativo';
         this.dusuario.oficina = response.oficina.descripcion;

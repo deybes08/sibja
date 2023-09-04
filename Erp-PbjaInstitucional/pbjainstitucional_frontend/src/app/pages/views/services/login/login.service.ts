@@ -96,7 +96,6 @@ export class LoginService {
     
     this._token = null;
     this._usuario = null;
-    sessionStorage.clear();
 
     this.clearListCookies();
     window.location.href= this.host_login +"/",true;
