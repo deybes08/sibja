@@ -27,7 +27,6 @@ export class LoginComponent implements OnInit {
   logo;
 
   constructor(private loginService: LoginService, private router: Router) { 
-
     this.pageSettings.pageEmpty = true;
   }
 
@@ -56,16 +55,7 @@ export class LoginComponent implements OnInit {
       this.router.navigate(['home']);
     }
     this.getSistema();
-
     this.bucleChangeBg(this.bgList);
-    
-    /*this.usuarioWara = JSON.parse(this.loginService.leerCookie('usuarioWara'));
-    if(this.usuarioWara != null ){
-      this.usuario.usuario = this.usuarioWara.usuario;
-      this.usuario.clave = this.usuarioWara.clave;
-      this.login();
-    }*/
-
   }
 
   bucleChangeBg(listaBg){

@@ -47,13 +47,6 @@ export class HomeComponent implements OnInit {
     this.getAllInfraestructuras();
   }
 
-  getAll(){
-    this.sistemaService.getAllSistema().subscribe((response) => {
-      this.dsistemas = response;
-      this.total = response.length; 
-    });
-  }
-
   getAllInfraestructuras() {
     this.infraestructuraService.getAllInfraestructura()
     .subscribe((response) => {

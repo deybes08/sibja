@@ -217,5 +217,9 @@ public class CentroSaludRestCtrl {
         return centroSaludService.centrosAsignadosMedico(usuario.getPersona().getIdpersona());
     }
     
+    @GetMapping("/centroSalud/healthCenterAssignedDepartment/{idDepartment}")
+    public List<CentroSalud> findByPersonas(@PathVariable Long idDepartment) {
+        return centroSaludService.findAllHealthCenterAssignedDepartment(idDepartment);
+    }   
     
 }

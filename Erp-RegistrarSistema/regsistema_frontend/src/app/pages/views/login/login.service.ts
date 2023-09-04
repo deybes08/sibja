@@ -31,14 +31,6 @@ export class LoginService {
 
   public get token():string{    
     this._token = this.leerCookie('token');
-    /*if(this._token != null){
-      console.log('no es nulo ' + this._token);
-      return this._token;
-    }else if(this._token == null && this.leerCookie('token') != null){
-      this._token = this.leerCookie('token');
-      console.log('Leido ' + this._token);
-      return this._token;
-    }*/
     return this._token;
   }
 
@@ -65,20 +57,20 @@ export class LoginService {
   }
 
   isAuthenticated(): boolean{    
-      let payload = this.obtenerDatosToken(this.token);
-      if (payload != null && payload.user_name && payload.user_name.length>0) {
-        return true;
-      } else {
-        window.location.href = environment.host_login;
-        return false};     
+    let payload = this.obtenerDatosToken(this.token);
+    if (payload != null && payload.user_name && payload.user_name.length>0) {
+      return true;
+    } else {
+      window.location.href = this.host;
+      return false};     
   }
 
   clearListCookies() {
-    var cookies = document.cookie.split(";");
-    for (var i = 0; i < cookies.length; i++) {
-      var spcook = cookies[i].split("=");
-      this.deleteCookie(spcook[0]);
-    }
+    document.cookie.split(";").forEach(function(c) {
+      if(c.substring(0,7) != 'cliente'){
+        document.cookie = c.replace(/^ +/, "").replace(/=.*/ , "=;expires=" + new Date().toUTCString() + ";path=/");    
+      }
+    });
   }
 
   deleteCookie(cookiename) {
@@ -95,14 +87,8 @@ export class LoginService {
     
     this._token = null;
     this._usuario = null;
-    sessionStorage.clear();
-    //this.clearListCookies();
-    document.cookie.split(";").forEach(function(c) {
-      if(c.substr(0,7) != 'cliente'){
-        document.cookie = c.replace(/^ +/, "").replace(/=.*/ , "=;expires=" + new Date().toUTCString() + ";path=/");    
-      }
-    });
 
+    this.clearListCookies();
     window.location.href= this.host +"/",true;
     swal.fire('Login', 'Se ha cerrado la sesion', 'info');
   }

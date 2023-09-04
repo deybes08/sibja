@@ -61,4 +61,8 @@ export class ActivacionSubsidioService {
       })
     );
   }
+
+  getActivacionEnProceso(): Observable<ActivacionSubsidio> {
+    return this.http.get<ActivacionSubsidio>(`${this.host}/enProceso`);
+  }
 }

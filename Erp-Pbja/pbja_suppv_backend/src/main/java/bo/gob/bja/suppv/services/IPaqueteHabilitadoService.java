@@ -1,8 +1,10 @@
 package bo.gob.bja.suppv.services;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import bo.gob.bja.suppv.entities.PaqueteHabilitado;
+import bo.gob.bja.suppv.entitiesDtos.PackageToActivateDTO;
 
 public interface IPaqueteHabilitadoService {
 
@@ -17,4 +19,6 @@ public interface IPaqueteHabilitadoService {
     public PaqueteHabilitado verificarPrimerPaquete(Long idSubsidio);
     
     public PaqueteHabilitado findByIdPaqueteHabilitadoAndEstado(Long idPaquete, String estado);
+
+    public List<PackageToActivateDTO> getAllPackageToActive(LocalDate fechaInicial, LocalDate fechaFinal);
 }

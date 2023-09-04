@@ -1,5 +1,6 @@
 package bo.gob.bja.suppv.controllers;
 
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -50,7 +51,7 @@ public class SuppvDTORestCtrl {
         	beneficiariosSuppv = suppvDTOService.getAllBeneficiarioSuppv(gestion, codigo, busqueda, verificado);
             
             if (beneficiariosSuppv==null) {
-                response.put("mensaje", "El Codigo de establecimiento: ".concat(codigo.toString()).concat(" no tiene registros en la gestion".concat(gestion)));
+                response.put("mensaje", "El Codigo de establecimiento: ".concat(codigo).concat(" no tiene registros en la gestion".concat(gestion)));
                 return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
             }             
         } catch (DataAccessException e) {
@@ -121,7 +122,7 @@ public class SuppvDTORestCtrl {
 			response.put("mensaje", "Error: los datos del subsidio no puede ser Nulos");
 			return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
 		}
-
+		
 		try {				
 			suppvDTOService.updateFormularioSUPPV(idformulario, estado);
 			subsidioService.updateNroFormularioSUPPV(subsidio.getNumeroFormularioSuppv() , subsidio.getIdSubsidio());
@@ -135,5 +136,79 @@ public class SuppvDTORestCtrl {
 		response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
 		return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
 	}
+	
+	 @GetMapping("/suppvDTO/beneficiarySuppvActivation/{page}/{starDate}/{endDate}/{code}/{search}/{verified}")
+	    public ResponseEntity<?> findAllBeneficiarySuppvActivation(@PathVariable Integer page, @PathVariable String starDate, @PathVariable String endDate, @PathVariable String code, 
+	    		@PathVariable String search, @PathVariable String verified){
+
+	    	List<BeneficiarioSuppvDTO> beneficiariosSuppv = null;		
+	        Map<String, Object> response = new HashMap<>();
+
+	        try {
+	        	beneficiariosSuppv = suppvDTOService.getAllBeneficiarySuppvActivation(LocalDate.parse(starDate), LocalDate.parse(endDate), code, search, verified);
+	            
+	            if (beneficiariosSuppv==null) {
+	                response.put("mensaje", "El Codigo de establecimiento: ".concat(code.toString()).concat(" no tiene registros en el rango de fechas".concat(starDate).concat(" - ").concat(endDate)));
+	                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+	            }             
+	        } catch (DataAccessException e) {
+	            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+	            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+	            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+	        }
+	        response.put("mensaje", "Se ha obtenido los datos correctamente");
+	        response.put("beneficiarioSuppv", Functions.convertToPage(beneficiariosSuppv, PageRequest.of(page, 10)));
+	        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);	
+	    }
+	    
+	    @GetMapping("/suppvDTO/formSuppvActivation/{starDate}/{endDate}/{idMother}")
+	    public ResponseEntity<?> findAllFormSuppvActivation(@PathVariable String starDate, @PathVariable String endDate, @PathVariable Long idMother){
+
+	    	List<FormularioSuppvDTO> formulariosSuppv = null;
+	        Map<String, Object> response = new HashMap<>();
+
+	        try {
+	        	formulariosSuppv = suppvDTOService.getAllFormSuppvActivation(LocalDate.parse(starDate), LocalDate.parse(endDate), idMother);
+	            
+	            if (formulariosSuppv==null) {
+	                response.put("mensaje", "El Id de la madre: ".concat(idMother.toString()).concat(" no tiene registros en el rango de fechas".concat(starDate).concat(" - ").concat(endDate)));
+	                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+	            } 
+	            
+	        } catch (DataAccessException e) {
+	            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+	            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+	            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+	        }
+
+	        response.put("mensaje", "Se ha obtenido los datos correctamente");
+	        response.put("formulariosSuppv", formulariosSuppv);
+	        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
+	    }
+	    
+	    @GetMapping("/suppvDTO/detailFormSuppvActivation/{starDate}/{endDate}/{idMother}")
+	    public ResponseEntity<?> findAllDetailFormSuppvActivation(@PathVariable String starDate, @PathVariable String endDate, @PathVariable Long idMother){
+
+	    	List<DetalleFormularioSuppvDTO> detalleFormulariosSuppv = null;
+	        Map<String, Object> response = new HashMap<>();
+
+	        try {
+	        	detalleFormulariosSuppv = suppvDTOService.getAllDetailFormSuppvActivation(LocalDate.parse(starDate), LocalDate.parse(endDate), idMother);
+	            
+	            if (detalleFormulariosSuppv==null) {
+	                response.put("mensaje", "El Id de la madre: ".concat(idMother.toString()).concat(" no tiene registros en el rango de fechas".concat(starDate).concat(" - ").concat(endDate)));
+	                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+	            } 
+	            
+	        } catch (DataAccessException e) {
+	            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+	            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+	            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+	        }
+
+	        response.put("mensaje", "Se ha obtenido los datos correctamente");
+	        response.put("detalleFormulariosSuppv", detalleFormulariosSuppv);
+	        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
+	    }  	
 
 }

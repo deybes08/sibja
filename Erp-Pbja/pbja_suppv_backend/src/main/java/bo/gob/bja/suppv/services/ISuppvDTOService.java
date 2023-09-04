@@ -1,5 +1,6 @@
 package bo.gob.bja.suppv.services;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import bo.gob.bja.suppv.entitiesDtos.BeneficiarioSuppvDTO;
@@ -18,4 +19,10 @@ public interface ISuppvDTOService {
 	public List<DetalleFormularioSuppvDTO> getAllDetalleFormularioSuppv(String gestion, Long idMadre); 
 	
     public void updateFormularioSUPPV(Long idformulario, String estado);
+    
+    public List<BeneficiarioSuppvDTO> getAllBeneficiarySuppvActivation(LocalDate starDate, LocalDate endDate, String code, String search, String verified); 
+
+    public List<FormularioSuppvDTO> getAllFormSuppvActivation(LocalDate starDate, LocalDate endDate, Long idMother); 
+	
+    public List<DetalleFormularioSuppvDTO> getAllDetailFormSuppvActivation(LocalDate starDate, LocalDate endDate, Long idMother); 
 }

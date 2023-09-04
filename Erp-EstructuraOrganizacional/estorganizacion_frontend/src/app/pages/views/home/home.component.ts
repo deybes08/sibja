@@ -24,14 +24,5 @@ export class HomeComponent implements OnInit {
     if(!this.loginService.isAuthenticated()){      
       this.router.navigate(['login']);      
     }
-
-    this.getAll();
-  }
-
-  getAll(){
-    this.sistemaService.getAllSistema().subscribe((response) => {
-      this.dsistemas = response;
-      this.total = response.length; 
-    });
   }
 }

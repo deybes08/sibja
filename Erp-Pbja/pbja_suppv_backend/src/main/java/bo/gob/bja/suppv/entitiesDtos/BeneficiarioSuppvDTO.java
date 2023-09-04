@@ -26,6 +26,7 @@ public class BeneficiarioSuppvDTO  implements Serializable{
 	private Integer embarazos;
 	private Long idestablecimiento;
 	private String codigo;
+	private Integer nroPaquete;
 	
     @ElementCollection(targetClass=FormularioSuppvDTO.class)
 	private List<FormularioSuppvDTO> formularios;

@@ -1,22 +1,72 @@
-.widget{
+.widget {
     background-color:rgb(218, 49, 49);
-    border-radius:15px;
+    padding: 3px 10px;
+    border: rgb(151, 12, 2) 5px double;
+    border-top-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+    height: 178px;
+    -webkit-box-shadow: 2px 1px 2px 2px #2b0101;
+    box-shadow: 3px 3px 2px 2px #2b2a2a;
+    -moz-transition: all 500ms linear;
+    -webkit-transition: all 500ms linear;
+    -o-transition: all 500ms linear;
+    transition: all 500ms linear;
+    display: inline-flexbox;
+    justify-content: space-between;
+    align-items: center;
 }
 
-h3, p{
-    color:white;
+h2, p {
+    color:rgb(255, 255, 255);
+    text-shadow: 
+        0 0 0.6em rgb(8, 8, 8), 
+        0 0 0.5em rgb(7, 7, 7),
+		0 0 0.5em rgb(10, 10, 10);
 }
 
-.iconos_fondo{
+h1 {
+    color:rgb(255, 255, 255);
+    text-shadow: 
+        0 0 0.6em rgb(8, 8, 8), 
+        0 0 0.5em rgb(7, 7, 7),
+		0 0 0.5em rgb(10, 10, 10);
+    font-size: 50px;
+}
+
+.link {
+    text-decoration:none;
+}
+
+.iconos_fondo {
     width:120px;
     height:auto;
     bottom:0;
     margin-left:55px;
 }
 
-.logo_presidencia{
+.logo_presidencia {
     position: unset;
-    width: 20%;
+    width: 15%;
     height:auto;
     align-items: center;
+}
+
+.widget:hover {
+    z-index:6;
+    cursor:pointer;
+    -moz-transform: scale(1.4);
+    -webkit-transform: scale(1.4);
+    -o-transform: scale(1.4);
+    transform: scale(1.3);
+}
+
+.girar {
+    transition: 3s;
+    -moz-transition: 3s;
+    -webkit-transition: 3s;
+    -o-transition: 3s;
+}
+
+.girar:hover {
+    transform:rotatey(360deg);
 }

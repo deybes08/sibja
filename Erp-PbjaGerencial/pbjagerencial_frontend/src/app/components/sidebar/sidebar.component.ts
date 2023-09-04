@@ -227,7 +227,7 @@ export class SidebarComponent implements AfterViewChecked {
       for (const [i,sist] of response.entries()) {
         this.dusuario.sistemas.push({idsistema:sist.idsistema,
           icono:sist.icono,
-          nombre:sist.nombre.substring(7,sist.nombre.length),
+          nombre:sist.nombre,
           registeredRedirectUri:sist.registeredRedirectUri,
           sigla:sist.sigla})       
 

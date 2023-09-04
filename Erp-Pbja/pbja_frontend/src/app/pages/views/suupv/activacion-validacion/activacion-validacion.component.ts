@@ -24,6 +24,8 @@ import { UsuarioService } from '../../usuario/usuario.service';
 import { BeneficiarioService } from '../beneficiario/beneficiario.service';
 import { GestionSuppvDTO } from '../../../../entities/suppv/gestionSuppvDTO';
 import { ValidacionService } from '../validacion/validacion.service'; 
+import { ActivacionSubsidioService } from '../activacion-subsidio/activacion-subsidio.service';
+import { ActivacionSubsidio } from '../../../../entities/suppv/ActivacionSubsidio';
 
 @Component({
   selector: 'app-activacion-validacion',
@@ -34,9 +36,11 @@ import { ValidacionService } from '../validacion/validacion.service';
 })
 export class ActivacionValidacionComponent implements OnInit {
 
-  tituloPanel: String = "Validar Formularios";
-  dgestions: GestionSuppvDTO[];
-  dgestion: String;
+  tituloPanel: String = "Activacion SUPPV - Validacion => ";
+  dactivacionSubsidio: ActivacionSubsidio = new ActivacionSubsidio();
+  ddepartamentos = [];
+  ddepartamento: string;
+  ddepartamentoUsuario;
   dcentroSaluds: CentroSalud[];
   dcentroSalud: CentroSalud = new CentroSalud();
   dusuario: Usuario = new Usuario();
@@ -81,7 +85,7 @@ export class ActivacionValidacionComponent implements OnInit {
   constructor(private loginService : LoginService, private usuarioService: UsuarioService, private centroSaludService: CentroSaludService,
     private validacionService: ValidacionService,private ngModal:NgbModal, private router:Router,
     private embarazoService: EmbarazoService, private paqueteHabilitadoService: PaqueteHabilitadoService,
-    private subsidioService: SubsidioService, private beneficiarioService: BeneficiarioService) { 
+    private subsidioService: SubsidioService, private beneficiarioService: BeneficiarioService, private activacionSubsidioService: ActivacionSubsidioService) { 
       this.modalOptions = {
         backdrop: 'static',
         size:'xl',
@@ -92,33 +96,66 @@ export class ActivacionValidacionComponent implements OnInit {
 
   ngOnInit() {
     this.dusuario = JSON.parse(this.loginService.leerCookie('usuario')) as Usuario;
-    this.buscar = '*'
-    this.getGestionSuppv();
-    this.getAllCentroSaluds();
+    this.getActivacionEnProceso();
 
     const params = history.state;
-
     if(params.key != undefined){
-
       this.dcodEstablecimiento = params.codEstablecimiento;
-      this.dgestion = params.gestion;
-
       this.pagina = 0;
       this.dBeneficiarioSuppvDTO = params.dBeneficiarioSuppvDTO;
     }
 
-    this.dvalidados = [{id:1, desc:'NO'},{id:2, desc:'SI'}];
   }
 
-  getGestionSuppv() { 
-    this.validacionService.getGestionesSuppv()
+  getActivacionEnProceso() { 
+    this.activacionSubsidioService.getActivacionEnProceso()
     .subscribe((response) => {
-      this.dgestions = response;
+      this.dactivacionSubsidio = null;
+
+      if(response.idActivacionSubsidio != null){
+        this.dactivacionSubsidio = response;
+        this.buscar = '*'
+        this.getAllCentroSaluds();    
+        this.dvalidados = [{id:1, desc:'NO'},{id:2, desc:'SI'}];
+        this.getDepartamentosUsuario(this.dusuario);
+      }
+    });
+  }
+
+  getDepartamentosUsuario(dusuario) {
+    this.usuarioService.getAllDepartamentosUsuario(dusuario.idusuario)
+    .subscribe((response) => {
+      this.ddepartamentos = response.departamentos;
+      this.ddepartamentoUsuario = response.departamento;
+
+      let iddepto = '0';
+
+      if(this.ddepartamentos.length == 1 || (this.ddepartamentos.length > 1 && this.ddepartamentos.length < 9)){
+        iddepto = this.ddepartamentoUsuario.codigo;
+
+        this.ddepartamento = iddepto;
+      }
     });
   }
 
   getAllCentroSaluds() {
     this.centroSaludService.getAllCentrosSaludByMedico(this.dusuario.persona.idpersona)
+    .subscribe((response) => {
+      this.dcentroSaluds = response;
+      
+      if(this.dcodEstablecimiento != null){
+        this.dcentroSalud = this.dcentroSaluds.find(data => data.codigo.toString() === this.dcodEstablecimiento.toString());
+        this.getAllBeneficiariosSuppv();
+        this.getFormularios(this.dBeneficiarioSuppvDTO,this.modformulariosSuppv);
+      }
+    });
+  }
+
+  getAllHealthCentreDepartment(department) {
+    if(department === undefined || department === "undefined"){
+      department = '0';
+    }
+    this.centroSaludService.getAllHealthCenterAssignedDepartment(department)
     .subscribe((response) => {
       this.dcentroSaluds = response;
       
@@ -140,7 +177,7 @@ export class ActivacionValidacionComponent implements OnInit {
   getAllBeneficiariosSuppv() {
     (this.dvalidado==undefined || this.dvalidado=='undefined')?this.dvalidado='NO':this.dvalidado=this.dvalidado;
     
-    this.validacionService.getAllBeneficiariosSuppv(this.pagina,this.dgestion,this.dcentroSalud.codigo,this.buscar, this.dvalidado)
+    this.validacionService.getAllBeneficiarySuppvActivation(this.pagina,this.dactivacionSubsidio.fechaInicial,this.dactivacionSubsidio.fechaFinal,this.dcentroSalud.codigo,this.buscar, this.dvalidado)
     .subscribe((response) => {
       this.carga = false;
       this.mostrar = true;
@@ -157,7 +194,7 @@ export class ActivacionValidacionComponent implements OnInit {
     this.dBeneficiarioSuppvDTO = beneficiarioSuppv;
     this.titulo = "Formularios SUPPV";
 
-    this.validacionService.getAllFormulariosSuppv(this.dgestion,this.dBeneficiarioSuppvDTO.idMadre)
+    this.validacionService.getAllFormSuppvActivation(this.dactivacionSubsidio.fechaInicial,this.dactivacionSubsidio.fechaFinal,this.dBeneficiarioSuppvDTO.idMadre)
     .subscribe((response) => {
       this.dBeneficiarioSuppvDTO.formularios = response.formulariosSuppv; 
   
@@ -171,12 +208,11 @@ export class ActivacionValidacionComponent implements OnInit {
     this.dBeneficiarioSuppvDTO.establecimiento = this.dcentroSalud.nombreCentroSalud;
     this.dBeneficiarioSuppvDTO.idestablecimiento = this.dcentroSalud.idCentroSalud;
 
-    this.router.navigate(['correcionFormulario'], {
+    this.router.navigate(['validacionFormulario'], {
       state:{
         key:this.dBeneficiarioSuppvDTO.idMadre,
         formulario: this.dFormularioSuppvDTO,
-        beneficiario: this.dBeneficiarioSuppvDTO,
-        gestion: this.dgestion
+        beneficiario: this.dBeneficiarioSuppvDTO
       }      
     });
 

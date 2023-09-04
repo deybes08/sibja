@@ -22,7 +22,7 @@ export class AuthInterceptor implements HttpInterceptor {
                       //  this.loginService.logout();
                        // this.loginService.guardarcliente();
                     }                     
-                    //this.router.navigate(['login']);
+                    
                 }
 
                 if(e.status == 403){

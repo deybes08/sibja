@@ -39,4 +39,16 @@ export class ValidacionService {
         })
       );
     }
+
+    getAllBeneficiarySuppvActivation(page:number,starDate:Date,endDate:Date,code:String,search:String, verified:String): Observable<any> {
+      return this.http.get<any>(`${this.host}/beneficiarySuppvActivation/${page}/${starDate}/${endDate}/${code}/${search}/${verified}`);
+    }
+
+    getAllFormSuppvActivation(starDate:Date,endDate:Date,idMother:number): Observable<any> {
+      return this.http.get<any>(`${this.host}/formSuppvActivation/${starDate}/${endDate}/${idMother}`);
+    }
+
+    getAllDetailFormSuppvActivation(starDate:Date,endDate:Date,idMother:number): Observable<any> {
+      return this.http.get<any>(`${this.host}/detailFormSuppvActivation/${starDate}/${endDate}/${idMother}`);
+    }
 }
