@@ -537,7 +537,7 @@
                             <nz-select                                                               
                                 nzShowSearch
                                 nzPlaceHolder="Seleccione el Establecimiento"
-                                name="idCentroSalud"
+                                name="centroSalud"
                                 [(ngModel)]="paquete.asignacionCentroSalud.centroSalud.idCentroSalud"
                                 #centroSalud="ngModel"
                                 [ngClass]="{'is-invalid animated shake': centroSalud?.errors && (centroSalud?.touched || centroSalud?.dirty), 'is-valid':centroSalud?.valid}"                                                              
@@ -612,6 +612,9 @@
                                 </div>
                             </div>   
                         </div>
+                    </div>
+                    <div class="form-row">
+                        
                     </div>
                     <div class="form-row col-md-12 text-center">
                         <div class="col-md-12">
