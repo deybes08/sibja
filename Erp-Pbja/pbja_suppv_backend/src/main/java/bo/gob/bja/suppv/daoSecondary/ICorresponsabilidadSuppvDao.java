@@ -20,7 +20,7 @@ public interface ICorresponsabilidadSuppvDao extends JpaRepository<Corresponsabi
     		+ "              (select TOP 1 CONCAT(tc.Codigo, '-', tc.Descripcion) from ControlMadres_Detalle cmd2 inner join TB_CIE10 tc on cmd2.IdDiagnostico = tc.Codigo   \n"
     		+ "              where cmd2.IdCorresponsabilidadMadre= cm.Id and cmd2.ARO= 1 and cmd2.EstadoRegistro!=2) as diagnostico   \n"
     		+ "from CorresponsabilidadMadres cm\n"
-    		+ "join CorresponsabilidadMadres_Detalle cmd on cm.Id = cmd.IdCorresponsabilidadMadre\n"
+    		+ "left join CorresponsabilidadMadres_Detalle cmd on cm.Id = cmd.IdCorresponsabilidadMadre\n"
     		+ "left join (\n"
     		+ "---- caso 50 mas de un FUM en dos embarazos\n"
     		+ "select corm.IdMadre , corm.id, corm.FechaUltimaMenstruacion from CorresponsabilidadMadres corm\n"

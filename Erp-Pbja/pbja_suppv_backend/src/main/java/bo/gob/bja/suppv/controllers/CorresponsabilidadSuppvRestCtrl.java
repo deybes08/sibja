@@ -39,7 +39,6 @@ public class CorresponsabilidadSuppvRestCtrl {
         for (int i = 0; i < corresponsabilidades.size(); i++) {
             if (!(subsidioService.findSubsidiosByCorresponsabilidad(corresponsabilidades.get(i).getId())).isEmpty()) {
                 corresponsabilidadesExistente.add(corresponsabilidades.get(i));  
-                System.out.println(corresponsabilidades.get(i));
             } 
         }
         corresponsabilidades.removeAll(corresponsabilidadesExistente);
