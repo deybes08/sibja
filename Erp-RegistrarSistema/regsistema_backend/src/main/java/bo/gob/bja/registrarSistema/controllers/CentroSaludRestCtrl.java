@@ -222,4 +222,9 @@ public class CentroSaludRestCtrl {
         return centroSaludService.findAllHealthCenterAssignedDepartment(idDepartment);
     }   
     
+    
+    @GetMapping("/centroSalud/searchByDescripcion/{descripcion}")
+    public List<CentroSalud> searchByDescripcion(@PathVariable String descripcion) {
+        return centroSaludService.searchByDescripcion(descripcion);
+    }
 }

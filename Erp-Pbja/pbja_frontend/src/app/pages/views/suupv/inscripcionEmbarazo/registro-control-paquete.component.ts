@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { catchError } from 'rxjs/operators';
-import { throwError } from 'rxjs';
+import { BehaviorSubject, throwError } from 'rxjs';
 import Swal from 'sweetalert2';
 import { CentroSaludService } from '../../services/centro-salud/centro-salud.service';
 import { BeneficiarioService } from '../beneficiario/beneficiario.service';
@@ -27,6 +27,9 @@ import { bloquearRetrocesoNavegador } from '../../../../config/constantes';
   styles: [
     `nz-select {
       width: 100%;
+    },
+    .loading-icon {
+      margin-right: 8px;
     }`
   ]
 })
@@ -39,6 +42,7 @@ export class RegistroControlPaqueteComponent implements OnInit {
   tipoEmbarazo: TipoEmbarazo = new TipoEmbarazo();
   paqueteHabilitadoDTO:PaqueteHabilitadoDTO =new PaqueteHabilitadoDTO();
   establecimientos: any = [];
+  establecimientosExternos: any = [];
   beneficiario:any;
   modalOptions: NgbModalOptions;
   modalOptionsMd: NgbModalOptions;
@@ -56,6 +60,9 @@ export class RegistroControlPaqueteComponent implements OnInit {
   rangoPaquete: any={};
   tipoAreas: TipoArea[];
   tituloReporte: string = 'DATOS DE LA BENEFICIARIA';
+  externo:boolean=false;
+  isLoading = false;
+  searchChange$ = new BehaviorSubject('');
 
   constructor(
     private ngModal: NgbModal,
@@ -99,6 +106,7 @@ export class RegistroControlPaqueteComponent implements OnInit {
     this.getTipoAreaActivos();
     this.paqueteHabilitadoDTO.idCentroSalud=0;
     this.paqueteHabilitadoDTO.idParametrica=0;
+  
   }
 
   getBeneficiario() {
@@ -204,6 +212,9 @@ export class RegistroControlPaqueteComponent implements OnInit {
     this.paqueteHabilitadoDTO.idControlSubsidio= this.idControlSubsidio;
     this.paqueteHabilitadoDTO.idPersona= this.idpersona;
     this.paqueteHabilitadoDTO.idSubsidio = this.idSubsidio;
+    if(this.externo==false){
+      this.paqueteHabilitadoDTO.idCentroSaludExterno=0;     
+    }
     this.paqueteHabilitadoService.createPaqueteHabilitado(this.paqueteHabilitadoDTO).subscribe((response) => {
       this.router.navigate(
         [`/personaAutorizada/${this.idpersona}/${this.idSubsidio}`]      
@@ -216,4 +227,17 @@ export class RegistroControlPaqueteComponent implements OnInit {
       this.tipoAreas = response;  
     });    
   } 
+
+  buscaCentroSalud(e){
+    if(e.length>2){
+      this.isLoading = true;
+      this.searchChange$.next(e); 
+      this.centroSaludService.searchByDescripcion(e).subscribe((response) => {
+        this.establecimientosExternos = response;
+        this.isLoading = false;
+      });
+    }    
+
+  }
+
 }

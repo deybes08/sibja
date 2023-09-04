@@ -100,6 +100,7 @@ public class PaqueteHabilitadoRestCtrl {
             paqueteHabilitado.setFechaDesde(cronograma.get(0).getDesde());
             paqueteHabilitado.setFechaHasta(cronograma.get(0).getHasta());
             paqueteHabilitado.setMesGestacion(cronograma.get(0).getMesGestacion());
+            paqueteHabilitado.setIdCentroSaludExterno(paqueteHabilitadoDTO.getIdCentroSaludExterno());
 
             PaqueteHabilitado paqueteHabilitadoNew = null;
 

@@ -38,4 +38,8 @@ export class CentroSaludService {
   getAllHealthCenterAssignedDepartment(idDepartment:number): Observable<CentroSalud[]> {
     return this.http.get<CentroSalud[]>(`${this.host}/healthCenterAssignedDepartment/${idDepartment}`);
   }
+
+  searchByDescripcion(descripcion:string): Observable<CentroSalud[]> {
+    return this.http.get<CentroSalud[]>(`${this.host}/searchByDescripcion/${descripcion}`);
+  }
 }

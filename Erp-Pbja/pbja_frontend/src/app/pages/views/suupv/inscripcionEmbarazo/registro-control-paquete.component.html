@@ -160,7 +160,46 @@
                                                     </div>
                                                 </div>
 
-                                                <div class="row mb-2">
+                                                <div class="row">
+                                                    <div class="col-md-2">                                                        
+                                                        <label>Control Externo:</label><br>
+                                                        <label class="switch">
+                                                            <input type="checkbox" [(ngModel)]="externo">
+                                                            <span class="slider round"></span>                                            
+                                                        </label> 
+                                                    </div>
+                                                    <div class="col-md-10"> 
+                                                        <div class="form-group" [hidden]="!externo">
+                                                            <label for="tipo_paquete">Establecimiento Externo:</label>  
+                                                            <nz-select   
+                                                                nzAllowClear
+                                                                (nzOnSearch)="buscaCentroSalud($event)"                                                            
+                                                                nzShowSearch                                                           
+                                                                nzServerSearch
+                                                                [nzLoading]="isLoading"
+                                                                nzPlaceHolder="Busque el Establecimiento"
+                                                                name="idCentroSaludExterno"
+                                                                [(ngModel)]="paqueteHabilitadoDTO.idCentroSaludExterno"
+                                                                #idCentroSaludExterno="ngModel"  
+                                                                >
+                                                                    <ng-container *ngFor="let item of establecimientosExternos">
+                                                                        <nz-option
+                                                                        *ngIf="!isLoading"
+                                                                        [nzLabel]="item.nombreCentroSalud + ' [' + item.municipio.descripcion+']'"
+                                                                        [nzValue]="item.idCentroSalud"
+                                                                        ></nz-option>
+                                                                    </ng-container>                                                                    
+
+                                                                    <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                                                                        <i nz-icon nzType="loading" class="loading-icon"></i>
+                                                                            Buscando datos...
+                                                                    </nz-option>
+                                                            </nz-select>
+                                                        </div> 
+                                                    </div>
+                                                </div>
+
+                                                <div class="row mb-2 mt-2">
                                                     <div class="col-lg-6 text-center">
                                                         <h5>Fecha Control Médico:</h5>                                                   
                                                     </div>
@@ -185,7 +224,7 @@
                                                         class="btn btn-success text-white" 
                                                         (click)="registrarPaquete()" 
                                                         [disabled]="!paqueteHabilitadoDTO.idCentroSalud || paqueteHabilitadoDTO.idCentroSalud==0 || 
-                                                                    !paqueteHabilitadoDTO.idParametrica || paqueteHabilitadoDTO.idParametrica==0 "> 
+                                                                    !paqueteHabilitadoDTO.idParametrica || paqueteHabilitadoDTO.idParametrica==0 || (externo && !paqueteHabilitadoDTO.idCentroSaludExterno)"> 
                                                             Siguiente >>
                                                         </button>
                                                         <a class="btn btn-danger text-white" 

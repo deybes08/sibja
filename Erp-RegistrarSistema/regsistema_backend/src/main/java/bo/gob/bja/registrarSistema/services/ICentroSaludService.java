@@ -36,4 +36,6 @@ public interface ICentroSaludService {
     public List<CentroSalud> findAllCentrosSaludAsignadosMedicoMunicipio(Long idMunicipio, Long idPersona);
     
     public List<CentroSalud> findAllHealthCenterAssignedDepartment(Long idDepartment);
+    
+    public List<CentroSalud> searchByDescripcion(String descripcion);
 }
