@@ -42,4 +42,8 @@ export class CentroSaludService {
   searchByDescripcion(descripcion:string): Observable<CentroSalud[]> {
     return this.http.get<CentroSalud[]>(`${this.host}/searchByDescripcion/${descripcion}`);
   }
+
+  findByIdList(id:number): Observable<CentroSalud[]> {
+    return this.http.get<CentroSalud[]>(`${this.host}/findById/${id}`);
+  }
 }

@@ -12,4 +12,5 @@ export class PaqueteHabilitado {
     tipoArea: TipoArea;
     fechaDesde: Date;
     fechaHasta: Date;
+    idCentroSaludExterno:number;
 }

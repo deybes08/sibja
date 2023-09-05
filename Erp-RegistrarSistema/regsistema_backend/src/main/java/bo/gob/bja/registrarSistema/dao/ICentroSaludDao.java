@@ -120,5 +120,12 @@ public interface ICentroSaludDao extends JpaRepository<CentroSalud, Long> {
             "limit 10;", nativeQuery = true)
         List<CentroSalud> searchByDescripcion(String descripcion);
         
+        @Query(value = "select cs.*\n" +
+            "from nucleo.centro_salud cs \n" +           
+            "where cs.id_centro_salud=:id\n" +
+            "order by cs.nombre_centro_salud \n" +
+            "limit 10;", nativeQuery = true)
+        List<CentroSalud> findByIdList(Long id);
+        
         
 }

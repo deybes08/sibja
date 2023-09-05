@@ -96,4 +96,11 @@ public class CentroSaludServiceImpl implements ICentroSaludService {
     public List<CentroSalud> searchByDescripcion(String descripcion) {
         return centroSaludDao.searchByDescripcion(descripcion);
     }
+
+    @Override
+    public List<CentroSalud> findByIdList(Long id) {
+        return centroSaludDao.findByIdList(id);
+    }
+    
+    
 }

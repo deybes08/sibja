@@ -27,9 +27,6 @@ import { bloquearRetrocesoNavegador } from '../../../../config/constantes';
   styles: [
     `nz-select {
       width: 100%;
-    },
-    .loading-icon {
-      margin-right: 8px;
     }`
   ]
 })
@@ -236,8 +233,7 @@ export class RegistroControlPaqueteComponent implements OnInit {
         this.establecimientosExternos = response;
         this.isLoading = false;
       });
-    }    
-
+    }
   }
 
 }

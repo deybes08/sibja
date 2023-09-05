@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import { throwError } from 'rxjs';
+import { BehaviorSubject, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { default as Swal, default as swal } from 'sweetalert2';
 import { Embarazo } from '../../../../entities/bja/embarazo';
@@ -71,6 +71,12 @@ export class DetalleSubsidioComponent implements OnInit {
   tipoAreas: TipoArea[];
   aceptar: boolean = false;
   causasGraduacion:any;
+  externo_nuevo:boolean=false;
+  isLoading_nuevo = false;
+  searchChange$ = new BehaviorSubject('');
+  establecimientosExternos: any = [];
+  isLoading_editar = false;
+  externo_editar:boolean=false;
 
   constructor(
     private ngModal:NgbModal,
@@ -169,8 +175,15 @@ export class DetalleSubsidioComponent implements OnInit {
     this.listarEstablecimientos();
     this.tituloModalPaquete = 'Edición del paquete';
     this.paquete = paquete;  
+    this.externo_editar=false;
+    if(this.paquete.idCentroSaludExterno!=0){
+      this.externo_editar=true;
+      this.centroSaludService.findByIdList(this.paquete.idCentroSaludExterno).subscribe((response) => {      
+        this.establecimientosExternos = response;
+      });   
+    }
     this.ngModal.open(mPaquete, this.modalOptions);   
-    this.calcularFechaVigente(paquete.tipoArea.idParametrica, paquete.controlSubsidio.fechaControl);        
+    this.calcularFechaVigente(paquete.tipoArea.idParametrica, paquete.controlSubsidio.fechaControl);            
   }
 
   nPaquete(paquete, mPaquete) {
@@ -211,6 +224,11 @@ export class DetalleSubsidioComponent implements OnInit {
     this.paqueteHabilitadoDTO.idParametrica=this.nuevoPaqueteForm.idParametrica;
     this.paqueteHabilitadoDTO.numeroPaquete= this.paquete.numeroPaquete;
     this.paqueteHabilitadoDTO.fechaControl= this.nuevoPaqueteForm.fechaControl;
+
+    this.paqueteHabilitadoDTO.idCentroSaludExterno=this.nuevoPaqueteForm.idCentroSaludExterno;
+    if(!this.externo_nuevo){
+      this.paqueteHabilitadoDTO.idCentroSaludExterno=0;
+    }    
     
     this.paqueteHabilitadoService.createPaqueteHabilitadoDetalle(this.paqueteHabilitadoDTO).subscribe((response)=>{        
       this.close();
@@ -228,6 +246,11 @@ export class DetalleSubsidioComponent implements OnInit {
     this.paqueteHabilitadoDTO.idParametrica = this.paquete.tipoArea.idParametrica;
     this.paqueteHabilitadoDTO.numeroPaquete= this.paquete.numeroPaquete;
     this.paqueteHabilitadoDTO.fechaControl= this.paquete.controlSubsidio.fechaControl;
+
+    this.paqueteHabilitadoDTO.idCentroSaludExterno=this.paquete.idCentroSaludExterno;
+    if(!this.externo_editar){
+      this.paqueteHabilitadoDTO.idCentroSaludExterno=0;
+    } 
 
     this.paqueteHabilitadoService.updatePaqueteHabilitado(this.paqueteHabilitadoDTO).subscribe((response)=>{ 
       this.close();
@@ -368,4 +391,18 @@ export class DetalleSubsidioComponent implements OnInit {
       this.visualizarReporte();
     });
   }
+
+  buscaCentroSalud(e){
+    if(e.length>2){
+      this.isLoading_nuevo = true;
+      this.isLoading_editar = true;
+      this.searchChange$.next(e); 
+      this.centroSaludService.searchByDescripcion(e).subscribe((response) => {
+        this.establecimientosExternos = response;
+        this.isLoading_nuevo = false;
+        this.isLoading_editar = false;
+      });
+    }
+  }
+
 }

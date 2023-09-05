@@ -209,11 +209,9 @@ public class CentroSaludRestCtrl {
     }
     
     @GetMapping("/centroSalud/centrosAsignadosMedico")
-    public List<CentroSalud> centrosAsignadosMedico() {
-        
+    public List<CentroSalud> centrosAsignadosMedico() {        
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        Usuario usuario = usuarioService.findByUsuario(auth.getName());
-        
+        Usuario usuario = usuarioService.findByUsuario(auth.getName());        
         return centroSaludService.centrosAsignadosMedico(usuario.getPersona().getIdpersona());
     }
     
@@ -221,10 +219,15 @@ public class CentroSaludRestCtrl {
     public List<CentroSalud> findByPersonas(@PathVariable Long idDepartment) {
         return centroSaludService.findAllHealthCenterAssignedDepartment(idDepartment);
     }   
-    
-    
+        
     @GetMapping("/centroSalud/searchByDescripcion/{descripcion}")
     public List<CentroSalud> searchByDescripcion(@PathVariable String descripcion) {
         return centroSaludService.searchByDescripcion(descripcion);
     }
+    
+    @GetMapping("/centroSalud/findById/{id}")
+    public List<CentroSalud> findById(@PathVariable Long id) {
+        return centroSaludService.findByIdList(id);
+    }
+    
 }

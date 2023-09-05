@@ -379,6 +379,46 @@
                             </div>
                         </div>
                     </div>
+
+                    <div class="form-row">
+                        <div class="col-md-2">                                                        
+                            <label>Control Externo:</label><br>
+                            <label class="switch">
+                                <input type="checkbox" [(ngModel)]="externo_nuevo" name="externo_nuevo">
+                                <span class="slider round"></span>                                            
+                            </label> 
+                        </div>
+                        <div class="col-md-10"> 
+                            <div class="form-group" [hidden]="!externo_nuevo">
+                                <label>Establecimiento Externo:</label>  
+                                <nz-select   
+                                    nzAllowClear
+                                    (nzOnSearch)="buscaCentroSalud($event)"                                                            
+                                    nzShowSearch                                                           
+                                    nzServerSearch
+                                    [nzLoading]="isLoading_nuevo"
+                                    nzPlaceHolder="Busque el Establecimiento"
+                                    name="idCentroSaludExterno"
+                                    [(ngModel)]="nuevoPaqueteForm.idCentroSaludExterno"
+                                    #idCentroSaludExterno="ngModel"  
+                                    >
+                                        <ng-container *ngFor="let item of establecimientosExternos">
+                                            <nz-option
+                                            *ngIf="!isLoading_nuevo"
+                                            [nzLabel]="item.nombreCentroSalud + ' [' + item.municipio.descripcion+']'"
+                                            [nzValue]="item.idCentroSalud"
+                                            ></nz-option>
+                                        </ng-container>                                                                    
+
+                                        <nz-option *ngIf="isLoading_nuevo" nzDisabled nzCustomContent>
+                                            <i class="fa fa-loading fa-spinner"></i>
+                                                Buscando datos...
+                                        </nz-option>
+                                </nz-select>
+                            </div> 
+                        </div>
+                    </div>
+
                     <div class="form-row"> 
                         <div class="col-md-6">
                             <label>
@@ -614,7 +654,42 @@
                         </div>
                     </div>
                     <div class="form-row">
-                       
+                        <div class="col-md-2">                                                        
+                            <label>Control Externo:</label><br>
+                            <label class="switch">
+                                <input type="checkbox" [(ngModel)]="externo_editar" name="externo_editar">
+                                <span class="slider round"></span>                                            
+                            </label> 
+                        </div>
+                        <div class="col-md-10"> 
+                            <div class="form-group" [hidden]="!externo_editar">
+                                <label for="tipo_paquete">Establecimiento Externo:</label>  
+                                <nz-select   
+                                    nzAllowClear
+                                    (nzOnSearch)="buscaCentroSalud($event)"                                                            
+                                    nzShowSearch                                                           
+                                    nzServerSearch
+                                    [nzLoading]="isLoading_editar"
+                                    nzPlaceHolder="Busque el Establecimiento"
+                                    name="idCentroSaludExterno"
+                                    [(ngModel)]="paquete.idCentroSaludExterno"
+                                    #idCentroSaludExterno="ngModel"  
+                                    >
+                                        <ng-container *ngFor="let item of establecimientosExternos">
+                                            <nz-option
+                                            *ngIf="!isLoading_editar"
+                                            [nzLabel]="item.nombreCentroSalud + ' [' + item.municipio.descripcion+']'"
+                                            [nzValue]="item.idCentroSalud"
+                                            ></nz-option>
+                                        </ng-container>                                                                    
+
+                                        <nz-option *ngIf="isLoading_editar" nzDisabled nzCustomContent>
+                                            <i class="fa fa-loading fa-spinner"></i>
+                                                Buscando datos...
+                                        </nz-option>
+                                </nz-select>
+                            </div> 
+                        </div>
                     </div>
                     <div class="form-row col-md-12 text-center">
                         <div class="col-md-12">

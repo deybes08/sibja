@@ -269,6 +269,7 @@ public class PaqueteHabilitadoRestCtrl {
                 paqueteHabilitadoActual.setFechaVigente(paqueteHabilitado.getFechaVigente());
                 paqueteHabilitadoActual.setAsignacionCentroSalud(asignacionCentrosalud);
                 paqueteHabilitadoActual.setTipoArea(tipoArea);
+                paqueteHabilitadoActual.setIdCentroSaludExterno(paqueteHabilitado.getIdCentroSaludExterno());
 
                 controlSubsidio.setFechaControl(paqueteHabilitado.getFechaControl());
                 controlSubsidioService.save(controlSubsidio);
@@ -326,6 +327,7 @@ public class PaqueteHabilitadoRestCtrl {
                 paqueteHabilitado.setTipoArea(tipoArea);
                 paqueteHabilitado.setMesGestacion(cronogramaGestacional.getMesGestacion());
                 paqueteHabilitado.setAsignacionCentroSalud(asignacionCentroSalud);
+                paqueteHabilitado.setIdCentroSaludExterno(paquetehabilitadoDTO.getIdCentroSaludExterno());
 
                 paqueteNew = paquetehabilitadoService.save(paqueteHabilitado);
             } catch (DataAccessException e) {
