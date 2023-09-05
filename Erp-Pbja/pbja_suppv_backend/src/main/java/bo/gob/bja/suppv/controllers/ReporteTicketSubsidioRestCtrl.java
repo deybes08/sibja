@@ -71,7 +71,7 @@ public class ReporteTicketSubsidioRestCtrl {
 
             response.setContentType("application/x-pdf");
 
-            response.setHeader("Content-disposition", "inline; filename=tikect.pdf");
+            response.setHeader("Content-disposition", "inline; filename=ticket.pdf");
 
             OutputStream outStream = response.getOutputStream();
 
