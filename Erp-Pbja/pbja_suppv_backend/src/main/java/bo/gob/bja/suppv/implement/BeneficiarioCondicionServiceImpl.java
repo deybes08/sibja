@@ -18,5 +18,10 @@ public class BeneficiarioCondicionServiceImpl implements IBeneficiarioCondicionS
     public BeneficiarioCondicion save(BeneficiarioCondicion beneficarioCondicion) {
         return beneficiarioCondicionDao.save(beneficarioCondicion);
     }
+
+    @Override
+    public BeneficiarioCondicion findBeneficiarioCondicionActive(Long idPersona) {
+        return beneficiarioCondicionDao.findBeneficiarioCondicionActive(idPersona);
+    }
     
 }
