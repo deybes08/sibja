@@ -48,43 +48,22 @@ public class ActivacionSubsidioRestCtrl {
         return activacionSubsidioService.findByEstado("EN PROCESO");
     }
 
-    @GetMapping("/activacionSubsidio/generateDetail/{page}/{fechaInicial}/{fechaFinal}")
-    public ResponseEntity<?> generateDetail(@PathVariable Integer page, @PathVariable String fechaInicial,
-            @PathVariable String fechaFinal) {
-
-        //spliter
-        String[] fi = fechaInicial.split("-");
-        String anioFi = fi[0]; // anio
-        String mesFi = fi[1]; // mes
-        String diaFi = fi[2]; // dia
-        
-        String[] ff = fechaFinal.split("-");
-        String anioFf = ff[0]; // anio
-        String mesFf = ff[1]; // mes
-        String diaFf = ff[2]; // dia
-        
-        fechaInicial = diaFi+"-"+mesFi+"-"+anioFi;
-        
-        fechaFinal =  diaFf+"-"+mesFf+"-"+anioFf;
-        //
-
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
-
-        LocalDate fechaInicialActivacion = LocalDate.parse(fechaInicial, formatter);
-        LocalDate fechaFinalActivacion = LocalDate.parse(fechaFinal, formatter);
+    @GetMapping("/activacionSubsidio/generateDetail/{page}/{idActivacionSubsidio}")
+    public ResponseEntity<?> generateDetail(@PathVariable Integer page, @PathVariable Long idActivacionSubsidio) {
 
         List<PackageToActivateDTO> packagesToActive = null;
         Map<String, Object> response = new HashMap<>();
 
         try {
-            packagesToActive = paqueteHabilitadoService.getAllPackageToActive(fechaInicialActivacion, fechaFinalActivacion);
+            ActivacionSubsidio activacionSubsidio = activacionSubsidioService.findById(idActivacionSubsidio);
+            packagesToActive = paqueteHabilitadoService.getAllPackageToActive(activacionSubsidio.getFechaInicial(), activacionSubsidio.getFechaFinal());
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         response.put("mensaje", "Se ha obtenido los datos correctamente");
-        response.put("beneficiarioSuppv", Functions.convertToPage(packagesToActive, PageRequest.of(page, 10)));
+        response.put("packagesToActive", Functions.convertToPage(packagesToActive, PageRequest.of(page, 10)));
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
     }
 
