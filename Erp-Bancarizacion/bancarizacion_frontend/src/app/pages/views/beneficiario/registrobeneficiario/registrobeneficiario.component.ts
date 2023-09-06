@@ -204,7 +204,7 @@ export class RegistrobeneficiarioComponent implements OnInit {
     this.dbeneficiario = new Beneficiario();
 
     this.dbeneficiario.usuarioInformatico = this.dusuario.usuario; //this.usuarioWara.usuario 
-    this.dbeneficiario.departamento = personabja.departamentoBancarizacion// this.ddepartamentoUsuario.descripcion 
+    this.dbeneficiario.departamento = this.ddepartamentoUsuario.descripcion  //personabja.departamentoBancarizacion
 
     this.dpersonaBJA = personabja;  
     this.dbeneficiario.primerNombre = this.dpersonaBJA.primerNombre;
