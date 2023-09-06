@@ -3,13 +3,9 @@
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ticketPos" pageWidth="158" pageHeight="311" columnWidth="138" leftMargin="10" rightMargin="10" topMargin="14" bottomMargin="14" uuid="62cbcf37-9d20-42d5-a1db-3ac9f760f740">
 	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="localhost"/>
-	<style name="paquete" backcolor="#F8BFBF" fontName="Arial">
+	<style name="paquete" backcolor="#F7CDA6" fontName="Arial">
 		<conditionalStyle>
-			<conditionExpression><![CDATA[$F{estado}!="ENTREGADO"]]></conditionExpression>
-			<style backcolor="#F7CDA6"/>
-		</conditionalStyle>
-		<conditionalStyle>
-			<conditionExpression><![CDATA[$F{estado}=="ENTREGADO"]]></conditionExpression>
+			<conditionExpression><![CDATA[$F{estado}.toString().equalsIgnoreCase("ENTREGADO")]]></conditionExpression>
 			<style backcolor="#70C27A"/>
 		</conditionalStyle>
 	</style>
@@ -172,6 +168,30 @@ where
 	<variable name="fechaHora" class="java.lang.String">
 		<variableExpression><![CDATA[DAY(new java.util.Date())]]></variableExpression>
 	</variable>
+	<background>
+		<band height="200" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.grid.JSSGridBagLayout"/>
+			<printWhenExpression><![CDATA[$F{estado}=="ENTREGADO"]]></printWhenExpression>
+			<staticText>
+				<reportElement positionType="Float" stretchType="ContainerHeight" x="0" y="0" width="138" height="200" forecolor="#999999" uuid="b1e32a38-0fae-4e6f-8860-aa5d091616d1">
+					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
+					<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+					<property name="com.jaspersoft.layout.grid.x" value="-1"/>
+					<property name="com.jaspersoft.layout.grid.y" value="-1"/>
+					<property name="com.jaspersoft.layout.grid.weight.x" value="1.0"/>
+					<property name="com.jaspersoft.layout.grid.weight.y" value="1.0"/>
+					<property name="com.jaspersoft.layout.grid.rowspan" value="1"/>
+					<property name="com.jaspersoft.layout.grid.colspan" value="1"/>
+					<property name="com.jaspersoft.layout.grid.weight.fixed" value="true"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ENTREGADO SEDEM]]></text>
+			</staticText>
+		</band>
+	</background>
 	<title>
 		<band height="27" splitType="Stretch">
 			<image scaleImage="FillFrame" vAlign="Middle" isLazy="true">
@@ -199,7 +219,7 @@ where
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textField>
-					<reportElement key="" style="paquete" x="0" y="0" width="140" height="11" backcolor="#70C27A" uuid="1b787505-80e2-47d5-9a25-4277dacf66c2">
+					<reportElement key="" x="0" y="0" width="140" height="11" backcolor="#70C27A" uuid="1b787505-80e2-47d5-9a25-4277dacf66c2">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<textElement textAlignment="Center" verticalAlignment="Middle">
@@ -208,7 +228,7 @@ where
 					<textFieldExpression><![CDATA[$F{beneficiaria}]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement style="paquete" x="0" y="11" width="140" height="11" backcolor="#70C27A" uuid="bdea38bd-3e90-45c2-a750-44cd5341029e">
+					<reportElement x="0" y="11" width="140" height="11" backcolor="#70C27A" uuid="bdea38bd-3e90-45c2-a750-44cd5341029e">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<textElement textAlignment="Center" verticalAlignment="Middle">
@@ -240,7 +260,7 @@ where
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<staticText>
-					<reportElement style="paquete" x="0" y="0" width="140" height="9" backcolor="#70C27A" uuid="d5384357-e12e-4e0f-82ce-4e4fab931b33">
+					<reportElement x="0" y="0" width="140" height="9" backcolor="#70C27A" uuid="d5384357-e12e-4e0f-82ce-4e4fab931b33">
 						<property name="com.jaspersoft.studio.unit.height" value="cm"/>
 					</reportElement>
 					<textElement textAlignment="Center">
@@ -249,7 +269,7 @@ where
 					<text><![CDATA[Fecha límite de recojo del paquete:]]></text>
 				</staticText>
 				<textField>
-					<reportElement style="paquete" x="0" y="9" width="140" height="9" backcolor="#70C27A" uuid="5f872413-ca87-4b02-9fab-8bbb94399255">
+					<reportElement x="0" y="9" width="140" height="9" backcolor="#70C27A" uuid="5f872413-ca87-4b02-9fab-8bbb94399255">
 						<property name="com.jaspersoft.studio.unit.height" value="cm"/>
 					</reportElement>
 					<textElement textAlignment="Center">
