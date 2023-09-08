@@ -172,14 +172,21 @@ where
 	<background>
 		<band height="270">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<image scaleImage="RealSize" rotation="None">
-				<reportElement positionType="Float" mode="Transparent" x="0" y="90" width="140" height="50" uuid="31b12810-1a8e-49c9-bdee-26adf64560e5">
+			<image scaleImage="FillFrame" rotation="None">
+				<reportElement positionType="Float" mode="Transparent" x="0" y="71" width="140" height="17" uuid="31b12810-1a8e-49c9-bdee-26adf64560e5">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<printWhenExpression><![CDATA[$F{estado}.toString().equalsIgnoreCase("ENTREGADO")]]></printWhenExpression>
 				</reportElement>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25" lineStyle="Dashed"/>
+					<leftPen lineWidth="0.25" lineStyle="Dashed"/>
+					<bottomPen lineWidth="0.25" lineStyle="Dashed"/>
+					<rightPen lineWidth="0.25" lineStyle="Dashed"/>
+				</box>
 				<imageExpression><![CDATA[$P{direntregado_sedem}]]></imageExpression>
 			</image>
 		</band>
@@ -250,10 +257,12 @@ where
 			<frame>
 				<reportElement style="paquete" mode="Opaque" x="0" y="43" width="140" height="18" uuid="1a05412a-6639-41d8-9897-e6370a6bfa76">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$F{estado}.toString().equalsIgnoreCase("ACTIVO")]]></printWhenExpression>
 				</reportElement>
 				<staticText>
 					<reportElement x="0" y="0" width="140" height="9" backcolor="#70C27A" uuid="d5384357-e12e-4e0f-82ce-4e4fab931b33">
 						<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+						<printWhenExpression><![CDATA[$F{estado}.toString().equalsIgnoreCase("ACTIVO")]]></printWhenExpression>
 					</reportElement>
 					<textElement textAlignment="Center">
 						<font size="7"/>
@@ -263,6 +272,7 @@ where
 				<textField>
 					<reportElement x="0" y="9" width="140" height="9" backcolor="#70C27A" uuid="5f872413-ca87-4b02-9fab-8bbb94399255">
 						<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+						<printWhenExpression><![CDATA[$F{estado}.toString().equalsIgnoreCase("ACTIVO")]]></printWhenExpression>
 					</reportElement>
 					<textElement textAlignment="Center">
 						<font size="7"/>
