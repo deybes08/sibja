@@ -13,7 +13,7 @@
 	<artifactId>app-seguridad</artifactId>
 	<version>1</version>
 	<name>app-seguridad</name>
-	<description>servidor de autenticacion sso</description>
+	<description>servidor de autenticacion sso</description> 
 
 	<properties>
 		<java.version>11</java.version>
@@ -114,6 +114,15 @@
 			</activation>
 			<properties>
 				<spring.profiles.active>dev</spring.profiles.active>
+			</properties>
+		</profile>
+		<profile>
+			<id>test</id>
+			<activation>
+				<activeByDefault>true</activeByDefault>
+			</activation>
+			<properties>
+				<spring.profiles.active>test</spring.profiles.active>
 			</properties>
 		</profile>
 		<profile>
