@@ -13,7 +13,7 @@ public class PbjaGerencialApplication{
 		SpringApplication springApp = new SpringApplication(PbjaGerencialApplication.class);
 		   //springApp.setAdditionalProfiles("dev");
 		   //springApp.setAdditionalProfiles("pre");
-		   //springApp.setAdditionalProfiles("prod");
+		   //springApp.setAdditionalProfiles("prod"); 
 		   springApp.run(args);
 		   
 	}
