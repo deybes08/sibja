@@ -5,6 +5,7 @@ import { Observable, throwError } from 'rxjs';
 import { ActivacionSubsidio } from '../../../../entities/suppv/ActivacionSubsidio';
 import { catchError, map, tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
+import { PackageToActivate } from '../../../../entities/suppv/Dto/PackageToActivate';
 
 @Injectable({
   providedIn: 'root'
@@ -64,5 +65,9 @@ export class ActivacionSubsidioService {
 
   getActivacionEnProceso(): Observable<ActivacionSubsidio> {
     return this.http.get<ActivacionSubsidio>(`${this.host}/enProceso`);
+  }
+
+  getGenerateDetail(page: number, idActivacionSubsidio:number): Observable<any> {
+    return this.http.get<any>(`${this.host}/generateDetail/${page}/${idActivacionSubsidio}`);
   }
 }

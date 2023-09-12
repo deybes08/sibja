@@ -52,13 +52,13 @@
                                 <span class="d-none d-lg-inline ml-1">Buscar</span>
                             </i>
                         </button>
-                        <!--button
+                        <button
                         class="btn btn-md btn-lime"
                         (click)="amActivacionSubsidio(undefined,am)">
                             <i class="fa fa-plus">
                                 <span class="d-none d-lg-inline ml-1">Nuevo</span>
                             </i>
-                        </button-->
+                        </button>
                     </span>
                 </div>
             </div>
@@ -128,6 +128,14 @@
                                     >
                                         <i class="fa fa-trash"></i>
                                     </button>
+                                    <button
+                                    class="btn btn-sm btn-yellow"
+                                    (click)="modalGenerateList(active, activacion)"
+                                    [hidden]="activacion.estado=='EN PROCESO' || activacion.estado=='ANULADO' || activacion.estado=='ENVIADO'"
+                                    title="Procesar lista"
+                                    >
+                                        <i class="fa fa-database"></i>
+                                    </button>
                                 </td>
                             </tr>
                         </tbody>
@@ -151,7 +159,7 @@
     </div>
 </panel>
 
-<!-- Modal registro de activación -->
+<!-- Modal to register activation -->
 <ng-template #am let-c="close" let-d="dismiss" >
     <div class="modal-header bg-dark text-white">
         <h4 class="modal-title">{{ titulo }}</h4>
@@ -352,4 +360,78 @@
         </button>
     </div>
 </ng-template>
-<!-- Fin modal registro de activación -->
+<!-- End modal to register activation -->
+
+<!-- Modal list for packages active -->
+<ng-template #active let-c="close" let-d="dismiss" >
+    <div class="modal-header bg-dark text-white">
+        <h4 class="modal-title">{{ titulo }}</h4>
+    </div>
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="table-responsive">
+                    <div class="alert alert-info" *ngIf="packagesToActive?.length == 0">
+                        <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+                    </div>
+                    <table class="table table-hover table-stripet" *ngIf="packagesToActive?.length>0">
+                        <thead>
+                            <tr>
+                                <th>Nro.</th>
+                                <th class="text-right">Nro. documento</th>
+                                <th class="text-center">Fecha nacimiento</th>
+                                <th>Nombre completo</th>
+                                <th class="text-center">Fecha habilitación</th>
+                                <th class="text-right">Nro. formulario</th>
+                                <th class="text-right">Nro. paquete</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let packageToActive of packagesToActive; let i = index " >
+                                <td>{{i + 1}}</td>
+                                <td class="text-right">{{ packageToActive.nroDocumento }}</td>
+                                <td class="text-center">{{ packageToActive.fechaNacimiento | date: 'dd-MM-yyyy' }}</td>
+                                <td>{{ packageToActive.nombreCompleto}}</td>
+                                <td class="text-center">{{ packageToActive.fechaHabilitacion | date: 'dd-MM-yyyy' }}</td>
+                                <td class="text-right">{{ packageToActive.numeroFormulario }}</td>
+                                <td class="text-right">{{ packageToActive.numeroPaquete }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+        
+                    <ngb-pagination
+                        class="d-flex justify-content-center table-responsive"
+                        *ngIf="packagesToActive?.length>0"
+                        (pageChange)="cambioPaginaPackage($event)"
+                        [collectionSize]="totalElementsDetail"
+                        [(page)]="currenPageDetail"
+                        [pageSize]="itemsPageDetail"
+                        [maxSize]="10"
+                        [rotate]="true"
+                        [boundaryLinks]="true"
+                    >
+                        <ng-template ngbPaginationPrevious>Anterior</ng-template>
+                        <ng-template ngbPaginationNext>Siguiente</ng-template>
+                    </ngb-pagination>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button 
+        class="btn btn-success" 
+        (click)="create()" 
+        [hidden]="!nuevo"
+        >
+            <i class="fas fa-check"></i>
+            Guardar
+        </button>
+        <button 
+        class="btn btn-danger" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cerrar
+        </button>
+    </div>
+</ng-template>
+<!-- End modal list for packages active -->

@@ -6,6 +6,7 @@ import { ActivacionSubsidioService } from './activacion-subsidio.service';
 import { tap } from 'rxjs/operators';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import swal from 'sweetalert2';
+import { PackageToActivate } from '../../../../entities/suppv/Dto/PackageToActivate';
 @Component({
   selector: 'app-activacion-subsidio',
   templateUrl: './activacion-subsidio.component.html',
@@ -27,8 +28,9 @@ export class ActivacionSubsidioComponent implements OnInit {
   activaciones: ActivacionSubsidio[];
   activacion: ActivacionSubsidio;
   meses: any;
+  packagesToActive: PackageToActivate[];
 
-  /*******Para paginador*******/
+  /*******Variables for pageable list activacionSubsidio*******/
   itemsPage:number;
   currenPage:number;
   totalElements:number;
@@ -38,6 +40,15 @@ export class ActivacionSubsidioComponent implements OnInit {
   buscar:string = '';
   estado:string;
   pageSize:number;
+  /*****************************/
+
+  /*******Variable for pageable list Detail*******/
+  itemsPageDetail:number;
+  currenPageDetail:number;
+  totalElementsDetail:number;
+  totalPagesDetail:number;
+  paginaDetail:number=0;
+  pageSizeDetail:number;
   /*****************************/
 
   constructor(
@@ -169,6 +180,35 @@ export class ActivacionSubsidioComponent implements OnInit {
         });
       }
     });
+  }
+
+  modalGenerateList(active, activacion){
+    this.titulo = 'MODAL PARA GENERAR LISTA DE SUPPV';
+    this.ngModal.open(active, this.modalOptions);
+    this.getDetailPackages(activacion);
+  }
+
+  getDetailPackages(activacionSubsidio) {
+    this.activacion = activacionSubsidio;
+    this.activacionService
+      .getGenerateDetail(
+        this.pagina,
+        this.activacion.idActivacionSubsidio
+      )
+      .subscribe((response) => {
+        this.packagesToActive = response.packagesToActive.content;
+        this.total = response.packagesToActive.totalElementsDetail;
+
+        this.itemsPageDetail = response.packagesToActive.pageable.pageSize;
+        this.currenPageDetail = response.packagesToActive.pageable.pageNumber + 1;
+        this.totalElementsDetail = response.packagesToActive.totalElements;
+        this.totalPagesDetail = response.packagesToActive.totalPages;
+      });
+  }
+
+  cambioPaginaPackage(event) {
+    this.pagina = event-1;
+    this.getDetailPackages(this.activacion);
   }
 
   close(): void {

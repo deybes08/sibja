@@ -96,16 +96,27 @@ public class EmbarazoRestCtrl {
 
                     Beneficiario beneficiario = beneficiarioService.findById(embarazoDTO.getIdPersona());
 
-                    BeneficiarioCondicion beneficiariaCondicion = new BeneficiarioCondicion();
+                    BeneficiarioCondicion beneficiariaCondicionNew = new BeneficiarioCondicion();
 
-                    beneficiariaCondicion.setEstadoRegistro(Boolean.TRUE);
-                    beneficiariaCondicion.setTipoBeneficiario(tipoBeneficiario);
-                    beneficiariaCondicion.setBeneficiario(beneficiario);
-
-                    BeneficiarioCondicion beneficiariaCondicionNew = beneficiarioCondicionService.save(beneficiariaCondicion);
+                    BeneficiarioCondicion registeredBeneficiary = beneficiarioCondicionService.findBeneficiarioCondicionActive(embarazoDTO.getIdPersona());
 
                     Embarazo embarazo = new Embarazo();
-                    embarazo.setBeneficiarioCondicion(beneficiariaCondicionNew);
+
+                    if( registeredBeneficiary == null ) {
+
+                        BeneficiarioCondicion beneficiariaCondicion = new BeneficiarioCondicion();
+    
+                        beneficiariaCondicion.setEstado(Boolean.TRUE);
+                        beneficiariaCondicion.setEstadoRegistro(Boolean.TRUE);
+                        beneficiariaCondicion.setTipoBeneficiario(tipoBeneficiario);
+                        beneficiariaCondicion.setBeneficiario(beneficiario);
+    
+                        beneficiariaCondicionNew = beneficiarioCondicionService.save(beneficiariaCondicion);
+                        embarazo.setBeneficiarioCondicion(beneficiariaCondicionNew);
+                    } else {
+                        embarazo.setBeneficiarioCondicion(registeredBeneficiary);
+                    }
+                    
                     embarazo.setAro(embarazoDTO.getAro());
                     embarazo.setFechaInscripcionSistema(LocalDate.now());
                     embarazo.setFechaUltimaMenstruacion(embarazoDTO.getFechaUltimaMenstruacion());
