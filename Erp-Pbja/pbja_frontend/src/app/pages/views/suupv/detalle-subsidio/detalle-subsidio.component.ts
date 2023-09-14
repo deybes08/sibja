@@ -149,7 +149,7 @@ export class DetalleSubsidioComponent implements OnInit {
 
   obtenerPaquete(){
     this.paqueteHabilitadoService.getPaqueteHablitado(this.idSubsidio).subscribe((response) => {      
-      this.paqueteHabilitado = response.paquetesHabilitado;
+      this.paqueteHabilitado = response.paquetesHabilitado;      
     });    
   }
 

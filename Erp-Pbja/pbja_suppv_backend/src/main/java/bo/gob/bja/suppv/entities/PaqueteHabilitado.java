@@ -61,7 +61,7 @@ public class PaqueteHabilitado implements Serializable {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_parametrica")
     private TipoArea tipoArea;
-    
+        
     @Column(columnDefinition = "integer default 0",name = "id_centro_salud_externo")
     private Long idCentroSaludExterno;
     

@@ -33,6 +33,7 @@ import bo.gob.bja.suppv.entities.TipoArea;
 import bo.gob.bja.suppv.entities.Usuario;
 import bo.gob.bja.suppv.entitiesDtos.PaqueteHabilitadoDTO;
 import bo.gob.bja.suppv.services.IAsignacionCentroSaludService;
+import bo.gob.bja.suppv.services.ICentroSaludService;
 import bo.gob.bja.suppv.services.IControlSubsidioService;
 import bo.gob.bja.suppv.services.ICronogramaGestacionalService;
 import bo.gob.bja.suppv.services.IPaqueteHabilitadoService;
@@ -67,7 +68,7 @@ public class PaqueteHabilitadoRestCtrl {
 
     @Autowired
     private ICronogramaGestacionalService cronogramaGestacionalService;
-
+    
     @PostMapping("/paqueteHabilitado")
     public ResponseEntity<?> create(@RequestBody PaqueteHabilitadoDTO paqueteHabilitadoDTO) {
         Map<String, Object> response = new HashMap<>();
@@ -75,6 +76,7 @@ public class PaqueteHabilitadoRestCtrl {
         if (verificarPaquete(paqueteHabilitadoDTO.getIdSubsidio()) == 0) {
             Authentication auth = SecurityContextHolder.getContext().getAuthentication();
             Usuario usuario = usuarioService.findByUsuario(auth.getName());
+            
 
             List<CronogramaGestacional> cronograma = cronogramaService
                     .findRangoPaquete(paqueteHabilitadoDTO.getIdSubsidio());

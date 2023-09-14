@@ -1,3 +1,4 @@
+import { CentroSalud } from '../centroSalud';
 import { AsignacionCentroSalud } from './../asignacionCentroSalud';
 import { ControlSubsidio } from './controlSubsidio';
 import { TipoArea } from './TipoArea';
