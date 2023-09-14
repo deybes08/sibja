@@ -209,7 +209,7 @@
                         <div class="col-md-6 text-right">
                             {{item.mesGestacion}}
                         </div>
-                    </div>
+                    </div>                    
                     <div class="panel-body height-panel-paquete-no-corresponde">                        
                         <div class="text-center texto-no">
                             <h2 class="bg-text-no rounded-pill">NO CORRESPONDE</h2>
@@ -218,23 +218,29 @@
                 </div>
 
                 <div class="panel border" *ngIf="item.estado=='ENTREGADO'">
-                    <div class="panel-heading height-panel-paquete-entregado">
-                        <div class="col-md-2">
-                            <h1>{{item.numeroPaquete}} </h1>
+
+                    <div class="panel-heading height-panel-paquete-entregado" >
+                        <div class="col-md-1">
+                            <h1>{{item.numeroPaquete}}</h1>
                         </div>
-                        <div class="col-md-2">
-                            <h1><i class="fa fa-check-circle text-white"></i></h1>
-                        </div>
-                        <div class="col-md-8 text-right">
-                            <button
-                                class="btn btn-default mr-1"
-                                title="Imprimir"
-                                (click)="getCargarReporte(mPdf, item.idPaqueteHabilitado)"
-                                >
-                                <i class="fa fa-print"></i>
-                            </button>
+                        <div class="col-md-11 text-right">
+                            <div class="row">
+                                <div class="col-md-7">
+                                    {{item.mesGestacion}}
+                                </div>
+                                <div class="col-md-5">                                    
+                                    <button
+                                        class="btn btn-default"
+                                        title="Imprimir"
+                                        (click)="getCargarReporte(mPdf, item.idPaqueteHabilitado)"
+                                        >
+                                        <i class="fa fa-print"></i>
+                                    </button>
+                                </div>
+                            </div>
                         </div>
                     </div>
+
                     <div class="panel-body height-panel-paquete-entregado-body">                        
                         <div class="text-center texto-no">
                             <h3 class="bg-text-no rounded-pill bg-text-paquete-entregado">
@@ -340,21 +346,6 @@
                                 <span class="text-danger">(*)</span>
                                 Establecimiento de salud:
                             </label>
-                            <!-- <select                            
-                                [(ngModel)]="nuevoPaqueteForm.idCentroSalud"
-                                name="idCentroSalud"
-                                class="form form-control"
-                                #centroSalud="ngModel"
-                                [ngClass]="{'is-invalid animated shake': centroSalud?.errors && (centroSalud?.touched || centroSalud?.dirty), 'is-valid':centroSalud?.valid}"
-                                required>
-                                    <option disabled value="0">Seleccione</option>
-                                    <option 
-                                    *ngFor="let item of establecimientos" 
-                                    [ngValue]="item.idCentroSalud">
-                                        {{item.nombreCentroSalud}}
-                                    </option>
-                            </select> -->
-
                             <nz-select                                                               
                                 nzShowSearch
                                 nzPlaceHolder="Seleccione el Establecimiento"
@@ -558,22 +549,7 @@
                             <label>
                                 <span class="text-danger">(*)</span>
                                 Establecimiento de salud:
-                            </label>
-                            <!-- <select                            
-                                [(ngModel)]="paquete.asignacionCentroSalud.centroSalud.idCentroSalud"
-                                name="centrolSalud"
-                                class="form form-control"
-                                #centroSalud="ngModel"
-                                [ngClass]="{'is-invalid animated shake': centroSalud?.errors && (centroSalud?.touched || centroSalud?.dirty), 'is-valid':centroSalud?.valid}"
-                                required>
-                                    <option disabled value="0">Seleccione</option>
-                                    <option 
-                                    *ngFor="let item of establecimientos" 
-                                    [ngValue]="item.idCentroSalud">
-                                        {{item.nombreCentroSalud}}
-                                    </option>
-                            </select> -->
-
+                            </label>  
                             <nz-select                                                               
                                 nzShowSearch
                                 nzPlaceHolder="Seleccione el Establecimiento"
