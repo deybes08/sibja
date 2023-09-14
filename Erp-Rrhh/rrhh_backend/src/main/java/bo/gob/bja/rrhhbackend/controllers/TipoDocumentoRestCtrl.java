@@ -29,7 +29,7 @@ public class TipoDocumentoRestCtrl {
     
     @GetMapping("/tipodocumento")
     public List<TipoDocumento> index(){
-        return tipoDocumentoService.findAll();
+        return tipoDocumentoService.findByEstadoRegistro(Boolean.TRUE);
     }
 
     @GetMapping("/tipodocumento/{id}")

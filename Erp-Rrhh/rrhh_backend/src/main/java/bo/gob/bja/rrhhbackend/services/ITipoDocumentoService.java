@@ -13,4 +13,6 @@ public interface ITipoDocumentoService {
     public TipoDocumento save(TipoDocumento tipoDocumento);
 
     public void delete(Long id);
+    
+    public List<TipoDocumento> findByEstadoRegistro(Boolean estado_registro);
 }
