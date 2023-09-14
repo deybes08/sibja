@@ -7,13 +7,31 @@ import org.springframework.data.jpa.repository.Query;
 
 public interface IAsignacionTitularSuppvDao extends JpaRepository<AsignacionTitularSuppv, Long> {
 
-    @Query(value = "select ats.*\n"
-            + "from subsidio.asignacion_titular_suppv ats join subsidio.subsidio s using(id_subsidio)\n"
-            + "where id_subsidio = :id and ats.estado_registro and s.estado_registro", nativeQuery = true)
-    AsignacionTitularSuppv findAsignacionTitularSuppvByIdSubsidio(Long id);
+        @Query(value = "select \n"
+                        + "    ats.* \n"
+                        + "from \n"
+                        + "    subsidio.asignacion_titular_suppv ats \n"
+                        + "join subsidio.subsidio s \n"
+                        + "            using(id_subsidio) \n"
+                        + "where \n"
+                        + "    id_subsidio = :id \n"
+                        + "    and ats.estado_registro \n"
+                        + "    and s.estado_registro \n"
+                        + "    and ats.estado", nativeQuery = true)
+        AsignacionTitularSuppv findAsignacionTitularSuppvByIdSubsidio(Long id);
 
-    @Query(value = "select * from subsidio.asignacion_titular_suppv ats \n"
-            + "where estado_registro = false and id_subsidio = :id "
-            + "group by ats.id_asignacion_titular_suppv, ats.id_subsidio, ats.id_titular, ats.estado_registro ", nativeQuery = true)
-    List<AsignacionTitularSuppv> listarAnterioresTitulares(Long id);
+        @Query(value = "select \n"
+                        + "	* \n"
+                        + "from \n"
+                        + "	subsidio.asignacion_titular_suppv ats \n"
+                        + "where \n"
+                        + "	estado_registro = false \n"
+                        + "	and estado \n"
+                        + "	and id_subsidio = :id \n"
+                        + "group by \n"
+                        + "	ats.id_asignacion_titular_suppv, \n"
+                        + "	ats.id_subsidio, \n"
+                        + "	ats.id_titular, \n"
+                        + "	ats.estado_registro", nativeQuery = true)
+        List<AsignacionTitularSuppv> listarAnterioresTitulares(Long id);
 }

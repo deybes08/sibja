@@ -52,25 +52,33 @@ public class AsignacionTitularSuppvRestCtrl {
             AsignacionTitularSuppv asignacionTitularSuppvNew = null;
             try {
                 Subsidio subsidio = subsidioService.findById(asignacionTitularSuppvDTO.getIdSubsidio());
-                Persona persona = personaService.findById(asignacionTitularSuppvDTO.getIdPersona());
-                AsignacionTitularSuppv asignacionTitularSuppv = new AsignacionTitularSuppv();
 
                 Titular titularNew = null;
-                Titular titular = new Titular();
-                titular.setPersona(persona);
-                titularNew = titularService.save(titular);
+                Titular titularRegistered = titularService.findTitularAssigned(asignacionTitularSuppvDTO.getIdPersona());
+
+                AsignacionTitularSuppv asignacionTitularSuppv = new AsignacionTitularSuppv();
+                
+                if( titularRegistered == null ) {
+                    Persona persona = personaService.findById(asignacionTitularSuppvDTO.getIdPersona());
+                    Titular titular = new Titular();
+                    titular.setPersona(persona);
+                    titularNew = titularService.save(titular);
+                    asignacionTitularSuppv.setTitular(titularNew);
+                } else {
+                    asignacionTitularSuppv.setTitular(titularRegistered);
+                }
 
                 AsignacionTitularSuppv titulares = asignacionTitularSuppvService.findAsignacionTitularSuppvByIdSubsidio(asignacionTitularSuppvDTO.getIdSubsidio());
                 if (titulares != null) {
-                    titulares.setEstadoRegistro(Boolean.FALSE);
+                    titulares.setEstado(Boolean.FALSE);
                     asignacionTitularSuppvService.save(titulares);
                 }
-
-                asignacionTitularSuppv.setTitular(titularNew);
-                asignacionTitularSuppv.setEstadoRegistro(Boolean.TRUE);
+                
+                asignacionTitularSuppv.setEstado(Boolean.TRUE);
                 asignacionTitularSuppv.setSubsidio(subsidio);
 
                 asignacionTitularSuppvNew = asignacionTitularSuppvService.save(asignacionTitularSuppv);
+
             } catch (DataAccessException e) {
                 response.put("mensaje", "Error al realizar la consulta en la base de datos ");
                 response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));

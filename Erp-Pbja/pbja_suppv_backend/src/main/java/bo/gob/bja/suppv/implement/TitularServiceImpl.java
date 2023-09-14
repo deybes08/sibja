@@ -18,4 +18,9 @@ public class TitularServiceImpl implements ITitularService {
     public Titular save(Titular titular) {
         return titularDao.save(titular);
     }
+
+    @Override
+    public Titular findTitularAssigned(Long idPersona) {
+        return titularDao.findTitularAssigned(idPersona);
+    }
 }
