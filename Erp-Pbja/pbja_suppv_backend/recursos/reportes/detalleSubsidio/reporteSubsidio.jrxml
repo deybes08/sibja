@@ -323,39 +323,6 @@ where
 		<property name="com.jaspersoft.studio.field.label" value="usuario"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="usuario"/>
 	</field>
-	<background>
-		<band height="380" splitType="Stretch">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<image scaleImage="RealSize" hAlign="Center" vAlign="Middle" isLazy="true">
-				<reportElement positionType="Float" mode="Opaque" x="120" y="50" width="360" height="288" uuid="7d3472a3-f7f2-4bba-baf3-4e59fc896bf1">
-					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
-					<property name="com.jaspersoft.studio.unit.height" value="cm"/>
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-				</reportElement>
-				<box>
-					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-				<imageExpression><![CDATA[$P{dirmagua}]]></imageExpression>
-			</image>
-			<image scaleImage="FillFrame" vAlign="Middle">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="-1" y="340" width="575" height="39" uuid="052c5ccd-ab9f-41f9-b51c-65071a48b645">
-					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<box>
-					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-				<imageExpression><![CDATA[$P{dirlogopie}]]></imageExpression>
-			</image>
-		</band>
-	</background>
 	<title>
 		<band height="30" splitType="Stretch">
 			<frame>

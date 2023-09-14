@@ -139,39 +139,6 @@ where
 		<variableExpression><![CDATA[$V{contador}+1]]></variableExpression>
 		<initialValueExpression><![CDATA[1]]></initialValueExpression>
 	</variable>
-	<background>
-		<band height="369" splitType="Stretch">
-			<property name="com.jaspersoft.studio.unit.height" value="cm"/>
-			<image scaleImage="FillFrame" vAlign="Middle">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="-1" y="298" width="739" height="71" uuid="404dd3b1-692c-4b9e-972e-8c0529f70918">
-					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<box>
-					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-				<imageExpression><![CDATA[$P{dirlogopie}]]></imageExpression>
-			</image>
-			<image scaleImage="RealSize" hAlign="Center" isLazy="true">
-				<reportElement positionType="Float" mode="Opaque" x="149" y="41" width="459" height="248" uuid="d89448e7-78bb-4366-b182-e90360fd30e4">
-					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
-					<property name="com.jaspersoft.studio.unit.height" value="cm"/>
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-				</reportElement>
-				<box>
-					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-				<imageExpression><![CDATA[$P{dirmagua}]]></imageExpression>
-			</image>
-		</band>
-	</background>
 	<pageHeader>
 		<band height="30" splitType="Stretch">
 			<frame>
@@ -319,7 +286,7 @@ where
 				<reportElement mode="Transparent" x="132" y="150" width="68" height="15" uuid="84ee9f6e-711b-4a70-8e7e-cc2e4d64e804"/>
 				<box leftPadding="0"/>
 				<textElement textAlignment="Center">
-					<font size="10"/>
+					<font size="8"/>
 				</textElement>
 				<text><![CDATA[Complemento]]></text>
 			</staticText>
