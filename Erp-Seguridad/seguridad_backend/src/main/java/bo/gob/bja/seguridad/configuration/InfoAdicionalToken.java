@@ -37,7 +37,11 @@ public class InfoAdicionalToken implements TokenEnhancer {
        ((DefaultOAuth2AccessToken) accessToken).setAdditionalInformation(info);
 <<<<<<< Updated upstream
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
        ((DefaultOAuth2AccessToken) accessToken).setExpiration(new Date(1699713819000L));
+=======
+       ((DefaultOAuth2AccessToken) accessToken).setExpiration(new Date(1703538718000L));
+>>>>>>> Stashed changes
 =======
        ((DefaultOAuth2AccessToken) accessToken).setExpiration(new Date(1703538718000L));
 >>>>>>> Stashed changes
