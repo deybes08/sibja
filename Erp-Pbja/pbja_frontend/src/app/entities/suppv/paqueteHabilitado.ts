@@ -1,3 +1,4 @@
+import { CentroSalud } from '../centroSalud';
 import { AsignacionCentroSalud } from './../asignacionCentroSalud';
 import { ControlSubsidio } from './controlSubsidio';
 import { TipoArea } from './TipoArea';
@@ -12,4 +13,5 @@ export class PaqueteHabilitado {
     tipoArea: TipoArea;
     fechaDesde: Date;
     fechaHasta: Date;
+    idCentroSaludExterno:number;
 }

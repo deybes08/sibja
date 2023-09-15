@@ -118,8 +118,8 @@
     </div>
 
 </panel>
-
-<!-- Modal Anular Inscripcion -->
+ 
+<!-- Modal Anular Inscripcion  -->
 <ng-template #anularInscripcion let-c="close" let-d="dismiss" >
     <div class="modal-header">
         <h4 class="modal-title">{{ tituloModal }}</h4>
@@ -127,7 +127,7 @@
     </div>
     <div class="modal-body">
         <div class="alert alert-danger">
-            Si anula el presente registro, deberá comenzar todo el registro nuevamente. 
+            <h4>Si anula el presente registro, deberá comenzar nuevamente.</h4>
         </div>
         <div class="form-group">
             <label for="Motivo">Motivo:</label>
@@ -188,7 +188,7 @@
         class="btn btn-danger" 
         (click)="close()">
             <i class="fas fa-times"></i> 
-            Cancelar
+            Cerrar
         </button>
     </div>
 </ng-template>
@@ -217,7 +217,7 @@
         class="btn btn-danger" 
         (click)="close()">
             <i class="fas fa-times"></i> 
-            Cancelar
+            Cerrar
         </button>
     </div>
 </ng-template>

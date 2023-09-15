@@ -30,8 +30,9 @@
                         </div>
                         <div class="col-md-9">
                             <div class="row text-right">
-                                <div class="col-md-11" *ngIf="subsidio.estadoSubsidio=='ACTIVO'">
+                                <div class="col-md-11">
                                     <button
+                                        *ngIf="subsidio.estadoSubsidio=='ACTIVO'"
                                         class="btn btn-default mr-1"
                                         title="Finalizar"
                                         (click)="finalizarSubsidio(mFinalizar)"
@@ -41,6 +42,7 @@
                                         </i>
                                     </button>
                                     <button
+                                        *ngIf="subsidio.estadoSubsidio=='ACTIVO'"
                                         class="btn btn-default mr-1"
                                         title="Suspender"
                                         (click)="suspenderSubsidio(mSuspender)"
@@ -51,7 +53,7 @@
                                     </button>
                                     <button
                                         class="btn btn-default"
-                                        title="Suspender"
+                                        title="Imprimir"
                                         (click)="getDetalleSubsidioReporte(detallePdf, subsidio.idSubsidio)"
                                         >
                                         <i class="fa fa-print"> 
@@ -207,7 +209,7 @@
                         <div class="col-md-6 text-right">
                             {{item.mesGestacion}}
                         </div>
-                    </div>
+                    </div>                    
                     <div class="panel-body height-panel-paquete-no-corresponde">                        
                         <div class="text-center texto-no">
                             <h2 class="bg-text-no rounded-pill">NO CORRESPONDE</h2>
@@ -216,23 +218,29 @@
                 </div>
 
                 <div class="panel border" *ngIf="item.estado=='ENTREGADO'">
-                    <div class="panel-heading height-panel-paquete-entregado">
-                        <div class="col-md-2">
-                            <h1>{{item.numeroPaquete}} </h1>
+
+                    <div class="panel-heading height-panel-paquete-entregado" >
+                        <div class="col-md-1">
+                            <h1>{{item.numeroPaquete}}</h1>
                         </div>
-                        <div class="col-md-2">
-                            <h1><i class="fa fa-check-circle text-white"></i></h1>
-                        </div>
-                        <div class="col-md-8 text-right">
-                            <button
-                                class="btn btn-default mr-1"
-                                title="Imprimir"
-                                (click)="getCargarReporte(mPdf, item.idPaqueteHabilitado)"
-                                >
-                                <i class="fa fa-print"></i>
-                            </button>
+                        <div class="col-md-11 text-right">
+                            <div class="row">
+                                <div class="col-md-7">
+                                    {{item.mesGestacion}}
+                                </div>
+                                <div class="col-md-5">                                    
+                                    <button
+                                        class="btn btn-default"
+                                        title="Imprimir"
+                                        (click)="getCargarReporte(mPdf, item.idPaqueteHabilitado)"
+                                        >
+                                        <i class="fa fa-print"></i>
+                                    </button>
+                                </div>
+                            </div>
                         </div>
                     </div>
+
                     <div class="panel-body height-panel-paquete-entregado-body">                        
                         <div class="text-center texto-no">
                             <h3 class="bg-text-no rounded-pill bg-text-paquete-entregado">
@@ -286,11 +294,12 @@
                             </table>
                         </div>
                         <div class="row">
-                            <div class="col lg-12 text-center">
+                            <div class="col-lg-12 text-center">
                                 <b class="mr-2">Fecha Control Médico:</b> {{item.controlSubsidio.fechaControl | date: 'dd-MM-yyyy'}} <br>
+                                <p class="mt-1" *ngIf="item.idCentroSaludExterno!=0">[<b>Control Externo:</b> ddd]</p>
                             </div>                                 
                             <hr>                       
-                            <b class="alert text-center col-md-12 mt-3 alert-warning">
+                            <b class="alert text-center col-md-12 mt-2 alert-warning">
                                 Fecha límite de recojo del paquete: <br> 
                                 {{item.fechaVigente | date: 'dd-MM-yyyy'}}
                             </b>
@@ -338,20 +347,23 @@
                                 <span class="text-danger">(*)</span>
                                 Establecimiento de salud:
                             </label>
-                            <select                            
-                            [(ngModel)]="nuevoPaqueteForm.idCentroSalud"
-                            name="idCentroSalud"
-                            class="form form-control"
-                            #centroSalud="ngModel"
-                            [ngClass]="{'is-invalid animated shake': centroSalud?.errors && (centroSalud?.touched || centroSalud?.dirty), 'is-valid':centroSalud?.valid}"
-                            required>
+                            <nz-select                                                               
+                                nzShowSearch
+                                nzPlaceHolder="Seleccione el Establecimiento"
+                                name="idCentroSalud"
+                                [(ngModel)]="nuevoPaqueteForm.idCentroSalud"
+                                #centroSalud="ngModel"
+                                [ngClass]="{'is-invalid animated shake': centroSalud?.errors && (centroSalud?.touched || centroSalud?.dirty), 'is-valid':centroSalud?.valid}"                                                              
+                                required
+                                >
                                 <option disabled value="0">Seleccione</option>
-                                <option 
-                                *ngFor="let item of establecimientos" 
-                                [ngValue]="item.idCentroSalud">
-                                    {{item.nombreCentroSalud}}
-                                </option>
-                            </select>
+                                    <nz-option
+                                    *ngFor="let item of establecimientos"
+                                    [nzLabel]="item.nombreCentroSalud"
+                                    [nzValue]="item.idCentroSalud"
+                                    ></nz-option>
+                            </nz-select>
+
                             <div class="invalid-feedback">
                                 <strong *ngIf="centroSalud?.errors?.required">
                                     Campo requerido
@@ -359,6 +371,46 @@
                             </div>
                         </div>
                     </div>
+
+                    <div class="form-row">
+                        <div class="col-md-2">                                                        
+                            <label>Control Externo:</label><br>
+                            <label class="switch">
+                                <input type="checkbox" [(ngModel)]="externo_nuevo" name="externo_nuevo">
+                                <span class="slider round"></span>                                            
+                            </label> 
+                        </div>
+                        <div class="col-md-10"> 
+                            <div class="form-group" [hidden]="!externo_nuevo">
+                                <label>Establecimiento Externo:</label>  
+                                <nz-select   
+                                    nzAllowClear
+                                    (nzOnSearch)="buscaCentroSalud($event)"                                                            
+                                    nzShowSearch                                                           
+                                    nzServerSearch
+                                    [nzLoading]="isLoading_nuevo"
+                                    nzPlaceHolder="Busque el Establecimiento"
+                                    name="idCentroSaludExterno"
+                                    [(ngModel)]="nuevoPaqueteForm.idCentroSaludExterno"
+                                    #idCentroSaludExterno="ngModel"  
+                                    >
+                                        <ng-container *ngFor="let item of establecimientosExternos">
+                                            <nz-option
+                                            *ngIf="!isLoading_nuevo"
+                                            [nzLabel]="item.nombreCentroSalud + ' [' + item.municipio.descripcion+']'"
+                                            [nzValue]="item.idCentroSalud"
+                                            ></nz-option>
+                                        </ng-container>                                                                    
+
+                                        <nz-option *ngIf="isLoading_nuevo" nzDisabled nzCustomContent>
+                                            <i class="fa fa-loading fa-spinner"></i>
+                                                Buscando datos...
+                                        </nz-option>
+                                </nz-select>
+                            </div> 
+                        </div>
+                    </div>
+
                     <div class="form-row"> 
                         <div class="col-md-6">
                             <label>
@@ -498,21 +550,24 @@
                             <label>
                                 <span class="text-danger">(*)</span>
                                 Establecimiento de salud:
-                            </label>
-                            <select                            
-                            [(ngModel)]="paquete.asignacionCentroSalud.centroSalud.idCentroSalud"
-                            name="centrolSalud"
-                            class="form form-control"
-                            #centroSalud="ngModel"
-                            [ngClass]="{'is-invalid animated shake': centroSalud?.errors && (centroSalud?.touched || centroSalud?.dirty), 'is-valid':centroSalud?.valid}"
-                            required>
+                            </label>  
+                            <nz-select                                                               
+                                nzShowSearch
+                                nzPlaceHolder="Seleccione el Establecimiento"
+                                name="centroSalud"
+                                [(ngModel)]="paquete.asignacionCentroSalud.centroSalud.idCentroSalud"
+                                #centroSalud="ngModel"
+                                [ngClass]="{'is-invalid animated shake': centroSalud?.errors && (centroSalud?.touched || centroSalud?.dirty), 'is-valid':centroSalud?.valid}"                                                              
+                                required
+                                >
                                 <option disabled value="0">Seleccione</option>
-                                <option 
-                                *ngFor="let item of establecimientos" 
-                                [ngValue]="item.idCentroSalud">
-                                    {{item.nombreCentroSalud}}
-                                </option>
-                            </select>
+                                    <nz-option
+                                    *ngFor="let item of establecimientos"
+                                    [nzLabel]="item.nombreCentroSalud"
+                                    [nzValue]="item.idCentroSalud"
+                                    ></nz-option>
+                            </nz-select>
+
                             <div class="invalid-feedback">
                                 <strong *ngIf="centroSalud?.errors?.required">
                                     Campo requerido
@@ -575,6 +630,44 @@
                             </div>   
                         </div>
                     </div>
+                    <div class="form-row">
+                        <div class="col-md-2">                                                        
+                            <label>Control Externo:</label><br>
+                            <label class="switch">
+                                <input type="checkbox" [(ngModel)]="externo_editar" name="externo_editar">
+                                <span class="slider round"></span>                                            
+                            </label> 
+                        </div>
+                        <div class="col-md-10"> 
+                            <div class="form-group" [hidden]="!externo_editar">
+                                <label>Establecimiento Externo:</label>  
+                                <nz-select   
+                                    nzAllowClear
+                                    (nzOnSearch)="buscaCentroSalud($event)"                                                            
+                                    nzShowSearch                                                           
+                                    nzServerSearch
+                                    [nzLoading]="isLoading_editar"
+                                    nzPlaceHolder="Busque el Establecimiento"
+                                    name="idCentroSaludExterno"
+                                    [(ngModel)]="paquete.idCentroSaludExterno"
+                                    #idCentroSaludExterno="ngModel"  
+                                    >
+                                        <ng-container *ngFor="let item of establecimientosExternos">
+                                            <nz-option
+                                            *ngIf="!isLoading_editar"
+                                            [nzLabel]="item.nombreCentroSalud + ' [' + item.municipio.descripcion+']'"
+                                            [nzValue]="item.idCentroSalud"
+                                            ></nz-option>
+                                        </ng-container>                                                                    
+
+                                        <nz-option *ngIf="isLoading_editar" nzDisabled nzCustomContent>
+                                            <i class="fa fa-loading fa-spinner"></i>
+                                                Buscando datos...
+                                        </nz-option>
+                                </nz-select>
+                            </div> 
+                        </div>
+                    </div>
                     <div class="form-row col-md-12 text-center">
                         <div class="col-md-12">
                             <table class="table mt-2">
@@ -634,7 +727,7 @@
         </button>
         <button 
         class="btn btn-danger" 
-        (click)="close()">
+        (click)="close();obtenerPaquete()">
             <i class="fas fa-times"></i> 
             Cerrar
         </button>
@@ -814,7 +907,7 @@
         class="btn btn-danger" 
         (click)="close()">
             <i class="fas fa-times"></i> 
-            Cancelar
+            Cerrar
         </button>
     </div>
 </ng-template>
@@ -843,7 +936,7 @@
         class="btn btn-danger" 
         (click)="close()">
             <i class="fas fa-times"></i> 
-            Cancelar
+            Cerrar
         </button>
     </div>
 </ng-template>
@@ -872,7 +965,7 @@
         class="btn btn-danger" 
         (click)="close()">
             <i class="fas fa-times"></i> 
-            Cancelar
+            Cerrar
         </button>
     </div>
 </ng-template>

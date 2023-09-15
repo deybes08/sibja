@@ -2,7 +2,7 @@
     <div class="panel-body">
         <div class="row text-center">
             <div class="col-md-12">
-                <b>Búsqueda por Beneficiaria Gestante (5° mes gestación) y Tutor autorizado</b>
+                <b>Búsqueda Lista de Beneficiaria Gestante (5° mes gestación) y Persona autorizada</b>
             </div>
         </div>
         <div class="row">
@@ -62,7 +62,7 @@
                 type="button" 
                 (click)="getBeneficiario()"                        
                 [disabled]="!buscarBeneficiario.fechaNacimiento || !buscarBeneficiario.nroDocumento">
-                    <i class="fa fa-search">Buscar</i>
+                    <i class="fa fa-search"> Buscar</i>
                 </button>
             </div>
 
@@ -447,7 +447,7 @@
                             <div class="row">
                                 <div class="col-md-4">
                                     <b class="text-danger">* </b>
-                                    <label class="font-weight-bold"> Nacionalidad:</label>
+                                    <label class="font-weight-bold"> País:</label>
                                     <nz-select
                                     *ngIf="verElementosExtranjero"
                                     nzShowSearch
@@ -475,7 +475,7 @@
                                 </div>
                                 <div class="col-md-4">
                                     <label class="font-weight-bold">
-                                        Telefono:
+                                        Teléfono:
                                     </label>
                                     <span 
                                     class="text-blue-lighter ml-2"
@@ -522,7 +522,7 @@
                                 <div class="col-md-2">
                                     <label class="font-weight-bold">
                                         <span class="text-danger">*</span> 
-                                        Pueblo Indigena Originario Campesino (PIOC):
+                                        Pueblo Indígena Originario Campesino (PIOC):
                                     </label>
                                 </div>
                                 <div class="col-md-2">
@@ -617,7 +617,7 @@
         class="btn btn-danger" 
         (click)="close()">
             <i class="fas fa-times"></i> 
-            Cancelar
+            Cerrar
         </button>
     </div>
 </ng-template>

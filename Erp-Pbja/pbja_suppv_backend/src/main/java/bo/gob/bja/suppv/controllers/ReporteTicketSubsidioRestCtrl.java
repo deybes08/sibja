@@ -52,6 +52,7 @@ public class ReporteTicketSubsidioRestCtrl {
                                     @PathVariable Long idSubsidio) throws JRException, IOException, SQLException {
 
         Path dirlogo = Paths.get(rutalogo).resolve("subsidio.png").toAbsolutePath();
+        Path direntregado_sedem = Paths.get(rutalogo).resolve("entregado_sedem.png").toAbsolutePath();
 
         Path reporte = Paths.get(rutareporte + "/ticket").resolve("ticketPos.jrxml").toAbsolutePath();
         File file = ResourceUtils.getFile(reporte.toString());
@@ -61,6 +62,7 @@ public class ReporteTicketSubsidioRestCtrl {
         Map<String, Object> datos = new HashMap<>();
 
         datos.put("dirlogo", dirlogo.toString());
+        datos.put("direntregado_sedem", direntregado_sedem.toString());
         datos.put("tipo", "pdf");
         datos.put("idPaqueteHabilitado", id);
         datos.put("idSubsidio", idSubsidio);
@@ -71,7 +73,7 @@ public class ReporteTicketSubsidioRestCtrl {
 
             response.setContentType("application/x-pdf");
 
-            response.setHeader("Content-disposition", "inline; filename=tikect.pdf");
+            response.setHeader("Content-disposition", "inline; filename=ticket.pdf");
 
             OutputStream outStream = response.getOutputStream();
 

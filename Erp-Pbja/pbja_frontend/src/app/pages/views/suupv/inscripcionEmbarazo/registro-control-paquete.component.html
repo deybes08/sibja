@@ -109,7 +109,7 @@
                                         <div class="card">
                                             <div class="card-body">
 
-                                                <div class="alert" [class.heading-panel-paquete1] = "rangoPaquete.nroPaquete === 1" [class.heading-panel-paquete2] = "rangoPaquete.nroPaquete === 2" [class.heading-panel-paquete3] = "rangoPaquete.nroPaquete === 3" [class.heading-panel-paquete4] = "rangoPaquete.nroPaquete === 4">
+                                                <div class="alert heading-panel-paquete2">
                                                     <div class="row">
                                                         <div class="col-md-6">
                                                             <h4>PAQUETE {{rangoPaquete.nroPaquete}}</h4>
@@ -123,19 +123,21 @@
                                                 <div class="row">
                                                     <div class="col-md-6"> 
                                                         <div class="form-group">
-                                                            <label for="tipo_paquete">Establecimiento:</label>
-                                                            <select 
-                                                            class="form-control" 
-                                                            name="tipo_paquete"                                                             
-                                                            [(ngModel)]="paqueteHabilitadoDTO.idCentroSalud"                                                             
-                                                            required>
-                                                                <option disabled value="0">Seleccione</option>
-                                                                <option 
-                                                                *ngFor="let item of establecimientos" 
-                                                                [ngValue]="item.idCentroSalud">
-                                                                    {{item.nombreCentroSalud}}
-                                                                </option>
-                                                            </select>
+                                                            <label for="tipo_paquete">Establecimiento:</label>  
+                                                            <nz-select                                                               
+                                                                nzShowSearch
+                                                                nzPlaceHolder="Seleccione el Establecimiento"
+                                                                name="idCentroSalud"
+                                                                [(ngModel)]="paqueteHabilitadoDTO.idCentroSalud"
+                                                                #idCentroSalud="ngModel"                                                               
+                                                                required
+                                                                >
+                                                                    <nz-option
+                                                                    *ngFor="let item of establecimientos"
+                                                                    [nzLabel]="item.nombreCentroSalud"
+                                                                    [nzValue]="item.idCentroSalud"
+                                                                    ></nz-option>
+                                                            </nz-select>
                                                         </div> 
                                                     </div>
                                                     <div class="col-md-6">
@@ -158,7 +160,46 @@
                                                     </div>
                                                 </div>
 
-                                                <div class="row mb-2">
+                                                <div class="row">
+                                                    <div class="col-md-2">                                                        
+                                                        <label>Control Externo:</label><br>
+                                                        <label class="switch">
+                                                            <input type="checkbox" [(ngModel)]="externo">
+                                                            <span class="slider round"></span>                                            
+                                                        </label> 
+                                                    </div>
+                                                    <div class="col-md-10"> 
+                                                        <div class="form-group" [hidden]="!externo">
+                                                            <label for="tipo_paquete">Establecimiento Externo:</label>  
+                                                            <nz-select   
+                                                                nzAllowClear
+                                                                (nzOnSearch)="buscaCentroSalud($event)"                                                            
+                                                                nzShowSearch                                                           
+                                                                nzServerSearch
+                                                                [nzLoading]="isLoading"
+                                                                nzPlaceHolder="Busque el Establecimiento"
+                                                                name="idCentroSaludExterno"
+                                                                [(ngModel)]="paqueteHabilitadoDTO.idCentroSaludExterno"
+                                                                #idCentroSaludExterno="ngModel"  
+                                                                >
+                                                                    <ng-container *ngFor="let item of establecimientosExternos">
+                                                                        <nz-option
+                                                                        *ngIf="!isLoading"
+                                                                        [nzLabel]="item.nombreCentroSalud + ' [' + item.municipio.descripcion+']'"
+                                                                        [nzValue]="item.idCentroSalud"
+                                                                        ></nz-option>
+                                                                    </ng-container>                                                                    
+
+                                                                    <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                                                                        <i class="fa fa-loading fa-spinner"></i>
+                                                                            Buscando datos...
+                                                                    </nz-option>
+                                                            </nz-select>
+                                                        </div> 
+                                                    </div>
+                                                </div>
+
+                                                <div class="row mb-2 mt-2">
                                                     <div class="col-lg-6 text-center">
                                                         <h5>Fecha Control Médico:</h5>                                                   
                                                     </div>
@@ -183,7 +224,7 @@
                                                         class="btn btn-success text-white" 
                                                         (click)="registrarPaquete()" 
                                                         [disabled]="!paqueteHabilitadoDTO.idCentroSalud || paqueteHabilitadoDTO.idCentroSalud==0 || 
-                                                                    !paqueteHabilitadoDTO.idParametrica || paqueteHabilitadoDTO.idParametrica==0 "> 
+                                                                    !paqueteHabilitadoDTO.idParametrica || paqueteHabilitadoDTO.idParametrica==0 || (externo && !paqueteHabilitadoDTO.idCentroSaludExterno)"> 
                                                             Siguiente >>
                                                         </button>
                                                         <a class="btn btn-danger text-white" 
@@ -244,7 +285,7 @@
         class="btn btn-danger" 
         (click)="close()">
             <i class="fas fa-times"></i> 
-            Cancelar
+            Cerrar
         </button>
     </div>
 </ng-template>
@@ -259,7 +300,7 @@
     </div>
     <div class="modal-body">
         <div class="alert alert-danger">
-            Si anula el presente registro, deberá comenzar todo el registro nuevamente. 
+            <h4>Si anula el presente registro, deberá comenzar nuevamente.</h4>
         </div>
         <div class="form-group">
             <label for="Motivo">Motivo:</label>

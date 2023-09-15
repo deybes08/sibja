@@ -39,4 +39,9 @@ public class TipoDocumentoImpl implements ITipoDocumentoService{
     public void delete(Long id) {
         tipoDocumentoDao.deleteById(id);
     }
+
+    @Override
+    public List<TipoDocumento> findByEstadoRegistro(Boolean estado_registro) {
+        return tipoDocumentoDao.findByEstadoRegistro(estado_registro);
+    }
 }

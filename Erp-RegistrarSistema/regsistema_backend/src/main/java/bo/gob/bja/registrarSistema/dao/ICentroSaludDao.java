@@ -110,5 +110,22 @@ public interface ICentroSaludDao extends JpaRepository<CentroSalud, Long> {
         		+ "and departamento.id_departamento = :idDepartment ", nativeQuery = true)
         List<CentroSalud> findAllHealthCenterAssignedDepartment(Long idDepartment);
         
+        @Query(value = "select cs.*\n" +
+            "from nucleo.centro_salud cs \n" +
+            "join nucleo.municipio m on cs.id_municipio = m.id_municipio \n" +
+            "join nucleo.provincia p on p.id_provincia = m.id_provincia \n" +
+            "join nucleo.departamento d on d.id_departamento = p.id_departamento \n" +
+            "where cs.nombre_centro_salud ilike '%'|| :descripcion ||'%'\n" +
+            "order by cs.nombre_centro_salud \n" +
+            "limit 10;", nativeQuery = true)
+        List<CentroSalud> searchByDescripcion(String descripcion);
+        
+        @Query(value = "select cs.*\n" +
+            "from nucleo.centro_salud cs \n" +           
+            "where cs.id_centro_salud=:id\n" +
+            "order by cs.nombre_centro_salud \n" +
+            "limit 10;", nativeQuery = true)
+        List<CentroSalud> findByIdList(Long id);
+        
         
 }

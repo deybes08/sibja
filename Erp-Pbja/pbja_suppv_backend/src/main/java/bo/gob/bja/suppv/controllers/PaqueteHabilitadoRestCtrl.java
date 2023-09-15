@@ -33,6 +33,7 @@ import bo.gob.bja.suppv.entities.TipoArea;
 import bo.gob.bja.suppv.entities.Usuario;
 import bo.gob.bja.suppv.entitiesDtos.PaqueteHabilitadoDTO;
 import bo.gob.bja.suppv.services.IAsignacionCentroSaludService;
+import bo.gob.bja.suppv.services.ICentroSaludService;
 import bo.gob.bja.suppv.services.IControlSubsidioService;
 import bo.gob.bja.suppv.services.ICronogramaGestacionalService;
 import bo.gob.bja.suppv.services.IPaqueteHabilitadoService;
@@ -67,7 +68,7 @@ public class PaqueteHabilitadoRestCtrl {
 
     @Autowired
     private ICronogramaGestacionalService cronogramaGestacionalService;
-
+    
     @PostMapping("/paqueteHabilitado")
     public ResponseEntity<?> create(@RequestBody PaqueteHabilitadoDTO paqueteHabilitadoDTO) {
         Map<String, Object> response = new HashMap<>();
@@ -75,6 +76,7 @@ public class PaqueteHabilitadoRestCtrl {
         if (verificarPaquete(paqueteHabilitadoDTO.getIdSubsidio()) == 0) {
             Authentication auth = SecurityContextHolder.getContext().getAuthentication();
             Usuario usuario = usuarioService.findByUsuario(auth.getName());
+            
 
             List<CronogramaGestacional> cronograma = cronogramaService
                     .findRangoPaquete(paqueteHabilitadoDTO.getIdSubsidio());
@@ -100,6 +102,7 @@ public class PaqueteHabilitadoRestCtrl {
             paqueteHabilitado.setFechaDesde(cronograma.get(0).getDesde());
             paqueteHabilitado.setFechaHasta(cronograma.get(0).getHasta());
             paqueteHabilitado.setMesGestacion(cronograma.get(0).getMesGestacion());
+            paqueteHabilitado.setIdCentroSaludExterno(paqueteHabilitadoDTO.getIdCentroSaludExterno());
 
             PaqueteHabilitado paqueteHabilitadoNew = null;
 
@@ -268,6 +271,7 @@ public class PaqueteHabilitadoRestCtrl {
                 paqueteHabilitadoActual.setFechaVigente(paqueteHabilitado.getFechaVigente());
                 paqueteHabilitadoActual.setAsignacionCentroSalud(asignacionCentrosalud);
                 paqueteHabilitadoActual.setTipoArea(tipoArea);
+                paqueteHabilitadoActual.setIdCentroSaludExterno(paqueteHabilitado.getIdCentroSaludExterno());
 
                 controlSubsidio.setFechaControl(paqueteHabilitado.getFechaControl());
                 controlSubsidioService.save(controlSubsidio);
@@ -325,6 +329,7 @@ public class PaqueteHabilitadoRestCtrl {
                 paqueteHabilitado.setTipoArea(tipoArea);
                 paqueteHabilitado.setMesGestacion(cronogramaGestacional.getMesGestacion());
                 paqueteHabilitado.setAsignacionCentroSalud(asignacionCentroSalud);
+                paqueteHabilitado.setIdCentroSaludExterno(paquetehabilitadoDTO.getIdCentroSaludExterno());
 
                 paqueteNew = paquetehabilitadoService.save(paqueteHabilitado);
             } catch (DataAccessException e) {

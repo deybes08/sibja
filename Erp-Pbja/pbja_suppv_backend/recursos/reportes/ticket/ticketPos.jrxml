@@ -1,29 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<!-- Created with Jaspersoft Studio version 6.20.1.final using JasperReports Library version 6.20.1-7584acb244139816654f64e2fd57a00d3e31921e  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ticketPos" pageWidth="158" pageHeight="311" columnWidth="138" leftMargin="10" rightMargin="10" topMargin="14" bottomMargin="14" uuid="62cbcf37-9d20-42d5-a1db-3ac9f760f740">
 	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="LocalhostBjaCentral"/>
-	<style name="paquete" backcolor="#F8BFBF" fontName="Arial">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="localhost"/>
+	<style name="paquete" backcolor="#F7CDA6" fontName="Arial">
 		<conditionalStyle>
-			<conditionExpression><![CDATA[$F{numero_paquete} == 1]]></conditionExpression>
-			<style backcolor="#BEEAEA"/>
-		</conditionalStyle>
-		<conditionalStyle>
-			<conditionExpression><![CDATA[$F{numero_paquete} == 2]]></conditionExpression>
-			<style backcolor="#F7CDA6"/>
-		</conditionalStyle>
-		<conditionalStyle>
-			<conditionExpression><![CDATA[$F{numero_paquete} == 3]]></conditionExpression>
-			<style backcolor="#D9EDF7"/>
-		</conditionalStyle>
-		<conditionalStyle>
-			<conditionExpression><![CDATA[$F{numero_paquete} == 4]]></conditionExpression>
-			<style backcolor="#EE91AD"/>
+			<conditionExpression><![CDATA[$F{estado}.toString().equalsIgnoreCase("ENTREGADO")]]></conditionExpression>
+			<style backcolor="#70C27A"/>
 		</conditionalStyle>
 	</style>
 	<parameter name="dirlogo" class="java.lang.String"/>
-	<parameter name="idPaqueteHabilitado" class="java.lang.Long"/>
-	<parameter name="idSubsidio" class="java.lang.Long"/>
+	<parameter name="idPaqueteHabilitado" class="java.lang.Long">
+		<defaultValueExpression><![CDATA[322]]></defaultValueExpression>
+	</parameter>
+	<parameter name="idSubsidio" class="java.lang.Long">
+		<defaultValueExpression><![CDATA[183]]></defaultValueExpression>
+	</parameter>
+	<parameter name="direntregado_sedem" class="java.lang.String"/>
 	<queryString language="SQL">
 		<![CDATA[select
 	concat(trim(p.nombres), ' ', trim(p.primer_apellido), ' ', trim(p.segundo_apellido)) as beneficiaria,
@@ -41,7 +34,8 @@
 	personaAutorizada.nombreTitular,
 	m.descripcion,
 	d.descripcion as departamento,
-	current_date as fecha_impresion
+	current_date as fecha_impresion,
+	ph.estado
 from
 	subsidio.paquete_habilitado ph
 inner join subsidio.control_subsidio cs on
@@ -167,9 +161,36 @@ where
 		<property name="com.jaspersoft.studio.field.name" value="fecha_impresion"/>
 		<property name="com.jaspersoft.studio.field.label" value="fecha_impresion"/>
 	</field>
+	<field name="estado" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="estado"/>
+		<property name="com.jaspersoft.studio.field.label" value="estado"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="paquete_habilitado"/>
+	</field>
 	<variable name="fechaHora" class="java.lang.String">
 		<variableExpression><![CDATA[DAY(new java.util.Date())]]></variableExpression>
 	</variable>
+	<background>
+		<band height="270">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<image scaleImage="FillFrame" rotation="None">
+				<reportElement positionType="Float" mode="Transparent" x="0" y="71" width="140" height="17" uuid="31b12810-1a8e-49c9-bdee-26adf64560e5">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<printWhenExpression><![CDATA[$F{estado}.toString().equalsIgnoreCase("ENTREGADO")]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25" lineStyle="Dashed"/>
+					<leftPen lineWidth="0.25" lineStyle="Dashed"/>
+					<bottomPen lineWidth="0.25" lineStyle="Dashed"/>
+					<rightPen lineWidth="0.25" lineStyle="Dashed"/>
+				</box>
+				<imageExpression><![CDATA[$P{direntregado_sedem}]]></imageExpression>
+			</image>
+		</band>
+	</background>
 	<title>
 		<band height="27" splitType="Stretch">
 			<image scaleImage="FillFrame" vAlign="Middle" isLazy="true">
@@ -197,7 +218,7 @@ where
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textField>
-					<reportElement x="0" y="0" width="140" height="11" uuid="1b787505-80e2-47d5-9a25-4277dacf66c2">
+					<reportElement key="" x="0" y="0" width="140" height="11" backcolor="#70C27A" uuid="1b787505-80e2-47d5-9a25-4277dacf66c2">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<textElement textAlignment="Center" verticalAlignment="Middle">
@@ -206,7 +227,7 @@ where
 					<textFieldExpression><![CDATA[$F{beneficiaria}]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="0" y="11" width="140" height="11" uuid="bdea38bd-3e90-45c2-a750-44cd5341029e">
+					<reportElement x="0" y="11" width="140" height="11" backcolor="#70C27A" uuid="bdea38bd-3e90-45c2-a750-44cd5341029e">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<textElement textAlignment="Center" verticalAlignment="Middle">
@@ -236,10 +257,12 @@ where
 			<frame>
 				<reportElement style="paquete" mode="Opaque" x="0" y="43" width="140" height="18" uuid="1a05412a-6639-41d8-9897-e6370a6bfa76">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$F{estado}.toString().equalsIgnoreCase("ACTIVO")]]></printWhenExpression>
 				</reportElement>
 				<staticText>
-					<reportElement x="0" y="0" width="140" height="9" uuid="d5384357-e12e-4e0f-82ce-4e4fab931b33">
+					<reportElement x="0" y="0" width="140" height="9" backcolor="#70C27A" uuid="d5384357-e12e-4e0f-82ce-4e4fab931b33">
 						<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+						<printWhenExpression><![CDATA[$F{estado}.toString().equalsIgnoreCase("ACTIVO")]]></printWhenExpression>
 					</reportElement>
 					<textElement textAlignment="Center">
 						<font size="7"/>
@@ -247,8 +270,9 @@ where
 					<text><![CDATA[Fecha límite de recojo del paquete:]]></text>
 				</staticText>
 				<textField>
-					<reportElement x="0" y="9" width="140" height="9" uuid="5f872413-ca87-4b02-9fab-8bbb94399255">
+					<reportElement x="0" y="9" width="140" height="9" backcolor="#70C27A" uuid="5f872413-ca87-4b02-9fab-8bbb94399255">
 						<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+						<printWhenExpression><![CDATA[$F{estado}.toString().equalsIgnoreCase("ACTIVO")]]></printWhenExpression>
 					</reportElement>
 					<textElement textAlignment="Center">
 						<font size="7"/>
