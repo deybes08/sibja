@@ -1,3 +1,4 @@
+----PRODUCCION----
 delete from subsidio.detalle_autorizacion_titular_subsidio;
 delete from subsidio.paquete_habilitado;
 delete from subsidio.control_subsidio;
@@ -336,5 +337,128 @@ values (
 	0,
 	0,
 	1
+);
+
+
+----------DESARROLLO----------
+--DESARROLLO--
+delete from subsidio.detalle_autorizacion_titular_subsidio;
+delete from subsidio.entrega_paquete;
+delete from subsidio.paquete_habilitado;
+delete from subsidio.paquete_migrado;
+delete from subsidio.control_subsidio;
+delete from nucleo_bono.cronograma_gestacional;
+delete from subsidio.asignacion_titular_suppv;
+delete from nucleo_bono.titular;
+delete from subsidio.suspencion_subsidio;
+delete from subsidio.subsidio;
+delete from nucleo_bono.corresponsabilidad_gestante;
+delete from nucleo_bono.embarazo;
+delete from nucleo_bono.beneficiario_condicion;
+delete from nucleo_bono.embarazo;
+delete from nucleo_bono.inscripcion;
+delete from nucleo_bono.beneficiario;
+delete from nucleo.persona where type_class = 'BENEFICIARIO';
+
+delete from subsidio.causa where id_parametrica = 32;
+delete from subsidio.causa where id_parametrica = 31;
+delete from subsidio.causa where id_parametrica = 30;
+delete from subsidio.causa where id_parametrica = 29;
+delete from subsidio.causa where id_parametrica = 28;
+
+delete from rrhh.parametricas where id_parametrica = 32;
+delete from rrhh.parametricas where id_parametrica = 31;
+delete from rrhh.parametricas where id_parametrica = 30;
+delete from rrhh.parametricas where id_parametrica = 29;
+delete from rrhh.parametricas where id_parametrica = 28;
+
+insert into subsidio.causa (
+	id_parametrica,
+	tipo
+)
+values 
+(
+	46,
+	'GRADUACION'
+);
+
+insert into subsidio.causa (
+	id_parametrica,
+	tipo
+)
+values 
+(
+	47,
+	'GRADUACION'
+);
+
+insert into subsidio.causa (
+	id_parametrica,
+	tipo
+)
+values 
+(
+	10,
+	'SUSPENCION'
+);
+
+insert into subsidio.causa (
+	id_parametrica,
+	tipo
+)
+values 
+(
+	11,
+	'SUSPENCION'
+);
+
+insert into subsidio.causa (
+	id_parametrica,
+	tipo
+)
+values 
+(
+	12,
+	'SUSPENCION'
+);
+
+insert into subsidio.causa (
+	id_parametrica,
+	tipo
+)
+values 
+(
+	13,
+	'SUSPENCION'
+);
+
+insert into subsidio.causa (
+	id_parametrica,
+	tipo
+)
+values 
+(
+	14,
+	'SUSPENCION'
+);
+
+insert into subsidio.causa (
+	id_parametrica,
+	tipo
+)
+values 
+(
+	15,
+	'SUSPENCION'
+);
+
+insert into subsidio.causa (
+	id_parametrica,
+	tipo
+)
+values 
+(
+	27,
+	'GRADUACION'
 );
 
