@@ -8,8 +8,9 @@
       <span class="icon-bar"></span>
     </button>
     <a href="/" class="navbar-brand"><img class="m-r-5" [src]="this.recurso + '/img/logo/logo-2.png'"> 
-      <b>{{cliente | uppercase}}</b> </a>
-
+      <b class="d-none d-md-block d-lg-none d-none d-lg-block d-xl-none d-none d-xl-block">{{cliente | uppercase}}</b>
+      <b class="d-lg-none d-md-none">PROGRAMA BJA</b> 
+    </a>
     <button type="button" class="navbar-toggle pt-0 pb-0 mr-0" (click)="mobileTopMenuToggle()" *ngIf="this.pageSettings.pageTopMenu && !this.pageSettings.pageWithoutSidebar">
       <span class="fa-stack fa-lg text-inverse">
         <i class="far fa-square fa-stack-2x"></i>
