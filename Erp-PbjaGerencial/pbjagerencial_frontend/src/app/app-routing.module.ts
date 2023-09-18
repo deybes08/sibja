@@ -32,6 +32,7 @@ import { ObservacionAtendidaActDeptoComponent } from './pages/views/activacion/o
 import { TableroDepartamentoComponent } from './pages/views/tableroControl/tableroDepartamento/tableroDepartamento.component';
 import { SeguimientoObservacionActComponent } from './pages/views/activacion/seguimientoObservacionAct/seguimientoObservacionAct.component';
 import { DetalleActivacionBeneficiarioComponent } from './pages/views/activacion/detalleActivacionBeneficiario/detalleActivacionBeneficiario.component';
+import { NuevasHabilitadasComponent } from './pages/views/suppv/nuevas-habilitadas/nuevas-habilitadas.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -68,6 +69,8 @@ const routes: Routes = [
   { path: 'tableroControlDepartamento', component: TableroDepartamentoComponent, canActivate:[AuthGuard], data: { title: 'Deuda Establecimiento Red Salud' } },
   { path: 'seguimientoObservacionAct', component: SeguimientoObservacionActComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento Observacion Activacion' } },
   { path: 'detalleActivacionBeneficiario', component: DetalleActivacionBeneficiarioComponent, canActivate:[AuthGuard], data: { title: 'Detalle Activacion Beneficiario' } },
+  //suppv
+  { path: 'nuevasHabilitadas', component: NuevasHabilitadasComponent, canActivate:[AuthGuard], data: { title: 'Nuevas Habilitadas Suppv' } },
 
 ];
 
