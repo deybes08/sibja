@@ -135,6 +135,9 @@
                         </tr>
                     </tbody>
                 </table>
+                <div class="alert alert-warning text-center" *ngIf="beneficiarios!=undefined && beneficiarios.length>1">
+                    <h5><i class="fa fa-exclamation-triangle"></i> Existen datos duplicados, comuníquese con el área de sistemas para subsanar esta situación.</h5>
+                </div>
             </div>
         </div>
         

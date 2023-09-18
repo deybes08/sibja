@@ -4,7 +4,6 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.util.Calendar;
-import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -25,6 +24,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.suppv.entities.AsignacionCentroSalud;
+import bo.gob.bja.suppv.entities.CentroSalud;
 import bo.gob.bja.suppv.entities.ControlSubsidio;
 import bo.gob.bja.suppv.entities.CronogramaGestacional;
 import bo.gob.bja.suppv.entities.PaqueteHabilitado;
@@ -32,14 +32,18 @@ import bo.gob.bja.suppv.entities.Subsidio;
 import bo.gob.bja.suppv.entities.TipoArea;
 import bo.gob.bja.suppv.entities.Usuario;
 import bo.gob.bja.suppv.entitiesDtos.PaqueteHabilitadoDTO;
+import bo.gob.bja.suppv.entitiesDtos.PaqueteHabilitadoListDTO;
 import bo.gob.bja.suppv.services.IAsignacionCentroSaludService;
 import bo.gob.bja.suppv.services.ICentroSaludService;
 import bo.gob.bja.suppv.services.IControlSubsidioService;
 import bo.gob.bja.suppv.services.ICronogramaGestacionalService;
 import bo.gob.bja.suppv.services.IPaqueteHabilitadoService;
 import bo.gob.bja.suppv.services.ISubsidioService;
+
 import bo.gob.bja.suppv.services.ITipoAreaService;
 import bo.gob.bja.suppv.services.IUsuarioService;
+import java.util.ArrayList;
+import java.util.Collections;
 
 @RestController
 @RequestMapping("/api")
@@ -68,7 +72,10 @@ public class PaqueteHabilitadoRestCtrl {
 
     @Autowired
     private ICronogramaGestacionalService cronogramaGestacionalService;
-    
+
+    @Autowired
+    private ICentroSaludService centroSaludService;
+
     @PostMapping("/paqueteHabilitado")
     public ResponseEntity<?> create(@RequestBody PaqueteHabilitadoDTO paqueteHabilitadoDTO) {
         Map<String, Object> response = new HashMap<>();
@@ -76,7 +83,6 @@ public class PaqueteHabilitadoRestCtrl {
         if (verificarPaquete(paqueteHabilitadoDTO.getIdSubsidio()) == 0) {
             Authentication auth = SecurityContextHolder.getContext().getAuthentication();
             Usuario usuario = usuarioService.findByUsuario(auth.getName());
-            
 
             List<CronogramaGestacional> cronograma = cronogramaService
                     .findRangoPaquete(paqueteHabilitadoDTO.getIdSubsidio());
@@ -174,67 +180,94 @@ public class PaqueteHabilitadoRestCtrl {
     @GetMapping("/paqueteHabilitado/{idSubsidio}")
     public ResponseEntity<?> getPaquetesHabilitados(@PathVariable Long idSubsidio) throws ParseException {
 
+        List<PaqueteHabilitadoListDTO> paquetesHabilitadoListado = new ArrayList<>();
+
         List<PaqueteHabilitado> paquetesHabilitado = null;
         CronogramaGestacional cronogramaGestacional = null;
         Subsidio subsidio = null;
 
-        PaqueteHabilitado paqueteHabilitado = null;
+        PaqueteHabilitadoListDTO paqueteHabilitado = null;
         Map<String, Object> response = new HashMap<>();
 
         try {
             paquetesHabilitado = paquetehabilitadoService.findPaqueteHabilitadosBySubsidio(idSubsidio);
+
             subsidio = subsidioService.findById(idSubsidio);
             Boolean ultimoRegistro = false;
 
             for (Integer i = 4; i >= 1; i--) {
                 cronogramaGestacional = cronogramaGestacionalService.findBySubsidioAndNroPaquete(subsidio, i);
-                
-                Boolean controlAdd = true;
-                for (PaqueteHabilitado paqueteHabilitadoData : paquetesHabilitado) {
 
-                    if (paqueteHabilitadoData.getNumeroPaquete().equals(i)) {
+                Boolean controlAdd = true;
+                PaqueteHabilitadoListDTO paqueteHabilitadoData = new PaqueteHabilitadoListDTO();
+
+                for (int j = 0; j < paquetesHabilitado.size(); j++) {
+               
+                    if (paquetesHabilitado.get(j).getNumeroPaquete().equals(i)) {
                         controlAdd = true;
                         ultimoRegistro = true;
                         paqueteHabilitadoData.setMesGestacion(cronogramaGestacional.getMesGestacion());
                         paqueteHabilitadoData.setFechaDesde(cronogramaGestacional.getDesde());
                         paqueteHabilitadoData.setFechaHasta(cronogramaGestacional.getHasta());
+                        paqueteHabilitadoData.setNumeroPaquete(paquetesHabilitado.get(j).getNumeroPaquete());
+                        paqueteHabilitadoData.setEstado(paquetesHabilitado.get(j).getEstado());
+                        paqueteHabilitadoData.setIdPaqueteHabilitado(paquetesHabilitado.get(j).getIdPaqueteHabilitado());
+                        paqueteHabilitadoData.setAsignacionCentroSalud(paquetesHabilitado.get(j).getAsignacionCentroSalud());
+                        paqueteHabilitadoData.setControlSubsidio(paquetesHabilitado.get(j).getControlSubsidio());
+                        paqueteHabilitadoData.setFechaVigente(paquetesHabilitado.get(j).getFechaVigente());
+                        paqueteHabilitadoData.setTipoArea(paquetesHabilitado.get(j).getTipoArea());
+                        paqueteHabilitadoData.setIdCentroSaludExterno(paquetesHabilitado.get(j).getIdCentroSaludExterno());
+
+                        if (paquetesHabilitado.get(j).getIdCentroSaludExterno() != 0) {
+                            CentroSalud centroSaludExterno = centroSaludService.findById(paquetesHabilitado.get(j).getIdCentroSaludExterno());
+                            paqueteHabilitadoData.setNombreCentroSaludExterno(centroSaludExterno.getNombreCentroSalud());
+                        } else {
+                            paqueteHabilitadoData.setNombreCentroSaludExterno("");
+                        }
+                        System.out.println("paquete data:" + paqueteHabilitadoData);
+
+                        paquetesHabilitadoListado.add(paqueteHabilitadoData);
                         break;
                     } else {
                         controlAdd = false;
                     }
+
                 }
 
                 if (ultimoRegistro && !controlAdd) {
-                    paqueteHabilitado = new PaqueteHabilitado();
+                    System.out.println("INACTIVO " + i);
+                    paqueteHabilitado = new PaqueteHabilitadoListDTO();
 
                     paqueteHabilitado.setEstado("INACTIVO");
                     paqueteHabilitado.setNumeroPaquete(i);
                     paqueteHabilitado.setMesGestacion(cronogramaGestacional.getMesGestacion());
                     paqueteHabilitado.setFechaDesde(cronogramaGestacional.getDesde());
                     paqueteHabilitado.setFechaHasta(cronogramaGestacional.getHasta());
-                    paquetesHabilitado.add(paqueteHabilitado);
+
+                    paquetesHabilitadoListado.add(paqueteHabilitado);
                 }
 
                 if (!ultimoRegistro && !controlAdd) {
-                    paqueteHabilitado = new PaqueteHabilitado();
+                    System.out.println("PENDIENTE " + i);
+                    paqueteHabilitado = new PaqueteHabilitadoListDTO();
 
                     paqueteHabilitado.setEstado("PENDIENTE");
                     paqueteHabilitado.setNumeroPaquete(i);
                     paqueteHabilitado.setMesGestacion(cronogramaGestacional.getMesGestacion());
                     paqueteHabilitado.setFechaDesde(cronogramaGestacional.getDesde());
                     paqueteHabilitado.setFechaHasta(cronogramaGestacional.getHasta());
-                    paquetesHabilitado.add(paqueteHabilitado);
+                    paquetesHabilitadoListado.add(paqueteHabilitado);
                 }
             }
 
-            Collections.sort(paquetesHabilitado, (o1, o2) -> o2.getNumeroPaquete().compareTo(o1.getNumeroPaquete()));
+            Collections.sort(paquetesHabilitadoListado, (o1, o2) -> o2.getNumeroPaquete().compareTo(o1.getNumeroPaquete()));
         } catch (DataAccessException e) {
-            response.put("mensajensaje", "Error al realizar la consulta en la base de datos");
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
             return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
 
-        response.put("paquetesHabilitado", paquetesHabilitado);
+        response.put("paquetesHabilitado", paquetesHabilitadoListado);
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
@@ -345,13 +378,13 @@ public class PaqueteHabilitadoRestCtrl {
             return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
         }
     }
-    
+
     @PostMapping("/paqueteHabilitado/validacion")
     public ResponseEntity<?> createPaqueteSaneamiento(@RequestBody PaqueteHabilitadoDTO paqueteHabilitadoDTO) {
         Map<String, Object> response = new HashMap<>();
 
         if (verificarPaquete(paqueteHabilitadoDTO.getIdSubsidio()) == 0) {
-        	
+
             List<CronogramaGestacional> cronograma = cronogramaService
                     .findRangoPaquete(paqueteHabilitadoDTO.getIdSubsidio());
             Integer nroPaquete = cronograma.get(0).getNroPaquete();
@@ -398,13 +431,13 @@ public class PaqueteHabilitadoRestCtrl {
             return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
         }
     }
-    
+
     @PostMapping("/paqueteHabilitado/validacion/detalleSubsidio")
     public ResponseEntity<?> paqueteHabilitadoSaneamiento(@RequestBody PaqueteHabilitadoDTO paquetehabilitadoDTO) {
         Map<String, Object> response = new HashMap<>();
 
         if (cambiosPermitidos(paquetehabilitadoDTO.getIdSubsidio())) {
-        	
+
             PaqueteHabilitado paqueteNew = null;
             ControlSubsidio controlSubsidioNew = null;
 

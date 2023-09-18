@@ -17,8 +17,10 @@ public interface IPaqueteHabilitadoService {
     public PaqueteHabilitado findByid(Long id);
 
     public PaqueteHabilitado verificarPrimerPaquete(Long idSubsidio);
-    
+
     public PaqueteHabilitado findByIdPaqueteHabilitadoAndEstado(Long idPaquete, String estado);
 
     public List<PackageToActivateDTO> getAllPackageToActive(LocalDate fechaInicial, LocalDate fechaFinal);
+
+    public PaqueteHabilitado getFechaUltimoPaquete(Long idSubsidio);
 }

@@ -149,7 +149,8 @@ export class DetalleSubsidioComponent implements OnInit {
 
   obtenerPaquete(){
     this.paqueteHabilitadoService.getPaqueteHablitado(this.idSubsidio).subscribe((response) => {      
-      this.paqueteHabilitado = response.paquetesHabilitado;      
+      this.paqueteHabilitado = response.paquetesHabilitado;     
+      console.log(this.paqueteHabilitado); 
     });    
   }
 
@@ -335,7 +336,7 @@ export class DetalleSubsidioComponent implements OnInit {
     this.ngModal.dismissAll();
   }
 
-  finalizar(){
+  finalizar(){    
     this.subsidioService.finalizarSubsidio(this.subsidio, 'FINALIZADO').subscribe((response) => {   
       this.close();
       swal.fire('Finalizado', `El subsidio actual fue finalizado correctamente`, 'success');
