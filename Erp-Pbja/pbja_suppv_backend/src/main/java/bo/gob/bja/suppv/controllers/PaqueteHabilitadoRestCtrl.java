@@ -235,7 +235,7 @@ public class PaqueteHabilitadoRestCtrl {
                 }
 
                 if (ultimoRegistro && !controlAdd) {
-                    System.out.println("INACTIVO " + i);
+                    //System.out.println("INACTIVO " + i);
                     paqueteHabilitado = new PaqueteHabilitadoListDTO();
 
                     paqueteHabilitado.setEstado("INACTIVO");
@@ -248,7 +248,7 @@ public class PaqueteHabilitadoRestCtrl {
                 }
 
                 if (!ultimoRegistro && !controlAdd) {
-                    System.out.println("PENDIENTE " + i);
+                    //System.out.println("PENDIENTE " + i);
                     paqueteHabilitado = new PaqueteHabilitadoListDTO();
 
                     paqueteHabilitado.setEstado("PENDIENTE");
