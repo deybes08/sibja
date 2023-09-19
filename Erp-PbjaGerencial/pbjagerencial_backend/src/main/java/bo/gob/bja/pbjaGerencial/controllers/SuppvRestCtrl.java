@@ -48,13 +48,13 @@ public class SuppvRestCtrl {
     
     @Value("${ruta.reporte}")
     private String rutareporte;
-    
-    @PostMapping("/suppv/nuevasHabilitaciones")
-    public void nuevasHabilitaciones(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
+    	
+    @PostMapping("/suppv/nuevosPaquetesHabilitados")
+    public void nuevosPaquetesHabilitados(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
         
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
         Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
-        Path reporte = Paths.get(rutareporte+"/suppv").resolve("NuevasHabilitacionesSuppv.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte+"/suppv").resolve("NuevosPaquetesHabilitadosSuppv.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
@@ -77,7 +77,7 @@ public class SuppvRestCtrl {
 	            response.setContentType("application/vnd.ms-excel");
 	        }
 	
-	        response.setHeader("Content-disposition", "inline; filename=NuevasHabilitacionesSuppv."+parametrosReporte.getTipo());
+	        response.setHeader("Content-disposition", "inline; filename=NuevosPaquetesHabilitadosSuppv."+parametrosReporte.getTipo());
 	
 	        OutputStream outStream = response.getOutputStream();
 	
@@ -101,10 +101,10 @@ public class SuppvRestCtrl {
     };
     
 /*reportes excel sin formato*/    
-    @PostMapping("/suppv/nuevasHabilitacionesExcel")
-    public void nuevasHabilitacionesExcel(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
+    @PostMapping("/suppv/nuevosPaquetesHabilitadosExcel")
+    public void nuevosPaquetesHabilitadosExcel(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
         
-        Path reporte = Paths.get(rutareporte+"/suppv").resolve("NuevasHabilitacionesSuppvExcel.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte+"/suppv").resolve("NuevosPaquetesHabilitadosSuppvExcel.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
@@ -119,7 +119,7 @@ public class SuppvRestCtrl {
         	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);   
         
 	        response.setContentType("application/vnd.ms-excel");
-	        response.setHeader("Content-disposition", "inline; filename=NuevasHabilitacionesSuppvExcel."+parametrosReporte.getTipo());
+	        response.setHeader("Content-disposition", "inline; filename=NuevosPaquetesHabilitadosSuppvExcel."+parametrosReporte.getTipo());
 	
 	        OutputStream outStream = response.getOutputStream();
 	        JRXlsxExporter exporter = new JRXlsxExporter();
