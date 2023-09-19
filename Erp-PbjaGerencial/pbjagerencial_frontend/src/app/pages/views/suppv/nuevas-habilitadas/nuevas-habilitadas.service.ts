@@ -16,7 +16,7 @@ export class NuevasHabilitadasService {
   
   constructor(private http: HttpClient) { }
 
-  getNuevasHabilitadas(parametrosReporte:ParametrosReporte): Observable<any> {
+  getNuevosPaquetesHabilitadosSuppv(parametrosReporte:ParametrosReporte): Observable<any> {
     return this.http.post<any>(`${this.host}/nuevasHabilitaciones`,parametrosReporte,httpOptionsPDF).pipe(
       catchError(e=>{
         console.log(e.error.mensaje);
@@ -28,7 +28,7 @@ export class NuevasHabilitadasService {
 
   /*Excel bruto*/
 
-  getNuevasHabilitadasExcel(parametrosReporte:ParametrosReporte): Observable<any> {
+  getNuevosPaquetesHabilitadosSuppvExcel(parametrosReporte:ParametrosReporte): Observable<any> {
     return this.http.post<any>(`${this.host}/nuevasHabilitacionesExcel`,parametrosReporte,httpOptionsPDF).pipe(
       catchError(e=>{
         console.log(e.error.mensaje);

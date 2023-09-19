@@ -52,7 +52,7 @@ export class NuevasHabilitadasComponent implements OnInit {
     if(tipo === 'pdf'){
       this.deletehijo();
     }
-    this.getMonitoreoPagoNacional();
+    this.getNuevosPaquetesHabilitadosSuppv();
   }
 
   deletehijo(){
@@ -62,8 +62,8 @@ export class NuevasHabilitadasComponent implements OnInit {
     }
   }
 
-  getMonitoreoPagoNacional(){
-    this.nuevasHabilitadasService.getNuevasHabilitadas(this.dparametrosReporte).subscribe( data=> {
+  getNuevosPaquetesHabilitadosSuppv(){
+    this.nuevasHabilitadasService.getNuevosPaquetesHabilitadosSuppv(this.dparametrosReporte).subscribe( data=> {
       const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });
       this.reporteURL = window.URL.createObjectURL(file);
       this.carga = false;
@@ -76,11 +76,11 @@ export class NuevasHabilitadasComponent implements OnInit {
     this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);
     this.carga = true;
     //this.deletehijo();
-    this.getMonitoreoPagoNacionalExcel();
+    this.getNuevosPaquetesHabilitadosSuppvExcel();
   }
 
-  getMonitoreoPagoNacionalExcel(){
-    this.nuevasHabilitadasService.getNuevasHabilitadasExcel(this.dparametrosReporte).subscribe( data=> {
+  getNuevosPaquetesHabilitadosSuppvExcel(){
+    this.nuevasHabilitadasService.getNuevosPaquetesHabilitadosSuppvExcel(this.dparametrosReporte).subscribe( data=> {
       const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });
       this.reporteURL = window.URL.createObjectURL(file);
       this.carga = false;

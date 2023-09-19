@@ -37,7 +37,7 @@ import net.sf.jasperreports.export.SimpleXlsxReportConfiguration;
 
 @RestController
 @RequestMapping("/api")
-public class SuppvCtrlRest {
+public class SuppvRestCtrl {
 
     @Autowired
     @Qualifier("primaryDataSource")
@@ -53,7 +53,6 @@ public class SuppvCtrlRest {
     public void nuevasHabilitaciones(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
         
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
-        Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();  
         Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
         Path reporte = Paths.get(rutareporte+"/suppv").resolve("NuevasHabilitacionesSuppv.jrxml").toAbsolutePath();
 
@@ -62,7 +61,6 @@ public class SuppvCtrlRest {
 
         Map<String, Object> datos = new HashMap<>();         
         datos.put("dirlogo", dirlogo.toString());
-        datos.put("dirmagua", dirmagua.toString());
         datos.put("dirlogopie", dirlogopie.toString());
         datos.put("format", parametrosReporte.getTipo());        
         datos.put("usuario", parametrosReporte.getUsuario());
