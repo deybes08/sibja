@@ -9,6 +9,7 @@ import lombok.Data;
 public class NuevasInscritas implements Serializable{
     
     private Long idPersona;
+    private Long idDepartamento;
     private Long idMunicipio;
     private Long idCentroSalud;
     private LocalDate fechaInicio;

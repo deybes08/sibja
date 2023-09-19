@@ -107,6 +107,7 @@ inner join (
 		s.id_subsidio = ats.id_subsidio
 	where
 		ats.estado_registro = true
+		and ats.estado
 ) titular on
 	titular.id_subsidio = s.id_subsidio
 inner join (
@@ -134,7 +135,8 @@ where
 	s.numero_formulario_suppv != ''
 	and s.estado_registro = true
 	--and s.estado_subsidio  = 'ACTIVO'
-	and s.id_subsidio =  $P{idSubsidio}]]>
+	and s.id_subsidio =  $P{idSubsidio}
+]]>
 	</queryString>
 	<field name="codigo_paquete_habilitado" class="java.lang.Long">
 		<property name="com.jaspersoft.studio.field.name" value="codigo_paquete_habilitado"/>

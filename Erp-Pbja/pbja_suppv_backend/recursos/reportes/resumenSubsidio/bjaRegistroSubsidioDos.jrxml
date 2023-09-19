@@ -109,6 +109,7 @@ inner join (
 		s.id_subsidio = ats.id_subsidio
 	where
 		ats.estado_registro = true
+		and ats.estado
 ) titular on
 	titular.id_subsidio = s.id_subsidio
 inner join (
@@ -133,8 +134,12 @@ where
 	s.numero_formulario_suppv != ''
 	and s.estado_registro = true
 	and s.estado_subsidio  = 'EN PROCESO'
+<<<<<<< HEAD
+	and s.id_subsidio =  $P{idSubsidio} 
+=======
 	and s.id_subsidio =  $P{idSubsidio}
 	
+>>>>>>> ariel
 	
 	
 	]]>

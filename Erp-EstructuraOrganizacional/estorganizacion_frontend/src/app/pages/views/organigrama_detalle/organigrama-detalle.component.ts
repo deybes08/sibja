@@ -513,7 +513,7 @@ export class OrganigramaDetalleComponent implements OnInit {
     .subscribe((response) => {
       this.departamentos = response;
       this.departamento = response[0];
-      this.getMunicipiosSinAsignar()
+      this.getMunicipiosSinAsignar();
     });
   }
 
@@ -526,6 +526,7 @@ export class OrganigramaDetalleComponent implements OnInit {
   }
 
   getMunicipiosAsignados() {
+    console.log("IdOrganigramaDetalle:", this.organigramaDetalle);
     this.organigramaDetService.getItemMunicipioAsignadosByDetalleOrganigrama(this.organigramaDetalle.idorganigramadetalle)
     .subscribe((response) => {
       this.itemMunicipios = response;

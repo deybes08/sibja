@@ -65,13 +65,16 @@ public class ResourceServerConfig extends ResourceServerConfigurerAdapter {
         switch (profiles[0]) {
             case "dev":
                 endpoint = "http://localhost:8780/app-seguridad/oauth/check_token";
-                break;
+            break;
+			case "test":
+		        endpoint="http://test.bja.gob.bo:8780/app-seguridad/oauth/check_token";
+			break;
             case "pre":
                 endpoint = "http://desarrollo.bja.gob.bo:8780/app-seguridad/oauth/check_token";
-                break;
+            break;
             case "prod":
                 endpoint = "https://sibja.bja.gob.bo:8780/app-seguridad/oauth/check_token";
-                break;
+            break;
         }
         tokenServices.setCheckTokenEndpointUrl(endpoint);
         return tokenServices;
