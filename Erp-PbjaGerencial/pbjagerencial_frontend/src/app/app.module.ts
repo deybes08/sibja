@@ -77,7 +77,7 @@ import { ObservacionAtendidaActRedSaludComponent } from './pages/views/activacio
 import { ObservacionAtendidaActDeptoComponent } from './pages/views/activacion/observacionAtendidaActDepto/observacionAtendidaActDepto.component';
 import { SeguimientoObservacionActComponent } from './pages/views/activacion/seguimientoObservacionAct/seguimientoObservacionAct.component';
 import { DetalleActivacionBeneficiarioComponent } from './pages/views/activacion/detalleActivacionBeneficiario/detalleActivacionBeneficiario.component';
-import { NuevasHabilitadasComponent } from './pages/views/suppv/nuevas-habilitadas/nuevas-habilitadas.component';
+import { NuevosPaquetesHabilitadosComponent } from './pages/views/suppv/nuevos-paquetes-habilitados/nuevos-paquetes-habilitados.component';
 
 @NgModule({
   declarations: [
@@ -117,7 +117,7 @@ import { NuevasHabilitadasComponent } from './pages/views/suppv/nuevas-habilitad
     TableroDepartamentoComponent,
     SeguimientoObservacionActComponent,
     DetalleActivacionBeneficiarioComponent,
-    NuevasHabilitadasComponent
+    NuevosPaquetesHabilitadosComponent
 
   ],
   imports: [
