@@ -4,14 +4,14 @@ import { danio, ddia, dfechafin, dfechainicio, dmes, formatdatepicker,verificado
 import { ParametrosReporte } from '../../../../entities/parametrosReporte';
 import { LoginService } from '../../login/login.service';
 import { CustomDatepickerI18nService, I18n } from '../../services/datepicker-i18n.module';
-import { NuevasHabilitadasService } from './nuevas-habilitadas.service';
+import { NuevosPaquetesHabilitadosService } from './nuevos-paquetes-habilitados.service';
 
 @Component({
   selector: 'app-menoresInscritos',
-  templateUrl: './nuevas-habilitadas.component.html',
+  templateUrl: './nuevos-paquetes-habilitados.component.html',
   providers: [I18n,{provide: NgbDatepickerI18n, useClass: CustomDatepickerI18nService}]
 })
-export class NuevasHabilitadasComponent implements OnInit {
+export class NuevosPaquetesHabilitadosComponent implements OnInit {
 
   tituloPanel :String = "Monitoreo Pago Nacional";
   titulo: String;
@@ -26,7 +26,7 @@ export class NuevasHabilitadasComponent implements OnInit {
   deshabilitar: Boolean = false;
   carga: boolean = false;
   
-  constructor(private nuevasHabilitadasService: NuevasHabilitadasService, private loginService : LoginService,
+  constructor(private nuevosPaquetesHabilitadosService: NuevosPaquetesHabilitadosService, private loginService : LoginService,
      private calendar: NgbCalendar, private ngModal:NgbModal) {
       this.modalOptions = {
         backdrop: 'static',
@@ -63,7 +63,7 @@ export class NuevasHabilitadasComponent implements OnInit {
   }
 
   getNuevosPaquetesHabilitadosSuppv(){
-    this.nuevasHabilitadasService.getNuevosPaquetesHabilitadosSuppv(this.dparametrosReporte).subscribe( data=> {
+    this.nuevosPaquetesHabilitadosService.getNuevosPaquetesHabilitadosSuppv(this.dparametrosReporte).subscribe( data=> {
       const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });
       this.reporteURL = window.URL.createObjectURL(file);
       this.carga = false;
@@ -80,7 +80,7 @@ export class NuevasHabilitadasComponent implements OnInit {
   }
 
   getNuevosPaquetesHabilitadosSuppvExcel(){
-    this.nuevasHabilitadasService.getNuevosPaquetesHabilitadosSuppvExcel(this.dparametrosReporte).subscribe( data=> {
+    this.nuevosPaquetesHabilitadosService.getNuevosPaquetesHabilitadosSuppvExcel(this.dparametrosReporte).subscribe( data=> {
       const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });
       this.reporteURL = window.URL.createObjectURL(file);
       this.carga = false;

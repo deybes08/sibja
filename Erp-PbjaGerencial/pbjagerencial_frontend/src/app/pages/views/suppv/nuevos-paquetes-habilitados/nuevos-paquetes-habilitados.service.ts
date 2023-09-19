@@ -10,14 +10,14 @@ import { ParametrosReporte } from '../../../../entities/parametrosReporte';
 @Injectable({
   providedIn: 'root'
 })
-export class NuevasHabilitadasService {
+export class NuevosPaquetesHabilitadosService {
 
   private host = `${environment.host}/api/suppv`;
   
   constructor(private http: HttpClient) { }
 
   getNuevosPaquetesHabilitadosSuppv(parametrosReporte:ParametrosReporte): Observable<any> {
-    return this.http.post<any>(`${this.host}/nuevasHabilitaciones`,parametrosReporte,httpOptionsPDF).pipe(
+    return this.http.post<any>(`${this.host}/nuevosPaquetesHabilitados`,parametrosReporte,httpOptionsPDF).pipe(
       catchError(e=>{
         console.log(e.error.mensaje);
         Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
@@ -29,7 +29,7 @@ export class NuevasHabilitadasService {
   /*Excel bruto*/
 
   getNuevosPaquetesHabilitadosSuppvExcel(parametrosReporte:ParametrosReporte): Observable<any> {
-    return this.http.post<any>(`${this.host}/nuevasHabilitacionesExcel`,parametrosReporte,httpOptionsPDF).pipe(
+    return this.http.post<any>(`${this.host}/nuevosPaquetesHabilitadosExcel`,parametrosReporte,httpOptionsPDF).pipe(
       catchError(e=>{
         console.log(e.error.mensaje);
         Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
