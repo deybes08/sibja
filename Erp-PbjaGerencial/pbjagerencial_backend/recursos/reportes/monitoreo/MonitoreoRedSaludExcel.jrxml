@@ -220,7 +220,7 @@ from Activaciones a
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="6" isBold="true"/>
 				</textElement>
-				<text><![CDATA[Codigo]]></text>
+				<text><![CDATA[CODIGO]]></text>
 			</staticText>
 			<staticText>
 				<reportElement stretchType="ContainerHeight" mode="Opaque" x="327" y="13" width="30" height="30" forecolor="#000000" backcolor="#9FC6FC" uuid="19ebf411-3a85-4c68-84f8-895b694f7247">
@@ -336,7 +336,7 @@ from Activaciones a
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="6" isBold="true"/>
 				</textElement>
-				<text><![CDATA[Codigo]]></text>
+				<text><![CDATA[CODIGO]]></text>
 			</staticText>
 			<textField>
 				<reportElement stretchType="ContainerHeight" mode="Opaque" x="437" y="13" width="50" height="30" backcolor="#9FC6FC" uuid="1f320650-df69-491f-9005-9372800d9b99">
