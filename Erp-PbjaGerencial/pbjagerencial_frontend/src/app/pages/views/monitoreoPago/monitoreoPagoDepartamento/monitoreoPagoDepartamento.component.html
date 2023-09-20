@@ -3,7 +3,7 @@
   <div class="panel-body p-5">
       <div class="row p-b-5">
 
-          <div class="col-md-2 "> 
+          <div class="col-md-2"> 
             <div class="input-group ">
               <label class="col-form-label text-right p-r-5">Del : </label>
               <input class="form-control" id="fechai" placeholder="yyyy-mm-dd" ngbDatepicker #fi="ngbDatepicker" [(ngModel)]="fechainicio" (click)="fi.toggle()" 
@@ -12,7 +12,7 @@
             </div>
           </div>
 
-          <div class="col-md-2 "> 
+          <div class="col-md-2"> 
             <div class="input-group">
               <label class="col-form-label text-right p-r-5">Hasta : </label>
               <input class="form-control" id="fechaf" placeholder="yyyy-mm-dd" ngbDatepicker #ff="ngbDatepicker" [(ngModel)]="fechafin" (click)="ff.toggle()" 
@@ -34,8 +34,8 @@
           
           <div class="col-md-6 text-right">
             <button class="btn btn-danger m-l-5" type="button" (click)="getCargarReporte('pdf')" title="Generar Pdf"><i class="fa fa-file-pdf"></i> Pdf </button>   
-            <button class="btn btn-success m-l-5" type="button" (click)="getCargarReporte('xlsx')" title="Generar Excel con Formato"><i class="fa fa-file-excel"></i> Excel </button>
-            <button class="btn btn-outline-success m-l-5" type="button" (click)="getCargarReporteExcel('xlsx')" title="Generar Excel sin Formato"><i class="fa fa-file-excel"></i> Excel </button>
+            <!--button class="btn btn-success m-l-5" type="button" (click)="getCargarReporte('xlsx')" title="Generar Excel con Formato"><i class="fa fa-file-excel"></i> Excel </!--button-->
+            <button class="btn btn-success m-l-5" type="button" (click)="getCargarReporteExcel('xlsx')" title="Generar Excel"><i class="fa fa-file-excel"></i> Excel </button>
           </div>   
 
       </div>
