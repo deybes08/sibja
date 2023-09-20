@@ -149,8 +149,7 @@ export class DetalleSubsidioComponent implements OnInit {
 
   obtenerPaquete(){
     this.paqueteHabilitadoService.getPaqueteHablitado(this.idSubsidio).subscribe((response) => {      
-      this.paqueteHabilitado = response.paquetesHabilitado;     
-      console.log(this.paqueteHabilitado); 
+      this.paqueteHabilitado = response.paquetesHabilitado; 
     });    
   }
 
@@ -195,7 +194,6 @@ export class DetalleSubsidioComponent implements OnInit {
     this.tituloModalPaquete = 'Nuevo paquete';
     this.paquete = paquete; 
     this.nuevoPaqueteForm={};
-    this.nuevoPaqueteForm.idCentroSalud;
     this.ngModal.open(mPaquete, this.modalOptions);
   }
 

@@ -316,6 +316,14 @@
                 </div>
             </div>
         </div>
+
+        <div class="alert alert-info m-t-10 text-center" *ngIf="!paqueteHabilitado.length>0">
+            <span class="align-bottom">
+                <i class="fa-pulse fa-spinner fas fa-2x"></i> 
+                <b class="ml-3">Cargando Paquetes ...</b>
+            </span>          
+        </div>
+
     </div>
 
     <div class="alert alert-info m-t-10 text-center" *ngIf="!beneficiario">
@@ -340,10 +348,10 @@
     <div class="modal-body">
         <div class="panel border">
             <div class="panel-body">
-                <form #myForm="ngForm">
+                <form #myForm="ngForm" *ngIf="establecimientos.length>0">
                     <div class="form-row mb-2">
                         <div class="col-md-12">
-                            <label>
+                            <label for="idCentroSalud">
                                 <span class="text-danger">(*)</span>
                                 Establecimiento de salud:
                             </label>
@@ -352,20 +360,20 @@
                                 nzPlaceHolder="Seleccione el Establecimiento"
                                 name="idCentroSalud"
                                 [(ngModel)]="nuevoPaqueteForm.idCentroSalud"
-                                #centroSalud="ngModel"
-                                [ngClass]="{'is-invalid animated shake': centroSalud?.errors && (centroSalud?.touched || centroSalud?.dirty), 'is-valid':centroSalud?.valid}"                                                              
+                                #idCentroSalud="ngModel"
+                                [ngClass]="{'is-invalid animated shake': idCentroSalud?.errors && (idCentroSalud?.touched || idCentroSalud?.dirty), 'is-valid':idCentroSalud?.valid}"                                                              
                                 required
-                                >
+                            >
                                 <option disabled value="0">Seleccione</option>
-                                    <nz-option
+                                <nz-option
                                     *ngFor="let item of establecimientos"
                                     [nzLabel]="item.nombreCentroSalud"
                                     [nzValue]="item.idCentroSalud"
-                                    ></nz-option>
+                                ></nz-option>
                             </nz-select>
 
                             <div class="invalid-feedback">
-                                <strong *ngIf="centroSalud?.errors?.required">
+                                <strong *ngIf="idCentroSalud?.errors?.required">
                                     Campo requerido
                                 </strong>
                             </div>
@@ -382,7 +390,7 @@
                         </div>
                         <div class="col-md-10"> 
                             <div class="form-group" [hidden]="!externo_nuevo">
-                                <label>Establecimiento Externo:</label>  
+                                <label for="idCentroSaludExterno">Establecimiento Externo:</label>  
                                 <nz-select   
                                     nzAllowClear
                                     (nzOnSearch)="buscaCentroSalud($event)"                                                            
@@ -413,7 +421,7 @@
 
                     <div class="form-row"> 
                         <div class="col-md-6">
-                            <label>
+                            <label for="fechaControl">
                                 <span class="text-danger">(*)</span>
                                 Fecha control médico:
                             </label>
@@ -436,7 +444,7 @@
                         </div>                       
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="tipo_paquete">
+                                <label for="area">
                                     <span class="text-danger">(*)</span>
                                     Área donde pertenece:
                                 </label>
@@ -502,6 +510,14 @@
                         </div>          
                     </div>
                 </form>
+
+                <div class="alert alert-info m-t-10 text-center" *ngIf="!establecimientos.length>0">
+                    <span class="align-bottom">
+                        <i class="fa-pulse fa-spinner fas fa-2x"></i> 
+                        <b class="ml-3">CARGANDO INFORMACION ...</b>
+                    </span>          
+                </div>
+
                 <div class="row" *ngIf="!fechaControlCorrecta">
                     <div class="col-lg-12">
                         <div class="animated shake alert alert-danger text-center">
@@ -546,8 +562,8 @@
             <div class="panel-body">
                 <form #myForm="ngForm">
                     <div class="form-row mb-3">
-                        <div class="col-md-12">
-                            <label>
+                        <div class="col-md-12" *ngIf="establecimientos.length>0">
+                            <label for="centroSalud">
                                 <span class="text-danger">(*)</span>
                                 Establecimiento de salud:
                             </label>  
@@ -577,7 +593,7 @@
                     </div>
                     <div class="form-row"> 
                         <div class="col-md-6">
-                            <label>
+                            <label for="fechaControl">
                                 <span class="text-danger">(*)</span>
                                 Fecha control médico:
                             </label>
@@ -603,7 +619,7 @@
                         </div>                       
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="tipo_paquete">
+                                <label for="area">
                                     <span class="text-danger">(*)</span>
                                     Área donde pertenece:
                                 </label>
