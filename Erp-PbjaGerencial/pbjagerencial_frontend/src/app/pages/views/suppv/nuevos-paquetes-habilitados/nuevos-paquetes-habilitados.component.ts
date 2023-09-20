@@ -13,13 +13,13 @@ import { NuevosPaquetesHabilitadosService } from './nuevos-paquetes-habilitados.
 })
 export class NuevosPaquetesHabilitadosComponent implements OnInit {
 
-  tituloPanel :String = "Monitoreo Pago Nacional";
+  tituloPanel :String = "Nuevos Paquetes Habilitados SUPPV";
   titulo: String;
   modalOptions:NgbModalOptions;
   fechainicio: NgbDateStruct;
   fechafin: NgbDateStruct;
   reporteURL: string;
-  nombreReporte: string = 'MonitoreoPagoNacional';
+  nombreReporte: string = 'NuevosPaquetesHabilitadosSuppv';
   formatdatepicker = formatdatepicker;
 
   dparametrosReporte: ParametrosReporte = new ParametrosReporte(); 
