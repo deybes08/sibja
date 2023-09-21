@@ -91,7 +91,7 @@ export class PaqueteHabilitadoService {
   servicioSedem(buscarBeneficiario: any): Observable<any> {
 
     let documento = buscarBeneficiario.nroDocumento;
-    if(buscarBeneficiario.complemento != undefined) {
+    if(buscarBeneficiario.complemento != undefined && buscarBeneficiario.complemento != '' && buscarBeneficiario.complemento != null) {
       documento = buscarBeneficiario.nroDocumento + '-' + buscarBeneficiario.complemento;
     }
 

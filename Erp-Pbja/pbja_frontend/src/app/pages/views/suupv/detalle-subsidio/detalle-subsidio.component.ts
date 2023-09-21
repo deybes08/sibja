@@ -77,6 +77,8 @@ export class DetalleSubsidioComponent implements OnInit {
   establecimientosExternos: any = [];
   isLoading_editar = false;
   externo_editar:boolean=false;
+  cargandoDataBeneficiario:boolean=false;
+  cargandoDataSubsidio:boolean=false;
 
   constructor(
     private ngModal:NgbModal,
@@ -117,11 +119,13 @@ export class DetalleSubsidioComponent implements OnInit {
   }
 
   getBeneficiario() {
+      this.cargandoDataBeneficiario=true;
       this.beneficiarioService.getBeneficiarioId(this.idpersona).subscribe((response) => {     
-      this.beneficiario = response.beneficiario;  
-      this.beneficiario.menorDeEdadMensaje = response.menorDeEdadMensaje;
-      this.beneficiario.edadPersona = response.edadPersona;
-    });
+        this.beneficiario = response.beneficiario;  
+        this.beneficiario.menorDeEdadMensaje = response.menorDeEdadMensaje;
+        this.beneficiario.edadPersona = response.edadPersona;
+        this.cargandoDataBeneficiario=false;
+      });
   } 
 
   getCausas() {
@@ -137,6 +141,7 @@ export class DetalleSubsidioComponent implements OnInit {
   } 
 
   obtenerEmbarazo(){
+    this.cargandoDataSubsidio=true;
     this.embarazoService.getEmbarazoDetalleIdSubsidio(this.idSubsidio).subscribe((response) => {
       this.embarazo = response.embarazo;
       this.subsidio = response.subsidio;
@@ -144,6 +149,7 @@ export class DetalleSubsidioComponent implements OnInit {
       this.municipio = response.municipio;
       this.provincia = response.provincia;
       this.departamento = response.departamento;
+      this.cargandoDataSubsidio=false;
     });    
   }
 

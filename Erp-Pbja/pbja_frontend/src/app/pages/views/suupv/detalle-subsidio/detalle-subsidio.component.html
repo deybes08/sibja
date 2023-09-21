@@ -1,5 +1,6 @@
 <panel title="{{tituloPanel}}" >
-    <div class="panel-body" *ngIf="beneficiario">
+
+    <div class="panel-body" *ngIf="!cargandoDataBeneficiario && !cargandoDataSubsidio">
         <!-- Datos beneficiaria y subsidio -->
         <div class="row">
             <div class="col-md-5">
@@ -329,7 +330,7 @@
     <div class="alert alert-info m-t-10 text-center" *ngIf="!beneficiario">
         <span class="align-bottom">
             <i class="fa-pulse fa-spinner fas fa-2x"></i> 
-            <b class="ml-3">CARGANDO INFORMACION ...</b>
+            <b class="ml-3">CARGANDO INFORMACION...</b>
         </span>          
     </div>
 </panel>
@@ -495,7 +496,7 @@
                             <b class="">Fecha límite de recojo del paquete: {{nuevoPaqueteForm.fechaVigente | date: 'dd-MM-yyyy'}}</b>
                         </div>
                     </div>
-                    <div class="row">
+                    <div class="row" *ngIf="establecimientos.length>0">
                         <label class="switch ml-2">
                             <input type="checkbox" [(ngModel)]="aceptar" name="aceptar"> 
                             <span class="slider round"></span>                                            
@@ -530,6 +531,7 @@
     </div>
     <div class="modal-footer">
         <button 
+            *ngIf="establecimientos.length>0"
             class="btn btn-green" 
             [disabled]="!fechaControlCorrecta  || nuevoPaqueteForm.idCentroSalud==0 || !nuevoPaqueteForm.idCentroSalud || !aceptar || !nuevoPaqueteForm.idParametrica" 
             (click)="guardar()">
@@ -560,9 +562,9 @@
     <div class="modal-body">
         <div class="panel border">
             <div class="panel-body">
-                <form #myForm="ngForm">
+                <form #myForm="ngForm" *ngIf="establecimientos.length>0">
                     <div class="form-row mb-3">
-                        <div class="col-md-12" *ngIf="establecimientos.length>0">
+                        <div class="col-md-12">
                             <label for="centroSalud">
                                 <span class="text-danger">(*)</span>
                                 Establecimiento de salud:
@@ -709,7 +711,13 @@
                         </div>
                     </div>
                 </form>
-                <div class="row mb-12">
+                <div class="alert alert-info m-t-10 text-center" *ngIf="!establecimientos.length>0">
+                    <span class="align-bottom">
+                        <i class="fa-pulse fa-spinner fas fa-2x"></i> 
+                        <b class="ml-3">CARGANDO INFORMACION ...</b>
+                    </span>          
+                </div>
+                <div class="row mb-12" *ngIf="establecimientos.length>0">
                     <label class="switch ml-2">
                         <input type="checkbox" [(ngModel)]="aceptar" name="aceptar"> 
                         <span class="slider round"></span>                                            
@@ -723,7 +731,7 @@
                         </span>
                     </div>                         
                 </div>
-                <div class="row" *ngIf="!fechaControlCorrecta">
+                <div class="row" *ngIf="!fechaControlCorrecta && establecimientos.length>0">
                     <div class="col-lg-12">
                         <div class="alert alert-danger text-center">
                             <h5>La fecha de control debe estar en el rango permitido para el registro de control.</h5>
@@ -735,6 +743,7 @@
     </div>
     <div class="modal-footer">    
         <button         
+        *ngIf="establecimientos.length>0"
         class="btn btn-warning" 
         [disabled]="!fechaControlCorrecta || paquete.asignacionCentroSalud.centroSalud.idCentroSalud==0 || !aceptar || !paquete.tipoArea.idParametrica"
         (click)="guardarCambios()">

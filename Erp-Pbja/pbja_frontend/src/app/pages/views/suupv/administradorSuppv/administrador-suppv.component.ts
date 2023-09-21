@@ -32,6 +32,7 @@ export class AdministradorSuppvComponent implements OnInit {
   modalOptionsPdf: NgbModalOptions;
   subsidios:any=[];
   tituloReporte: string = 'DATOS DE LA BENEFICIARIA';
+  cargando:boolean=false;
 
   constructor(
     private ngModal: NgbModal,
@@ -70,10 +71,12 @@ export class AdministradorSuppvComponent implements OnInit {
   }  
 
   verificarSubsidioActivo() {
+    this.cargando=true;
     this.subsidioService.verificarSubsidio(this.idPersona).subscribe((response) => {
       if(response.length>0){
         this.subsidioActivo=true;
         this.idSubsidio = response[0].idSubsidio;
+        this.cargando=false;
       }      
     });
   } 
