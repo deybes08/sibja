@@ -223,20 +223,6 @@ from Activaciones a
 	<background>
 		<band height="539" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="cm"/>
-			<image scaleImage="RealSize" hAlign="Center" isLazy="true">
-				<reportElement positionType="Float" mode="Opaque" x="133" y="53" width="521" height="453" uuid="a607364a-e420-4af6-930f-dbe2a8b42b67">
-					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
-					<property name="com.jaspersoft.studio.unit.height" value="cm"/>
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-				</reportElement>
-				<box>
-					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-				<imageExpression><![CDATA[$P{dirmagua}]]></imageExpression>
-			</image>
 			<image scaleImage="FillFrame" vAlign="Middle">
 				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="436" width="786" height="103" uuid="541da480-e52b-442c-b62a-c4200d4c419d">
 					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
@@ -715,7 +701,7 @@ from Activaciones a
 				<textFieldExpression><![CDATA[$F{pagadoSintesis}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="##0.0###">
-				<reportElement style="SEMAFORO" stretchType="ElementGroupHeight" x="249" y="0" width="38" height="10" uuid="ab68b98c-67be-40f2-be9b-ab0696b463be">
+				<reportElement style="SEMAFORO" stretchType="ElementGroupHeight" mode="Transparent" x="249" y="0" width="38" height="10" uuid="ab68b98c-67be-40f2-be9b-ab0696b463be">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="efb0d8cc-e127-472f-ab13-8a489797a569"/>
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -860,7 +846,7 @@ from Activaciones a
 					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="styled">
 					<font size="8"/>
 					<paragraph rightIndent="2"/>
 				</textElement>

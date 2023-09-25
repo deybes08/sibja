@@ -21,12 +21,24 @@
 			<style mode="Opaque" forecolor="#030303" backcolor="#05FF12"/>
 		</conditionalStyle>
 	</style>
-	<parameter name="fechaInicio" class="java.util.Date"/>
-	<parameter name="fechaFin" class="java.util.Date"/>
-	<parameter name="departamento" class="java.lang.String"/>
-	<parameter name="redSalud" class="java.lang.String"/>
-	<parameter name="centroSalud" class="java.lang.String"/>
-	<parameter name="medico" class="java.lang.String"/>
+	<parameter name="fechaInicio" class="java.util.Date">
+		<defaultValueExpression><![CDATA[DATE(2023,1,01)]]></defaultValueExpression>
+	</parameter>
+	<parameter name="fechaFin" class="java.util.Date">
+		<defaultValueExpression><![CDATA[DATE(2023,9,20)]]></defaultValueExpression>
+	</parameter>
+	<parameter name="departamento" class="java.lang.String">
+		<defaultValueExpression><![CDATA["09"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="redSalud" class="java.lang.String">
+		<defaultValueExpression><![CDATA["9002%"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="centroSalud" class="java.lang.String">
+		<defaultValueExpression><![CDATA["%"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="medico" class="java.lang.String">
+		<defaultValueExpression><![CDATA["%"]]></defaultValueExpression>
+	</parameter>
 	<queryString language="SQL">
 		<![CDATA[WITH pagos (codigo, descripcion, codigoMed, docucumentoMed, nombreMed, codigoRed, descripcionRed, codigoEst, descripcionEst, totalPagado)  
 AS  
@@ -177,7 +189,7 @@ from Activaciones a
 	<pageHeader>
 		<band height="30">
 			<frame>
-				<reportElement x="0" y="0" width="736" height="30" uuid="d5b5fecb-494a-453c-bd82-0d42f0fb620b"/>
+				<reportElement x="0" y="0" width="779" height="30" uuid="d5b5fecb-494a-453c-bd82-0d42f0fb620b"/>
 				<box leftPadding="0">
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -186,7 +198,7 @@ from Activaciones a
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textField>
-					<reportElement x="0" y="0" width="736" height="30" uuid="3c458228-dce5-4e12-8290-f31b2a8bc6b4">
+					<reportElement x="0" y="0" width="779" height="30" uuid="3c458228-dce5-4e12-8290-f31b2a8bc6b4">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<box>
@@ -457,7 +469,7 @@ from Activaciones a
 			<textField>
 				<reportElement stretchType="ContainerHeight" mode="Opaque" x="729" y="12" width="50" height="30" backcolor="#CCE0FC" uuid="3b76c983-adf9-43fa-a583-b4f228e6f56b">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
 				<box>
 					<pen lineWidth="1.0"/>
@@ -635,7 +647,7 @@ from Activaciones a
 					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
-				<textElement textAlignment="Right" verticalAlignment="Middle">
+				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="6"/>
 					<paragraph rightIndent="2"/>
 				</textElement>
@@ -646,6 +658,7 @@ from Activaciones a
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="019b80fa-2d29-4eab-86de-e6b7c6f6d052"/>
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
 				</reportElement>
 				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
 					<pen lineWidth="1.0"/>

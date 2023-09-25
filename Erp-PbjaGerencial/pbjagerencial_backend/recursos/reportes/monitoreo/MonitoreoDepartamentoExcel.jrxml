@@ -303,7 +303,7 @@ from Activaciones a
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="6" isBold="true"/>
 				</textElement>
-				<text><![CDATA[Codigo]]></text>
+				<text><![CDATA[CODIGO]]></text>
 			</staticText>
 			<textField>
 				<reportElement stretchType="ContainerHeight" mode="Opaque" x="454" y="15" width="50" height="34" backcolor="rgba(42, 133, 245, 0.60784316)" uuid="78f88510-df81-4337-8baa-d8c0fbfff91c">
