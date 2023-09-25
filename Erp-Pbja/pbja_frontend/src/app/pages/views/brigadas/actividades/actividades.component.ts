@@ -30,7 +30,7 @@ export class ActividadesComponent implements OnInit {
   departamento:Departamento;
   municipios:Municipio[];
   tipos:any=[{tipo:'BRIGADA'}, {tipo:'FERIA'}];  
-
+ 
   /*******Para paginador*******/
   itemsPage:number;
   currenPage:number;
