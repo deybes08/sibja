@@ -25,7 +25,6 @@ export class ActividadBeneficiariaService {
   }
 
   createActividadBeneficiaria(actividadBeneficiaria: ActividadBeneficiariaDTO): Observable<any> {
-    console.log(actividadBeneficiaria);
     return this.http.post<any>(`${this.host}`, actividadBeneficiaria);
   }  
 

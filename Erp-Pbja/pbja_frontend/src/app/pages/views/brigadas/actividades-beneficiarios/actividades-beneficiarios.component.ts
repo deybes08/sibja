@@ -94,13 +94,20 @@ export class ActividadesBeneficiariosComponent implements OnInit {
       this.obtenerBeneficiariosAgregados();
       this.close();
     },(err) => {
-      //this.carga=false;  
       Swal.fire('Atención!', err.error.mensaje, 'warning');
     });
   }
 
-  finalizar(mPdf, actividad){
-    this.ngModal.open(mPdf, this.modalOptions);
+  finalizar(modalFinalizar){        
+    this.ngModal.open(modalFinalizar, this.modalOptionsMd);
+  }
+
+  confirmaFinalizar(){
+    this.actividadService.updateActividad(this.actividad).subscribe((response) => {      
+      this.close();
+    },(err) => {
+      Swal.fire('Atención!', err.error.mensaje, 'warning');
+    });
   }
 
   close() {

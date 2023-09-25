@@ -82,7 +82,7 @@ public class ActividadRestCtrl {
     }
 
     @PutMapping("/actividad/{id}")
-    public ResponseEntity<?> update(@RequestBody Causa causa, @PathVariable Long id) {
+    public ResponseEntity<?> update(@RequestBody Actividad actividad, @PathVariable Long id) {
 
         Actividad actividadActual = actividadService.findById(id);
         Actividad actividadUpdate = null;
@@ -92,6 +92,8 @@ public class ActividadRestCtrl {
             response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
             return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
         }
+        
+        actividadActual.setEstadoActividad("FINALIZADO");
 
         try {
 

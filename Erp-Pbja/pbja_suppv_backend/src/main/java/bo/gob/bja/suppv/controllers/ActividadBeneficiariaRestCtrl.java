@@ -37,7 +37,7 @@ public class ActividadBeneficiariaRestCtrl {
 
     @PostMapping("/actividadBeneficiaria")
     public ResponseEntity<?> create(@RequestBody ActividadBeneficiariaDTO actividadBeneficiaria) {
-        System.out.println("body "+ actividadBeneficiaria);
+        
         ActividadBeneficiaria actividadBeneficiariaNew = null;
         Map<String, Object> response = new HashMap<>();
         

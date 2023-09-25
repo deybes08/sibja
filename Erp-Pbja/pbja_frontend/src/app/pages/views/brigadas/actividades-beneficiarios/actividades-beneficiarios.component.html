@@ -29,8 +29,8 @@
                                 </div>
                                 <div class="mb-2">
                                     <a class="btn btn-sm btn-default mr-1" [routerLink]="[urlVolver]"><i class="fa fa-arrow-left"></i> Volver</a>
-                                    <a class="btn btn-info btn-sm text-white mr-1" (click)="getCargarReporte(mPdf)"><i class="fa fa-search"></i> Ver más...</a> 
-                                    <a class="btn btn-success btn-sm text-white" (click)="finalizar(fPdf, actividad)" *ngIf="actividad.estadoActividad== 'PENDIENTE'"><i class="fa fa-check"></i> FINALIZAR</a> 
+                                    <a class="btn btn-info btn-sm text-white mr-1" (click)="getCargarReporte(fPdf)"><i class="fa fa-search"></i> Ver más...</a> 
+                                    <a class="btn btn-success btn-sm text-white" (click)="finalizar(modalFinalizar)" *ngIf="actividad.estadoActividad== 'PENDIENTE'"><i class="fa fa-check"></i> FINALIZAR</a> 
                                 </div>                                 
                             </div>
                         </div>                
@@ -46,9 +46,9 @@
                     </div>
                     <div class="card-body">    
                         <div class="input-group mb-1">
-                            <input [(ngModel)]="valorBusqueda"  type="text" class="form-control form-control-sm" placeholder="Buscar por Nro. Documento">
+                            <input [(ngModel)]="valorBusqueda"  type="text" class="form-control form-control-sm" placeholder="Buscar por Nro. Documento" (keyup.enter)="obtenerBeneficiariosDisponibles(valorBusqueda)">
                             <a class="btn btn-sm btn-info text-white" (click)="obtenerBeneficiariosDisponibles(valorBusqueda)"><i class="fa fa-search"></i></a>
-                            <a class="btn btn-sm btn-default" (click)="valorBusqueda= ''; "><i class="fa fa-times"></i></a>
+                            <a class="btn btn-sm btn-default" (click)="valorBusqueda= '';"><i class="fa fa-times"></i></a>
                         </div>
                         
                         <table class="table table-sm table-bordered table-condensed">
@@ -108,7 +108,7 @@
 </panel>
 
 <!-- Modal reporte actividad -->
-<ng-template #mPdf let-c="close" let-d="dismiss">
+<ng-template #fPdf let-c="close" let-d="dismiss">
     <div class="modal-header bg-dark text-white">
         <h4 class="modal-title text-white">Reporte Actividad</h4>
     </div>
@@ -127,14 +127,23 @@
 <!-- Fin reporte actividad -->
 
 <!-- Modal reporte actividad -->
-<ng-template #fPdf let-c="close" let-d="dismiss">
+<ng-template #modalFinalizar let-c="close" let-d="dismiss">
     <div class="modal-header bg-dark text-white">
         <h4 class="modal-title text-white">Finalizar Actividad</h4>
     </div>
     <div class="modal-body">
-        Finalizar
+        <div class="alert alert-danger">
+            <h5>¿Está seguro de finalizar la actividad?</h5>
+        </div>
     </div>
     <div class="modal-footer">
+        <button
+            class="btn btn-success"
+            (click)="confirmaFinalizar()"
+            >
+            <i class="fas fa-check"></i>
+            Si, Finalizar
+        </button>
         <button 
         class="btn btn-secondary" 
         (click)="close()">
