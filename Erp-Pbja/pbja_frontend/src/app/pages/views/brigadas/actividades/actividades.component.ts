@@ -8,6 +8,7 @@ import { DepartamentoService } from '../../services/departamento/departamento.se
 import { ActividadDTO } from '../../../../entities/brigadas/actividadDTO';
 import { ActividadService } from './actividad.service';
 import swal from "sweetalert2";
+import { tap } from 'rxjs/operators';
 
 @Component({
   selector: 'app-actividades',
@@ -29,6 +30,21 @@ export class ActividadesComponent implements OnInit {
   departamento:Departamento;
   municipios:Municipio[];
   tipos:any=[{tipo:'BRIGADA'}, {tipo:'FERIA'}];  
+
+  /*******Para paginador*******/
+  itemsPage:number;
+  currenPage:number;
+  totalElements:number;
+  totalPages:number;
+  pagina:number=0;
+
+  buscarMes:string='*';
+  buscarDepartamento:string='*';
+  buscarGestion:number=2023;
+  estado:string;
+  pageSize:number;
+  total: number = 0;
+  /*****************************/
 
   constructor(
     private ngModal: NgbModal,
@@ -62,9 +78,27 @@ export class ActividadesComponent implements OnInit {
   }
 
   listarActividades(){
-    this.actividadService.getAllActividad().subscribe((response) => {
-      this.actividades = response;
-    });
+
+    this.actividadService.getAllActividad(this.pagina,this.buscarMes == '' ? '*' : this.buscarMes, this.buscarDepartamento == '' ? '*' : this.buscarDepartamento, this.buscarGestion)
+      .pipe(
+        tap(response => {
+          (response.content as Actividad[]).forEach(actividad => {});
+        })
+      ).subscribe(response => {
+        this.actividades = response.content as Actividad[];
+        this.total = response.totalElements;
+
+        this.itemsPage = response.pageable.pageSize;
+        this.currenPage = response.pageable.pageNumber+1;
+        this.totalElements = response.totalElements;
+        this.totalPages = response.totalPages;
+     
+      });
+  }
+
+  cambioPagina(event) {
+    this.pagina = event-1;
+    this.listarActividades();
   }
 
   getAllDepartamento(){

@@ -3,11 +3,13 @@ package bo.gob.bja.suppv.controllers;
 import bo.gob.bja.suppv.entities.Actividad;
 import bo.gob.bja.suppv.entities.Causa;
 import bo.gob.bja.suppv.services.IActividadService;
+import java.util.Date;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -26,9 +28,9 @@ public class ActividadRestCtrl {
     @Autowired
     private IActividadService actividadService;
 
-    @GetMapping("/actividad")
-    public List<Actividad> index() {
-        return actividadService.findAll();
+    @GetMapping("/actividad/{page}/{mes}/{departamento}/{gestion}")
+    public Page<Actividad> index(@PathVariable Integer page, @PathVariable String mes, @PathVariable String departamento, @PathVariable Integer gestion) {
+        return actividadService.findAllActividadWithPagination(mes, departamento, PageRequest.of(page, 10), gestion);
     }
     
     @GetMapping("/actividad/{id}")
@@ -62,6 +64,10 @@ public class ActividadRestCtrl {
             response.put("mensaje", "La fecha final no puede ser mayor a la fecha inicial");
             return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
         }
+        
+        Date dt = new Date();
+        int year=dt.getYear();
+        actividad.setGestion(year);
         
         try {
             actividadNew = actividadService.save(actividad);

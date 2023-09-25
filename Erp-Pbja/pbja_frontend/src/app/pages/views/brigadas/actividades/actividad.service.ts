@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
-import { catchError } from 'rxjs/operators';
+import { catchError, map, tap  } from 'rxjs/operators';
 import { environment } from '../../../../../environments/environment';
 import swal from 'sweetalert2';
 import { Actividad } from '../../../../entities/brigadas/actividad';
@@ -14,8 +14,21 @@ export class ActividadService {
 
   constructor(private http: HttpClient) { }
 
-  getAllActividad(): Observable<Actividad[]> {
-    return this.http.get<Actividad[]>(this.host);
+  getAllActividad(page: number, buscarMes: string, buscarDepartamento: string, buscarGestion:number): Observable<any> {
+    return this.http.get(`${this.host}/${page}/${buscarMes}/${buscarDepartamento}/${buscarGestion}`).pipe(
+      tap((response: any) => {
+        (response.content as Actividad[]).forEach(actividad => {});
+      }),
+      map((response: any) => {
+        (response.content as Actividad[]).map(actividad => {
+          return actividad;
+        });
+        return response;
+      }),
+      tap(response => {
+        (response.content as Actividad[]).forEach(actividad => {});
+      })
+    );
   }
 
   getActividadId(id: number): Observable<any> {

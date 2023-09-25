@@ -15,5 +15,5 @@ public interface IActividadService {
 
     public void delete(Long id);
 
-    public Page<Actividad> findAllActividadWithPagination(String descripcion, Pageable pageable);
+    public Page<Actividad> findAllActividadWithPagination(String mes, String descripcion, Pageable pageable, Integer gestion);
 }

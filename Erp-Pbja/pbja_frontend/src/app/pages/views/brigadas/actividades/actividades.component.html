@@ -3,7 +3,8 @@
         <div class="row mb-2">
             <div class="col-lg-3">
                 <label>Departamento:</label>
-                <select class="form-control">
+                <select class="form-control" [(ngModel)]="buscarDepartamento">
+                    <option value="*">TODOS</option>
                     <option 
                         *ngFor="let item of departamentos" 
                         [ngValue]="item.descripcion">
@@ -13,13 +14,14 @@
             </div>
             <div class="col-lg-3">
                 <label>Gestión:</label>
-                <select class="form-control">
+                <select class="form-control" [(ngModel)]="buscarGestion">
                     <option value="2023">2023</option>
                 </select>
             </div>
             <div class="col-lg-3">
                 <label>Mes:</label>
-                <select class="form-control">
+                <select class="form-control" [(ngModel)]="buscarMes">
+                    <option value="*">TODOS</option>
                     <option 
                         *ngFor="let item of meses" 
                         [ngValue]="item.mes">
@@ -29,7 +31,7 @@
             </div>
             <div class="col-lg-3">
                 <label class="text-white">...</label><br>
-                <a class="btn btn-info text-white mr-2"><i class="fa fa-search"></i></a>                
+                <a class="btn btn-info text-white mr-2" (click)="listarActividades()"><i class="fa fa-search"></i></a>                
                 <a class="btn btn-success text-white mr-2 pull-right" (click)="amActividad(modalActividad,null)"><i class="fa fa-plus"></i> Agregar</a>                
             </div>
         </div>  
@@ -39,12 +41,13 @@
                     <tr class="table-secondary">
                         <th>Nro</th>
                         <th>Tipo</th>
+                        <th>Mes</th>
                         <th>Ubicación</th>
                         <th>Lugar</th>
-                        <th>Beneficiarios</th>
                         <th>Desde</th>
                         <th>Hasta</th>
-                        <th>Observaciones</th>
+                        <!-- <th>Beneficiarios</th>
+                        <th>Observaciones</th> -->
                         <th>Estado</th>
                         <th>Opciones</th>
                     </tr>
@@ -53,19 +56,20 @@
                     <tr *ngFor="let item of actividades; let i = index ">
                         <td>{{i+1}} </td>
                         <td>{{item.tipo}}</td>
+                        <td>{{item.mes}}</td>
                         <td>{{item.municipio.provincia.departamento.descripcion}} - {{item.municipio.descripcion}}</td>
                         <td>{{item.lugar}}</td>
-                        <td class="text-center">
-                            <span class="btn btn-rounded btn-sm btn-secondary disabled" *ngIf="item.totalBeneficiarios==0">{{item.totalBeneficiarios}}</span>
-                            <span class="btn btn-rounded btn-sm btn-success disabled" *ngIf="item.totalBeneficiarios>0">{{item.totalBeneficiarios}}</span>
-                        </td>
                         <td>{{item.desde}}</td>
                         <td>{{item.hasta}}</td>
+                        <!-- <td class="text-center">
+                            <span class="btn btn-rounded btn-sm btn-secondary disabled" *ngIf="item.totalBeneficiarios==0">{{item.totalBeneficiarios}}</span>
+                            <span class="btn btn-rounded btn-sm btn-success disabled" *ngIf="item.totalBeneficiarios>0">{{item.totalBeneficiarios}}</span>
+                        </td>                        
                         <td>
                             <p>
                                 {{item.observacion}}
                             </p>
-                        </td>
+                        </td> -->
                         <td>
                             <span class="badge badge-warning" *ngIf="item.estadoActividad=='PENDIENTE'">{{item.estadoActividad}}</span>
                             <span class="badge badge-success" *ngIf="item.estadoActividad=='EN PROCESO'">{{item.estadoActividad}}</span>
@@ -84,6 +88,21 @@
                     </tr>
                 </tbody>
            </table>
+
+           <ngb-pagination
+                class="d-flex justify-content-center table-responsive"
+                *ngIf="actividades?.length>0"
+                (pageChange)="cambioPagina($event)"
+                [collectionSize]="totalElements"
+                [(page)]="currenPage"
+                [pageSize]="itemsPage"
+                [maxSize]="10"
+                [rotate]="true"
+                [boundaryLinks]="true"
+                >
+                <ng-template ngbPaginationPrevious>Anterior</ng-template>
+                <ng-template ngbPaginationNext>Siguiente</ng-template>
+            </ngb-pagination>
         </div>        
     </div>
 </panel>

@@ -9,13 +9,17 @@ import org.springframework.data.jpa.repository.Query;
 public interface IActividadDao extends JpaRepository<Actividad, Long> {
 
     @Query(
-        value = "SELECT * FROM subsidio.actividad  \n"
-        + "WHERE mes like '%' || replace(?1, '*', '%') || '%' \n"
-        + "ORDER BY actividad.id_actividad",
-        countQuery = "SELECT count(*) FROM subsidio.actividad \n"
-        + "WHERE mes like '%' || replace(?1, '*', '%') || '%'",
-        nativeQuery = true)
-    Page<Actividad> findAllActividadWithPagination(String descripcion, Pageable pageable);
-    
-    
+            value = "select a.*\n"
+            + "from subsidio.actividad a join nucleo.municipio m using(id_municipio)\n"
+            + "join nucleo.provincia p using(id_provincia) join nucleo.departamento d using(id_departamento)\n"
+            + "where a.mes like '%' || replace(:mes, '*', '%') || '%' and a.gestion = :gestion and d.descripcion like '%' || replace(:departamento, '*', '%') || '%'\n"
+            + "and a.estado_registro = true",
+            countQuery = "select count(*)\n"
+            + "from subsidio.actividad a join nucleo.municipio m using(id_municipio)\n"
+            + "join nucleo.provincia p using(id_provincia) join nucleo.departamento d using(id_departamento)\n"
+            + "where a.mes like '%' || replace(:mes, '*', '%') || '%' and a.gestion = :gestion and d.descripcion like '%' || replace(:departamento, '*', '%') || '%'\n"
+            + "and a.estado_registro = true",
+            nativeQuery = true)
+    Page<Actividad> findAllActividadWithPagination(String mes, String departamento, Pageable pageable, Integer gestion);
+
 }
