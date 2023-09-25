@@ -4,8 +4,11 @@
             <div class="col-lg-3">
                 <label>Departamento:</label>
                 <select class="form-control">
-                    <option value="ORURO">ORURO</option>
-                    <option value="LA PAZ">LA PAZ</option>
+                    <option 
+                        *ngFor="let item of departamentos" 
+                        [ngValue]="item.descripcion">
+                            {{item.descripcion}}
+                    </option>
                 </select>
             </div>
             <div class="col-lg-3">
@@ -17,9 +20,11 @@
             <div class="col-lg-3">
                 <label>Mes:</label>
                 <select class="form-control">
-                    <option value="AGOSTO">AGOSTO</option>
-                    <option value="SEPTIEMBRE">SEPTIEMBRE</option>
-                    <option value="OCTUBRE">OCTUBRE</option>
+                    <option 
+                        *ngFor="let item of meses" 
+                        [ngValue]="item.mes">
+                            {{item.mes}}
+                    </option>
                 </select>
             </div>
             <div class="col-lg-3">
@@ -173,10 +178,11 @@
                     <div class="form-group">
                         <label>Departamento:</label>
                         <select 
+                            (change)="getAllMunicipios(departamento.idDepartamento)"
                             [compareWith]="compararDepartamento" 
                             class="form-control small p-l-5 p-r-5" 
                             name="departamento"
-                            [(ngModel)]="actividad.departamento" 
+                            [(ngModel)]="departamento" 
                             #tDepartamento="ngModel"
                             [ngClass]="{'is-invalid animated shake': tDepartamento?.errors && (tDepartamento?.touched || tDepartamento?.dirty), 'is-valid':tDepartamento?.valid}"
                             required>

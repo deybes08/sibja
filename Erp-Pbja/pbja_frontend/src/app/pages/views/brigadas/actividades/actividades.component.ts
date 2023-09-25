@@ -26,6 +26,7 @@ export class ActividadesComponent implements OnInit {
   meses:any=[{mes:'ENERO'}, {mes:'FEBRERO'}, {mes:'MARZO'}, {mes:'ABRIL'}, {mes:'MAYO'}, {mes:'JUNIO'},
               {mes:'JULIO'},{mes:'AGOSTO'},{mes:'SEPTIEMBRE'},{mes:'OCTUBRE'},{mes:'NOVIEMBRE'},{mes:'DICIEMBRE'}];
   departamentos:Departamento[];
+  departamento:Departamento;
   municipios:Municipio[];
   tipos:any=[{tipo:'BRIGADA'}, {tipo:'FERIA'}];  
 
@@ -57,19 +58,18 @@ export class ActividadesComponent implements OnInit {
 
   ngOnInit() {
     this.listarActividades();
+    this.getAllDepartamento();
   }
 
   listarActividades(){
     this.actividadService.getAllActividad().subscribe((response) => {
       this.actividades = response;
-      //console.log(this.actividades);
     });
   }
 
   getAllDepartamento(){
     this.departamentoServices.getAllDepartamentosActivos().subscribe((response) => {
       this.departamentos = response;
-      this.getAllMunicipios(1);
     });
   }
 
@@ -95,14 +95,15 @@ export class ActividadesComponent implements OnInit {
     this.ngModal.dismissAll();
   }
 
-  amActividad(modalActividad, item) {
-    this.getAllDepartamento();
+  amActividad(modalActividad, item) {    
     if(item==null || item==undefined){
       this.actividad = new Actividad();
       this.tituloModal= 'Agregar Actividad';
       this.agregarActividad = true;
     }else{
       this.actividad = item;
+      this.departamento = this.actividad.municipio.provincia.departamento;
+      this.getAllMunicipios(this.actividad.municipio.provincia.departamento.idDepartamento);
       this.tituloModal= 'Editar Actividad';
       this.agregarActividad = false;
     }

@@ -57,7 +57,12 @@ public class ActividadRestCtrl {
 
         Actividad actividadNew = null;
         Map<String, Object> response = new HashMap<>();
-
+        
+        if(actividad.getDesde().compareTo(actividad.getHasta())>0){
+            response.put("mensaje", "La fecha final no puede ser mayor a la fecha inicial");
+            return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+        }
+        
         try {
             actividadNew = actividadService.save(actividad);
         } catch (DataAccessException e) {
