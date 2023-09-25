@@ -6,4 +6,8 @@ import java.util.List;
 public interface IActividadBeneficiariaService {
 
     public List<ActividadBeneficiaria> findByIdActividad(Integer idActividad);
+
+    public ActividadBeneficiaria save(ActividadBeneficiaria actividadBeneficiaria);
+    
+    public void delete(Long id);
 }

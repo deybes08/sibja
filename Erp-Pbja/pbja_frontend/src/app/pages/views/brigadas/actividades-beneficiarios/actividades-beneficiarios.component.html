@@ -95,7 +95,7 @@
                                     <td>{{item.persona.nombres}} {{item.persona.primerApellido}} {{item.persona.segundoApellido}}</td>
                                     <td>{{item.persona.nroDocumento}}</td>                                 
                                     <td>   
-                                        <a class="btn btn-sm btn-danger text-white" (click)="quitarBeneficiario(item)"><i class="fa fa-times"></i></a>                   
+                                        <a class="btn btn-sm btn-danger text-white" (click)="confirmarQuitarBeneficiario(confirmarQuitar,item)"><i class="fa fa-times"></i></a>                   
                                     </td>
                                 </tr>
                             </tbody>
@@ -144,3 +144,31 @@
     </div>
 </ng-template>
 <!-- Fin reporte actividad --> 
+
+<!-- Modal Anular Inscripcion  -->
+<ng-template #confirmarQuitar let-c="close" let-d="dismiss" >
+    <div class="modal-header">
+        <h4 class="modal-title">Quitar Beneficiaria</h4>        
+    </div>
+    <div class="modal-body">
+        <div class="alert alert-danger">
+            <h5>¿Está seguro de quitar a {{beneficiarioElegido.persona.nombres}} {{beneficiarioElegido.persona.primerApellido}} {{beneficiarioElegido.persona.segundoApellido}}?</h5>
+        </div>
+    </div>
+    <div class="modal-footer">  
+        <button
+            class="btn btn-danger"
+            (click)="procesarQuitarBeneficiario()"
+            >
+            <i class="fas fa-ban"></i>
+            Si, quitar
+        </button>
+        <button
+            class="btn btn-default"
+            (click)="close()">
+            <i class="fas fa-times"></i>
+            Cerrar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin Modal Anular Inscripcion  -->

@@ -6,15 +6,28 @@ import bo.gob.bja.suppv.services.IActividadBeneficiariaService;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
-public class ActividadBeneficiariaServiceImpl implements IActividadBeneficiariaService{
-    
+public class ActividadBeneficiariaServiceImpl implements IActividadBeneficiariaService {
+
     @Autowired
     private IActividadBeneficiariaDao actividadBeneficiariaDao;
 
     @Override
     public List<ActividadBeneficiaria> findByIdActividad(Integer idActividad) {
         return actividadBeneficiariaDao.findByIdActividad(idActividad);
+    }
+
+    @Override
+    @Transactional
+    public ActividadBeneficiaria save(ActividadBeneficiaria actividadBeneficiaria) {
+        return actividadBeneficiariaDao.save(actividadBeneficiaria);
+    }
+
+    @Override
+    @Transactional
+    public void delete(Long id) {
+        actividadBeneficiariaDao.deleteById(id);
     }
 }

@@ -5,6 +5,8 @@ import { ActividadService } from '../actividades/actividad.service';
 import { Actividad } from '../../../../entities/brigadas/actividad';
 import { ActividadBeneficiariaService } from './actividad_beneficiaria.service';
 import { BeneficiarioService } from '../../suupv/beneficiario/beneficiario.service';
+import { ActividadBeneficiariaDTO } from '../../../../entities/brigadas/actividadBeneficiariaDTO';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-actividades-beneficiarios',
@@ -17,9 +19,12 @@ export class ActividadesBeneficiariosComponent implements OnInit {
   urlVolver: string = '/actividades';
   idActividad:number=Number(this.route.snapshot.paramMap.get("idActividad"));
   modalOptions: NgbModalOptions;
+  modalOptionsMd: NgbModalOptions;
   beneficiariosDisponibles:any = [];
   beneficiariosAgregados:any = [];
+  beneficiarioElegido:any = {};
   valorBusqueda:string = '';
+  actividadBeneficiariaDTO: ActividadBeneficiariaDTO = new ActividadBeneficiariaDTO();
 
   constructor(
     private route: ActivatedRoute,
@@ -33,6 +38,12 @@ export class ActividadesBeneficiariosComponent implements OnInit {
       backdropClass: "customBackdrop",
       keyboard: false,
       size: "lg",
+    };
+    this.modalOptionsMd = {
+      backdrop: "static",
+      backdropClass: "customBackdrop",
+      keyboard: false,
+      size: "md",
     };
   }
 
@@ -60,24 +71,44 @@ export class ActividadesBeneficiariosComponent implements OnInit {
     });
   }  
 
-  agregarBeneficiario(){ 
-
+  agregarBeneficiario(item){ 
+    this.actividadBeneficiariaDTO.idActividad = this.idActividad;
+    this.actividadBeneficiariaDTO.idPersona = item.idpersona;
+    this.actividadBeneficiariaService.createActividadBeneficiaria(this.actividadBeneficiariaDTO).subscribe((response) => {
+      this.obtenerBeneficiariosAgregados();
+      this.valorBusqueda='';
+      this.beneficiariosDisponibles=[];
+    },(err) => {
+      //this.carga=false;  
+      Swal.fire('Atención!', err.error.mensaje, 'warning');
+    });
   }
 
-  quitarBeneficiario(){
-
+  confirmarQuitarBeneficiario(quitarBeneficiario, item){ 
+    this.beneficiarioElegido = item;
+    this.ngModal.open(quitarBeneficiario, this.modalOptionsMd); 
   }
 
-  finalizar(fPdf, actividad){
-    this.ngModal.open(fPdf, this.modalOptions);
+  procesarQuitarBeneficiario(){
+    this.actividadBeneficiariaService.deleteActividadBeneficiaria(this.beneficiarioElegido.idActividadBeneficiaria).subscribe((response) => {
+      this.obtenerBeneficiariosAgregados();
+      this.close();
+    },(err) => {
+      //this.carga=false;  
+      Swal.fire('Atención!', err.error.mensaje, 'warning');
+    });
+  }
+
+  finalizar(mPdf, actividad){
+    this.ngModal.open(mPdf, this.modalOptions);
   }
 
   close() {
     this.ngModal.dismissAll();
   }
 
-  getCargarReporte(mPdf){
-    this.ngModal.open(mPdf, this.modalOptions);
+  getCargarReporte(fPdf){
+    this.ngModal.open(fPdf, this.modalOptions);
   }
 
 }
