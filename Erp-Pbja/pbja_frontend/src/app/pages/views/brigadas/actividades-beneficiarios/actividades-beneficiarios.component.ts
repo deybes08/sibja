@@ -1,6 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
+import { ActividadService } from '../actividades/actividad.service';
+import { Actividad } from '../../../../entities/brigadas/actividad';
+import { ActividadBeneficiariaService } from './actividad_beneficiaria.service';
+import { BeneficiarioService } from '../../suupv/beneficiario/beneficiario.service';
 
 @Component({
   selector: 'app-actividades-beneficiarios',
@@ -9,9 +13,9 @@ import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 })
 export class ActividadesBeneficiariosComponent implements OnInit {
 
-  actividad: any={};
+  actividad: Actividad = null;
   urlVolver: string = '/actividades';
-  idPersona:number=Number(this.route.snapshot.paramMap.get("idpersona"));
+  idActividad:number=Number(this.route.snapshot.paramMap.get("idActividad"));
   modalOptions: NgbModalOptions;
   beneficiariosDisponibles:any = [];
   beneficiariosAgregados:any = [];
@@ -20,6 +24,9 @@ export class ActividadesBeneficiariosComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private ngModal: NgbModal,
+    private actividadService: ActividadService,
+    private actividadBeneficiariaService: ActividadBeneficiariaService,
+    private beneficiarioService:BeneficiarioService
   ) { 
     this.modalOptions = {
       backdrop: "static",
@@ -35,20 +42,22 @@ export class ActividadesBeneficiariosComponent implements OnInit {
   }
 
   obtenerActividad(){
-    this.actividad = {idActividad: 1, tipo: 'BRIGADA', departamento:'ORURO', municipio:'CARACOLLO', lugar: 'COLISEO AA', desde:'21-08-2023', hasta: '22-08-2023', observacion:'Una observación', totalBeneficiarios:20, estadoActividad:'PENDIENTE'};
-  }  
+    console.log(this.idActividad);
+    this.actividadService.getActividadId(this.idActividad).subscribe((response) => {
+      this.actividad = response;
+    });
+  }
 
-  obtenerBeneficiariosAgregados(){
-    this.beneficiariosAgregados = [
-      {idPersona: 1, nombres: 'JUANA PEREZ', nroDocumento: '2342342'},
-      {idPersona: 2, nombres: 'LUISA FLORES', nroDocumento: '3453451'},
-    ];
+  obtenerBeneficiariosAgregados(){ 
+    this.actividadBeneficiariaService.getActividadBeneficiariaActividad(this.idActividad).subscribe((response) => {
+      this.beneficiariosAgregados = response;
+    });
   }  
 
   obtenerBeneficiariosDisponibles(valorBusqueda){
-    this.beneficiariosDisponibles = [
-      {idPersona: 1, nombres: 'JAQUELINE NUÑEZ', nroDocumento: '5556777'}
-    ];
+    this.beneficiarioService.findBeneficiarioDisponible(valorBusqueda).subscribe((response) => {
+      this.beneficiariosDisponibles = response;
+    });
   }  
 
   agregarBeneficiario(){ 

@@ -3,6 +3,7 @@ package bo.gob.bja.suppv.implement;
 import bo.gob.bja.suppv.dao.IPersonaDao;
 import bo.gob.bja.suppv.entities.Persona;
 import bo.gob.bja.suppv.services.IPersonaService;
+import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -34,5 +35,10 @@ public class PersonaServiceImpl implements IPersonaService {
     @Override
     public Persona findPersona(Long id) {
         return personaDao.findPersona(id);
+    }
+
+    @Override
+    public List<Persona> findBeneficiarioDisponible(String nroDocumento) {
+        return personaDao.findBeneficiarioDisponible(nroDocumento);
     }
 }

@@ -7,7 +7,7 @@
                         <h5>Actividad</h5>
                     </div>
                     <div class="card-body">
-                        <div class="row">
+                        <div class="row" *ngIf="actividad">
                             <div class="col-lg-4">
                                 <p><strong><i class="fa fa-list-alt"></i> Tipo Actividad:</strong> {{actividad.tipo}}</p>
                                 <p><strong><i class="fa fa-calendar"></i> Desde:</strong> {{actividad.desde}}</p>
@@ -15,8 +15,8 @@
                                 
                             </div>
                             <div class="col-lg-4">
-                                <p><strong><i class="fa fa-map-marker"></i> Departamento:</strong> {{actividad.departamento}}</p>
-                                <p><strong><i class="fa fa-map-marker"></i> Municipio:</strong> {{actividad.municipio}}</p>
+                                <p><strong><i class="fa fa-map-marker"></i> Departamento:</strong> {{actividad.municipio.provincia.departamento.descripcion}}</p>
+                                <p><strong><i class="fa fa-map-marker"></i> Municipio:</strong> {{actividad.municipio.descripcion}}</p>
                                 <p><strong><i class="fa fa-map-marker"></i> Lugar:</strong> {{actividad.lugar}}</p>
                             </div>
                             <div class="col-lg-4">
@@ -42,11 +42,11 @@
             <div class="col-md-5">
                 <div class="card">
                     <div class="card-header bg-default">
-                        <h5><i class="fa fa-search"></i> Beneficiarios Disponibles ({{beneficiariosDisponibles.length}})</h5>
+                        <h5><i class="fa fa-search"></i> Beneficiarias Disponibles </h5>
                     </div>
                     <div class="card-body">    
                         <div class="input-group mb-1">
-                            <input [(ngModel)]="valorBusqueda"  type="text" class="form-control form-control-sm" placeholder="Buscar por Nro. Documento, Nombres...">
+                            <input [(ngModel)]="valorBusqueda"  type="text" class="form-control form-control-sm" placeholder="Buscar por Nro. Documento">
                             <a class="btn btn-sm btn-info text-white" (click)="obtenerBeneficiariosDisponibles(valorBusqueda)"><i class="fa fa-search"></i></a>
                             <a class="btn btn-sm btn-default" (click)="valorBusqueda= ''; "><i class="fa fa-times"></i></a>
                         </div>
@@ -63,7 +63,7 @@
                             <tbody>
                                 <tr *ngFor="let item of beneficiariosDisponibles; let i = index ">
                                     <td>{{i+1}}</td>
-                                    <td>{{item.nombres}}</td>
+                                    <td>{{item.nombres}} {{item.primerApellido}} {{item.segundoApellido}}</td>
                                     <td>{{item.nroDocumento}}</td>                                 
                                     <td>   
                                         <a class="btn btn-sm btn-success text-white" (click)="agregarBeneficiario(item)"><i class="fa fa-check"></i></a>                   
@@ -92,8 +92,8 @@
                             <tbody>
                                 <tr *ngFor="let item of beneficiariosAgregados; let i = index ">
                                     <td>{{i+1}}</td>
-                                    <td>{{item.nombres}}</td>
-                                    <td>{{item.nroDocumento}}</td>                                 
+                                    <td>{{item.persona.nombres}} {{item.persona.primerApellido}} {{item.persona.segundoApellido}}</td>
+                                    <td>{{item.persona.nroDocumento}}</td>                                 
                                     <td>   
                                         <a class="btn btn-sm btn-danger text-white" (click)="quitarBeneficiario(item)"><i class="fa fa-times"></i></a>                   
                                     </td>

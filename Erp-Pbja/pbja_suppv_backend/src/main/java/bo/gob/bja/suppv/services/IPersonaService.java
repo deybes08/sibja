@@ -1,6 +1,7 @@
 package bo.gob.bja.suppv.services;
 
 import bo.gob.bja.suppv.entities.Persona;
+import java.util.List;
 
 public interface IPersonaService {
 
@@ -11,4 +12,6 @@ public interface IPersonaService {
     public Persona getTitularSubsidio(Long id);
     
     public Persona findPersona(Long id);
+    
+    public List<Persona> findBeneficiarioDisponible(String nroDocumento);
 }

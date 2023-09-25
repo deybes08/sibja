@@ -1,6 +1,7 @@
 package bo.gob.bja.suppv.dao;
 
 import bo.gob.bja.suppv.entities.Persona;
+import java.util.List;
 import org.springframework.data.jpa.repository.Query;
 
 public interface IPersonaDao extends IPersonaBaseDao<Persona> {
@@ -22,4 +23,19 @@ public interface IPersonaDao extends IPersonaBaseDao<Persona> {
             + "where p.idpersona = :id limit 1",
             nativeQuery = true)
     Persona findPersona(Long id);
+
+    @Query(
+            value = "select p.*,0 as clazz_\n"
+            + "from nucleo.persona p join nucleo_bono.beneficiario b using(idpersona)\n"
+            + "join nucleo_bono.beneficiario_condicion bc using(idpersona)\n"
+            + "join nucleo_bono.embarazo e using(id_beneficiario_condicion)\n"
+            + "join subsidio.subsidio s on e.id_inscripcion = s.idinscripcion\n"
+            + "join subsidio.control_subsidio cs on cs.idsubsidio = s.id_subsidio\n"
+            + "join subsidio.paquete_habilitado ph on ph.idcontrolsubsidio =cs.id_control_subsidio \n"
+            + "where p.nro_documento = :nroDocumento \n"
+            + "and type_class ='BENEFICIARIO' and ph.estado  = 'ACTIVO'\n"
+            + "and p.idpersona not in (select ab.id_persona from subsidio.actividad_beneficiaria ab where ab.estado_registro)\n"
+            + "limit 1 ",
+            nativeQuery = true)
+    List<Persona> findBeneficiarioDisponible(String nroDocumento);
 }
