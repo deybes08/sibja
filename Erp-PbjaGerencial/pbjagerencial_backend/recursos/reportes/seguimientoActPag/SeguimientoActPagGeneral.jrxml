@@ -352,20 +352,6 @@ group by
 	<background>
 		<band height="556" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="cm"/>
-			<image scaleImage="RealSize" hAlign="Center" isLazy="true">
-				<reportElement positionType="Float" mode="Opaque" x="278" y="93" width="521" height="453" uuid="c07a038b-1616-427b-8072-8c17374087f2">
-					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
-					<property name="com.jaspersoft.studio.unit.height" value="cm"/>
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-				</reportElement>
-				<box>
-					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-				<imageExpression><![CDATA[$P{dirmagua}]]></imageExpression>
-			</image>
 			<image scaleImage="FillFrame" vAlign="Middle">
 				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="453" width="1077" height="103" uuid="541da480-e52b-442c-b62a-c4200d4c419d">
 					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
