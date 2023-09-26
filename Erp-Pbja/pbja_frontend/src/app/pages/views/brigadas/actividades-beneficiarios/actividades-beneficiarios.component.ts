@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { ActividadService } from '../actividades/actividad.service';
 import { Actividad } from '../../../../entities/brigadas/actividad';
@@ -31,7 +31,8 @@ export class ActividadesBeneficiariosComponent implements OnInit {
     private ngModal: NgbModal,
     private actividadService: ActividadService,
     private actividadBeneficiariaService: ActividadBeneficiariaService,
-    private beneficiarioService:BeneficiarioService
+    private beneficiarioService:BeneficiarioService,
+    private router: Router,
   ) { 
     this.modalOptions = {
       backdrop: "static",
@@ -53,7 +54,6 @@ export class ActividadesBeneficiariosComponent implements OnInit {
   }
 
   obtenerActividad(){
-    console.log(this.idActividad);
     this.actividadService.getActividadId(this.idActividad).subscribe((response) => {
       this.actividad = response;
     });
@@ -79,7 +79,6 @@ export class ActividadesBeneficiariosComponent implements OnInit {
       this.valorBusqueda='';
       this.beneficiariosDisponibles=[];
     },(err) => {
-      //this.carga=false;  
       Swal.fire('Atención!', err.error.mensaje, 'warning');
     });
   }
@@ -105,6 +104,9 @@ export class ActividadesBeneficiariosComponent implements OnInit {
   confirmaFinalizar(){
     this.actividadService.updateActividad(this.actividad).subscribe((response) => {      
       this.close();
+      this.router.navigate(
+        [`/actividades`]      
+      );
     },(err) => {
       Swal.fire('Atención!', err.error.mensaje, 'warning');
     });
