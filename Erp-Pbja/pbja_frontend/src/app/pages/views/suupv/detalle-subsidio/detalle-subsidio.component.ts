@@ -79,6 +79,7 @@ export class DetalleSubsidioComponent implements OnInit {
   externo_editar:boolean=false;
   cargandoDataBeneficiario:boolean=false;
   cargandoDataSubsidio:boolean=false;
+  firmaHabilitada:number;
 
   constructor(
     private ngModal:NgbModal,
@@ -116,6 +117,8 @@ export class DetalleSubsidioComponent implements OnInit {
     this.obtenerEmbarazo();
     this.obtenerPaquete();
     this.getTipoAreaActivos();
+    this.firmaHabilitada = Number(localStorage.getItem('x-fd-bja'));
+    console.log(this.firmaHabilitada);
   }
 
   getBeneficiario() {
@@ -235,11 +238,18 @@ export class DetalleSubsidioComponent implements OnInit {
       this.paqueteHabilitadoDTO.idCentroSaludExterno=0;
     }    
     
-    this.paqueteHabilitadoService.createPaqueteHabilitadoDetalle(this.paqueteHabilitadoDTO).subscribe((response)=>{        
-      this.close();
-      this.obtenerPaquete();
-      Swal.fire('Correcto', 'Se registró correctamente', 'success');
-    });
+    if(this.firmaHabilitada==0){
+      this.paqueteHabilitadoService.createPaqueteHabilitadoDetalle(this.paqueteHabilitadoDTO).subscribe((response)=>{        
+        this.close();
+        this.obtenerPaquete();
+        Swal.fire('Correcto', 'Se registró correctamente', 'success');
+      });
+    }else{
+      //verificar servicio jacobitus
+      
+      //
+    }
+    
   }
 
   guardarCambios(){

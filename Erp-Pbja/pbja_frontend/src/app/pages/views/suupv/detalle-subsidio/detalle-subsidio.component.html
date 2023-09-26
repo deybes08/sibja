@@ -19,7 +19,7 @@
                         </div>                    
                         <hr>  
                         <a class="btn btn-default btn-sm" [routerLink]="[urlVolver, beneficiario.idpersona]"><i class="fa fa-arrow-left"></i> Volver</a>                
-                        <a class="btn btn-info btn-sm text-white" (click)="getCargarReporteBeneficiaria(mPdfBeneficiaria)"><i class="fa fa-search"></i> Ver más...</a>           
+                        <a class="btn btn-info btn-sm text-white" (click)="getCargarReporteBeneficiaria(mPdfBeneficiaria)"><i class="fa fa-search"></i> Ver más...</a>                                  
                     </div>
                 </div>
             </div>
@@ -265,7 +265,7 @@
                                 <i class="fa fa-print"></i>
                             </button>
                             <button
-                                *ngIf="!item.controlSubsidio.primeraHabilitacion"
+                                *ngIf="!item.controlSubsidio.primeraHabilitacion && firmaHabilitada==0"
                                 class="btn btn-default"
                                 title="Editar"
                                 (click)="editarPaquete(item, mPaquete)"
