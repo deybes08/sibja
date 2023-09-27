@@ -40,7 +40,7 @@ export class PaqueteHabilitadoService {
           this.router.navigate(
             [`/administradorSuppv/${paqueteHabilitado.idPersona}`]
           );
-        }  
+        }
         return throwError(e);
       })
     );
@@ -112,7 +112,7 @@ export class PaqueteHabilitadoService {
           this.router.navigate(
             [`/administradorSuppv/${paqueteHabilitado.idPersona}`]
           );
-        }  
+        }
         return throwError(e);
       })
     );

@@ -156,20 +156,6 @@ from Activaciones a
 				</box>
 				<imageExpression><![CDATA[$P{dirlogopie}]]></imageExpression>
 			</image>
-			<image scaleImage="RealSize" hAlign="Center" isLazy="true">
-				<reportElement positionType="Float" mode="Opaque" x="18" y="145" width="521" height="453" uuid="5be2ad05-eab1-41a7-9b33-a480eb3de44d">
-					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
-					<property name="com.jaspersoft.studio.unit.height" value="cm"/>
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-				</reportElement>
-				<box>
-					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-				<imageExpression><![CDATA[$P{dirmagua}]]></imageExpression>
-			</image>
 		</band>
 	</background>
 	<pageHeader>
@@ -424,7 +410,7 @@ from Activaciones a
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="6" isBold="true"/>
 				</textElement>
-				<text><![CDATA[Codigo]]></text>
+				<text><![CDATA[CODIGO]]></text>
 			</staticText>
 			<textField>
 				<reportElement stretchType="ContainerHeight" mode="Opaque" x="454" y="15" width="50" height="34" backcolor="rgba(42, 133, 245, 0.60784316)" uuid="7ad3eaa8-7669-4523-abcf-82442147ab40">
