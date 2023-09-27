@@ -102,6 +102,26 @@ private host = `${environment.host}/api/activacion`;
     );
   }
 
+  getSeguimientoObsAtendidasResumenGeneral(parametrosReporte:ParametrosReporte): Observable<any> {
+    return this.http.post<any>(`${this.host}/seguimientoObsAtendidasResumenGeneral`,parametrosReporte,httpOptionsPDF).pipe(
+        catchError(e=>{
+        console.log(e.error.mensaje);
+        Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
+        return throwError(e);
+        })
+    );
+  }
+
+  getSeguimientoObsResumenGeneral(parametrosReporte:ParametrosReporte): Observable<any> {
+    return this.http.post<any>(`${this.host}/seguimientoObsResumenGeneral`,parametrosReporte,httpOptionsPDF).pipe(
+        catchError(e=>{
+        console.log(e.error.mensaje);
+        Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
+        return throwError(e);
+        })
+    );
+  }
+
   /*Excel bruto*/
 
   getSeguimientoObsActivacionExcel(parametrosReporte:ParametrosReporte): Observable<any> {

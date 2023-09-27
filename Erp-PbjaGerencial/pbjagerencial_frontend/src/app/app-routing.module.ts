@@ -62,6 +62,7 @@ const routes: Routes = [
   { path: 'kardexbeneficiario', component: KardexbeneficiarioComponent, canActivate:[AuthGuard], data: { title: 'Kardex Beneficiario ' } },
   
   { path: 'observacionActivacion', component: ObservacionActComponent, canActivate:[AuthGuard], data: { title: 'Observacion Activacion ' } },
+  { path: 'observacionAtendidaActResumen', component: ObservacionAtendidaActDeptoComponent, canActivate:[AuthGuard], data: { title: 'Observaciones Atendidas Resumen General' } },
   { path: 'observacionAtendidaActDepto', component: ObservacionAtendidaActDeptoComponent, canActivate:[AuthGuard], data: { title: 'Observaciones Atendidas Activacion Depto' } },
   { path: 'observacionAtendidaActRedSalud', component: ObservacionAtendidaActRedSaludComponent, canActivate:[AuthGuard], data: { title: 'Observaciones Atendidas Activacion Red Salud' } },
   { path: 'deudaEstablecimientoDepto', component: DeudaEstablecimientoDeptoComponent, canActivate:[AuthGuard], data: { title: 'Deuda Establecimiento Depto' } },

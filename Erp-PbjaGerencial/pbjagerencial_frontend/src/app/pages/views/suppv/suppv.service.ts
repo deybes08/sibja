@@ -3,14 +3,14 @@ import { Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import Swal from 'sweetalert2';
-import { environment } from '../../../../../environments/environment';
-import { httpOptionsPDF } from '../../../../config/constantes';
-import { ParametrosReporte } from '../../../../entities/parametrosReporte';
+import { environment } from '../../../../environments/environment';
+import { httpOptionsPDF } from '../../../config/constantes';
+import { ParametrosReporte } from '../../../entities/parametrosReporte';
 
 @Injectable({
   providedIn: 'root'
 })
-export class NuevosPaquetesHabilitadosService {
+export class SuppvService {
 
   private host = `${environment.host}/api/suppv`;
   
@@ -18,6 +18,16 @@ export class NuevosPaquetesHabilitadosService {
 
   getNuevosPaquetesHabilitadosSuppv(parametrosReporte:ParametrosReporte): Observable<any> {
     return this.http.post<any>(`${this.host}/nuevosPaquetesHabilitados`,parametrosReporte,httpOptionsPDF).pipe(
+      catchError(e=>{
+        console.log(e.error.mensaje);
+        Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  getSeguimientoPaquetesHabilitadosSuppv(parametrosReporte:ParametrosReporte): Observable<any> {
+    return this.http.post<any>(`${this.host}/seguimientoPaquetesHabilitados`,parametrosReporte,httpOptionsPDF).pipe(
       catchError(e=>{
         console.log(e.error.mensaje);
         Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
@@ -37,5 +47,4 @@ export class NuevosPaquetesHabilitadosService {
       })
     );
   }
-
 }
