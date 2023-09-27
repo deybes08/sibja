@@ -33,6 +33,7 @@ import { TableroDepartamentoComponent } from './pages/views/tableroControl/table
 import { SeguimientoObservacionActComponent } from './pages/views/activacion/seguimientoObservacionAct/seguimientoObservacionAct.component';
 import { DetalleActivacionBeneficiarioComponent } from './pages/views/activacion/detalleActivacionBeneficiario/detalleActivacionBeneficiario.component';
 import { NuevosPaquetesHabilitadosComponent } from './pages/views/suppv/nuevos-paquetes-habilitados/nuevos-paquetes-habilitados.component';
+import { SeguimientoPaquetesHabilitadosComponent } from './pages/views/suppv/seguimiento-paquetes-habilitados/seguimiento-paquetes-habilitados.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -72,6 +73,7 @@ const routes: Routes = [
   { path: 'detalleActivacionBeneficiario', component: DetalleActivacionBeneficiarioComponent, canActivate:[AuthGuard], data: { title: 'Detalle Activacion Beneficiario' } },
   //suppv
   { path: 'nuevosPaquetesHabilitados', component: NuevosPaquetesHabilitadosComponent, canActivate:[AuthGuard], data: { title: 'Nuevos Paquetes Habilitados Suppv' } },
+  { path: 'seguimientoPaquetesHabilitados', component: SeguimientoPaquetesHabilitadosComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento Paquetes Habilitados Suppv' } },
 
 ];
 
