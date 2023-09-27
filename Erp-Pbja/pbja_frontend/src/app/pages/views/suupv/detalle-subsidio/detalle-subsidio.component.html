@@ -9,7 +9,7 @@
                     </div>
                     <div class="panel-body imagen-logo">                        
                         <p><strong><i class="fa fa-user"></i> Nombre Completo:</strong> {{beneficiario.nombres}} {{beneficiario.primerApellido}} {{beneficiario.segundoApellido}} {{beneficiario.tercerApellido}}</p>
-                        <p><strong><i class="fa fa-file"></i> Nro. Documento:</strong> {{beneficiario.nroDocumento}}</p>
+                        <p><strong><i class="fa fa-file"></i> Nro. Documento:</strong> {{beneficiario.nroDocumento + (beneficiario.complemento!=undefined?'-' + beneficiario.complemento:'')}}</p>
                         <p><strong><i class="fa fa-calendar"></i> Fecha de Nacimiento:</strong> {{beneficiario.fechaNacimiento | date: 'dd-MM-yyyy'}}</p>
                         <p><strong><i class="fa fa-phone"></i> Celular:</strong> {{beneficiario.celular}}</p>
                         <p><strong><i class="fa fa-tag"></i> Edad:</strong> {{beneficiario.edadPersona}}</p>

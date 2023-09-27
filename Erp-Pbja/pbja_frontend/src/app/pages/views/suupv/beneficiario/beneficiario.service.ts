@@ -102,8 +102,7 @@ export class BeneficiarioService {
 
     var documento = buscarBeneficiario.nroDocumento;
     if(buscarBeneficiario.complemento != undefined) {
-      //documento = buscarBeneficiario.nroDocumento + '-' + buscarBeneficiario.complemento;
-      documento = buscarBeneficiario.nroDocumento + buscarBeneficiario.complemento;
+      documento = buscarBeneficiario.nroDocumento + '-' + buscarBeneficiario.complemento;
     }
 
     return this.http.get<any>(`${this.host2}/gestanteSuppv/buscarTres/${documento}/${buscarBeneficiario.fechaNacimiento}`).pipe(
