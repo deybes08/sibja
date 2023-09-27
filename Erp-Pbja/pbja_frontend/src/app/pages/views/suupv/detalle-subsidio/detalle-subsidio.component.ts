@@ -129,7 +129,7 @@ export class DetalleSubsidioComponent implements OnInit {
     this.obtenerPaquete();
     this.getTipoAreaActivos();
     this.firmaHabilitada = 0; // Number(localStorage.getItem('x-fd-bja'));
-    console.log(this.firmaHabilitada);
+    //console.log(this.firmaHabilitada);
   }
 
   getBeneficiario() {
@@ -455,7 +455,7 @@ export class DetalleSubsidioComponent implements OnInit {
   }
 
   verificarMigrado(medico){
-    console.log(`${medico.nombres} ${medico.primerApellido} ${medico.segundoApellido}`);
+    //console.log(`${medico.nombres} ${medico.primerApellido} ${medico.segundoApellido}`);
     if(`${medico.nombres} ${medico.primerApellido} ${medico.segundoApellido}` == 'MEDICO  MIGRADOR null' ){
       return true;
     }else{
