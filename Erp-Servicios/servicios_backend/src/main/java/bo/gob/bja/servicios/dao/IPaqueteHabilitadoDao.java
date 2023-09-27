@@ -108,8 +108,6 @@ public interface IPaqueteHabilitadoDao extends JpaRepository<PaqueteHabilitado, 
             + "	da.idpersona = m.idpersona \n"
             + "inner join rrhh.asignacion_centro_salud acs on \n"
             + "	acs.id_documento_asignacion = da.id_documento_asignacion \n"
-            + "where \n"
-            + "	acs.activo = true \n"
             + ") medico on \n"
             + "ph.id_asignacion_centrosalud = medico.id_asignacion_centrosalud \n"
             + "where ph.id_paquete_habilitado not in(select et.idpaquetehabilitado from subsidio.entrega_paquete et where et.estado_registro) and \n"

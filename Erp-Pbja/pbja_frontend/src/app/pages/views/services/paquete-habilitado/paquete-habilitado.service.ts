@@ -40,7 +40,7 @@ export class PaqueteHabilitadoService {
           this.router.navigate(
             [`/administradorSuppv/${paqueteHabilitado.idPersona}`]
           );
-        }  
+        }
         return throwError(e);
       })
     );
@@ -92,7 +92,7 @@ export class PaqueteHabilitadoService {
 
     let documento = buscarBeneficiario.nroDocumento;
     if(buscarBeneficiario.complemento != undefined) {
-      documento = buscarBeneficiario.nroDocumento + '-' + buscarBeneficiario.complemento;
+      documento = buscarBeneficiario.nroDocumento + buscarBeneficiario.complemento;
     }
 
     return this.http.get<any>(`${this.hostServicioSedem}/${documento}/${buscarBeneficiario.fechaNacimiento}`).pipe(
@@ -112,7 +112,7 @@ export class PaqueteHabilitadoService {
           this.router.navigate(
             [`/administradorSuppv/${paqueteHabilitado.idPersona}`]
           );
-        }  
+        }
         return throwError(e);
       })
     );
