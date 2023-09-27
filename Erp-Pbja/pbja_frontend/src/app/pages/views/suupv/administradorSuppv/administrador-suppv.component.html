@@ -53,10 +53,10 @@
                             <table class="table table-condensed table-bordered">
                                 <thead>
                                     <tr>
+                                        <th>Nro. Formulario</th>
                                         <th>Número Embarazo</th>
                                         <th>Fecha Inscripción</th>
-                                        <th>Fecha Última Menstruación</th>
-                                        <th>Fecha Último Parto</th>
+                                        <th>Fecha Última Menstruación</th>                                        
                                         <th>Talla cm.</th>
                                         <th>Tipo Embarazo</th>
                                         <th>Subsidio Completo</th>
@@ -66,10 +66,10 @@
                                 </thead>
                                 <tbody>
                                     <tr *ngFor="let item of subsidios; let i = index ">
+                                        <td class="text-center"><span class="btn btn-success btn-sm">{{item.numeroFormularioSuppv}}</span></td>
                                         <td class="text-center">{{item.embarazo.numeroEmbarazo}}</td>
                                         <td>{{item.embarazo.fechaInscripcionSistema | date:'dd-MM-yyyy'}}</td>
-                                        <td>{{item.embarazo.fechaUltimaMenstruacion | date:'dd-MM-yyyy'}}</td>
-                                        <td>{{item.embarazo.fechaUltimoParto | date:'dd-MM-yyyy'}}</td>
+                                        <td>{{item.embarazo.fechaUltimaMenstruacion | date:'dd-MM-yyyy'}}</td>                                        
                                         <td>{{item.embarazo.talla}} cm.</td>
                                         <td>{{item.embarazo.tipoEmbarazo.descripcion}}</td>
                                         <td class="text-center">
@@ -82,7 +82,7 @@
                                         </td>
                                         <td>
                                             <a class="btn btn-default btn-sm" [routerLink]="[urlDetalle, beneficiario.idpersona, item.idSubsidio]"><i class="fa fa-search"></i></a> 
-                                            <a class="btn btn-info btn-sm text-white ml-2"><i class="fa fa-print"></i></a>                                                                                       
+                                            <a class="btn btn-info btn-sm text-white ml-2" (click)="getDetalleSubsidioReporte(detallePdf, item.idSubsidio)"><i class="fa fa-print"></i></a>                                                                                       
                                         </td>
                                     </tr>
                                    
@@ -131,3 +131,32 @@
     </div>
 </ng-template>
 <!-- Fin modal beneficiaria -->
+
+<!-- Modal reporte detalle subsidio -->
+<ng-template #detallePdf let-c="close" let-d="dismiss">
+    <div class="modal-header bg-dark text-white">
+        <h4 class="modal-title text-white">{{ tituloReporte }}</h4>
+    </div>
+    <div class="modal-body">
+        <div class="alert alert-info m-t-10 text-center" *ngIf="cargandoReporte">
+            <span class="align-bottom">
+                <i class="fa-pulse fa-spinner fas fa-2x"></i> 
+                <b>GENERANDO EL REPORTE ...</b>
+            </span>          
+        </div>
+        
+        <div class="row-fluid p-t-5" data-scrollbar="true" data-height="280px">
+            <div id="pdfvizualizador">
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button 
+        class="btn btn-danger" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cerrar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin modal ticket subsidio -->

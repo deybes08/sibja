@@ -14,6 +14,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.suppv.entities.PaqueteMigrado;
 import bo.gob.bja.suppv.services.IPaqueteMigradoService;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 
 @RestController
 @RequestMapping("/api")
@@ -42,4 +44,24 @@ public class PaqueteMigradoRestCtrl {
 		response.put("PaqueteMigrado", paqueteMigradoNew);
 		return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
 	}
+        
+        @GetMapping("/paqueteMigrado/{id}")
+        public ResponseEntity<?> show(@PathVariable Long id){
+            PaqueteMigrado paqueteMigrado = null;
+            Map<String, Object> response = new HashMap<>();
+
+            try {
+                paqueteMigrado = paqueteMigradoService.findByid(id);
+            } catch (DataAccessException e) {
+                response.put("mensaje", "Error al realizar la consulta en la base de datos");
+                response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+                return new ResponseEntity<>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+            }
+            if (paqueteMigrado == null) {
+                response.put("mensaje", "El ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+                return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
+            } 
+
+            return new ResponseEntity<>(paqueteMigrado, HttpStatus.OK);
+        }
 }

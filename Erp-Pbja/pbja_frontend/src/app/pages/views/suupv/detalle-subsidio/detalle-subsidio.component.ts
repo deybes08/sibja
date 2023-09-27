@@ -25,6 +25,8 @@ import { ReporteTicketService } from '../reporte/reporte-ticket.service';
 import { TipoAreaService } from '../tipo-area/tipo-area.service';
 import { bloquearRetrocesoNavegador } from '../../../../config/constantes';
 import { ReporteDetalleSubsidioService } from '../reporte/reporte-detalle-subsidio.service';
+import { FirmaDigitalService } from '../../services/firma-digital/firma-digital.service';
+import { PaqueteMigradoService } from '../../services/paqueteMigrado/paqueteMigrado.service';
 
 @Component({
   selector: 'app-detalle-subsidio',
@@ -79,7 +81,14 @@ export class DetalleSubsidioComponent implements OnInit {
   externo_editar:boolean=false;
   cargandoDataBeneficiario:boolean=false;
   cargandoDataSubsidio:boolean=false;
+  paqueteMigradoData:any={};
+
+  /*firma digital */
   firmaHabilitada:number;
+  procesoFirma:number;
+  firmando:boolean=false;
+  pin:string='';
+  /* fin firma digital*/
 
   constructor(
     private ngModal:NgbModal,
@@ -94,7 +103,9 @@ export class DetalleSubsidioComponent implements OnInit {
     private causaService: CausaService,
     private centroSaludService: CentroSaludService,
     private tipoAreaService: TipoAreaService,
-    private reporteDetalleSubsidioService: ReporteDetalleSubsidioService
+    private reporteDetalleSubsidioService: ReporteDetalleSubsidioService,
+    private firmaDigitalService:FirmaDigitalService,
+    private paqueteMigradoService: PaqueteMigradoService
 
   ) {
     this.modalOptions= {
@@ -117,8 +128,8 @@ export class DetalleSubsidioComponent implements OnInit {
     this.obtenerEmbarazo();
     this.obtenerPaquete();
     this.getTipoAreaActivos();
-    this.firmaHabilitada = Number(localStorage.getItem('x-fd-bja'));
-    console.log(this.firmaHabilitada);
+    this.firmaHabilitada = 0; // Number(localStorage.getItem('x-fd-bja'));
+    //console.log(this.firmaHabilitada);
   }
 
   getBeneficiario() {
@@ -246,7 +257,20 @@ export class DetalleSubsidioComponent implements OnInit {
       });
     }else{
       //verificar servicio jacobitus
-      
+        this.firmando=true;
+        this.procesoFirma=2;
+        // this.firmaDigitalService.verificarStatus().subscribe((response)=>{        
+        //   console.log(response);
+        // });
+      //
+      //pedir pin
+        
+      //
+      //enviar peticion
+
+      //
+      //mostrar respuesta
+
       //
     }
     
@@ -418,6 +442,16 @@ export class DetalleSubsidioComponent implements OnInit {
         this.isLoading_editar = false;
       });
     }
+  }
+
+  verDatosMigrados(dataMigrada, item){
+    this.ngModal.open(dataMigrada, this.modalOptions);
+    this.cargandoReporte=true;
+    this.paqueteMigradoService.getPaqueteHabilitado(item.idPaqueteHabilitado).subscribe((response) => {      
+      this.paqueteMigradoData= JSON.parse(response.datosMigracion);
+      //console.log(this.paqueteMigradoData);      
+      this.cargandoReporte=false;
+    });
   }
 
 }

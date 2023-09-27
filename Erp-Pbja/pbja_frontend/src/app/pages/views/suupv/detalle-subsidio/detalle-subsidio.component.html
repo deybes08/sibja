@@ -256,13 +256,20 @@
                         <div class="col-md-1">
                             <h1>{{item.numeroPaquete}}</h1>
                         </div>
-                        <div class="col-md-11 text-right" *ngIf="subsidio.estadoSubsidio=='ACTIVO'">                            
-                            <button
+                        <div class="col-md-11 text-right" >                            
+                            <button                                
                                 class="btn btn-default mr-1"
                                 title="Imprimir"
                                 (click)="getCargarReporte(mPdf, item.idPaqueteHabilitado)"
                                 >
                                 <i class="fa fa-print"></i>
+                            </button>
+                            <button                                
+                                class="btn btn-default mr-1"
+                                title="Ver Datos"
+                                (click)="verDatosMigrados(dataMigrada, item)"
+                                >
+                                <i class="fa fa-copy"></i>
                             </button>
                             <button
                                 *ngIf="!item.controlSubsidio.primeraHabilitacion && firmaHabilitada==0"
@@ -349,7 +356,7 @@
     <div class="modal-body">
         <div class="panel border">
             <div class="panel-body">
-                <form #myForm="ngForm" *ngIf="establecimientos.length>0">
+                <form #myForm="ngForm" *ngIf="establecimientos.length>0 && !firmando">
                     <div class="form-row mb-2">
                         <div class="col-md-12">
                             <label for="idCentroSalud">
@@ -511,7 +518,37 @@
                         </div>          
                     </div>
                 </form>
+                <div *ngIf="firmando">
+                    <div class="alert alert-info m-t-10 text-center" *ngIf="procesoFirma==0">
+                        <span class="align-bottom">
+                            <i class="fa-pulse fa-spinner fas fa-2x"></i> 
+                            <h5 class="ml-3">Verificando Servicio Jacobitus...</h5>
+                        </span>          
+                    </div>
+                    <div class="alert alert-danger m-t-10 text-center" *ngIf="procesoFirma==1">
+                        <span class="align-bottom">
+                            <i class="fa-pulse fa-spinner fas fa-2x"></i> 
+                            <h5 class="ml-3">Servicio no disponible. Debe instalar el software Jacobitus para continuar...</h5>
+                        </span>          
+                    </div>
+                    <div *ngIf="procesoFirma==2">
+                        <div class="form-group">
+                            <label for="">Ingrese su PIN:</label>
+                            <input
+                                type="password" 
+                                [(ngModel)]="pin"
+                                name="pin" 
+                                class="form-control"
+                                placeholder="Ingrese su PIN" 
+                            > 
+                        </div>                             
+                    </div>
+                    <div *ngIf="procesoFirma==3">
+                        Firmado correctamente <br>
+                        PDF
+                    </div>
 
+                </div>
                 <div class="alert alert-info m-t-10 text-center" *ngIf="!establecimientos.length>0">
                     <span class="align-bottom">
                         <i class="fa-pulse fa-spinner fas fa-2x"></i> 
@@ -531,13 +568,21 @@
     </div>
     <div class="modal-footer">
         <button 
-            *ngIf="establecimientos.length>0"
+            *ngIf="establecimientos.length>0 && !firmaHabilitada"
             class="btn btn-green" 
             [disabled]="!fechaControlCorrecta  || nuevoPaqueteForm.idCentroSalud==0 || !nuevoPaqueteForm.idCentroSalud || !aceptar || !nuevoPaqueteForm.idParametrica" 
             (click)="guardar()">
             <i class="fas fa-save"></i> 
             Guardar
-        </button>        
+        </button>
+        <button 
+            *ngIf="establecimientos.length>0 && firmaHabilitada"
+            class="btn btn-success" 
+            [disabled]="!fechaControlCorrecta  || nuevoPaqueteForm.idCentroSalud==0 || !nuevoPaqueteForm.idCentroSalud || !aceptar || !nuevoPaqueteForm.idParametrica" 
+            (click)="guardar()">
+            <i class="fas fa-pen-nib"></i> 
+            Guardar y Firmar
+        </button>   
         <button 
             class="btn btn-danger" 
             (click)="close()">
@@ -995,3 +1040,36 @@
     </div>
 </ng-template>
 <!-- Fin modal ticket subsidio -->
+
+<!-- Modal data migrada -->
+<ng-template #dataMigrada let-c="close" let-d="dismiss">
+    <div class="modal-header bg-dark text-white">
+        <h4 class="modal-title text-white"> Migración Datos Históricos </h4>
+    </div>
+    <div class="modal-body">
+        <div class="alert alert-info m-t-10 text-center" *ngIf="cargandoReporte">
+            <span class="align-bottom">
+                <i class="fa-pulse fa-spinner fas fa-2x"></i> 
+                <b>CARGANDO ...</b>
+            </span>          
+        </div>
+        <div *ngIf="!cargandoReporte">
+            <p><strong>Fum:</strong> {{paqueteMigradoData.fum}}</p>
+            <p><strong>Nro Paquete:</strong> {{paqueteMigradoData.nropaquete}}</p>
+            <p><strong>Fecha Control:</strong> {{paqueteMigradoData.fechacontrol}}</p>
+            <p><strong>Nro Formulario:</strong> {{paqueteMigradoData.nroformulario}}</p>
+            <p><strong>Usuario Registro:</strong> {{paqueteMigradoData.usuarioregistro}}</p>
+            <p><strong>Fecha Registro:</strong> {{paqueteMigradoData.fecharegistro}}</p>
+            <p><strong>Código:</strong> {{paqueteMigradoData.codigo}}</p>
+        </div>        
+    </div>
+    <div class="modal-footer">
+        <button 
+        class="btn btn-danger" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cerrar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin modal data migrada-->

@@ -11,6 +11,7 @@ export const environment = {
   host_registrarSistema: `${serverHost}:8781/app-registrarSistema`,
   host: `${serverHost}:8789/app-suppv`,
   hostServicioSedem: `${serverHost}:8800/app-servicios`,  
+  hostJacobitus: `http://apijacobitus/api`,
   recurso: '../../../../assets/',
   entorno: 'dev'
 };

@@ -51,7 +51,7 @@ public class FirmaDigitalRestCtrl {
     private final ObjectMapper objectMapper = new ObjectMapper();
     
     @PostMapping("/firmaDigital")
-    public ResponseEntity<?> creates() throws NoSuchAlgorithmException, KeyStoreException, KeyManagementException{
+    public ResponseEntity<?> firmaDigital() throws NoSuchAlgorithmException, KeyStoreException, KeyManagementException{
 
         Map<String, Object> response = new HashMap<>();
 
@@ -141,7 +141,7 @@ public class FirmaDigitalRestCtrl {
     }
     
     @GetMapping("/firmaDigital/verificarServicio")
-    public ResponseEntity<?> firmaDigital() throws NoSuchAlgorithmException, KeyStoreException, KeyManagementException {
+    public ResponseEntity<?> verificarServicio() throws NoSuchAlgorithmException, KeyStoreException, KeyManagementException {
                         
         RestTemplate restTemplate = restTemplateNoSSL();        
         
