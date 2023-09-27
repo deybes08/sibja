@@ -224,7 +224,6 @@ public class PaqueteHabilitadoRestCtrl {
                         } else {
                             paqueteHabilitadoData.setNombreCentroSaludExterno("");
                         }
-                        System.out.println("paquete data:" + paqueteHabilitadoData);
 
                         paquetesHabilitadoListado.add(paqueteHabilitadoData);
                         break;

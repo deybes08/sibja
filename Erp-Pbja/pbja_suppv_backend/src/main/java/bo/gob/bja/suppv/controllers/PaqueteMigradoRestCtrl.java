@@ -27,41 +27,23 @@ public class PaqueteMigradoRestCtrl {
 	@PostMapping("/paqueteMigrado")
 	public ResponseEntity<?> create(@RequestBody PaqueteMigrado paqueteMigrado) {
 
-		PaqueteMigrado paqueteMigradoNew = null;
-		Map<String, Object> response = new HashMap<>();
-		System.out.println(paqueteMigrado.getControlSubsidio());
-		try {
-			//paqueteMigrado.setDatosMigracion(paqueteMigrado.getDatosMigracion());
-			//paqueteMigrado.setControlSubsidio(paqueteMigrado.getControlSubsidio());
-			paqueteMigradoNew = paqueteMigradoService.save(paqueteMigrado);
+            PaqueteMigrado paqueteMigradoNew = null;
+            Map<String, Object> response = new HashMap<>();
+            try {
+                paqueteMigradoNew = paqueteMigradoService.save(paqueteMigrado);
 
-		} catch (DataAccessException e) {
-			response.put("mensaje", "Error al realizar la consulta en la base de datos");
-			response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-			return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
-		}
-		response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
-		response.put("PaqueteMigrado", paqueteMigradoNew);
-		return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+            } catch (DataAccessException e) {
+                response.put("mensaje", "Error al realizar la consulta en la base de datos");
+                response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+            }
+            response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
+            response.put("PaqueteMigrado", paqueteMigradoNew);
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
 	}
         
         @GetMapping("/paqueteMigrado/{id}")
         public ResponseEntity<?> show(@PathVariable Long id){
-            PaqueteMigrado paqueteMigrado = null;
-            Map<String, Object> response = new HashMap<>();
-
-            try {
-                paqueteMigrado = paqueteMigradoService.findByid(id);
-            } catch (DataAccessException e) {
-                response.put("mensaje", "Error al realizar la consulta en la base de datos");
-                response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-                return new ResponseEntity<>(response,HttpStatus.INTERNAL_SERVER_ERROR);
-            }
-            if (paqueteMigrado == null) {
-                response.put("mensaje", "El ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
-                return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
-            } 
-
-            return new ResponseEntity<>(paqueteMigrado, HttpStatus.OK);
+            return new ResponseEntity<>(paqueteMigradoService.findByid(id), HttpStatus.OK);
         }
 }

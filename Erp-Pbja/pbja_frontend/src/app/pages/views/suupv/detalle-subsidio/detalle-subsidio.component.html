@@ -264,13 +264,6 @@
                                 >
                                 <i class="fa fa-print"></i>
                             </button>
-                            <button                                
-                                class="btn btn-default mr-1"
-                                title="Ver Datos"
-                                (click)="verDatosMigrados(dataMigrada, item)"
-                                >
-                                <i class="fa fa-copy"></i>
-                            </button>
                             <button
                                 *ngIf="!item.controlSubsidio.primeraHabilitacion && firmaHabilitada==0"
                                 class="btn btn-default"
@@ -318,7 +311,8 @@
                         </div>
                         <div class="row">
                             <b class="mr-2">Medico BJA:</b>
-                            <span>{{item.asignacionCentroSalud.documentoAsignacion.medico.nombres}} {{item.asignacionCentroSalud.documentoAsignacion.medico.primerApellido}} {{item.asignacionCentroSalud.documentoAsignacion.medico.segundoApellido}}</span>
+                            <span *ngIf="verificarMigrado(item.asignacionCentroSalud.documentoAsignacion.medico)" class="text-blue" style="cursor: pointer;" (click)="verDatosMigrados(dataMigrada, item)"> {{item.asignacionCentroSalud.documentoAsignacion.medico.nombres}} {{item.asignacionCentroSalud.documentoAsignacion.medico.primerApellido}} {{item.asignacionCentroSalud.documentoAsignacion.medico.segundoApellido}}</span>
+                            <span *ngIf="!verificarMigrado(item.asignacionCentroSalud.documentoAsignacion.medico)">{{item.asignacionCentroSalud.documentoAsignacion.medico.nombres}} {{item.asignacionCentroSalud.documentoAsignacion.medico.primerApellido}} {{item.asignacionCentroSalud.documentoAsignacion.medico.segundoApellido}}</span>
                         </div>
                     </div>
                 </div>
@@ -1056,10 +1050,10 @@
         <div *ngIf="!cargandoReporte">
             <p><strong>Fum:</strong> {{paqueteMigradoData.fum}}</p>
             <p><strong>Nro Paquete:</strong> {{paqueteMigradoData.nropaquete}}</p>
-            <p><strong>Fecha Control:</strong> {{paqueteMigradoData.fechacontrol}}</p>
+            <p><strong>Fecha Control:</strong> {{paqueteMigradoData.fechacontrol | date: 'dd-MM-yyyy hh:mm:ss'}}</p>
             <p><strong>Nro Formulario:</strong> {{paqueteMigradoData.nroformulario}}</p>
             <p><strong>Usuario Registro:</strong> {{paqueteMigradoData.usuarioregistro}}</p>
-            <p><strong>Fecha Registro:</strong> {{paqueteMigradoData.fecharegistro}}</p>
+            <p><strong>Fecha Registro:</strong> {{paqueteMigradoData.fecharegistro | date: 'dd-MM-yyyy hh:mm:ss'}}</p>
             <p><strong>Código:</strong> {{paqueteMigradoData.codigo}}</p>
         </div>        
     </div>
