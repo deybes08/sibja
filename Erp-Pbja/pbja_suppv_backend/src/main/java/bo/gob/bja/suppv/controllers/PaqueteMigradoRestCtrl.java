@@ -44,6 +44,6 @@ public class PaqueteMigradoRestCtrl {
         
         @GetMapping("/paqueteMigrado/{id}")
         public ResponseEntity<?> show(@PathVariable Long id){
-            return new ResponseEntity<>(paqueteMigradoService.findByid(id), HttpStatus.OK);
+            return new ResponseEntity<>(paqueteMigradoService.findByControlSubsidioIdControlSubsidio(id), HttpStatus.OK);
         }
 }
