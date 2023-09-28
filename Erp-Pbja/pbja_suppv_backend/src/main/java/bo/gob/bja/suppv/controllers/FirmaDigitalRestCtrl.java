@@ -57,8 +57,8 @@ public class FirmaDigitalRestCtrl {
         headers.setAccept(Arrays.asList(MediaType.APPLICATION_PDF, MediaType.APPLICATION_OCTET_STREAM));
         HttpEntity entity = new HttpEntity<>(headers);
 
-        Integer id = 426;
-        Integer idSubsidio = 249;
+        Integer id = 1119572;
+        Integer idSubsidio = 369244;
 
         String request = urlSuppv + "ticketSubsidio/" + id + "/" + idSubsidio;
 
