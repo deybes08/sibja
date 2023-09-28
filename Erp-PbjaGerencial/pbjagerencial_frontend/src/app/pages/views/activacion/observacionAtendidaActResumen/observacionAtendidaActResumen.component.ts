@@ -31,12 +31,8 @@ export class ObservacionAtendidaActResumenComponent implements OnInit {
   dactivacions: MesActivacionDTO[];
   dactivacion: MesActivacionDTO;
 
-  ddepartamentos: Departamento[];
-  dprovincias: Provincia[];
-  dmunicipios: Municipio[];
-  ddepartamento: Departamento;
-  dprovincia: Provincia;
-  dmunicipio: Municipio;
+  dtipoReportes = [];
+  dtipoReporte;
 
   /*Usuario*/
   dusuario: Usuario = new Usuario();
@@ -54,8 +50,8 @@ export class ObservacionAtendidaActResumenComponent implements OnInit {
   ngOnInit() {   
     this.dusuario = JSON.parse(this.loginService.leerCookie('usuario')) as Usuario;
     this.getGestionActivacion();
-    this.getDepartamentosUsuario(this.dusuario);
-  }
+    this.dtipoReportes = [];
+  }    
 
   getGestionActivacion() { 
     this.activacionService.getGestionActivacion()
@@ -69,57 +65,21 @@ export class ObservacionAtendidaActResumenComponent implements OnInit {
     this.dparametrosReporte.departamento = "undefined";
     this.dparametrosReporte.provincia = "undefined";
     this.dparametrosReporte.municipio = "undefined";
-    this.ddepartamento = undefined;
+    this.dtipoReporte = undefined;
 
     if(this.dgestion === undefined || this.dgestion === "undefined"){
       this.dactivacions = [];
-      this.dprovincias = [];
-      this.dmunicipios = [];
+      this.dtipoReportes = [];
     }else{
       this.activacionService.getMesActivacion(this.dgestion)
       .subscribe((response) => {
         this.dactivacions = response;
-        this.dprovincias = [];
-        this.dmunicipios = [];
+        this.dtipoReportes = [{id:'resumenGeneralAtendidas',desc:'Resumen General Atendidas'},{id:'resumenGeneralObs',desc:'Resumen General Observaciones'}];
       });
     }
   }
 
-  getDepartamentosUsuario(dusuario) { 
-    this.usuarioService.getAllDepartamentosUsuario(dusuario.idusuario)
-    .subscribe((response) => {
-      this.ddepartamentos = response.departamentos;
-    });
-  }
-
-  getAllProvincias(departamento) {
-    this.dparametrosReporte.provincia = "undefined";
-    this.dparametrosReporte.municipio = "undefined";
-    if(departamento === undefined || departamento === "undefined"){
-      this.dprovincias = [];
-      this.dmunicipios = [];
-    }else{
-      this.provinciaService.getAllProvincias(departamento.codigo)
-      .subscribe((response) => {
-        this.dprovincias = response;
-        this.dmunicipios = [];
-      });
-    }
-  }
-
-  getAllMunicipios(provincia) {    
-    this.dparametrosReporte.municipio = "undefined";
-    if(provincia === undefined || provincia === "undefined"){
-      this.dmunicipios = [];
-    }else{
-      this.municipioService.getAllMunicipios(provincia.id)
-      .subscribe((response) => {
-        this.dmunicipios = response;
-      });
-   }
-  }
-
-  getCargarReporte(tipo:string){
+  getCargarReporte(tipo:string,reporte:string){
     this.dparametrosReporte.tipo = tipo;
     this.dparametrosReporte.usuario = this.loginService.usuario.usuario;
     this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);
@@ -127,7 +87,13 @@ export class ObservacionAtendidaActResumenComponent implements OnInit {
     if(tipo === 'pdf'){
       this.deletehijo();
     }
-    this.getSeguimientoObsActivacion();
+
+    if(reporte === 'resumenGeneralAtendidas'){
+      this.getSeguimientoObsAtendidasResumenGeneral();
+    }else{
+      this.getSeguimientoObsResumenGeneral();
+    }
+
   }
 
   deletehijo(){
@@ -137,8 +103,8 @@ export class ObservacionAtendidaActResumenComponent implements OnInit {
     }
   }
 
-  getSeguimientoObsActivacion(){
-    this.activacionService.getSeguimientoObsAtendidasDepto(this.dparametrosReporte).subscribe( data=> {
+  getSeguimientoObsAtendidasResumenGeneral(){
+    this.activacionService.getSeguimientoObsAtendidasResumenGeneral(this.dparametrosReporte).subscribe( data=> {
       const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });
       this.reporteURL = window.URL.createObjectURL(file);
       this.carga = false;
@@ -146,16 +112,8 @@ export class ObservacionAtendidaActResumenComponent implements OnInit {
     })
   }
 
-  getCargarReporteExcel(tipo:string){
-    this.dparametrosReporte.tipo = tipo;
-    this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);
-    this.carga = true;
-    //this.deletehijo();
-    this.getSeguimientoObsActivacionExcel();
-  }
-
-  getSeguimientoObsActivacionExcel(){
-    this.activacionService.getSeguimientoObsActivacionExcel(this.dparametrosReporte).subscribe( data=> {
+  getSeguimientoObsResumenGeneral(){
+    this.activacionService.getSeguimientoObsResumenGeneral(this.dparametrosReporte).subscribe( data=> {
       const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });
       this.reporteURL = window.URL.createObjectURL(file);
       this.carga = false;

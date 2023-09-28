@@ -506,18 +506,15 @@ public class ActivacionRestCtrl {
 	        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
 
 	        Map<String, Object> datos = new HashMap<>();         
-	        datos.put("dirlogo", dirlogo.toString());
+	        datos.put("dirLogo", dirlogo.toString());
 	        datos.put("dirmagua", dirmagua.toString());
-	        datos.put("dirlogopie", dirlogopie.toString());
+	        datos.put("dirLogopie", dirlogopie.toString());
 	        datos.put("format", parametrosReporte.getTipo());        
 	        datos.put("usuario", parametrosReporte.getUsuario());
 	        
-	        datos.put("mesActInicio", Integer.parseInt(parametrosReporte.getMes()));
-	        datos.put("mesActFin", Integer.parseInt(parametrosReporte.getMes())+1);
-	        datos.put("gestion", parametrosReporte.getGestion());	
-	        datos.put("departamento", parametrosReporte.getDepartamento());
-	        datos.put("provincia", parametrosReporte.getProvincia());
-	        datos.put("municipio", parametrosReporte.getMunicipio());
+	        datos.put("mesInicio", Integer.parseInt(parametrosReporte.getMes()));
+	        datos.put("mesFinal", Integer.parseInt(parametrosReporte.getMes())+1);
+	        datos.put("annio", Integer.parseInt(parametrosReporte.getGestion()));
 	            
 	        try (Connection conexion = secondaryDataSource.getConnection();){
 	        	
@@ -554,7 +551,7 @@ public class ActivacionRestCtrl {
 			}
 	    };
 	    
-	    @PostMapping("/activacion/	")
+	    @PostMapping("/activacion/seguimientoObsResumenGeneral")
 	    public void seguimientoObsResumenGeneral(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
 	        
 	        Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
@@ -566,18 +563,15 @@ public class ActivacionRestCtrl {
 	        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
 
 	        Map<String, Object> datos = new HashMap<>();         
-	        datos.put("dirlogo", dirlogo.toString());
+	        datos.put("dirLogo", dirlogo.toString());
 	        datos.put("dirmagua", dirmagua.toString());
-	        datos.put("dirlogopie", dirlogopie.toString());
+	        datos.put("dirLogopie", dirlogopie.toString());
 	        datos.put("format", parametrosReporte.getTipo());        
 	        datos.put("usuario", parametrosReporte.getUsuario());
 	        
-	        datos.put("mesActInicio", Integer.parseInt(parametrosReporte.getMes()));
-	        datos.put("mesActFin", Integer.parseInt(parametrosReporte.getMes())+1);
-	        datos.put("gestion", parametrosReporte.getGestion());	
-	        datos.put("departamento", parametrosReporte.getDepartamento());
-	        datos.put("provincia", parametrosReporte.getProvincia());
-	        datos.put("municipio", parametrosReporte.getMunicipio());
+	        datos.put("mesInicio", Integer.parseInt(parametrosReporte.getMes()));
+	        datos.put("mesFinal", Integer.parseInt(parametrosReporte.getMes())+1);
+	        datos.put("annio", Integer.parseInt(parametrosReporte.getGestion()));
 	            
 	        try (Connection conexion = secondaryDataSource.getConnection();){
 	        	

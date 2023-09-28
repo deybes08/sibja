@@ -52,6 +52,7 @@ from (
 	ph.numero_paquete, count(ph.numero_paquete) as cantidad from subsidio.paquete_habilitado ph  
     inner join rrhh.asignacion_centro_salud acs on  acs.id_asignacion_centrosalud = ph.id_asignacion_centrosalud 
     inner join subsidio.control_subsidio cs on cs.id_control_subsidio = ph.idcontrolsubsidio
+	where cs.primera_habilitacion = false 
 	group by id_centro_salud, fecha_control,  numero_paquete order by 1, 2,3',	
 	'select distinct numero_paquete as paquete from subsidio.paquete_habilitado order by 1'
 	) as ct (key text,p1 int4, p2 int4, p3 int4,p4 int4 )	
@@ -273,7 +274,7 @@ order by 3, 2]]>
 					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font isBold="true"/>
 					</textElement>
-					<textFieldExpression><![CDATA["NUEVOS PAQUETES HABILITADOS SUPPV" + "\n" + "Del "+DATEFORMAT($P{fechaInicio},"dd/MM/yyyy") +" al "+DATEFORMAT($P{fechaFin},"dd/MM/yyyy")]]></textFieldExpression>
+					<textFieldExpression><![CDATA["SEGUIMIENTO PAQUETES HABILITADOS SUPPV" + "\n" + "Del "+DATEFORMAT($P{fechaInicio},"dd/MM/yyyy") +" al "+DATEFORMAT($P{fechaFin},"dd/MM/yyyy")]]></textFieldExpression>
 				</textField>
 			</frame>
 		</band>
