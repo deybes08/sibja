@@ -57,8 +57,6 @@ public class FirmaDigitalRestCtrl {
     @PostMapping("/firmaDigital")
     public ResponseEntity<?> firmaDigital(@RequestBody PaqueteHabilitadoDTO paqueteHabilitadoDTO) throws NoSuchAlgorithmException, KeyStoreException, KeyManagementException, IOException {
         
-        //System.out.println("paqueteHabilitado "+paqueteHabilitadoDTO);
-        
         Map<String, Object> response = new HashMap<>();
         PaqueteHabilitado paqueteHabilitado = null;
         
