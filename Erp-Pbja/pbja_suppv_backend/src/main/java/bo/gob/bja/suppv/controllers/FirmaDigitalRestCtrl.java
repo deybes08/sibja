@@ -70,10 +70,8 @@ public class FirmaDigitalRestCtrl {
         
         Map<String, String> bodyParamMapPaqueteHabilitado = new HashMap<>();
                     
-        //bodyParamMapPaqueteHabilitado.put("idPaqueteHabilitado", paqueteHabilitadoDTO.getIdPaqueteHabilitado().toString());
         bodyParamMapPaqueteHabilitado.put("numeroPaquete", paqueteHabilitadoDTO.getNumeroPaquete().toString());
         bodyParamMapPaqueteHabilitado.put("idCentroSalud", paqueteHabilitadoDTO.getIdCentroSalud().toString());
-        //bodyParamMapPaqueteHabilitado.put("idControlSubsidio", paqueteHabilitadoDTO.getIdControlSubsidio().toString());
         bodyParamMapPaqueteHabilitado.put("fechaVigente", paqueteHabilitadoDTO.getFechaVigente().toString());
         bodyParamMapPaqueteHabilitado.put("idPersona", paqueteHabilitadoDTO.getIdPersona().toString());
         bodyParamMapPaqueteHabilitado.put("idSubsidio", paqueteHabilitadoDTO.getIdSubsidio().toString());
