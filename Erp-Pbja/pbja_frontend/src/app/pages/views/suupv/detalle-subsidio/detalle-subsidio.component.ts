@@ -271,7 +271,6 @@ export class DetalleSubsidioComponent implements OnInit {
   }
 
   firmar(){
-    //enviar peticion
     this.envioFirma=true;
     this.firmaDigitalService.firmar(this.paqueteHabilitadoDTO).subscribe((response)=>{  
       let data = response.pdfFirmado;
@@ -281,9 +280,7 @@ export class DetalleSubsidioComponent implements OnInit {
       this.procesoFirma=3;
       this.envioFirma=false;
       this.obtenerPaquete();
-      //
     });
-    //   
   }
 
   b64toBlob (b64Data, contentType='', sliceSize=512) {

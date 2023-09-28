@@ -51,6 +51,9 @@ public class FirmaDigitalRestCtrl {
     private final static String token = "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJVc3VhcmlvIjoiZXJpa2EuY29jYTI4MSIsIkVtYWlsIjoiaGFtdWtpMjAxMUBob3RtYWlsLmNvbSIsInVzZXJfbmFtZSI6ImVyaWthLmNvY2EyODEiLCJTZWd1bmRvQXBlbGxpZG8iOiJIVVJUQURPIiwiUHJpbWVyQXBlbGxpZG8iOiJDT0NBIiwiYXV0aG9yaXRpZXMiOlsiUk9MX0FQUC1QQkpBX0FETUlOIiwiUk9MX0FQUC1QQkpBX1RFQ05JQ09fU1VCU0lESU8iLCJST0xfQVBQLVJSSEhfRlVOQ0lPTkFSSU8iLCJST0xfQVBQLUJBTkNBUklaQUNJT05fTUVESUNPX0JPTk8iLCJST0xfQVBQLVBCSkFHRVJFTkNJQUxfTUVESUNPX0JPTk8iXSwiY2xpZW50X2lkIjoic3NvYWRtaW4iLCJOb21icmVzIjoiRVJJS0EgTkVJVkEiLCJpZHAiOjI4MSwiZm90byI6bnVsbCwic2NvcGUiOlsicmVhZCIsIndyaXRlIl0sImlkdSI6MzQxLCJleHAiOjE3MDM1Mzg3MTgsImp0aSI6IjBkYWEyODQ1LTI0ZWMtNDk0MC04ODA1LTViZmRjYzRjZTQ5MCJ9.B7sfaZVZz2rJQhjQZW_ek7tvURuGnRDuIAbydUM7dKAeEZR8nCf_cLwNXIE4IGCn9GH-beq9E26cTfNWRTNVjyuQcN5LLWZ_1fAtHNJmuDVVkE96gxwRDQUpdfNHhGJrLBv4s7QdohpmQmZUCn_Am0FVOk8jcBuJwn1SN-ru9cXF59iflPGVADpd6OUNKmLSXgfpdnOt2dpRmLB8-ZkbnCDG5FkgmG_EuCH83aa7JUJ9pwH8CAyJe8o9xrlsMUJuqQxfXGTfFNu4jjGpCqCyrqyhQRtA9oOjf42KpNKnUXzAmpt8dwUZyT4oMnliL0ciCMMd6lMQk8_Vfkcqap2LjQ";
 
     private final ObjectMapper objectMapper = new ObjectMapper();
+        
+    @Value("${ruta.pdf_firmados}")
+    private String rutaFirmas;
     
     @Autowired
     private IPaqueteHabilitadoService paquetehabilitadoService;
@@ -126,14 +129,12 @@ public class FirmaDigitalRestCtrl {
                     RespuestaFirmaDigital res = (restTemplateFirmar.exchange(urlFirmar, HttpMethod.POST, requestEntity, RespuestaFirmaDigital.class)).getBody();
                     
                     //////
-                    byte[] decodedBytes = Base64.getDecoder().decode(res.getDatos().getPdf_firmado());
-            
-                    Files.write(Paths.get("/home/ariel/firmado.pdf"), decodedBytes, StandardOpenOption.CREATE);
+                    byte[] decodedBytes = Base64.getDecoder().decode(res.getDatos().getPdf_firmado());            
+                    Files.write(Paths.get(rutaFirmas + id +".pdf"), decodedBytes, StandardOpenOption.CREATE);
                     
                     response.put("codigo", 1);
                     response.put("mensaje", "Se firmó correctamente");
-                    response.put("pdfFirmado", res.getDatos().getPdf_firmado());
-                    
+                    response.put("pdfFirmado", res.getDatos().getPdf_firmado());                    
                     return new ResponseEntity<>(response, HttpStatus.OK);
                     
                 } catch (KeyManagementException | KeyStoreException | NoSuchAlgorithmException | RestClientException e) {
