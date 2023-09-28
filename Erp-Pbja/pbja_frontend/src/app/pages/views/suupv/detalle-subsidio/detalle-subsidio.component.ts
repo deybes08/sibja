@@ -274,7 +274,7 @@ export class DetalleSubsidioComponent implements OnInit {
     //enviar peticion
     this.envioFirma=true;
     this.firmaDigitalService.firmar(this.paqueteHabilitadoDTO).subscribe((response)=>{  
-      let data = response.mensaje.datos.pdf_firmado;
+      let data = response.pdfFirmado.datos.pdf_firmado;
       let fileblob = this.b64toBlob(data, 'application/pdf');
       this.reporteUrl = window.URL.createObjectURL(fileblob);      
       this.visualizarReporte();

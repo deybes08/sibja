@@ -128,7 +128,8 @@ public class FirmaDigitalRestCtrl {
                     
                     //////
                     response.put("codigo", 1);
-                    response.put("mensaje", res);
+                    response.put("mensaje", "Se firmó correctamente");
+                    response.put("pdfFirmado", res);
                     
                     return new ResponseEntity<>(response, HttpStatus.OK);
                     
