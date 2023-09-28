@@ -107,9 +107,7 @@ public class FirmaDigitalRestCtrl {
                 RestTemplate restTemplate = restTemplateNoSSL();
                 try {
                     ResponseEntity result = restTemplate.exchange(request, HttpMethod.GET, entity, byte[].class);
-                    byte[] content = (byte[]) result.getBody();
-                    
-                    Files.write(Paths.get("/home/ariel/firmado.pdf"), content, StandardOpenOption.CREATE);
+                    byte[] content = (byte[]) result.getBody();                    
                     
                     String base64 = Base64.getEncoder().encodeToString(content);
                     
@@ -128,11 +126,13 @@ public class FirmaDigitalRestCtrl {
                     RespuestaFirmaDigital res = (restTemplateFirmar.exchange(urlFirmar, HttpMethod.POST, requestEntity, RespuestaFirmaDigital.class)).getBody();
                     
                     //////
+                    byte[] decodedBytes = Base64.getDecoder().decode(res.getDatos().getPdf_firmado());
+            
+                    Files.write(Paths.get("/home/ariel/firmado.pdf"), decodedBytes, StandardOpenOption.CREATE);
                     
-                    System.out.println("pdf firmado"+ res);
                     response.put("codigo", 1);
                     response.put("mensaje", "Se firmó correctamente");
-                    response.put("pdfFirmado", res);
+                    response.put("pdfFirmado", res.getDatos().getPdf_firmado());
                     
                     return new ResponseEntity<>(response, HttpStatus.OK);
                     
