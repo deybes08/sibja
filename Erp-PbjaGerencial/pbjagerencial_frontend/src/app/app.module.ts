@@ -78,6 +78,8 @@ import { ObservacionAtendidaActDeptoComponent } from './pages/views/activacion/o
 import { SeguimientoObservacionActComponent } from './pages/views/activacion/seguimientoObservacionAct/seguimientoObservacionAct.component';
 import { DetalleActivacionBeneficiarioComponent } from './pages/views/activacion/detalleActivacionBeneficiario/detalleActivacionBeneficiario.component';
 import { NuevosPaquetesHabilitadosComponent } from './pages/views/suppv/nuevos-paquetes-habilitados/nuevos-paquetes-habilitados.component';
+import { ObservacionAtendidaActResumenComponent } from './pages/views/activacion/observacionAtendidaActResumen/observacionAtendidaActResumen.component';
+import { SeguimientoPaquetesHabilitadosComponent } from './pages/views/suppv/seguimiento-paquetes-habilitados/seguimiento-paquetes-habilitados.component';
 
 @NgModule({
   declarations: [
@@ -117,7 +119,9 @@ import { NuevosPaquetesHabilitadosComponent } from './pages/views/suppv/nuevos-p
     TableroDepartamentoComponent,
     SeguimientoObservacionActComponent,
     DetalleActivacionBeneficiarioComponent,
-    NuevosPaquetesHabilitadosComponent
+    NuevosPaquetesHabilitadosComponent,
+    ObservacionAtendidaActResumenComponent,
+    SeguimientoPaquetesHabilitadosComponent,
 
   ],
   imports: [

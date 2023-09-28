@@ -494,6 +494,121 @@ public class ActivacionRestCtrl {
 	    };
 	    
 	    
+	    @PostMapping("/activacion/seguimientoObsAtendidasResumenGeneral")
+	    public void seguimientoObsAtendidasResumenGeneral(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
+	        
+	        Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
+	        Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();  
+	        Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
+	        Path reporte = Paths.get(rutareporte+"/activacion").resolve("SeguimientoObsAtendidasResumeGeneral.jrxml").toAbsolutePath(); 
+
+	        File file = ResourceUtils.getFile(reporte.toString());
+	        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+
+	        Map<String, Object> datos = new HashMap<>();         
+	        datos.put("dirLogo", dirlogo.toString());
+	        datos.put("dirmagua", dirmagua.toString());
+	        datos.put("dirLogopie", dirlogopie.toString());
+	        datos.put("format", parametrosReporte.getTipo());        
+	        datos.put("usuario", parametrosReporte.getUsuario());
+	        
+	        datos.put("mesInicio", Integer.parseInt(parametrosReporte.getMes()));
+	        datos.put("mesFinal", Integer.parseInt(parametrosReporte.getMes())+1);
+	        datos.put("annio", Integer.parseInt(parametrosReporte.getGestion()));
+	            
+	        try (Connection conexion = secondaryDataSource.getConnection();){
+	        	
+	        	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);    
+	        
+		        if(parametrosReporte.getTipo().equals("pdf")){
+		            response.setContentType("application/x-pdf");
+		        }else{
+		            response.setContentType("application/vnd.ms-excel");
+		        }
+		
+		        response.setHeader("Content-disposition", "inline; filename=SeguimientoObsAtendidasResumenGeneral."+parametrosReporte.getTipo());
+		
+		        OutputStream outStream = response.getOutputStream();
+		
+		        if(parametrosReporte.getTipo().equals("pdf")){
+		            JasperExportManager.exportReportToPdfStream(jasperPrint,outStream);
+		        }
+		        if(parametrosReporte.getTipo().equals("xlsx")){
+		            JRXlsxExporter exporter = new JRXlsxExporter();
+		            exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+		            exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+		            SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+		            configuration.setOnePagePerSheet(true);
+		            configuration.setDetectCellType(true);
+		            exporter.setConfiguration(configuration);
+		            exporter.exportReport();
+		        }     
+		        
+			} catch (JRException| SQLException  e) {
+				e.printStackTrace();
+				logger.error("Error");
+				logger.error(e.toString());
+			}
+	    };
+	    
+	    @PostMapping("/activacion/seguimientoObsResumenGeneral")
+	    public void seguimientoObsResumenGeneral(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
+	        
+	        Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
+	        Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();  
+	        Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
+	        Path reporte = Paths.get(rutareporte+"/activacion").resolve("SeguimientoObsResumenGeneral.jrxml").toAbsolutePath(); 
+
+	        File file = ResourceUtils.getFile(reporte.toString());
+	        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+
+	        Map<String, Object> datos = new HashMap<>();         
+	        datos.put("dirLogo", dirlogo.toString());
+	        datos.put("dirmagua", dirmagua.toString());
+	        datos.put("dirLogopie", dirlogopie.toString());
+	        datos.put("format", parametrosReporte.getTipo());        
+	        datos.put("usuario", parametrosReporte.getUsuario());
+	        
+	        datos.put("mesInicio", Integer.parseInt(parametrosReporte.getMes()));
+	        datos.put("mesFinal", Integer.parseInt(parametrosReporte.getMes())+1);
+	        datos.put("annio", Integer.parseInt(parametrosReporte.getGestion()));
+	            
+	        try (Connection conexion = secondaryDataSource.getConnection();){
+	        	
+	        	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);    
+	        
+		        if(parametrosReporte.getTipo().equals("pdf")){
+		            response.setContentType("application/x-pdf");
+		        }else{
+		            response.setContentType("application/vnd.ms-excel");
+		        }
+		
+		        response.setHeader("Content-disposition", "inline; filename=SeguimientoObsResumenGeneral."+parametrosReporte.getTipo());
+		
+		        OutputStream outStream = response.getOutputStream();
+		
+		        if(parametrosReporte.getTipo().equals("pdf")){
+		            JasperExportManager.exportReportToPdfStream(jasperPrint,outStream);
+		        }
+		        if(parametrosReporte.getTipo().equals("xlsx")){
+		            JRXlsxExporter exporter = new JRXlsxExporter();
+		            exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+		            exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+		            SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+		            configuration.setOnePagePerSheet(true);
+		            configuration.setDetectCellType(true);
+		            exporter.setConfiguration(configuration);
+		            exporter.exportReport();
+		        }     
+		        
+			} catch (JRException| SQLException  e) {
+				e.printStackTrace();
+				logger.error("Error");
+				logger.error(e.toString());
+			}
+	    };
+	    
+	    
 	    /*reportes excel sin formato*/
 	    
 	    @PostMapping("/activacion/seguimientoObsActivacionExcel")

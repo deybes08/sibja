@@ -1,0 +1,54 @@
+<!-- begin panel -->
+<panel title="{{tituloPanel}}" panelClass="m-0" bodyClass="p-5">
+  <div class="row p-b-5">
+
+    <div class="col-md-2"> 
+      <div class="input-group">
+        <label class="col-form-label text-right p-r-5">Gestion : </label>
+        <select class="form-control" [(ngModel)]="dgestion" name="dgestion" 
+          (ngModelChange)="getMesActivacion(); dparametrosReporte.gestion = dgestion.trim()">
+          <option value="undefined" selected>Todos</option>
+          <option *ngFor="let dato of dgestions" [value]="dato.gestion">{{dato.gestion}}</option>
+        </select>
+      </div>
+    </div>  
+
+    <div class="col-md-3"> 
+      <div class="input-group">
+        <label class="col-form-label text-right p-r-5">Mes Activacion : </label>
+        <select class="form-control" [(ngModel)]="dactivacion" name="dactivacion" 
+          (ngModelChange)="dparametrosReporte.mes = dactivacion.id;  dtipoReporte=undefined">
+          <option value="undefined" selected>Todos</option>
+          <option *ngFor="let dato of dactivacions" [ngValue]="dato">{{dato.mes}}</option>
+        </select>
+      </div>
+    </div>  
+
+    <div class="col-md-4"> 
+      <div class="input-group">
+        <label class="col-form-label text-right p-r-5">Tipo Reporte : </label>
+        <select class="form-control" [(ngModel)]="dtipoReporte" name="TipoReporte">
+          <option value="undefined" selected>Todos</option>
+          <option *ngFor="let dato of dtipoReportes" [value]="dato.id">{{dato.desc}}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="col-md-3 text-right">
+      <button class="btn btn-danger m-l-5" type="button" (click)="getCargarReporte('pdf',dtipoReporte)" title="Generar Pdf"><i class="fa fa-file-pdf"></i> Pdf </button> 
+    </div>  
+
+
+  </div>
+
+  <hr class="m-5"/>
+
+  <div class="row-fluid p-t-10" data-scrollbar="true" data-height="280px">
+    <div class="alert alert-info m-t-10 text-center" *ngIf="carga">
+      <span class="align-bottom"><i class="fa-pulse fa-spinner fas fa-2x"></i> <b>  CARGANDO INFORMACION ...</b> </span>     
+    </div> 
+    <div id="pdfvizualizador"></div>
+
+  </div>   
+</panel>
+<!-- end panel --> 

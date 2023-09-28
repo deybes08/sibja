@@ -33,6 +33,8 @@ import { TableroDepartamentoComponent } from './pages/views/tableroControl/table
 import { SeguimientoObservacionActComponent } from './pages/views/activacion/seguimientoObservacionAct/seguimientoObservacionAct.component';
 import { DetalleActivacionBeneficiarioComponent } from './pages/views/activacion/detalleActivacionBeneficiario/detalleActivacionBeneficiario.component';
 import { NuevosPaquetesHabilitadosComponent } from './pages/views/suppv/nuevos-paquetes-habilitados/nuevos-paquetes-habilitados.component';
+import { SeguimientoPaquetesHabilitadosComponent } from './pages/views/suppv/seguimiento-paquetes-habilitados/seguimiento-paquetes-habilitados.component';
+import { ObservacionAtendidaActResumenComponent } from './pages/views/activacion/observacionAtendidaActResumen/observacionAtendidaActResumen.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -62,6 +64,7 @@ const routes: Routes = [
   { path: 'kardexbeneficiario', component: KardexbeneficiarioComponent, canActivate:[AuthGuard], data: { title: 'Kardex Beneficiario ' } },
   
   { path: 'observacionActivacion', component: ObservacionActComponent, canActivate:[AuthGuard], data: { title: 'Observacion Activacion ' } },
+  { path: 'observacionAtendidaActResumen', component: ObservacionAtendidaActResumenComponent, canActivate:[AuthGuard], data: { title: 'Observaciones Atendidas Resumen General' } },
   { path: 'observacionAtendidaActDepto', component: ObservacionAtendidaActDeptoComponent, canActivate:[AuthGuard], data: { title: 'Observaciones Atendidas Activacion Depto' } },
   { path: 'observacionAtendidaActRedSalud', component: ObservacionAtendidaActRedSaludComponent, canActivate:[AuthGuard], data: { title: 'Observaciones Atendidas Activacion Red Salud' } },
   { path: 'deudaEstablecimientoDepto', component: DeudaEstablecimientoDeptoComponent, canActivate:[AuthGuard], data: { title: 'Deuda Establecimiento Depto' } },
@@ -71,6 +74,7 @@ const routes: Routes = [
   { path: 'detalleActivacionBeneficiario', component: DetalleActivacionBeneficiarioComponent, canActivate:[AuthGuard], data: { title: 'Detalle Activacion Beneficiario' } },
   //suppv
   { path: 'nuevosPaquetesHabilitados', component: NuevosPaquetesHabilitadosComponent, canActivate:[AuthGuard], data: { title: 'Nuevos Paquetes Habilitados Suppv' } },
+  { path: 'seguimientoPaquetesHabilitados', component: SeguimientoPaquetesHabilitadosComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento Paquetes Habilitados Suppv' } },
 
 ];
 

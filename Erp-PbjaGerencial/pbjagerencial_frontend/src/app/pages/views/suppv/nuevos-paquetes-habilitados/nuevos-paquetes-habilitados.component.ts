@@ -4,10 +4,10 @@ import { danio, ddia, dfechafin, dfechainicio, dmes, formatdatepicker,verificado
 import { ParametrosReporte } from '../../../../entities/parametrosReporte';
 import { LoginService } from '../../login/login.service';
 import { CustomDatepickerI18nService, I18n } from '../../services/datepicker-i18n.module';
-import { NuevosPaquetesHabilitadosService } from './nuevos-paquetes-habilitados.service';
+import { SuppvService } from '../suppv.service';
 
 @Component({
-  selector: 'app-menoresInscritos',
+  selector: 'app-nuevosPaquetesHabilitados',
   templateUrl: './nuevos-paquetes-habilitados.component.html',
   providers: [I18n,{provide: NgbDatepickerI18n, useClass: CustomDatepickerI18nService}]
 })
@@ -26,7 +26,7 @@ export class NuevosPaquetesHabilitadosComponent implements OnInit {
   deshabilitar: Boolean = false;
   carga: boolean = false;
   
-  constructor(private nuevosPaquetesHabilitadosService: NuevosPaquetesHabilitadosService, private loginService : LoginService,
+  constructor(private suppvService: SuppvService, private loginService : LoginService,
      private calendar: NgbCalendar, private ngModal:NgbModal) {
       this.modalOptions = {
         backdrop: 'static',
@@ -63,7 +63,7 @@ export class NuevosPaquetesHabilitadosComponent implements OnInit {
   }
 
   getNuevosPaquetesHabilitadosSuppv(){
-    this.nuevosPaquetesHabilitadosService.getNuevosPaquetesHabilitadosSuppv(this.dparametrosReporte).subscribe( data=> {
+    this.suppvService.getNuevosPaquetesHabilitadosSuppv(this.dparametrosReporte).subscribe( data=> {
       const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });
       this.reporteURL = window.URL.createObjectURL(file);
       this.carga = false;
@@ -80,7 +80,7 @@ export class NuevosPaquetesHabilitadosComponent implements OnInit {
   }
 
   getNuevosPaquetesHabilitadosSuppvExcel(){
-    this.nuevosPaquetesHabilitadosService.getNuevosPaquetesHabilitadosSuppvExcel(this.dparametrosReporte).subscribe( data=> {
+    this.suppvService.getNuevosPaquetesHabilitadosSuppvExcel(this.dparametrosReporte).subscribe( data=> {
       const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });
       this.reporteURL = window.URL.createObjectURL(file);
       this.carga = false;

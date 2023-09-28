@@ -42,7 +42,7 @@ export class DetalleSubsidioComponent implements OnInit {
 
   tituloPanel: string = 'Detalle SUPPV';
   tituloModalPaquete: string = 'Nuevo paquete';
-  tituloFinalizarSubsidio: string = 'Graduación'; 
+  tituloFinalizarSubsidio: string = 'Graduación';
   tituloSuspenderSubsidio: string = 'Causales de baja';
   reporteUrl: string;
   tituloReporte: string = 'Reporte ticket subsidio';
@@ -60,7 +60,7 @@ export class DetalleSubsidioComponent implements OnInit {
   idSubsidio:number=Number(this.route.snapshot.paramMap.get("idSubsidio"));
   beneficiario:any;
   tituloModal:string = 'Ver Datos Beneficiaria';
-  urlVolver: string='/administradorSuppv'; 
+  urlVolver: string='/administradorSuppv';
   urlcambiarTitular:string='/cambiarTitular';
   lugar:any={};
   paqueteHabilitado: any=[];
@@ -111,7 +111,7 @@ export class DetalleSubsidioComponent implements OnInit {
   ) {
     this.modalOptions= {
       backdrop: 'static',
-      backdropClass: 'customBackdrop',      
+      backdropClass: 'customBackdrop',
       keyboard: false
     };
 
@@ -123,7 +123,7 @@ export class DetalleSubsidioComponent implements OnInit {
     };
   }
 
-  ngOnInit() {    
+  ngOnInit() {
     bloquearRetrocesoNavegador();
     this.getBeneficiario();
     this.obtenerEmbarazo();
@@ -135,25 +135,25 @@ export class DetalleSubsidioComponent implements OnInit {
 
   getBeneficiario() {
       this.cargandoDataBeneficiario=true;
-      this.beneficiarioService.getBeneficiarioId(this.idpersona).subscribe((response) => {     
-        this.beneficiario = response.beneficiario;  
+      this.beneficiarioService.getBeneficiarioId(this.idpersona).subscribe((response) => {
+        this.beneficiario = response.beneficiario;
         this.beneficiario.menorDeEdadMensaje = response.menorDeEdadMensaje;
         this.beneficiario.edadPersona = response.edadPersona;
         this.cargandoDataBeneficiario=false;
       });
-  } 
+  }
 
   getCausas() {
-    this.causaService.getAllCausaActivos("SUSPENCION").subscribe((response) => {     
+    this.causaService.getAllCausaActivos("SUSPENCION").subscribe((response) => {
       this.causas = response;
     });
-  } 
+  }
 
   getCausasGraduacion() {
-    this.causaService.getAllCausaActivos("GRADUACION").subscribe((response) => {     
+    this.causaService.getAllCausaActivos("GRADUACION").subscribe((response) => {
       this.causasGraduacion = response;
     });
-  } 
+  }
 
   obtenerEmbarazo(){
     this.cargandoDataSubsidio=true;
@@ -165,13 +165,13 @@ export class DetalleSubsidioComponent implements OnInit {
       this.provincia = response.provincia;
       this.departamento = response.departamento;
       this.cargandoDataSubsidio=false;
-    });    
+    });
   }
 
   obtenerPaquete(){
-    this.paqueteHabilitadoService.getPaqueteHablitado(this.idSubsidio).subscribe((response) => {      
-      this.paqueteHabilitado = response.paquetesHabilitado; 
-    });    
+    this.paqueteHabilitadoService.getPaqueteHablitado(this.idSubsidio).subscribe((response) => {
+      this.paqueteHabilitado = response.paquetesHabilitado;
+    });
   }
 
   calcularFechaVigente(id, fechaControl){
@@ -188,23 +188,23 @@ export class DetalleSubsidioComponent implements OnInit {
         this.paquete.fechaVigente = response.fechaVigente;
         this.nuevoPaqueteForm.fechaVigente= response.fechaVigente;
       });
-    }        
+    }
   }
 
   editarPaquete(paquete, mPaquete) {
     this.aceptar= false;
     this.listarEstablecimientos();
     this.tituloModalPaquete = 'Edición del paquete';
-    this.paquete = paquete;  
+    this.paquete = paquete;
     this.externo_editar=false;
     if(this.paquete.idCentroSaludExterno!=0){
       this.externo_editar=true;
-      this.centroSaludService.findByIdList(this.paquete.idCentroSaludExterno).subscribe((response) => {      
+      this.centroSaludService.findByIdList(this.paquete.idCentroSaludExterno).subscribe((response) => {
         this.establecimientosExternos = response;
-      });   
+      });
     }
-    this.ngModal.open(mPaquete, this.modalOptions);   
-    this.calcularFechaVigente(paquete.tipoArea.idParametrica, paquete.controlSubsidio.fechaControl);            
+    this.ngModal.open(mPaquete, this.modalOptions);
+    this.calcularFechaVigente(paquete.tipoArea.idParametrica, paquete.controlSubsidio.fechaControl);
   }
 
   nPaquete(paquete, mPaquete) {
@@ -212,10 +212,10 @@ export class DetalleSubsidioComponent implements OnInit {
     this.firmando=false;
     this.aceptar= false;
     this.paquete=new PaqueteHabilitado();
-    this.listarEstablecimientos();   
-    this.getTipoAreaActivos(); 
+    this.listarEstablecimientos();
+    this.getTipoAreaActivos();
     this.tituloModalPaquete = 'Nuevo paquete';
-    this.paquete = paquete; 
+    this.paquete = paquete;
     this.nuevoPaqueteForm={};
     this.ngModal.open(mPaquete, this.modalOptions);
   }
@@ -233,7 +233,7 @@ export class DetalleSubsidioComponent implements OnInit {
 
   listarEstablecimientos(){
     this.establecimientos = [];
-    this.centroSaludService.getCentrosSaludAsignadosMedico().subscribe((response)=>{   
+    this.centroSaludService.getCentrosSaludAsignadosMedico().subscribe((response)=>{
       this.establecimientos = response;
     });
   }
@@ -250,10 +250,10 @@ export class DetalleSubsidioComponent implements OnInit {
     this.paqueteHabilitadoDTO.idCentroSaludExterno=this.nuevoPaqueteForm.idCentroSaludExterno;
     if(!this.externo_nuevo){
       this.paqueteHabilitadoDTO.idCentroSaludExterno=0;
-    }    
-    
+    }
+
     if(this.firmaHabilitada==0){
-      this.paqueteHabilitadoService.createPaqueteHabilitadoDetalle(this.paqueteHabilitadoDTO).subscribe((response)=>{        
+      this.paqueteHabilitadoService.createPaqueteHabilitadoDetalle(this.paqueteHabilitadoDTO).subscribe((response)=>{
         this.close();
         this.obtenerPaquete();
         Swal.fire('Correcto', 'Se registró correctamente', 'success');
@@ -262,12 +262,12 @@ export class DetalleSubsidioComponent implements OnInit {
       //verificar servicio jacobitus
         this.firmando=true;
         this.procesoFirma=2;
-        // this.firmaDigitalService.verificarStatus().subscribe((response)=>{        
+        // this.firmaDigitalService.verificarStatus().subscribe((response)=>{
         //   console.log(response);
         // });
       //      
     }
-    
+
   }
 
   firmar(){
@@ -319,9 +319,9 @@ export class DetalleSubsidioComponent implements OnInit {
     this.paqueteHabilitadoDTO.idCentroSaludExterno=this.paquete.idCentroSaludExterno;
     if(!this.externo_editar){
       this.paqueteHabilitadoDTO.idCentroSaludExterno=0;
-    } 
+    }
 
-    this.paqueteHabilitadoService.updatePaqueteHabilitado(this.paqueteHabilitadoDTO).subscribe((response)=>{ 
+    this.paqueteHabilitadoService.updatePaqueteHabilitado(this.paqueteHabilitadoDTO).subscribe((response)=>{
       this.close();
       this.obtenerPaquete();
       Swal.fire('Correcto', 'Se actualizó correctamente', 'success');
@@ -357,7 +357,7 @@ export class DetalleSubsidioComponent implements OnInit {
     this.getReporteBeneficiaria();
   }
 
-  getReporteBeneficiaria() {    
+  getReporteBeneficiaria() {
     this.tituloReporte = 'Datos Beneficiaria';
     this.reporteBeneficiaria.getReporteBeneficiariaPdf(this.idpersona).pipe(
       catchError(e => {
@@ -373,7 +373,7 @@ export class DetalleSubsidioComponent implements OnInit {
     });
   }
 
-  getReporteTicketSubsidio(idPaqueteHabilitado) {    
+  getReporteTicketSubsidio(idPaqueteHabilitado) {
     this.tituloReporte = 'Reporte ticket subsidio';
     this.reporteTicketService.getReporteTicketSubsidioPdf(idPaqueteHabilitado, this.subsidio.idSubsidio).pipe(
       catchError(e => {
@@ -404,31 +404,31 @@ export class DetalleSubsidioComponent implements OnInit {
     this.ngModal.dismissAll();
   }
 
-  finalizar(){    
-    this.subsidioService.finalizarSubsidio(this.subsidio, 'FINALIZADO').subscribe((response) => {   
+  finalizar(){
+    this.subsidioService.finalizarSubsidio(this.subsidio, 'FINALIZADO').subscribe((response) => {
       this.close();
       swal.fire('Finalizado', `El subsidio actual fue finalizado correctamente`, 'success');
       this.router.navigate(
-        [`/administradorSuppv/${this.idpersona}`]      
-      );      
-    }); 
+        [`/administradorSuppv/${this.idpersona}`]
+      );
+    });
   }
 
   suspender(){
-    this.subsidioService.suspenderSubsidio(this.subsidio, this.causa.idParametrica).subscribe((response) => {   
+    this.subsidioService.suspenderSubsidio(this.subsidio, this.causa.idParametrica).subscribe((response) => {
       this.close();
       swal.fire('Suspendido', `El subsidio actual fue suspendido correctamente`, 'success');
       this.router.navigate(
-        [`/administradorSuppv/${this.idpersona}`]      
-      );      
-    });  
+        [`/administradorSuppv/${this.idpersona}`]
+      );
+    });
   }
 
   getTipoAreaActivos() {
     this.tipoAreas = [];
     this.tipoAreaService.getAllTipoAreaActivos().subscribe((response) => {
-      this.tipoAreas = response;  
-    });    
+      this.tipoAreas = response;
+    });
   }
 
   getDetalleSubsidioReporte(detallePdf, idSubsidio) {
@@ -445,7 +445,7 @@ export class DetalleSubsidioComponent implements OnInit {
     this.getReporteDetalleSubsidio(idPaqueteHabilitado);
   }
 
-  getReporteDetalleSubsidio(idSubsidio) {    
+  getReporteDetalleSubsidio(idSubsidio) {
     this.tituloReporte = 'Reporte detalle subsidio';
     this.reporteDetalleSubsidioService.getReporteDetalleSubsidioPdf(idSubsidio).pipe(
       catchError(e => {
@@ -465,7 +465,7 @@ export class DetalleSubsidioComponent implements OnInit {
     if(e.length>2){
       this.isLoading_nuevo = true;
       this.isLoading_editar = true;
-      this.searchChange$.next(e); 
+      this.searchChange$.next(e);
       this.centroSaludService.searchByDescripcion(e).subscribe((response) => {
         this.establecimientosExternos = response;
         this.isLoading_nuevo = false;
@@ -477,7 +477,7 @@ export class DetalleSubsidioComponent implements OnInit {
   verDatosMigrados(dataMigrada, item){
     this.ngModal.open(dataMigrada, this.modalOptions);
     this.cargandoReporte=true;
-    this.paqueteMigradoService.getPaqueteHabilitado(item.idPaqueteHabilitado).subscribe((response) => {      
+    this.paqueteMigradoService.getPaqueteHabilitado(item.controlSubsidio.idControlSubsidio).subscribe((response) => {
       this.paqueteMigradoData= JSON.parse(response.datosMigracion);
       this.cargandoReporte=false;
     });
