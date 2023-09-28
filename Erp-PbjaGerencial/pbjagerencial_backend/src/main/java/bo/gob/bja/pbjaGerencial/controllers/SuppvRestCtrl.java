@@ -100,6 +100,57 @@ public class SuppvRestCtrl {
 		}   
     };
     
+    @PostMapping("/suppv/seguimientoPaquetesHabilitados")
+    public void seguimientoPaquetesHabilitados(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
+        
+        Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
+        Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
+        Path reporte = Paths.get(rutareporte+"/suppv").resolve("SeguimientoPaquetesHabilitadosSuppv.jrxml").toAbsolutePath();
+
+        File file = ResourceUtils.getFile(reporte.toString());
+        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+
+        Map<String, Object> datos = new HashMap<>();         
+        datos.put("dirlogo", dirlogo.toString());
+        datos.put("dirlogopie", dirlogopie.toString());
+        datos.put("format", parametrosReporte.getTipo());        
+        datos.put("usuario", parametrosReporte.getUsuario());
+        datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
+        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin())); 
+
+        try (Connection conexion = primaryDataSource.getConnection();){
+        	
+            JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion); 
+            
+	        if(parametrosReporte.getTipo().equals("pdf")){
+	            response.setContentType("application/x-pdf");
+	        }else{
+	            response.setContentType("application/vnd.ms-excel");
+	        }
+	
+	        response.setHeader("Content-disposition", "inline; filename=SeguimientoPaquetesHabilitadosSuppv."+parametrosReporte.getTipo());
+	
+	        OutputStream outStream = response.getOutputStream();
+	
+	        if(parametrosReporte.getTipo().equals("pdf")){
+	            JasperExportManager.exportReportToPdfStream(jasperPrint,outStream);
+	        }
+	        if(parametrosReporte.getTipo().equals("xlsx")){
+	            JRXlsxExporter exporter = new JRXlsxExporter();
+	            exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+	            exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+	            SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+	            configuration.setOnePagePerSheet(true);
+	            configuration.setDetectCellType(true);
+	            exporter.setConfiguration(configuration);
+	            exporter.exportReport();
+	        }   
+        
+		} catch (JRException| SQLException  e) {
+			e.printStackTrace();
+		}   
+    };
+    
 /*reportes excel sin formato*/    
     @PostMapping("/suppv/nuevosPaquetesHabilitadosExcel")
     public void nuevosPaquetesHabilitadosExcel(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
@@ -120,6 +171,40 @@ public class SuppvRestCtrl {
         
 	        response.setContentType("application/vnd.ms-excel");
 	        response.setHeader("Content-disposition", "inline; filename=NuevosPaquetesHabilitadosSuppvExcel."+parametrosReporte.getTipo());
+	
+	        OutputStream outStream = response.getOutputStream();
+	        JRXlsxExporter exporter = new JRXlsxExporter();
+	        exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+	        exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+	        SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+	        configuration.setOnePagePerSheet(true);
+	        configuration.setDetectCellType(true);
+	        exporter.setConfiguration(configuration);
+	        exporter.exportReport();    
+		} catch (JRException| SQLException  e) {
+			e.printStackTrace();
+		}  
+    };
+    
+    @PostMapping("/suppv/seguimientoPaquetesHabilitadosExcel")
+    public void seguimientoPaquetesHabilitadosExcel(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
+        
+        Path reporte = Paths.get(rutareporte+"/suppv").resolve("SeguimientoPaquetesHabilitadosSuppvExcel.jrxml").toAbsolutePath();
+
+        File file = ResourceUtils.getFile(reporte.toString());
+        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+
+        Map<String, Object> datos = new HashMap<>();       
+        datos.put("format", parametrosReporte.getTipo());    
+        datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
+        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin())); 
+            
+        try (Connection conexion = primaryDataSource.getConnection();){
+        	
+        	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);   
+        
+	        response.setContentType("application/vnd.ms-excel");
+	        response.setHeader("Content-disposition", "inline; filename=SeguimientoPaquetesHabilitadosSuppvExcel."+parametrosReporte.getTipo());
 	
 	        OutputStream outStream = response.getOutputStream();
 	        JRXlsxExporter exporter = new JRXlsxExporter();
