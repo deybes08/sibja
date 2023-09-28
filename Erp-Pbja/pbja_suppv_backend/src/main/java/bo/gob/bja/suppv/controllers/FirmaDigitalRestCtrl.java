@@ -3,7 +3,7 @@ package bo.gob.bja.suppv.controllers;
 import bo.gob.bja.suppv.entities.PaqueteHabilitado;
 import bo.gob.bja.suppv.entitiesDtos.PaqueteHabilitadoDTO;
 import bo.gob.bja.suppv.services.IPaqueteHabilitadoService;
-import bo.gob.bja.suppv.utils.ResPaqueteDetalle;
+import bo.gob.bja.suppv.utils.RespuestaPaqueteDetalle;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -80,7 +80,7 @@ public class FirmaDigitalRestCtrl {
         bodyParamMapPaqueteHabilitado.put("idCentroSaludExterno", paqueteHabilitadoDTO.getIdCentroSaludExterno().toString());
                     
         HttpEntity<Object> payload = new HttpEntity<>(bodyParamMapPaqueteHabilitado, headersPaquete);  
-        ResPaqueteDetalle respuestaPaquetehabilitado = (restTemplatePaquete.exchange(urlGuardarPaquete, HttpMethod.POST, payload, ResPaqueteDetalle.class)).getBody();
+        RespuestaPaqueteDetalle respuestaPaquetehabilitado = (restTemplatePaquete.exchange(urlGuardarPaquete, HttpMethod.POST, payload, RespuestaPaqueteDetalle.class)).getBody();
         //
                 
         if(null==respuestaPaquetehabilitado){

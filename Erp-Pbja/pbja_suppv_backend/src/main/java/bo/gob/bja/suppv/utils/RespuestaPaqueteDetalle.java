@@ -4,7 +4,7 @@ import bo.gob.bja.suppv.entities.PaqueteHabilitado;
 import lombok.Data;
 
 @Data
-public class ResPaqueteDetalle {
+public class RespuestaPaqueteDetalle {
     private String mensaje;
     private Integer codigo;
     private PaqueteHabilitado paqueteHabilitado;
