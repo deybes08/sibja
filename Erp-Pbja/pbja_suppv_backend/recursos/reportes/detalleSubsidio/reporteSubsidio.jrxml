@@ -2,7 +2,6 @@
 <!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="reporteSubsidio" pageWidth="612" pageHeight="420" orientation="Landscape" columnWidth="572" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3b24c42c-772b-4f68-a95c-6832af6f04c3">
 	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="LocalhostBjaCentral"/>
 	<property name="com.jaspersoft.studio.unit." value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
@@ -12,130 +11,59 @@
 	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="localhostBjaMigrado"/>
 	<parameter name="dirlogo" class="java.lang.String"/>
 	<parameter name="dirmagua" class="java.lang.String"/>
 	<parameter name="dirlogopie" class="java.lang.String"/>
 	<parameter name="dirsubsidio" class="java.lang.String"/>
 	<parameter name="idSubsidio" class="java.lang.Long"/>
 	<queryString language="SQL">
-		<![CDATA[select
-	ph.id_paquete_habilitado as codigo_paquete_habilitado,
-	pm.descripcion as tipo_paquete,
-	s.numero_formulario_suppv as numero_formulario,
-	s.estado_subsidio as estado_subsidio,
-	ph.mes_gestacion,
-	ph.mes_gestacion as nombre_mes_gestacion,
-	cs.fecha_control as fecha_control_medico,
-	cs.fecha_control as fecha_limite_del,
-	ph.fecha_vigente as fecha_limite_al,
-	ph.numero_paquete,
-	m.descripcion as municipio,
-	p.nro_documento as beneficiario_documento_identidad,
-	p.complemento as beneficiario_complemento,
-	p.extension as beneficiario_expedido,
-	p.nombres as beneficiario_nombres,
-	p.primer_apellido as beneficiario_primer_apellido,
-	p.segundo_apellido as beneficiario_segundo_apellido,
-	p.tercer_apellido as beneficiario_tercer_apellido,
-	p.fecha_nacimiento as beneficiario_fecha_nacimiento,
-	p.direccion as beneficiario_direccion,
-	p.telefono as beneficiario_telefono,
-	p.celular as beneficiario_celular,
-	p.correo_electronico as beneficiario_correo,
-	case 
-		p.id_genero when 1 then 'FEMENINO'
-		when 2 then 'MASCULINO'
-		else ''
-	end as beneficiario_genero,
-	e.aro as aro,
-	e.fecha_ultima_menstruacion as fecha_ultima_menstruacion,
-	e.fecha_ultimo_parto  as fecha_ultimo_parto,
-	e.numero_embarazo as numero_embarazo,
-	e.talla as talla,
-	titular.nro_documento as persona_autorizada_documento_identidad,
-	titular.fecha_nacimiento as persona_autorizada_fecha_nacimiento,
-	titular.celular as persona_autorizada_celular,
-	titular.correo_electronico as persona_autorizada_correo,
-	titular.direccion as persona_autorizada_direccion,
-	concat(titular.nombres, ' ', titular.primer_apellido, ' ', titular.segundo_apellido, titular.tercer_apellido) as nombre_completo_titular,
+		<![CDATA[select	ph.id_paquete_habilitado as codigo_paquete_habilitado,	pm.descripcion as tipo_paquete,	s.numero_formulario_suppv as numero_formulario,	s.estado_subsidio as estado_subsidio,
+	ph.mes_gestacion,	ph.mes_gestacion as nombre_mes_gestacion,	cs.fecha_control as fecha_control_medico,	cs.fecha_control as fecha_limite_del,	ph.fecha_vigente as fecha_limite_al,
+	ph.numero_paquete,	m.descripcion as municipio,	p.nro_documento as beneficiario_documento_identidad,	p.complemento as beneficiario_complemento,	p.extension as beneficiario_expedido,
+	p.nombres as beneficiario_nombres,	p.primer_apellido as beneficiario_primer_apellido,	p.segundo_apellido as beneficiario_segundo_apellido,	p.tercer_apellido as beneficiario_tercer_apellido,
+	p.fecha_nacimiento as beneficiario_fecha_nacimiento,	p.direccion as beneficiario_direccion,	p.telefono as beneficiario_telefono,	p.celular as beneficiario_celular,	p.correo_electronico as beneficiario_correo,
+	case p.id_genero when 1 then 'FEMENINO'	when 2 then 'MASCULINO'	else ''	end as beneficiario_genero,	e.aro as aro,e.fecha_ultima_menstruacion as fecha_ultima_menstruacion,
+	e.fecha_ultimo_parto  as fecha_ultimo_parto,	e.numero_embarazo as numero_embarazo,	e.talla as talla,	titular.nro_documento as persona_autorizada_documento_identidad,	titular.fecha_nacimiento as persona_autorizada_fecha_nacimiento,
+	titular.celular as persona_autorizada_celular,	titular.correo_electronico as persona_autorizada_correo,	titular.direccion as persona_autorizada_direccion,	
+	concat(titular.nombres, ' ', titular.primer_apellido, ' ', titular.segundo_apellido, titular.tercer_apellido) as nombre_completo_titular, p2.descripcion_pais as beneficiario_pais,
 	concat(medico.nombres, ' ', medico.primer_apellido, ' ', medico.segundo_apellido, ' ', medico.tercer_apellido) as medico_nombre_completo,
-	csa.nombre_centro_salud as centro_salud,
-	medico.usuario
-from
-	nucleo_bono.beneficiario b
-inner join nucleo.persona p on
-	p.idpersona = b.idpersona
-inner join nucleo_bono.beneficiario_condicion bc on
-	bc.idpersona = b.idpersona
-inner join nucleo_bono.embarazo e on
-	e.id_beneficiario_condicion = bc.id_beneficiario_condicion
-inner join subsidio.subsidio s on
-	s.idinscripcion = e.id_inscripcion
-inner join subsidio.control_subsidio cs on
-	cs.idsubsidio = s.id_subsidio
-inner join subsidio.paquete_habilitado ph on
-	ph.idcontrolsubsidio = cs.id_control_subsidio
-inner join nucleo_bono.tipo_area ta on
-	ta.id_parametrica = ph.id_parametrica
-inner join rrhh.parametricas pm on
-	pm.id_parametrica = ta.id_parametrica
-inner join rrhh.asignacion_centro_salud acs on
-	acs.id_asignacion_centrosalud = ph.id_asignacion_centrosalud
-inner join nucleo.centro_salud csa on
-	csa.id_centro_salud = acs.id_centro_salud
-inner join nucleo.municipio m on
-	m.id_municipio = csa.id_municipio
+	csa.nombre_centro_salud as centro_salud,	medico.usuario
+from	nucleo_bono.beneficiario b 
+inner join nucleo.persona p on	p.idpersona = b.idpersona
+inner join nucleo.pais p2 on p2.id_pais = b.id_pais
+inner join nucleo_bono.beneficiario_condicion bc on	bc.idpersona = b.idpersona
+inner join nucleo_bono.embarazo e on	e.id_beneficiario_condicion = bc.id_beneficiario_condicion
+inner join subsidio.subsidio s on	s.idinscripcion = e.id_inscripcion
+inner join subsidio.control_subsidio cs on	cs.idsubsidio = s.id_subsidio
+inner join subsidio.paquete_habilitado ph on	ph.idcontrolsubsidio = cs.id_control_subsidio
+inner join nucleo_bono.tipo_area ta on	ta.id_parametrica = ph.id_parametrica
+inner join rrhh.parametricas pm on	pm.id_parametrica = ta.id_parametrica
+inner join rrhh.asignacion_centro_salud acs on	acs.id_asignacion_centrosalud = ph.id_asignacion_centrosalud
+inner join nucleo.centro_salud csa on	csa.id_centro_salud = acs.id_centro_salud
+inner join nucleo.municipio m on	m.id_municipio = csa.id_municipio
 inner join (
-	select
-		s.id_subsidio ,
-		p.nro_documento ,
-		p.fecha_nacimiento ,
-		p.primer_apellido,
-		p.nombres,
-		p.segundo_apellido,
-		p.tercer_apellido,
-		p.celular ,
-		p.correo_electronico,
-		p.direccion 
-	from
-		nucleo_bono.titular t
-	inner join nucleo.persona p on
-		p.idpersona = t.idpersona
-	inner join subsidio.asignacion_titular_suppv ats on
-		ats.id_titular = t.id_titular
-	inner join subsidio.subsidio s on
-		s.id_subsidio = ats.id_subsidio
-	where
-		ats.estado_registro = true
-		and ats.estado
-) titular on
-	titular.id_subsidio = s.id_subsidio
+	select s.id_subsidio ,p.nro_documento , p.fecha_nacimiento ,p.primer_apellido, p.nombres, p.segundo_apellido, 
+	    p.tercer_apellido,	p.celular ,p.correo_electronico,p.direccion  
+	from nucleo_bono.titular t
+	inner join nucleo.persona p on	p.idpersona = t.idpersona
+	inner join subsidio.asignacion_titular_suppv ats on	ats.id_titular = t.id_titular
+	inner join subsidio.subsidio s on	s.id_subsidio = ats.id_subsidio
+	where		ats.estado_registro = true		and ats.estado
+) titular on	titular.id_subsidio = s.id_subsidio
 inner join (
-	select
-		p.*,
-		acs.id_asignacion_centrosalud,
-		u.usuario
-	from
-		rrhh.medico m
-	inner join rrhh.empleado e on
-		e.idpersona = m.idpersona
-	inner join nucleo.persona p on
-		p.idpersona = e.idpersona
-	inner join rrhh.documento_asignacion da on
-		da.idpersona = m.idpersona
-	inner join rrhh.asignacion_centro_salud acs on
-		acs.id_documento_asignacion = da.id_documento_asignacion
-	inner join seguridad.usuario u on
-		u.idpersona = p.idpersona
-	where
-		acs.activo = true 
-) medico on
+	select p.*,	acs.id_asignacion_centrosalud, u.usuario
+	from	rrhh.medico m	
+	inner join rrhh.empleado e on		e.idpersona = m.idpersona	
+	inner join nucleo.persona p on		p.idpersona = e.idpersona
+	inner join rrhh.documento_asignacion da on		da.idpersona = m.idpersona
+	inner join rrhh.asignacion_centro_salud acs on		acs.id_documento_asignacion = da.id_documento_asignacion
+	inner join seguridad.usuario u on		u.idpersona = p.idpersona
+	--where		acs.activo = true 
+ ) medico on
 	ph.id_asignacion_centrosalud = medico.id_asignacion_centrosalud
-where
-	s.numero_formulario_suppv != ''
-	and s.estado_registro = true
-	--and s.estado_subsidio  = 'ACTIVO'
-	and s.id_subsidio =  $P{idSubsidio}]]>
+where 	s.numero_formulario_suppv != ''	and s.estado_registro = true and s.id_subsidio = $P{idSubsidio}
+order by ph.mes_gestacion]]>
 	</queryString>
 	<field name="codigo_paquete_habilitado" class="java.lang.Long">
 		<property name="com.jaspersoft.studio.field.name" value="codigo_paquete_habilitado"/>
@@ -310,6 +238,11 @@ where
 		<property name="com.jaspersoft.studio.field.name" value="nombre_completo_titular"/>
 		<property name="com.jaspersoft.studio.field.label" value="nombre_completo_titular"/>
 	</field>
+	<field name="beneficiario_pais" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="beneficiario_pais"/>
+		<property name="com.jaspersoft.studio.field.label" value="beneficiario_pais"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="pais"/>
+	</field>
 	<field name="medico_nombre_completo" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="medico_nombre_completo"/>
 		<property name="com.jaspersoft.studio.field.label" value="medico_nombre_completo"/>
@@ -324,39 +257,6 @@ where
 		<property name="com.jaspersoft.studio.field.label" value="usuario"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="usuario"/>
 	</field>
-	<background>
-		<band height="380" splitType="Stretch">
-			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<image scaleImage="RealSize" hAlign="Center" vAlign="Middle" isLazy="true">
-				<reportElement positionType="Float" mode="Opaque" x="120" y="50" width="360" height="288" uuid="7d3472a3-f7f2-4bba-baf3-4e59fc896bf1">
-					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
-					<property name="com.jaspersoft.studio.unit.height" value="cm"/>
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-				</reportElement>
-				<box>
-					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-				<imageExpression><![CDATA[$P{dirmagua}]]></imageExpression>
-			</image>
-			<image scaleImage="FillFrame" vAlign="Middle">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="-1" y="340" width="575" height="39" uuid="052c5ccd-ab9f-41f9-b51c-65071a48b645">
-					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<box>
-					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-				<imageExpression><![CDATA[$P{dirlogopie}]]></imageExpression>
-			</image>
-		</band>
-	</background>
 	<title>
 		<band height="30" splitType="Stretch">
 			<frame>
@@ -514,7 +414,8 @@ where
 						<textElement verticalAlignment="Middle">
 							<font size="10" isBold="true"/>
 						</textElement>
-						<textFieldExpression><![CDATA[$F{beneficiario_nombres}+" "+$F{beneficiario_primer_apellido}+" "+$F{beneficiario_segundo_apellido}+" "+$F{beneficiario_tercer_apellido}]]></textFieldExpression>
+						<textFieldExpression><![CDATA[$F{beneficiario_nombres}+" "+$F{beneficiario_primer_apellido}+" "+$F{beneficiario_segundo_apellido}+" "+
+($F{beneficiario_tercer_apellido}==null || $F{beneficiario_tercer_apellido}==""?"": " de "+$F{beneficiario_tercer_apellido})]]></textFieldExpression>
 					</textField>
 				</frame>
 				<frame>
@@ -585,7 +486,7 @@ where
 						<textElement verticalAlignment="Middle">
 							<font size="10"/>
 						</textElement>
-						<textFieldExpression><![CDATA[$F{beneficiario_direccion}]]></textFieldExpression>
+						<textFieldExpression><![CDATA[$F{beneficiario_direccion}==null || $F{beneficiario_direccion}==""?"-": $F{beneficiario_direccion}]]></textFieldExpression>
 					</textField>
 					<staticText>
 						<reportElement x="0" y="0" width="159" height="16" uuid="345118f6-b0ea-4b55-8d65-7774091efc57"/>
@@ -600,7 +501,7 @@ where
 					<textElement textAlignment="Right" verticalAlignment="Middle">
 						<font size="10"/>
 					</textElement>
-					<text><![CDATA[Telefono : ]]></text>
+					<text><![CDATA[Teléfono : ]]></text>
 				</staticText>
 				<textField>
 					<reportElement x="160" y="108" width="136" height="16" uuid="8f669037-bbad-41eb-b3e0-ee857ca125cd"/>
@@ -632,7 +533,7 @@ where
 						<textElement verticalAlignment="Middle">
 							<font size="10"/>
 						</textElement>
-						<textFieldExpression><![CDATA[$F{beneficiario_correo}.equals("") || $F{beneficiario_correo}.equals("NULL")?"-":$F{beneficiario_correo}]]></textFieldExpression>
+						<textFieldExpression><![CDATA[$F{beneficiario_correo}==null || $F{beneficiario_correo}==""?"-": $F{beneficiario_correo}]]></textFieldExpression>
 					</textField>
 					<staticText>
 						<reportElement x="30" y="0" width="130" height="16" uuid="02ba67be-2f1b-4d16-94fa-e4b8011d2e40"/>
@@ -642,7 +543,7 @@ where
 						<text><![CDATA[Correo Electrónico : ]]></text>
 					</staticText>
 					<textField>
-						<reportElement x="400" y="0" width="50" height="16" uuid="214795cb-7295-45a6-9741-ad3224e88738"/>
+						<reportElement x="370" y="0" width="80" height="16" uuid="214795cb-7295-45a6-9741-ad3224e88738"/>
 						<textElement textAlignment="Center" verticalAlignment="Middle"/>
 						<textFieldExpression><![CDATA[$F{estado_subsidio}]]></textFieldExpression>
 					</textField>
@@ -659,14 +560,14 @@ where
 					<textElement verticalAlignment="Middle">
 						<font size="10"/>
 					</textElement>
-					<textFieldExpression><![CDATA["BOLIVIA"]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{beneficiario_pais}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement x="0" y="76" width="130" height="16" uuid="8a8f99d4-2796-4d9a-8118-8ebb3e287cdf"/>
 					<textElement textAlignment="Right" verticalAlignment="Middle">
 						<font size="10"/>
 					</textElement>
-					<text><![CDATA[Nacionalidad : ]]></text>
+					<text><![CDATA[País : ]]></text>
 				</staticText>
 				<frame>
 					<reportElement mode="Transparent" x="0" y="32" width="247" height="44" backcolor="rgba(177, 198, 227, 0.21568628)" uuid="1e44054b-1596-4a0d-8723-1c5b5bf7b590">
@@ -715,7 +616,7 @@ where
 						<textElement textAlignment="Center" verticalAlignment="Middle">
 							<font size="10"/>
 						</textElement>
-						<textFieldExpression><![CDATA[$F{beneficiario_expedido} == null ? " - " :$F{beneficiario_expedido}]]></textFieldExpression>
+						<textFieldExpression><![CDATA[$F{beneficiario_expedido}]]></textFieldExpression>
 					</textField>
 					<staticText>
 						<reportElement x="169" y="34" width="75" height="10" uuid="979c4e9a-b129-4951-9379-5baa59e1d5d7"/>
@@ -765,21 +666,21 @@ where
 					<textElement textAlignment="Right" verticalAlignment="Middle">
 						<font size="10"/>
 					</textElement>
-					<text><![CDATA[Fecha Ultimo Parto:]]></text>
+					<text><![CDATA[Fecha Último Parto:]]></text>
 				</staticText>
 				<staticText>
 					<reportElement x="10" y="157" width="150" height="16" uuid="3c7f9c41-a329-40ae-ac43-a82f9814ab08"/>
 					<textElement textAlignment="Right" verticalAlignment="Middle">
 						<font size="10"/>
 					</textElement>
-					<text><![CDATA[Fecha Ultima Menstruación:]]></text>
+					<text><![CDATA[Fecha Última Menstruación:]]></text>
 				</staticText>
 				<staticText>
 					<reportElement x="250" y="140" width="120" height="16" uuid="4df38e4f-9051-4bb6-a95f-91d2edffa420"/>
 					<textElement textAlignment="Right" verticalAlignment="Middle">
 						<font size="10"/>
 					</textElement>
-					<text><![CDATA[Numero de Embarazo :]]></text>
+					<text><![CDATA[Número de Embarazo :]]></text>
 				</staticText>
 				<staticText>
 					<reportElement x="252" y="156" width="58" height="16" uuid="fcbc79f6-6439-496b-be6a-e9510242b56e"/>
@@ -803,7 +704,7 @@ where
 					<textElement verticalAlignment="Middle">
 						<paragraph leftIndent="3"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$F{aro}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{aro}==true ?"SI":"NO"]]></textFieldExpression>
 				</textField>
 				<textField>
 					<reportElement x="400" y="156" width="50" height="16" uuid="d27bae68-fddc-41dd-a9a5-cc30b197cd45">
@@ -813,7 +714,7 @@ where
 					<textElement verticalAlignment="Middle">
 						<paragraph leftIndent="3"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$F{talla}+" cm"]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{talla}==null || $F{talla}==0?"-": $F{talla}+" cm"]]></textFieldExpression>
 				</textField>
 				<textField>
 					<reportElement x="392" y="140" width="58" height="16" uuid="df8c5913-b766-4880-a11d-60a15e45c1a7">
@@ -889,7 +790,7 @@ Médico]]></text>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="7"/>
 				</textElement>
-				<text><![CDATA[Fecha Limite
+				<text><![CDATA[Fecha Límite
 DEL]]></text>
 			</staticText>
 			<staticText>
@@ -906,7 +807,7 @@ DEL]]></text>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="7"/>
 				</textElement>
-				<text><![CDATA[Fecha Limite
+				<text><![CDATA[Fecha Límite
 AL]]></text>
 			</staticText>
 			<staticText>
@@ -970,7 +871,7 @@ Autorizada]]></text>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="7"/>
 				</textElement>
-				<text><![CDATA[Medico Bono]]></text>
+				<text><![CDATA[Médico Bono]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="493" y="180" width="78" height="23" uuid="72c35104-09ca-4066-a5fb-55f15f951da1"/>
