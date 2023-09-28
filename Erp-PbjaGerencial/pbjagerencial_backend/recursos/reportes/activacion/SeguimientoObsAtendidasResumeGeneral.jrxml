@@ -285,6 +285,20 @@ WHERE
 				</reportElement>
 				<imageExpression><![CDATA[$P{dirLogo}]]></imageExpression>
 			</image>
+			<textField>
+				<reportElement x="180" y="91" width="428" height="18" uuid="71038388-c48a-4269-a119-3c0687d5dbdf"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA["de "+($P{mesInicio}.equals(1)?"Enero":$P{mesInicio}.equals(2)?"Febrero":$P{mesInicio}.equals(3)?"Marzo":$P{mesInicio}.equals(4)?"Abril":$P{mesInicio}.equals(5)?"Mayo":$P{mesInicio}.equals(6)?"Junio":$P{mesInicio}.equals(7)?"Julio":$P{mesInicio}.equals(8)?"Agosto":$P{mesInicio}.equals(9)?"Septiembre":$P{mesInicio}.equals(10)?"Octubre":$P{mesInicio}.equals(11)?"Noviembre":"Diciembre")+" a "+($P{mesFinal}.equals(1)?"Enero":$P{mesFinal}.equals(2)?"Febrero":$P{mesFinal}.equals(3)?"Marzo":$P{mesFinal}.equals(4)?"Abril":$P{mesFinal}.equals(5)?"Mayo":$P{mesFinal}.equals(6)?"Junio":$P{mesFinal}.equals(7)?"Julio":$P{mesFinal}.equals(8)?"Agosto":$P{mesFinal}.equals(9)?"Septiembre":$P{mesFinal}.equals(10)?"Octubre":$P{mesFinal}.equals(11)?"Noviembre":"Diciembre")+" del "+$P{annio}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="180" y="73" width="428" height="18" uuid="f3ee32e0-1426-4cdf-87c3-6134f4c3c5ea"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA["OBSERVACIONES EN ACTIVACIONES"]]></textFieldExpression>
+			</textField>
 		</band>
 	</pageHeader>
 	<detail>

@@ -497,7 +497,7 @@ public class ActivacionRestCtrl {
 	    @PostMapping("/activacion/seguimientoObsAtendidasResumenGeneral")
 	    public void seguimientoObsAtendidasResumenGeneral(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
 	        
-	        Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
+	        Path dirlogo = Paths.get(rutalogo).resolve("logo2.png").toAbsolutePath();  
 	        Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();  
 	        Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
 	        Path reporte = Paths.get(rutareporte+"/activacion").resolve("SeguimientoObsAtendidasResumeGeneral.jrxml").toAbsolutePath(); 
@@ -554,7 +554,7 @@ public class ActivacionRestCtrl {
 	    @PostMapping("/activacion/seguimientoObsResumenGeneral")
 	    public void seguimientoObsResumenGeneral(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
 	        
-	        Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
+	        Path dirlogo = Paths.get(rutalogo).resolve("logo2.png").toAbsolutePath();  
 	        Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();  
 	        Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
 	        Path reporte = Paths.get(rutareporte+"/activacion").resolve("SeguimientoObsResumenGeneral.jrxml").toAbsolutePath(); 
