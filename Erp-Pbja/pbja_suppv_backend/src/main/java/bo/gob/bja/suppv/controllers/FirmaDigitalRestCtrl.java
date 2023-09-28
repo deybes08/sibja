@@ -3,6 +3,7 @@ package bo.gob.bja.suppv.controllers;
 import bo.gob.bja.suppv.entities.PaqueteHabilitado;
 import bo.gob.bja.suppv.entitiesDtos.PaqueteHabilitadoDTO;
 import bo.gob.bja.suppv.services.IPaqueteHabilitadoService;
+import bo.gob.bja.suppv.utils.RespuestaFirmaDigital;
 import bo.gob.bja.suppv.utils.RespuestaPaqueteDetalle;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
@@ -88,7 +89,7 @@ public class FirmaDigitalRestCtrl {
             return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
         } else switch (respuestaPaquetehabilitado.getCodigo()) {
             case 1:
-                System.out.println("respuesta X " + respuestaPaquetehabilitado);
+                //System.out.println("respuesta X " + respuestaPaquetehabilitado);
                 paqueteHabilitado = paquetehabilitadoService.findByid(respuestaPaquetehabilitado.getPaqueteHabilitado().getIdPaqueteHabilitado());
                 
                 HttpHeaders headers = new HttpHeaders();
@@ -112,7 +113,7 @@ public class FirmaDigitalRestCtrl {
                     
                     String base64 = Base64.getEncoder().encodeToString(content);
                     
-                    ///////
+                    /////// peticion de firma
                     RestTemplate restTemplateFirmar = restTemplateNoSSL();
                     HttpHeaders headersFirma = new HttpHeaders();
                     headersFirma.setContentType(MediaType.APPLICATION_JSON);
@@ -124,9 +125,11 @@ public class FirmaDigitalRestCtrl {
                     bodyParamMap.put("pdf", base64);
                     
                     HttpEntity<Object> requestEntity = new HttpEntity<>(bodyParamMap, headersFirma);                    
-                    Object res = (restTemplateFirmar.exchange(urlFirmar, HttpMethod.POST, requestEntity, Object.class)).getBody();
+                    RespuestaFirmaDigital res = (restTemplateFirmar.exchange(urlFirmar, HttpMethod.POST, requestEntity, RespuestaFirmaDigital.class)).getBody();
                     
                     //////
+                    
+                    System.out.println("pdf firmado"+ res);
                     response.put("codigo", 1);
                     response.put("mensaje", "Se firmó correctamente");
                     response.put("pdfFirmado", res);
