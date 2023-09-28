@@ -1,5 +1,5 @@
 {
-    "http://apijacobitus": {
+    "https://localhost:9000": {
         "target": "https://localhost:9000",
         "secure": false
     }

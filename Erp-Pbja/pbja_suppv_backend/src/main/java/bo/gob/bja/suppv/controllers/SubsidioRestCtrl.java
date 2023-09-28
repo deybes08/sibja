@@ -57,7 +57,7 @@ public class SubsidioRestCtrl {
 
     @PutMapping("/subsidio/cambiaEstado/{id}/{estado}")
     public ResponseEntity<?> update(@RequestBody Subsidio subsidio, @PathVariable Long id, @PathVariable String estado) {
-        
+                
         Map<String, Object> response = new HashMap<>();
         
         if(cambiosPermitidos(id) && "FINALIZADO".equals(estado)){
@@ -250,7 +250,7 @@ public class SubsidioRestCtrl {
     
     public Boolean verificarFechaMinima(Long id, LocalDate fechaConlusion){        
         PaqueteHabilitado paquete = paqueteHabilitadoService.getFechaUltimoPaquete(id);        
-        if(paquete.getFechaHasta().isBefore(fechaConlusion) || paquete.getFechaHasta().isEqual(fechaConlusion)){
+        if(paquete.getControlSubsidio().getFechaControl().isBefore(fechaConlusion)){
             return false;
         }        
         return true;

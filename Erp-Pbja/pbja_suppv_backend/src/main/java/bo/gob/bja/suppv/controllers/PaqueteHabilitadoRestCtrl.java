@@ -84,16 +84,13 @@ public class PaqueteHabilitadoRestCtrl {
             Authentication auth = SecurityContextHolder.getContext().getAuthentication();
             Usuario usuario = usuarioService.findByUsuario(auth.getName());
 
-            List<CronogramaGestacional> cronograma = cronogramaService
-                    .findRangoPaquete(paqueteHabilitadoDTO.getIdSubsidio());
-            Integer nroPaquete = cronograma.get(0).getNroPaquete();
-
+            List<CronogramaGestacional> cronograma = cronogramaService.findRangoPaquete(paqueteHabilitadoDTO.getIdSubsidio());
+            Integer nroPaquete = cronograma.get(0).getNroPaquete();                     
+            
             TipoArea tipoArea = tipoAreaService.findById(paqueteHabilitadoDTO.getIdParametrica());
 
-            AsignacionCentroSalud asignacionCentroSalud = asignacionCentroSaludService.findAsignacionCentroSalud(
-                    usuario.getPersona().getIdpersona(), paqueteHabilitadoDTO.getIdCentroSalud());
-            ControlSubsidio controlSubsidio = controlSubsidioService
-                    .findById(paqueteHabilitadoDTO.getIdControlSubsidio());
+            AsignacionCentroSalud asignacionCentroSalud = asignacionCentroSaludService.findAsignacionCentroSalud(usuario.getPersona().getIdpersona(), paqueteHabilitadoDTO.getIdCentroSalud());
+            ControlSubsidio controlSubsidio = controlSubsidioService.findById(paqueteHabilitadoDTO.getIdControlSubsidio());
 
             PaqueteHabilitado paqueteHabilitado = new PaqueteHabilitado();
             paqueteHabilitado.setAsignacionCentroSalud(asignacionCentroSalud);
@@ -107,7 +104,6 @@ public class PaqueteHabilitadoRestCtrl {
             paqueteHabilitado.setEstado("ACTIVO");
             paqueteHabilitado.setFechaDesde(cronograma.get(0).getDesde());
             paqueteHabilitado.setFechaHasta(cronograma.get(0).getHasta());
-            paqueteHabilitado.setMesGestacion(cronograma.get(0).getMesGestacion());
             paqueteHabilitado.setIdCentroSaludExterno(paqueteHabilitadoDTO.getIdCentroSaludExterno());
 
             PaqueteHabilitado paqueteHabilitadoNew = null;
@@ -285,10 +281,8 @@ public class PaqueteHabilitadoRestCtrl {
             Usuario usuario = usuarioService.findByUsuario(auth.getName());
 
             PaqueteHabilitado paqueteHabilitadoActual = paquetehabilitadoService.findByid(id);
-            ControlSubsidio controlSubsidio = controlSubsidioService
-                    .findById(paqueteHabilitadoActual.getControlSubsidio().getIdControlSubsidio());
-            AsignacionCentroSalud asignacionCentrosalud = asignacionCentroSaludService.findAsignacionCentroSalud(
-                    usuario.getPersona().getIdpersona(), paqueteHabilitado.getIdCentroSalud());
+            ControlSubsidio controlSubsidio = controlSubsidioService.findById(paqueteHabilitadoActual.getControlSubsidio().getIdControlSubsidio());
+            AsignacionCentroSalud asignacionCentrosalud = asignacionCentroSaludService.findAsignacionCentroSalud(usuario.getPersona().getIdpersona(), paqueteHabilitado.getIdCentroSalud());
             TipoArea tipoArea = tipoAreaService.findById(paqueteHabilitado.getIdParametrica());
 
             PaqueteHabilitado paqueteHabilitadoUpdate = null;
@@ -298,7 +292,7 @@ public class PaqueteHabilitadoRestCtrl {
                         .concat(" no existe en la Base de Datos"));
                 return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
             }
-
+            System.out.println("paqueteHabilitado "+ paqueteHabilitado);
             try {
                 paqueteHabilitadoActual.setFechaVigente(paqueteHabilitado.getFechaVigente());
                 paqueteHabilitadoActual.setAsignacionCentroSalud(asignacionCentrosalud);
@@ -341,8 +335,7 @@ public class PaqueteHabilitadoRestCtrl {
             try {
                 TipoArea tipoArea = tipoAreaService.findById(paquetehabilitadoDTO.getIdParametrica());
                 Subsidio subsidio = subsidioService.findById(paquetehabilitadoDTO.getIdSubsidio());
-                AsignacionCentroSalud asignacionCentroSalud = asignacionCentroSaludService.findAsignacionCentroSalud(
-                        usuario.getPersona().getIdpersona(), paquetehabilitadoDTO.getIdCentroSalud());
+                AsignacionCentroSalud asignacionCentroSalud = asignacionCentroSaludService.findAsignacionCentroSalud(usuario.getPersona().getIdpersona(), paquetehabilitadoDTO.getIdCentroSalud());
 
                 controlSubsidio.setEstadoRegistro(true);
                 controlSubsidio.setEstadoControlSubsidio("HABILITADO");
@@ -351,8 +344,7 @@ public class PaqueteHabilitadoRestCtrl {
                 controlSubsidio.setSubsidio(subsidio);
                 controlSubsidioNew = controlSubsidioService.save(controlSubsidio);
 
-                CronogramaGestacional cronogramaGestacional = cronogramaGestacionalService
-                        .findBySubsidioAndNroPaquete(subsidio, paquetehabilitadoDTO.getNumeroPaquete());
+                CronogramaGestacional cronogramaGestacional = cronogramaGestacionalService.findBySubsidioAndNroPaquete(subsidio, paquetehabilitadoDTO.getNumeroPaquete());
 
                 paqueteHabilitado.setControlSubsidio(controlSubsidioNew);
                 paqueteHabilitado.setEstado("ACTIVO");
@@ -360,6 +352,8 @@ public class PaqueteHabilitadoRestCtrl {
                 paqueteHabilitado.setNumeroPaquete(paquetehabilitadoDTO.getNumeroPaquete());
                 paqueteHabilitado.setTipoArea(tipoArea);
                 paqueteHabilitado.setMesGestacion(cronogramaGestacional.getMesGestacion());
+                paqueteHabilitado.setFechaDesde(cronogramaGestacional.getDesde());
+                paqueteHabilitado.setFechaHasta(cronogramaGestacional.getHasta());
                 paqueteHabilitado.setAsignacionCentroSalud(asignacionCentroSalud);
                 paqueteHabilitado.setIdCentroSaludExterno(paquetehabilitadoDTO.getIdCentroSaludExterno());
 
