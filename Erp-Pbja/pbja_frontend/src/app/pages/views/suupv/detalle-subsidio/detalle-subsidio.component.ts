@@ -129,7 +129,7 @@ export class DetalleSubsidioComponent implements OnInit {
     this.obtenerEmbarazo();
     this.obtenerPaquete();
     this.getTipoAreaActivos();
-    this.firmaHabilitada = 0; //Number(localStorage.getItem('x-fd-bja'));
+    this.firmaHabilitada = Number(localStorage.getItem('x-fd-bja'));
     //console.log(this.firmaHabilitada);
   }
 

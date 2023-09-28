@@ -358,16 +358,23 @@ public class PaqueteHabilitadoRestCtrl {
                 paqueteHabilitado.setIdCentroSaludExterno(paquetehabilitadoDTO.getIdCentroSaludExterno());
 
                 paqueteNew = paquetehabilitadoService.save(paqueteHabilitado);
+                
+                response.put("codigo", 1);
+                response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
+                response.put("paqueteHabilitado", paqueteNew);
+                return new ResponseEntity<>(response, HttpStatus.CREATED);
+            
             } catch (DataAccessException e) {
+                response.put("codigo", 0);
                 response.put("mensaje", "Error al realizar la consulta en la base de datos");
+                response.put("paqueteHabilitado", null);
                 response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
                 return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
-            }
-            response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
-            response.put("causa", paqueteNew);
-            return new ResponseEntity<>(response, HttpStatus.CREATED);
+            }            
         } else {
+            response.put("codigo", 0);
             response.put("mensaje", "El registro no es permitido");
+            response.put("paqueteHabilitado", null);
             return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
         }
     }
