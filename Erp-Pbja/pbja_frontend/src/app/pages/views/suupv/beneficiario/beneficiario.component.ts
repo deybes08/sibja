@@ -105,7 +105,7 @@ export class BeneficiarioComponent implements OnInit {
         }
   
         this.carga = false;      
-        this.beneficiarios= response.beneficiario; 
+        this.beneficiarios= response.beneficiario;
         this.total = response.beneficiario.length;
         this.edadPersona = response.edadCadena;
         this.menorDeEdadMensaje = response.menorDeEdadMensaje;

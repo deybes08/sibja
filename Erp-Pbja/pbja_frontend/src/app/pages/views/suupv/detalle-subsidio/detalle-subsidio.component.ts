@@ -4,29 +4,29 @@ import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { BehaviorSubject, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { default as Swal, default as swal } from 'sweetalert2';
+import { bloquearRetrocesoNavegador } from '../../../../config/constantes';
 import { Embarazo } from '../../../../entities/bja/embarazo';
 import { Titular } from '../../../../entities/bja/titular';
 import { Departamento } from '../../../../entities/departamento';
 import { Municipio } from '../../../../entities/municipio';
 import { Provincia } from '../../../../entities/provincia';
+import { TipoArea } from '../../../../entities/suppv/TipoArea';
 import { Causa } from '../../../../entities/suppv/causa.';
 import { PaqueteHabilitado } from '../../../../entities/suppv/paqueteHabilitado';
 import { PaqueteHabilitadoDTO } from '../../../../entities/suppv/paqueteHabilitadoDTO';
 import { Subsidio } from '../../../../entities/suppv/subsidio';
-import { TipoArea } from '../../../../entities/suppv/TipoArea';
 import { CentroSaludService } from '../../services/centro-salud/centro-salud.service';
 import { EmbarazoService } from '../../services/embarazo/embarazo.service';
+import { FirmaDigitalService } from '../../services/firma-digital/firma-digital.service';
 import { PaqueteHabilitadoService } from '../../services/paquete-habilitado/paquete-habilitado.service';
+import { PaqueteMigradoService } from '../../services/paqueteMigrado/paqueteMigrado.service';
 import { SubsidioService } from '../../services/subsidio/subsidio.service';
 import { BeneficiarioService } from '../beneficiario/beneficiario.service';
 import { CausaService } from '../causa/causa.service';
 import { ReporteBeneficiariaService } from '../reporte/reporte-beneficiaria.service';
+import { ReporteDetalleSubsidioService } from '../reporte/reporte-detalle-subsidio.service';
 import { ReporteTicketService } from '../reporte/reporte-ticket.service';
 import { TipoAreaService } from '../tipo-area/tipo-area.service';
-import { bloquearRetrocesoNavegador } from '../../../../config/constantes';
-import { ReporteDetalleSubsidioService } from '../reporte/reporte-detalle-subsidio.service';
-import { FirmaDigitalService } from '../../services/firma-digital/firma-digital.service';
-import { PaqueteMigradoService } from '../../services/paqueteMigrado/paqueteMigrado.service';
 
 @Component({
   selector: 'app-detalle-subsidio',
@@ -129,8 +129,7 @@ export class DetalleSubsidioComponent implements OnInit {
     this.obtenerEmbarazo();
     this.obtenerPaquete();
     this.getTipoAreaActivos();
-    this.firmaHabilitada = 0; //Number(localStorage.getItem('x-fd-bja'));
-    //console.log(this.firmaHabilitada);
+    this.firmaHabilitada = 0;
   }
 
   getBeneficiario() {
@@ -265,7 +264,7 @@ export class DetalleSubsidioComponent implements OnInit {
         // this.firmaDigitalService.verificarStatus().subscribe((response)=>{
         //   console.log(response);
         // });
-      //      
+      //
     }
 
   }
@@ -273,35 +272,35 @@ export class DetalleSubsidioComponent implements OnInit {
   firmar(){
     //enviar peticion
     this.envioFirma=true;
-    this.firmaDigitalService.firmar(this.paqueteHabilitadoDTO).subscribe((response)=>{  
+    this.firmaDigitalService.firmar(this.paqueteHabilitadoDTO).subscribe((response)=>{
       let data = response.mensaje.datos.pdf_firmado;
       let fileblob = this.b64toBlob(data, 'application/pdf');
-      this.reporteUrl = window.URL.createObjectURL(fileblob);      
+      this.reporteUrl = window.URL.createObjectURL(fileblob);
       this.visualizarReporte();
       this.procesoFirma=3;
       this.envioFirma=false;
       this.obtenerPaquete();
       //
     });
-    //   
+    //
   }
 
   b64toBlob (b64Data, contentType='', sliceSize=512) {
     const byteCharacters = atob(b64Data);
     const byteArrays = [];
-  
+
     for (let offset = 0; offset < byteCharacters.length; offset += sliceSize) {
       const slice = byteCharacters.slice(offset, offset + sliceSize);
-  
+
       const byteNumbers = new Array(slice.length);
       for (let i = 0; i < slice.length; i++) {
         byteNumbers[i] = slice.charCodeAt(i);
       }
-  
+
       const byteArray = new Uint8Array(byteNumbers);
       byteArrays.push(byteArray);
     }
-  
+
     const blob = new Blob(byteArrays, {type: contentType});
     return blob;
   }
@@ -483,7 +482,7 @@ export class DetalleSubsidioComponent implements OnInit {
     });
   }
 
-  verificarMigrado(medico){    
+  verificarMigrado(medico){
     if(`${medico.nombres} ${medico.primerApellido} ${medico.segundoApellido}` == 'MEDICO  MIGRADOR null' ){
       return true;
     }else{
