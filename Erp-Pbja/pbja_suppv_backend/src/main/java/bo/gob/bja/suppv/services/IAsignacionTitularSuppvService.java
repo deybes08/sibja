@@ -10,4 +10,5 @@ public interface IAsignacionTitularSuppvService {
     public AsignacionTitularSuppv findAsignacionTitularSuppvByIdSubsidio(Long id);
 
     public List<AsignacionTitularSuppv> listarAnterioresTitulares(Long id);
+
 }

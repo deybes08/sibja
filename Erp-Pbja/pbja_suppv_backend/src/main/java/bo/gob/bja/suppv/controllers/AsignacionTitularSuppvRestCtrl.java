@@ -24,7 +24,10 @@ import bo.gob.bja.suppv.services.ITitularService;
 import java.time.LocalDate;
 import java.time.Period;
 import java.time.format.DateTimeFormatter;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
+import java.util.Set;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
@@ -48,7 +51,7 @@ public class AsignacionTitularSuppvRestCtrl {
     public ResponseEntity<?> create(@RequestBody AsignacionTitularSuppvDTO asignacionTitularSuppvDTO) {
 
         Map<String, Object> response = new HashMap<>();
-        if(cambiosPermitidos(asignacionTitularSuppvDTO.getIdSubsidio())){                
+        if (cambiosPermitidos(asignacionTitularSuppvDTO.getIdSubsidio())) {
             AsignacionTitularSuppv asignacionTitularSuppvNew = null;
             try {
                 Subsidio subsidio = subsidioService.findById(asignacionTitularSuppvDTO.getIdSubsidio());
@@ -57,8 +60,8 @@ public class AsignacionTitularSuppvRestCtrl {
                 Titular titularRegistered = titularService.findTitularAssigned(asignacionTitularSuppvDTO.getIdPersona());
 
                 AsignacionTitularSuppv asignacionTitularSuppv = new AsignacionTitularSuppv();
-                
-                if( titularRegistered == null ) {
+
+                if (titularRegistered == null) {
                     Persona persona = personaService.findById(asignacionTitularSuppvDTO.getIdPersona());
                     Titular titular = new Titular();
                     titular.setPersona(persona);
@@ -73,7 +76,7 @@ public class AsignacionTitularSuppvRestCtrl {
                     titulares.setEstado(Boolean.FALSE);
                     asignacionTitularSuppvService.save(titulares);
                 }
-                
+
                 asignacionTitularSuppv.setEstado(Boolean.TRUE);
                 asignacionTitularSuppv.setSubsidio(subsidio);
 
@@ -87,20 +90,20 @@ public class AsignacionTitularSuppvRestCtrl {
             response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
             response.put("asignacionTitularSuppv", asignacionTitularSuppvNew);
             return new ResponseEntity<>(response, HttpStatus.CREATED);
-        }else{
+        } else {
             response.put("mensaje", "La consulta no es permitida");
             return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
-        }        
-        
+        }
+
     }
 
     @PostMapping("/asignacionTitularSuppv/personaAutorizada/{idSubsidio}")
-    public ResponseEntity<?> createUsuario(@RequestBody Persona persona, @PathVariable Long idSubsidio) {                               
+    public ResponseEntity<?> createUsuario(@RequestBody Persona persona, @PathVariable Long idSubsidio) {
 
         Map<String, Object> response = new HashMap<>();
-        if(verificaFechaNacPermitida(persona.getFechaNacimiento().toString())){            
-        
-            if(cambiosPermitidos(idSubsidio)){
+        if (verificaFechaNacPermitida(persona.getFechaNacimiento().toString())) {
+
+            if (cambiosPermitidos(idSubsidio)) {
                 Persona personaNew = null;
                 Titular titularNew = null;
                 Titular titular = new Titular();
@@ -132,44 +135,70 @@ public class AsignacionTitularSuppvRestCtrl {
                 }
                 response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
                 response.put("personaAutorizada", asignacionTitularSuppvNew);
-                return new ResponseEntity<>(response, HttpStatus.CREATED);        
-            }else{
+                return new ResponseEntity<>(response, HttpStatus.CREATED);
+            } else {
                 response.put("mensaje", "La consulta no es permitida");
                 return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
-            } 
-        }else{
+            }
+        } else {
             response.put("mensaje", "La fecha de nacimiento no es permitada. La persona debe ser mayor de edad");
             return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
         }
     }
 
     @GetMapping("/asignacionTitularSuppv/listarAnterioresTitulares/{id}")
-    public List<AsignacionTitularSuppv> listarAnterioresTitulares(@PathVariable Long id) {
-        return asignacionTitularSuppvService.listarAnterioresTitulares(id);
+    public List<AsignacionTitularSuppv> listarAnterioresTitulares(@PathVariable Long id) {        
+        return limpiarDuplicados(asignacionTitularSuppvService.listarAnterioresTitulares(id));
     }
-    
-    public Boolean cambiosPermitidos (Long id){
+
+    public Boolean cambiosPermitidos(Long id) {
         Subsidio subsidio = subsidioService.findById(id);
-        if("EN PROCESO".equals(subsidio.getEstadoSubsidio())){
+        if ("EN PROCESO".equals(subsidio.getEstadoSubsidio())) {
             return true;
-        }else{
-           if(subsidioService.findByIdSubsidioAndEstadoSubsidio(id, "ACTIVO")==null){
-               return false;
-           }
-        }       
+        } else {
+            if (subsidioService.findByIdSubsidioAndEstadoSubsidio(id, "ACTIVO") == null) {
+                return false;
+            }
+        }
         return true;
     }
-    
-    public Boolean verificaFechaNacPermitida(String fechaNacimiento){
+
+    public Boolean verificaFechaNacPermitida(String fechaNacimiento) {
         DateTimeFormatter fmt = DateTimeFormatter.ofPattern("yyyy-MM-dd");
         LocalDate fechaNac = LocalDate.parse(fechaNacimiento, fmt);
         LocalDate ahora = LocalDate.now();
 
         Period periodo = Period.between(fechaNac, ahora);
-        if(periodo.getYears()>=18){
+        if (periodo.getYears() >= 18) {
             return true;
         }
         return false;
+    }
+    
+    public List<AsignacionTitularSuppv> limpiarDuplicados (List<AsignacionTitularSuppv> listado){
+        
+        for (int i = 0; i < listado.size(); i++) {
+            AsignacionTitularSuppv asignacion = listado.get(i);            
+                if(i>1){
+                    for (int j = 0; j < listado.size(); j++) {
+                    if(asignacion.getTitular() == listado.get(j).getTitular()){
+                        listado.remove(asignacion);
+                    }
+                }
+            }     
+        }        
+        for (int i = 0; i < listado.size(); i++) {
+            AsignacionTitularSuppv asignacion = listado.get(i);            
+                if(i>1){
+                    for (int j = 0; j < listado.size(); j++) {
+                    if(asignacion.getTitular() == listado.get(j).getTitular()){
+                        listado.remove(asignacion);
+                    }
+                }
+            }  
+        }
+        
+        return listado;
     }
 
 }
