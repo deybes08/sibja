@@ -5,7 +5,7 @@
 	<property name="com.jaspersoft.studio.unit." value="pixel"/>
 	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w1" value="130"/>
 	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w2" value="865"/>
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="LocalhostBjaCentral"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="localhostBjaMigrado"/>
 	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
@@ -705,7 +705,7 @@ where
 						<textElement verticalAlignment="Middle">
 							<font size="14"/>
 						</textElement>
-						<textFieldExpression><![CDATA[$F{beneficiario_direccion}]]></textFieldExpression>
+						<textFieldExpression><![CDATA[$F{beneficiario_direccion}==null ?" - ":$F{beneficiario_direccion}]]></textFieldExpression>
 					</textField>
 					<staticText>
 						<reportElement x="0" y="0" width="140" height="25" uuid="f93b17d9-6e86-4966-a90f-aff5f8b6edcf">
@@ -834,7 +834,7 @@ where
 						<textElement textAlignment="Center" verticalAlignment="Middle">
 							<font size="14"/>
 						</textElement>
-						<textFieldExpression><![CDATA[$F{beneficiario_complemento}.equals("") || $F{beneficiario_complemento}.equals("NULL")?"-":$F{beneficiario_complemento}]]></textFieldExpression>
+						<textFieldExpression><![CDATA[$F{beneficiario_complemento}==null ?" - ":$F{beneficiario_complemento}]]></textFieldExpression>
 					</textField>
 					<textField>
 						<reportElement x="172" y="27" width="75" height="25" uuid="a4b5c70b-78ae-4ad6-a9ed-a055606ba9d3">
@@ -846,7 +846,7 @@ where
 						<textElement textAlignment="Center" verticalAlignment="Middle">
 							<font size="14"/>
 						</textElement>
-						<textFieldExpression><![CDATA[$F{beneficiario_expedido}.equals("") ||$F{beneficiario_expedido}.equals("NULL")?"-":$F{beneficiario_expedido}]]></textFieldExpression>
+						<textFieldExpression><![CDATA[$F{beneficiario_expedido}==null ?" - ":$F{beneficiario_expedido}]]></textFieldExpression>
 					</textField>
 					<staticText>
 						<reportElement x="172" y="52" width="75" height="10" uuid="6b822835-fbb3-484b-9207-f5f147112aa8"/>
@@ -1065,7 +1065,7 @@ where
 				<textField>
 					<reportElement x="120" y="75" width="330" height="20" uuid="4ced916f-802e-45f2-9e4c-9a3210c0d6f1"/>
 					<textElement verticalAlignment="Middle"/>
-					<textFieldExpression><![CDATA[$F{persona_autorizada_direccion}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{persona_autorizada_direccion}==null ?" - ":$F{persona_autorizada_direccion}]]></textFieldExpression>
 				</textField>
 				<textField>
 					<reportElement x="120" y="15" width="329" height="20" uuid="c76aa994-5da5-44c8-81e9-9ffcd3e68ecc"/>

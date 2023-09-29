@@ -4,29 +4,29 @@ import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { BehaviorSubject, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { default as Swal, default as swal } from 'sweetalert2';
+import { bloquearRetrocesoNavegador } from '../../../../config/constantes';
 import { Embarazo } from '../../../../entities/bja/embarazo';
 import { Titular } from '../../../../entities/bja/titular';
 import { Departamento } from '../../../../entities/departamento';
 import { Municipio } from '../../../../entities/municipio';
 import { Provincia } from '../../../../entities/provincia';
+import { TipoArea } from '../../../../entities/suppv/TipoArea';
 import { Causa } from '../../../../entities/suppv/causa.';
 import { PaqueteHabilitado } from '../../../../entities/suppv/paqueteHabilitado';
 import { PaqueteHabilitadoDTO } from '../../../../entities/suppv/paqueteHabilitadoDTO';
 import { Subsidio } from '../../../../entities/suppv/subsidio';
-import { TipoArea } from '../../../../entities/suppv/TipoArea';
 import { CentroSaludService } from '../../services/centro-salud/centro-salud.service';
 import { EmbarazoService } from '../../services/embarazo/embarazo.service';
+import { FirmaDigitalService } from '../../services/firma-digital/firma-digital.service';
 import { PaqueteHabilitadoService } from '../../services/paquete-habilitado/paquete-habilitado.service';
+import { PaqueteMigradoService } from '../../services/paqueteMigrado/paqueteMigrado.service';
 import { SubsidioService } from '../../services/subsidio/subsidio.service';
 import { BeneficiarioService } from '../beneficiario/beneficiario.service';
 import { CausaService } from '../causa/causa.service';
 import { ReporteBeneficiariaService } from '../reporte/reporte-beneficiaria.service';
+import { ReporteDetalleSubsidioService } from '../reporte/reporte-detalle-subsidio.service';
 import { ReporteTicketService } from '../reporte/reporte-ticket.service';
 import { TipoAreaService } from '../tipo-area/tipo-area.service';
-import { bloquearRetrocesoNavegador } from '../../../../config/constantes';
-import { ReporteDetalleSubsidioService } from '../reporte/reporte-detalle-subsidio.service';
-import { FirmaDigitalService } from '../../services/firma-digital/firma-digital.service';
-import { PaqueteMigradoService } from '../../services/paqueteMigrado/paqueteMigrado.service';
 
 @Component({
   selector: 'app-detalle-subsidio',
@@ -128,8 +128,7 @@ export class DetalleSubsidioComponent implements OnInit {
     this.obtenerEmbarazo();
     this.obtenerPaquete();
     this.getTipoAreaActivos();
-    this.firmaHabilitada = 0; // Number(localStorage.getItem('x-fd-bja'));
-    //console.log(this.firmaHabilitada);
+    this.firmaHabilitada = 0; 
   }
 
   getBeneficiario() {
