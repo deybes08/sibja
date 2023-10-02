@@ -69,7 +69,7 @@ export class AdministradorSuppvComponent implements OnInit {
       this.beneficiario = response.beneficiario;  
       this.beneficiario.menorDeEdadMensaje = response.menorDeEdadMensaje;
       this.beneficiario.edadPersona = response.edadPersona;
-      console.log(this.beneficiario);
+      //console.log(this.beneficiario);
     });
   }  
 
@@ -87,7 +87,7 @@ export class AdministradorSuppvComponent implements OnInit {
   listarSubsidiosAsignados() {
     this.subsidioService.subsidiosAsignados(this.idPersona).subscribe((response) => {
       this.subsidios= response;
-      console.log(this.subsidios);
+      //console.log(this.subsidios);
     });
   } 
   

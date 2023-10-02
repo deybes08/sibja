@@ -269,11 +269,8 @@ export class DetalleSubsidioComponent implements OnInit {
         Swal.fire('Correcto', 'Se registró correctamente', 'success');
       });
     }else{
-      //verificar servicio jacobitus
         this.firmando=true;
-        this.procesoFirma=2;
-        
-      //      
+        this.procesoFirma=2;   
     }
 
   }
@@ -333,16 +330,16 @@ export class DetalleSubsidioComponent implements OnInit {
     });
   }
 
-  getCargarReporte(mPdf,idPaqueteHabilitado) {
+  getCargarReporte(mPdf,item) {
     //console.log('repo');
-    if(this.firmaHabilitada==0){
-      this.ngModal.open(mPdf, this.modalOptionsPdf);
+    if(!item.firmado){
+      this.ngModal.open(mPdf, this.modalOptions);
       this.cargandoReporte = true;
-      this.deletehijo(idPaqueteHabilitado);
+      this.deletehijo(item.idPaqueteHabilitado);
     }else{
       this.ngModal.open(mPdf, this.modalOptions);
-       this.cargandoReporte = true;
-      this.firmaDigitalService.obtenerPdfFirmado(idPaqueteHabilitado).subscribe((response)=>{
+      this.cargandoReporte = true;
+      this.firmaDigitalService.obtenerPdfFirmado(item.idPaqueteHabilitado).subscribe((response)=>{
         //console.log(response);
         let data = response.pdf_firmado;
         let fileblob = this.b64toBlob(data, 'application/pdf');
@@ -351,7 +348,6 @@ export class DetalleSubsidioComponent implements OnInit {
         this.cargandoReporte = false;
       });           
     }
-    
   }
 
   deletehijo(idPaqueteHabilitado) {
@@ -393,7 +389,7 @@ export class DetalleSubsidioComponent implements OnInit {
   }
 
   getReporteTicketSubsidio(idPaqueteHabilitado) {
-    this.tituloReporte = 'Reporte ticket subsidio';
+    this.tituloReporte = 'Reporte ticket subsidio';    
     this.reporteTicketService.getReporteTicketSubsidioPdf(idPaqueteHabilitado, this.subsidio.idSubsidio).pipe(
       catchError(e => {
         Swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
