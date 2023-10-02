@@ -49,4 +49,6 @@ public class PaqueteHabilitadoListDTO implements Serializable{
     private Long idCentroSaludExterno;
     
     private String nombreCentroSaludExterno;
+    
+    private Boolean firmado;
 }

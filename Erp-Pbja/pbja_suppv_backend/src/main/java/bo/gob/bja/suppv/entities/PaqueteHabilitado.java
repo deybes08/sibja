@@ -65,6 +65,9 @@ public class PaqueteHabilitado implements Serializable {
     @Column(columnDefinition = "integer default 0",name = "id_centro_salud_externo")
     private Long idCentroSaludExterno;
     
+    @Column(columnDefinition = "boolean default false")
+    private Boolean firmado;
+    
     /**
      * ******************AUDITORIA*******************************
      */

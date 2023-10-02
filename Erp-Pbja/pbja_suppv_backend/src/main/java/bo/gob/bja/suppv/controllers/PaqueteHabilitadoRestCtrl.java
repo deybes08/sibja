@@ -213,7 +213,9 @@ public class PaqueteHabilitadoRestCtrl {
                         paqueteHabilitadoData.setFechaVigente(paquetesHabilitado.get(j).getFechaVigente());
                         paqueteHabilitadoData.setTipoArea(paquetesHabilitado.get(j).getTipoArea());
                         paqueteHabilitadoData.setIdCentroSaludExterno(paquetesHabilitado.get(j).getIdCentroSaludExterno());
-
+                        
+                        paqueteHabilitadoData.setFirmado(paquetesHabilitado.get(j).getFirmado());
+                        
                         if (paquetesHabilitado.get(j).getIdCentroSaludExterno() != 0) {
                             CentroSalud centroSaludExterno = centroSaludService.findById(paquetesHabilitado.get(j).getIdCentroSaludExterno());
                             paqueteHabilitadoData.setNombreCentroSaludExterno(centroSaludExterno.getNombreCentroSalud());
@@ -356,6 +358,7 @@ public class PaqueteHabilitadoRestCtrl {
                 paqueteHabilitado.setFechaHasta(cronogramaGestacional.getHasta());
                 paqueteHabilitado.setAsignacionCentroSalud(asignacionCentroSalud);
                 paqueteHabilitado.setIdCentroSaludExterno(paquetehabilitadoDTO.getIdCentroSaludExterno());
+                paqueteHabilitado.setFirmado(paquetehabilitadoDTO.getFirmado());
 
                 paqueteNew = paquetehabilitadoService.save(paqueteHabilitado);
                 

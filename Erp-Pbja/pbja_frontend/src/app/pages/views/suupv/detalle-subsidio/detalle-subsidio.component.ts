@@ -208,16 +208,26 @@ export class DetalleSubsidioComponent implements OnInit {
   }
 
   nPaquete(paquete, mPaquete) {
-    this.procesoFirma=0;
-    this.firmando=false;
-    this.aceptar= false;
-    this.paquete=new PaqueteHabilitado();
-    this.listarEstablecimientos();
-    this.getTipoAreaActivos();
-    this.tituloModalPaquete = 'Nuevo paquete';
-    this.paquete = paquete;
-    this.nuevoPaqueteForm={};
-    this.ngModal.open(mPaquete, this.modalOptions);
+    if(this.firmaHabilitada==1){
+      this.firmaDigitalService.verificarStatus().subscribe((response)=>{
+        //console.log(response);
+        if(!Boolean(response.finalizado)){
+          Swal.fire('Atención', 'El servicio de firma digital no está disponible. <br> Debe instalar e iniciar el software Jacobitus', 'error');
+        }else{
+          this.procesoFirma=0;
+          this.firmando=false;
+          this.aceptar= false;
+          this.paquete=new PaqueteHabilitado();
+          this.listarEstablecimientos();
+          this.getTipoAreaActivos();
+          this.tituloModalPaquete = 'Nuevo paquete';
+          this.paquete = paquete;
+          this.nuevoPaqueteForm={};
+          this.ngModal.open(mPaquete, this.modalOptions);
+        }
+      });
+    }
+    
   }
 
   finalizarSubsidio(mFinalizar) {
@@ -262,9 +272,7 @@ export class DetalleSubsidioComponent implements OnInit {
       //verificar servicio jacobitus
         this.firmando=true;
         this.procesoFirma=2;
-        // this.firmaDigitalService.verificarStatus().subscribe((response)=>{
-        //   console.log(response);
-        // });
+        
       //      
     }
 
@@ -325,11 +333,25 @@ export class DetalleSubsidioComponent implements OnInit {
     });
   }
 
-  //
   getCargarReporte(mPdf,idPaqueteHabilitado) {
-    this.ngModal.open(mPdf, this.modalOptionsPdf);
-    this.cargandoReporte = true;
-    this.deletehijo(idPaqueteHabilitado);
+    //console.log('repo');
+    if(this.firmaHabilitada==0){
+      this.ngModal.open(mPdf, this.modalOptionsPdf);
+      this.cargandoReporte = true;
+      this.deletehijo(idPaqueteHabilitado);
+    }else{
+      this.ngModal.open(mPdf, this.modalOptions);
+       this.cargandoReporte = true;
+      this.firmaDigitalService.obtenerPdfFirmado(idPaqueteHabilitado).subscribe((response)=>{
+        //console.log(response);
+        let data = response.pdf_firmado;
+        let fileblob = this.b64toBlob(data, 'application/pdf');
+        this.reporteUrl = window.URL.createObjectURL(fileblob);      
+        this.visualizarReporte(); 
+        this.cargandoReporte = false;
+      });           
+    }
+    
   }
 
   deletehijo(idPaqueteHabilitado) {
