@@ -1,9 +1,8 @@
 package bo.gob.bja.suppv.controllers;
 
 import bo.gob.bja.suppv.entities.Actividad;
-import bo.gob.bja.suppv.entities.Causa;
 import bo.gob.bja.suppv.services.IActividadService;
-import java.util.Date;
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -65,8 +64,9 @@ public class ActividadRestCtrl {
             return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
         }
         
-        Date dt = new Date();
-        int year=dt.getYear();
+        LocalDate localDate = LocalDate.now();
+        int year = localDate.getYear();
+                
         actividad.setGestion(year);
         
         try {

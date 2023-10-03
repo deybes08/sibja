@@ -69,9 +69,9 @@ export class HeaderComponent implements OnDestroy {
 			swal.fire('<i class="fa fa-pen-nib"></i> <span> Firma Digital Desactivada</span>', ``, 'warning')
 		}
 		localStorage.setItem('x-fd-bja', this.firmaHabilitada.toString());
-		//location.reload();
-		console.log(this.router.url);
-		this.router.navigateByUrl(this.router.url, { skipLocationChange: true }).then(() => {
+	
+		//console.log(this.router.url);
+		this.router.navigateByUrl(this.router.url, { skipLocationChange: false }).then(() => {
 			this.router.navigate([this.router.url]);
 		}); 
 		

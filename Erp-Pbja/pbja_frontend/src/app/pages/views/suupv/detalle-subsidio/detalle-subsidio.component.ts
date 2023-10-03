@@ -130,7 +130,7 @@ export class DetalleSubsidioComponent implements OnInit {
     this.obtenerPaquete();
     this.getTipoAreaActivos();
     this.firmaHabilitada = Number(localStorage.getItem('x-fd-bja'));
-    //console.log(this.firmaHabilitada);
+    console.log(this.firmaHabilitada);
   }
 
   getBeneficiario() {
@@ -211,23 +211,24 @@ export class DetalleSubsidioComponent implements OnInit {
     if(this.firmaHabilitada==1){
       this.firmaDigitalService.verificarStatus().subscribe((response)=>{
         //console.log(response);
-        if(!Boolean(response.finalizado)){
-          Swal.fire('Atención', 'El servicio de firma digital no está disponible. <br> Debe instalar e iniciar el software Jacobitus', 'error');
-        }else{
-          this.procesoFirma=0;
-          this.firmando=false;
-          this.aceptar= false;
-          this.paquete=new PaqueteHabilitado();
-          this.listarEstablecimientos();
-          this.getTipoAreaActivos();
-          this.tituloModalPaquete = 'Nuevo paquete';
-          this.paquete = paquete;
-          this.nuevoPaqueteForm={};
-          this.ngModal.open(mPaquete, this.modalOptions);
-        }
+        this.procesoFirma=0;
+        this.firmando=false; 
+        this.activarModalNuevoPaquete(paquete, mPaquete);
       });
-    }
-    
+    }else{
+      this.activarModalNuevoPaquete(paquete, mPaquete);
+    }    
+  }
+
+  activarModalNuevoPaquete (paquete, mPaquete){
+    this.aceptar= false;
+    this.paquete=new PaqueteHabilitado();
+    this.listarEstablecimientos();
+    this.getTipoAreaActivos();
+    this.tituloModalPaquete = 'Nuevo paquete';
+    this.paquete = paquete;
+    this.nuevoPaqueteForm={};
+    this.ngModal.open(mPaquete, this.modalOptions);
   }
 
   finalizarSubsidio(mFinalizar) {

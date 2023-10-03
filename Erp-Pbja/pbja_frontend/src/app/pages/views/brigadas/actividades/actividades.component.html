@@ -46,8 +46,6 @@
                         <th>Lugar</th>
                         <th>Desde</th>
                         <th>Hasta</th>
-                        <!-- <th>Beneficiarios</th>
-                        <th>Observaciones</th> -->
                         <th>Estado</th>
                         <th>Opciones</th>
                     </tr>
@@ -61,15 +59,6 @@
                         <td>{{item.lugar}}</td>
                         <td>{{item.desde}}</td>
                         <td>{{item.hasta}}</td>
-                        <!-- <td class="text-center">
-                            <span class="btn btn-rounded btn-sm btn-secondary disabled" *ngIf="item.totalBeneficiarios==0">{{item.totalBeneficiarios}}</span>
-                            <span class="btn btn-rounded btn-sm btn-success disabled" *ngIf="item.totalBeneficiarios>0">{{item.totalBeneficiarios}}</span>
-                        </td>                        
-                        <td>
-                            <p>
-                                {{item.observacion}}
-                            </p>
-                        </td> -->
                         <td>
                             <span class="badge badge-warning" *ngIf="item.estadoActividad=='PENDIENTE'">{{item.estadoActividad}}</span>
                             <span class="badge badge-success" *ngIf="item.estadoActividad=='EN PROCESO'">{{item.estadoActividad}}</span>

@@ -16,7 +16,12 @@ export class FirmaDigitalService {
   constructor(private http: HttpClient) {}
 
   verificarStatus(): Observable<any> {
-    return this.http.get<any>(`${this.hostJacobitus}/status`);
+    return this.http.get<any>(`${this.hostJacobitus}/status`).pipe(
+      catchError((e) => {
+        swal.fire("Atención", "El servicio de firma digital no está disponible. <br> Debe instalar y ejecutar el software Jacobitus", "error");
+        return throwError(e);
+      })
+    );
   }
 
   firmar(paqueteHabilitado: PaqueteHabilitadoDTO): Observable<any> {

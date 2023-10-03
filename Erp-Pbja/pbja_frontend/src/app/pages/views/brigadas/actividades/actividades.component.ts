@@ -145,7 +145,6 @@ export class ActividadesComponent implements OnInit {
   }
 
   registrar(){
-    console.log(this.actividad);
     this.actividadService.createActividad(this.actividad).subscribe((response) => {
       this.ngModal.dismissAll();
       this.listarActividades();
