@@ -5,6 +5,7 @@ import { catchError, map, tap  } from 'rxjs/operators';
 import { environment } from '../../../../../environments/environment';
 import swal from 'sweetalert2';
 import { Actividad } from '../../../../entities/brigadas/actividad';
+import { ParameterBrigade } from '../../../../entities/Parametros/ParameterBrigade';
 @Injectable({
   providedIn: 'root'
 })
@@ -14,8 +15,8 @@ export class ActividadService {
 
   constructor(private http: HttpClient) { }
 
-  getAllActividad(page: number, buscarMes: string, buscarDepartamento: string, buscarGestion:number): Observable<any> {
-    return this.http.get(`${this.host}/${page}/${buscarMes}/${buscarDepartamento}/${buscarGestion}`).pipe(
+  getAllActividad(parameterBrigade: ParameterBrigade): Observable<any> {
+    return this.http.post(`${this.host}/search`, parameterBrigade).pipe(
       tap((response: any) => {
         (response.content as Actividad[]).forEach(actividad => {});
       }),

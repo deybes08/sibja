@@ -1,26 +1,36 @@
 <panel title="Actividades" >
     <div class="panel-body">   
         <div class="row mb-2">
-            <div class="col-lg-3">
+            <div class="col-lg-2">
+                <label class="font-weight-bold">
+                    Gestión:
+                </label>
+                <nz-select
+                nzShowSearch
+                nzPlaceHolder="Seleccione una gestión"
+                name="gestion"
+                [(ngModel)]="parameterBrigade.gestion"
+                >
+                    <nz-option
+                    *ngFor="let gestion of gestiones"
+                    [nzLabel]="gestion.gestion"
+                    [nzValue]="gestion"
+                    ></nz-option>
+                </nz-select>
+            </div>
+            <div class="col-lg-2"><pre>{{parameterBrigade | json}}</pre>
                 <label>Departamento:</label>
-                <select class="form-control" [(ngModel)]="buscarDepartamento">
-                    <option value="*">TODOS</option>
+                <select class="form-control" [(ngModel)]="parameterBrigade.departamento">
                     <option 
                         *ngFor="let item of departamentos" 
-                        [ngValue]="item.descripcion">
+                        [ngValue]="item">
                             {{item.descripcion}}
                     </option>
                 </select>
             </div>
             <div class="col-lg-3">
-                <label>Gestión:</label>
-                <select class="form-control" [(ngModel)]="buscarGestion">
-                    <option value="2023">2023</option>
-                </select>
-            </div>
-            <div class="col-lg-3">
                 <label>Mes:</label>
-                <select class="form-control" [(ngModel)]="buscarMes">
+                <select class="form-control" [(ngModel)]="parameterBrigade.mes">
                     <option value="*">TODOS</option>
                     <option 
                         *ngFor="let item of meses" 
@@ -29,14 +39,37 @@
                     </option>
                 </select>
             </div>
+            <div>
+                <label>Tipo:</label>
+                <select
+                    class="form-control small p-l-5 p-r-5" 
+                    name="tipo"
+                    [(ngModel)]="parameterBrigade.tipo" 
+                    required>
+                        <option 
+                        *ngFor="let item of tipos" 
+                        [ngValue]="item.tipo">
+                            {{item.tipo}}
+                        </option>
+                </select>
+            </div>
             <div class="col-lg-3">
                 <label class="text-white">...</label><br>
-                <a class="btn btn-info text-white mr-2" (click)="listarActividades()"><i class="fa fa-search"></i></a>                
-                <a class="btn btn-success text-white mr-2 pull-right" (click)="amActividad(modalActividad,null)"><i class="fa fa-plus"></i> Agregar</a>                
+                <a 
+                class="btn btn-info text-white mr-2" 
+                (click)="listarActividades()">
+                    <i class="fa fa-search"></i>
+                </a>                
+                <a 
+                class="btn btn-success text-white mr-2 pull-right" 
+                (click)="amActividad(modalActividad,null)">
+                    <i class="fa fa-plus"></i> 
+                    Agregar
+                </a>                
             </div>
         </div>  
         <div class="row">
-           <table class="table table-sm table-bordered table-condensed">
+            <table class="table table-sm table-bordered table-condensed">
                 <thead>
                     <tr class="table-secondary">
                         <th>Nro</th>
@@ -87,9 +120,9 @@
                         </td>
                     </tr>
                 </tbody>
-           </table>
+            </table>
 
-           <ngb-pagination
+            <ngb-pagination
                 class="d-flex justify-content-center table-responsive"
                 *ngIf="actividades?.length>0"
                 (pageChange)="cambioPagina($event)"
@@ -114,6 +147,11 @@
     </div>
     <div class="modal-body">
         <form #myForm="ngForm">
+            <div class="row">
+                <div class="col-md-12 text-right">
+                    <h3 class="mr-3 cssFont_1">{{'GESTION ' + parameterBrigade.gestion.gestion}}</h3>
+                </div>
+            </div>
             <div class="row">
                 <div class="col-lg-6">
                     <div class="form-group">

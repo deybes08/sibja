@@ -32,7 +32,6 @@ public class Actividad implements Serializable{
     @Column(name = "id_actividad")
     private Long idActividad;
     private String mes;
-    private Integer gestion;
     private String tipo;   
     
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
@@ -46,6 +45,11 @@ public class Actividad implements Serializable{
     private String observacion;
     @Column(name = "estado_actividad")
     private String estadoActividad;
+
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_gestion")
+    private Gestion gestion; 
     
     /**
      * ******************AUDITORIA*******************************

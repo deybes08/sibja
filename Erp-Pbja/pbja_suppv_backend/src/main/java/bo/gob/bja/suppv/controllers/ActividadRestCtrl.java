@@ -1,11 +1,8 @@
 package bo.gob.bja.suppv.controllers;
 
-import bo.gob.bja.suppv.entities.Actividad;
-import bo.gob.bja.suppv.entities.Causa;
-import bo.gob.bja.suppv.services.IActividadService;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.data.domain.Page;
@@ -21,6 +18,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import bo.gob.bja.suppv.Parametros.ParameterBrigade;
+import bo.gob.bja.suppv.entities.Actividad;
+import bo.gob.bja.suppv.services.IActividadService;
+
 @RestController
 @RequestMapping("/api")
 public class ActividadRestCtrl {
@@ -28,9 +29,26 @@ public class ActividadRestCtrl {
     @Autowired
     private IActividadService actividadService;
 
-    @GetMapping("/actividad/{page}/{mes}/{departamento}/{gestion}")
-    public Page<Actividad> index(@PathVariable Integer page, @PathVariable String mes, @PathVariable String departamento, @PathVariable Integer gestion) {
-        return actividadService.findAllActividadWithPagination(mes, departamento, PageRequest.of(page, 10), gestion);
+    @PostMapping("/actividad/search")
+    public Page<Actividad> index(@RequestBody ParameterBrigade parameterBrigade) {
+
+        if(parameterBrigade.mes == "0") {
+            parameterBrigade.mes = "*";
+        }
+
+        if(parameterBrigade.departamento.getIdDepartamento() == 0) {
+            parameterBrigade.departamento.setDescripcion("*");
+        }
+
+        if(parameterBrigade.tipo == "0"){
+            parameterBrigade.tipo = "*";
+        }
+        
+        return actividadService.findAllActividadWithPagination(parameterBrigade.mes, 
+                                                                parameterBrigade.departamento.getDescripcion(), 
+                                                                PageRequest.of(parameterBrigade.pagina, 10), 
+                                                                parameterBrigade.gestion.getIdGestion(),
+                                                                parameterBrigade.tipo);
     }
     
     @GetMapping("/actividad/{id}")
@@ -64,10 +82,6 @@ public class ActividadRestCtrl {
             response.put("mensaje", "La fecha final no puede ser mayor a la fecha inicial");
             return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
         }
-        
-        Date dt = new Date();
-        int year=dt.getYear();
-        actividad.setGestion(year);
         
         try {
             actividadNew = actividadService.save(actividad);

@@ -41,8 +41,8 @@ public class ActividadServiceImpl implements IActividadService {
     }
 
     @Override
-    public Page<Actividad> findAllActividadWithPagination(String mes, String descripcion, Pageable pageable, Integer gestion) {
-        return actividadDao.findAllActividadWithPagination(mes, descripcion, pageable, gestion);
+    public Page<Actividad> findAllActividadWithPagination(String mes, String descripcion, Pageable pageable, Long gestion, String tipo) {
+        return actividadDao.findAllActividadWithPagination(mes, descripcion, pageable, gestion, tipo);
     }
 
 }

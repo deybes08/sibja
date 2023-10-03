@@ -1,9 +1,9 @@
+import { Gestion } from "../bja/Gestion";
 import { Municipio } from "../municipio";
 
 export class Actividad {
   idActividad: number;
   mes: string;
-  gestion:number;
   tipo: string;
   municipio:Municipio;
   lugar: string;
@@ -11,5 +11,6 @@ export class Actividad {
   hasta: string;
   observacion:string;
   estadoActividad: string;
+  gestion: Gestion;
 }
   
