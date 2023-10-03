@@ -130,7 +130,7 @@ export class DetalleSubsidioComponent implements OnInit {
     this.obtenerPaquete();
     this.getTipoAreaActivos();
     this.firmaHabilitada = Number(localStorage.getItem('x-fd-bja'));
-    console.log(this.firmaHabilitada);
+    //console.log(this.firmaHabilitada);
   }
 
   getBeneficiario() {
