@@ -144,7 +144,6 @@
                                 </a>
                             </div>
                         </div>
-
                     </div>
                 </div>
             </div>
@@ -261,15 +260,15 @@
                                 class="btn btn-default mr-1"
                                 title="Imprimir"
                                 (click)="getCargarReporte(mPdf, item.idPaqueteHabilitado)"
-                                >
+                            >
                                 <i class="fa fa-print"></i>
                             </button>
                             <button
-                                *ngIf="!item.controlSubsidio.primeraHabilitacion && firmaHabilitada==0"
+                                *ngIf="!item.controlSubsidio.primeraHabilitacion && firmaHabilitada==0 && subsidio.estadoSubsidio=='ACTIVO'"
                                 class="btn btn-default"
                                 title="Editar"
                                 (click)="editarPaquete(item, mPaquete)"
-                                >
+                            >
                                 <i class="fa fa-edit"></i>
                             </button>                                          
                         </div>
@@ -473,6 +472,15 @@
                             </div>   
                         </div>
                     </div>
+                    
+                    <div class="row" *ngIf="!fechaControlCorrecta && establecimientos.length>0">
+                        <div class="col-lg-12">
+                            <div class="animated shake alert alert-danger text-center">
+                                <h5>La fecha de control debe estar en el rango permitido para el registro de control.</h5>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="form-row col-md-12 text-center">
                         <div class="col-md-12">
                             <table class="table mt-2">
@@ -513,12 +521,7 @@
                     </div>
                 </form>
                 <div *ngIf="firmando">
-                    <div class="alert alert-info m-t-10 text-center" *ngIf="procesoFirma==0">
-                        <span class="align-bottom">
-                            <i class="fa-pulse fa-spinner fas fa-2x"></i> 
-                            <h5 class="ml-3">Verificando Servicio Jacobitus...</h5>
-                        </span>          
-                    </div>
+                   
                     <div class="alert alert-danger m-t-10 text-center" *ngIf="procesoFirma==1">
                         <span class="align-bottom">
                             <i class="fa-pulse fa-spinner fas fa-2x"></i> 
@@ -527,36 +530,37 @@
                     </div>
                     <div *ngIf="procesoFirma==2">
                         <div class="form-group">
-                            <label for="">Ingrese su PIN:</label>
+                            <label for="">Ingrese su PIN para la firma digital:</label>
                             <input
                                 type="password" 
                                 [(ngModel)]="pin"
                                 name="pin" 
                                 class="form-control"
-                                placeholder="Ingrese su PIN" 
+                                placeholder="PIN" 
                             > 
                         </div>                             
                     </div>
-                    <div *ngIf="procesoFirma==3">
-                        Firmado correctamente <br>
-                        PDF
-                    </div>
-
-                </div>
+                    <div [hidden]="procesoFirma!=3">
+                        <div class="alert alert-success text-center">
+                            <h5><i class="fa fa-check-circle"></i> Firmado correctamente</h5>
+                        </div>
+                        <div id="pdfvizualizador"></div>
+                    </div> 
+                </div>               
+                
                 <div class="alert alert-info m-t-10 text-center" *ngIf="!establecimientos.length>0">
                     <span class="align-bottom">
                         <i class="fa-pulse fa-spinner fas fa-2x"></i> 
                         <b class="ml-3">CARGANDO INFORMACION ...</b>
                     </span>          
                 </div>
-
-                <div class="row" *ngIf="!fechaControlCorrecta">
-                    <div class="col-lg-12">
-                        <div class="animated shake alert alert-danger text-center">
-                            <h5>La fecha de control debe estar en el rango permitido para el registro de control.</h5>
-                        </div>
-                    </div>
+                <div class="alert alert-info m-t-10 text-center" *ngIf="envioFirma">
+                    <span class="align-bottom">
+                        <i class="fa-pulse fa-spinner fas fa-2x"></i> 
+                        <b class="ml-3">GENERANDO FIRMA DIGITAL...</b>
+                    </span>          
                 </div>
+                
             </div>
         </div>
     </div>
@@ -570,13 +574,21 @@
             Guardar
         </button>
         <button 
-            *ngIf="establecimientos.length>0 && firmaHabilitada"
+            *ngIf="establecimientos.length>0 && firmaHabilitada && procesoFirma!=2 && procesoFirma!=3"
             class="btn btn-success" 
             [disabled]="!fechaControlCorrecta  || nuevoPaqueteForm.idCentroSalud==0 || !nuevoPaqueteForm.idCentroSalud || !aceptar || !nuevoPaqueteForm.idParametrica" 
             (click)="guardar()">
-            <i class="fas fa-pen-nib"></i> 
+            <i class="fas fa-save"></i> 
             Guardar y Firmar
-        </button>   
+        </button>  
+        <button 
+            *ngIf="establecimientos.length>0 && firmaHabilitada && procesoFirma==2"
+            class="btn btn-success" 
+            [disabled]="!fechaControlCorrecta  || nuevoPaqueteForm.idCentroSalud==0 || !nuevoPaqueteForm.idCentroSalud || !aceptar || !nuevoPaqueteForm.idParametrica || !pin" 
+            (click)="firmar()">
+            <i class="fas fa-pen-nib"></i> 
+            Firmar
+        </button>    
         <button 
             class="btn btn-danger" 
             (click)="close()">

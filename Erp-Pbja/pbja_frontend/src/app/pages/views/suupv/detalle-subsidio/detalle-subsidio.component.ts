@@ -85,9 +85,10 @@ export class DetalleSubsidioComponent implements OnInit {
 
   /*firma digital */
   firmaHabilitada:number;
-  procesoFirma:number;
+  procesoFirma:number=0;
   firmando:boolean=false;
   pin:string='';
+  envioFirma:boolean=false;
   /* fin firma digital*/
 
   constructor(
@@ -128,7 +129,7 @@ export class DetalleSubsidioComponent implements OnInit {
     this.obtenerEmbarazo();
     this.obtenerPaquete();
     this.getTipoAreaActivos();
-    this.firmaHabilitada = 0; 
+    this.firmaHabilitada = 0;
   }
 
   getBeneficiario() {
@@ -206,6 +207,8 @@ export class DetalleSubsidioComponent implements OnInit {
   }
 
   nPaquete(paquete, mPaquete) {
+    this.procesoFirma=0;
+    this.firmando=false;
     this.aceptar= false;
     this.paquete=new PaqueteHabilitado();
     this.listarEstablecimientos();
@@ -262,17 +265,44 @@ export class DetalleSubsidioComponent implements OnInit {
         //   console.log(response);
         // });
       //
-      //pedir pin
-
-      //
-      //enviar peticion
-
-      //
-      //mostrar respuesta
-
-      //
     }
 
+  }
+
+  firmar(){
+    //enviar peticion
+    this.envioFirma=true;
+    this.firmaDigitalService.firmar(this.paqueteHabilitadoDTO).subscribe((response)=>{
+      let data = response.mensaje.datos.pdf_firmado;
+      let fileblob = this.b64toBlob(data, 'application/pdf');
+      this.reporteUrl = window.URL.createObjectURL(fileblob);
+      this.visualizarReporte();
+      this.procesoFirma=3;
+      this.envioFirma=false;
+      this.obtenerPaquete();
+      //
+    });
+    //
+  }
+
+  b64toBlob (b64Data, contentType='', sliceSize=512) {
+    const byteCharacters = atob(b64Data);
+    const byteArrays = [];
+
+    for (let offset = 0; offset < byteCharacters.length; offset += sliceSize) {
+      const slice = byteCharacters.slice(offset, offset + sliceSize);
+
+      const byteNumbers = new Array(slice.length);
+      for (let i = 0; i < slice.length; i++) {
+        byteNumbers[i] = slice.charCodeAt(i);
+      }
+
+      const byteArray = new Uint8Array(byteNumbers);
+      byteArrays.push(byteArray);
+    }
+
+    const blob = new Blob(byteArrays, {type: contentType});
+    return blob;
   }
 
   guardarCambios(){
@@ -453,7 +483,6 @@ export class DetalleSubsidioComponent implements OnInit {
   }
 
   verificarMigrado(medico){
-    //console.log(`${medico.nombres} ${medico.primerApellido} ${medico.segundoApellido}`);
     if(`${medico.nombres} ${medico.primerApellido} ${medico.segundoApellido}` == 'MEDICO  MIGRADOR null' ){
       return true;
     }else{

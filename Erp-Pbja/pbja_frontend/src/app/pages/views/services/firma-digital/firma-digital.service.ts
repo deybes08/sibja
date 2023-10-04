@@ -22,9 +22,14 @@ export class FirmaDigitalService {
     return this.http.get<any>(`${this.hostJacobitus}/status`);
   }
 
-
-//   getPaqueteHablitado(id: number): Observable<any> {
-//     return this.http.get<any>(`${this.host}/${id}`);
-//   }
+  firmar(paqueteHabilitado: PaqueteHabilitadoDTO): Observable<any> {
+    return this.http.post<any>(`${this.host}`, paqueteHabilitado).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Crear', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
 
 }

@@ -69,6 +69,7 @@ export class AdministradorSuppvComponent implements OnInit {
       this.beneficiario = response.beneficiario;  
       this.beneficiario.menorDeEdadMensaje = response.menorDeEdadMensaje;
       this.beneficiario.edadPersona = response.edadPersona;
+      console.log(this.beneficiario);
     });
   }  
 
