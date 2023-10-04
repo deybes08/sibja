@@ -24,6 +24,15 @@ export class FirmaDigitalService {
     );
   }
 
+  verificarSmartCardConectado(): Observable<any> {
+    return this.http.get<any>(`${this.hostJacobitus}/token/status`).pipe(
+      catchError((e) => {
+        swal.fire("Atención", "TOKEN - El servicio de firma digital no está disponible. <br> Debe instalar y ejecutar el software Jacobitus", "error");
+        return throwError(e);
+      })
+    );
+  }
+
   firmar(paqueteHabilitado: PaqueteHabilitadoDTO): Observable<any> {
     return this.http.post<any>(`${this.host}`, paqueteHabilitado).pipe(
       catchError((e) => {

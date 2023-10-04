@@ -130,7 +130,6 @@ export class DetalleSubsidioComponent implements OnInit {
     this.obtenerPaquete();
     this.getTipoAreaActivos();
     this.firmaHabilitada = Number(localStorage.getItem('x-fd-bja'));
-    //console.log(this.firmaHabilitada);
   }
 
   getBeneficiario() {
@@ -211,9 +210,18 @@ export class DetalleSubsidioComponent implements OnInit {
     if(this.firmaHabilitada==1){
       this.firmaDigitalService.verificarStatus().subscribe((response)=>{
         //console.log(response);
-        this.procesoFirma=0;
-        this.firmando=false; 
-        this.activarModalNuevoPaquete(paquete, mPaquete);
+        if(response.finalizado){
+          this.procesoFirma=0;
+          this.firmando=false; 
+          this.activarModalNuevoPaquete(paquete, mPaquete);
+          this.firmaDigitalService.verificarSmartCardConectado().subscribe((response)=>{
+            if(!response.datos.connected){
+              console.log('Smart Card no conectado');
+            }else{
+              console.log('Smart Card Conectado');
+            }
+          });
+        }
       });
     }else{
       this.activarModalNuevoPaquete(paquete, mPaquete);
@@ -270,6 +278,7 @@ export class DetalleSubsidioComponent implements OnInit {
         Swal.fire('Correcto', 'Se registró correctamente', 'success');
       });
     }else{
+        this.paqueteHabilitadoDTO.pín = this.pin;
         this.firmando=true;
         this.procesoFirma=2;   
     }

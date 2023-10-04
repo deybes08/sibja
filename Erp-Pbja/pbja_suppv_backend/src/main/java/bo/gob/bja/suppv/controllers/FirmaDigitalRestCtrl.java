@@ -65,9 +65,6 @@ public class FirmaDigitalRestCtrl {
     @Autowired
     private IPaqueteHabilitadoService paquetehabilitadoService;
 
-    @Autowired
-    private ResourceLoader resourceLoader;
-
     @PostMapping("/firmaDigital")
     public ResponseEntity<?> firmaDigital(@RequestBody PaqueteHabilitadoDTO paqueteHabilitadoDTO) throws NoSuchAlgorithmException, KeyStoreException, KeyManagementException, IOException {
 
@@ -117,7 +114,7 @@ public class FirmaDigitalRestCtrl {
 
                     String request = urlSuppv + "ticketSubsidio/" + id + "/" + idSubsidio;
 
-                    String urlFirmar = "https://127.0.0.1:9000/api/token/firmar_pdf";
+                    String urlFirmar = "https://localhost:9000/api/token/firmar_pdf";
 
                     RestTemplate restTemplate = restTemplateNoSSL();
                     try {
@@ -133,7 +130,7 @@ public class FirmaDigitalRestCtrl {
 
                         Map<String, String> bodyParamMap = new HashMap<>();
 
-                        bodyParamMap.put("pin", "Zaq12wsx.");
+                        bodyParamMap.put("pin", paqueteHabilitadoDTO.getPin());
                         bodyParamMap.put("alias", "ADSIB");
                         bodyParamMap.put("pdf", base64);
 

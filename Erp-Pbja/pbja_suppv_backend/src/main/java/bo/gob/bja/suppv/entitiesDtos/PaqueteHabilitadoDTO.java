@@ -30,4 +30,5 @@ public class PaqueteHabilitadoDTO implements Serializable {
     private LocalDate fechaControl;
     private Long idCentroSaludExterno;
     private Boolean firmado;
+    private String pin;
 }
