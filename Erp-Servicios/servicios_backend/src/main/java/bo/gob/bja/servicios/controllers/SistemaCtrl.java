@@ -19,29 +19,29 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api")
 public class SistemaCtrl {
 
-    @Autowired
-    private ISistemaService sistemaService;
-
-    @GetMapping("/sistema/{sigla}")
-    public ResponseEntity<?> show(@PathVariable String sigla) {
-
-        Sistema sistema = null;
-        Map<String, Object> response = new HashMap<>();
-
-        try {
-            sistema = sistemaService.findBySigla(sigla);
-        } catch (DataAccessException e) {
-            response.put("mensaje", "Error al realizar la consulta en la base de datos");
-            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
-        }
-        if (sistema == null) {
-            response.put("mensaje", "El ClienteID: ".concat(sigla).concat(" no existe en la Base de Datos"));
-            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
-        }
-
-        response.put("mensaje", "Se ha obtenido los datos correctamente");
-        response.put("sistema", sistema);
-        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
-    };
+//    @Autowired
+//    private ISistemaService sistemaService;
+//
+//    @GetMapping("/sistema/{sigla}")
+//    public ResponseEntity<?> show(@PathVariable String sigla) {
+//
+//        Sistema sistema = null;
+//        Map<String, Object> response = new HashMap<>();
+//
+//        try {
+//            sistema = sistemaService.findBySigla(sigla);
+//        } catch (DataAccessException e) {
+//            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+//            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+//            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+//        }
+//        if (sistema == null) {
+//            response.put("mensaje", "El ClienteID: ".concat(sigla).concat(" no existe en la Base de Datos"));
+//            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+//        }
+//
+//        response.put("mensaje", "Se ha obtenido los datos correctamente");
+//        response.put("sistema", sistema);
+//        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
+//    };
 }
