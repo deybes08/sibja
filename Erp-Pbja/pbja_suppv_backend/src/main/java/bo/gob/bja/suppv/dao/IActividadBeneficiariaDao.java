@@ -6,5 +6,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface IActividadBeneficiariaDao extends JpaRepository<ActividadBeneficiaria, Long> {
     
-    List<ActividadBeneficiaria> findByIdActividad(Integer idActividad);
+    List<ActividadBeneficiaria> findByActividadIdActividad(Long idActividad);
 }

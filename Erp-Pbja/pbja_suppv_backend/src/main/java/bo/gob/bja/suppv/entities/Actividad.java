@@ -31,8 +31,7 @@ public class Actividad implements Serializable{
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_actividad")
     private Long idActividad;
-    private String mes;
-    private String tipo;   
+    private String mes; 
     
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
@@ -50,6 +49,11 @@ public class Actividad implements Serializable{
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_gestion")
     private Gestion gestion; 
+
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_parametrica")
+    private TipoActividad tipoActividad; 
     
     /**
      * ******************AUDITORIA*******************************

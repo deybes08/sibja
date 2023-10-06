@@ -102,14 +102,14 @@ export class ActividadesBeneficiariosComponent implements OnInit {
   }
 
   confirmaFinalizar(){
-    this.actividadService.updateActividad(this.actividad).subscribe((response) => {      
-      this.close();
-      this.router.navigate(
-        [`/actividades`]      
-      );
-    },(err) => {
-      Swal.fire('Atención!', err.error.mensaje, 'warning');
-    });
+    // this.actividadService.updateActividad(this.actividad).subscribe((response) => {      
+    //   this.close();
+    //   this.router.navigate(
+    //     [`/actividades`]      
+    //   );
+    // },(err) => {
+    //   Swal.fire('Atención!', err.error.mensaje, 'warning');
+    // });
   }
 
   close() {

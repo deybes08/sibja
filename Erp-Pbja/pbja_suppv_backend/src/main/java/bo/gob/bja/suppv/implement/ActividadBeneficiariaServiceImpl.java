@@ -15,8 +15,8 @@ public class ActividadBeneficiariaServiceImpl implements IActividadBeneficiariaS
     private IActividadBeneficiariaDao actividadBeneficiariaDao;
 
     @Override
-    public List<ActividadBeneficiaria> findByIdActividad(Integer idActividad) {
-        return actividadBeneficiariaDao.findByIdActividad(idActividad);
+    public List<ActividadBeneficiaria> findByActividadIdActividad(Long idActividad) {
+        return actividadBeneficiariaDao.findByActividadIdActividad(idActividad);
     }
 
     @Override

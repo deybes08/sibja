@@ -12,6 +12,8 @@ import { tap } from "rxjs/operators";
 import { GestionService } from "../../services/gestion/gestion.service";
 import { Gestion } from "../../../../entities/bja/Gestion";
 import { ParameterBrigade } from "../../../../entities/Parametros/ParameterBrigade";
+import { TipoActividadService } from "../../services/tipo-actividad/tipo-actividad.service";
+import { TipoActividad } from "../../../../entities/brigadas/TipoActividad";
 
 @Component({
   selector: "app-actividades",
@@ -55,6 +57,8 @@ export class ActividadesComponent implements OnInit {
   gestion: Gestion = new Gestion();
   gestiones: Gestion[];
   parameterBrigade: ParameterBrigade = new ParameterBrigade;
+  tipoActividades: TipoActividad[];
+  tipoActividadesSearch: TipoActividad[];
 
   /*******Para paginador*******/
   itemsPage: number;
@@ -76,7 +80,8 @@ export class ActividadesComponent implements OnInit {
     private municipiosServices: MunicipioService,
     private departamentoServices: DepartamentoService,
     private actividadService: ActividadService,
-    private gestionService: GestionService
+    private gestionService: GestionService,
+    private tipoActividadService: TipoActividadService
   ) {
     this.modalOptionsPDF = {
       backdrop: "static",
@@ -101,6 +106,8 @@ export class ActividadesComponent implements OnInit {
   ngOnInit() {
     this.getAllDepartamento();
     this.getAllGestion();
+    this.getAllTipoActivityEnable();
+    this.getAllTipoActivityEnableEdith();
     // this.listarActividades();
   }
 
@@ -113,8 +120,22 @@ export class ActividadesComponent implements OnInit {
     });
   }
 
+  getAllTipoActivityEnable() {
+    this.tipoActividadService.getAllTipoActivityEnable().subscribe((response) => {
+      this.tipoActividadesSearch = response;
+      if (this.tipoActividadesSearch.length != 0) {
+        this.parameterBrigade.tipoActividad = this.tipoActividadesSearch[0];
+      }
+    });
+  }
+
+  getAllTipoActivityEnableEdith() {
+    this.tipoActividadService.getAllTipoActivityEnableEdith().subscribe((response) => {
+      this.tipoActividades = response;
+    });
+  }
+
   listarActividades() {
-    console.log(this.parameterBrigade);
     this.parameterBrigade.pagina = this.pagina;
     this.actividadService
       .getAllActividad(this.parameterBrigade)
@@ -170,6 +191,12 @@ export class ActividadesComponent implements OnInit {
       : o1.idMunicipio === o2.idMunicipio;
   }
 
+  compararTipoActividad(o1: TipoActividad, o2: TipoActividad): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idParametrica === o2.idParametrica;
+  }
+
   close() {
     this.ngModal.dismissAll();
   }
@@ -193,7 +220,6 @@ export class ActividadesComponent implements OnInit {
 
   registrar() {
     this.actividad.gestion = this.gestion;
-    console.log(this.actividad);
     this.actividadService
       .createActividad(this.actividad)
       .subscribe((response) => {
@@ -204,6 +230,63 @@ export class ActividadesComponent implements OnInit {
           `<b>${response.tipo} </b> : ${response.mensaje}`,
           "success"
         );
+      });
+  }
+
+  update(): void {
+    this.actividadService.updateActivity(this.actividad)
+    .subscribe((response) => {
+      this.close();
+      this.listarActividades();
+      swal.fire('Actualizacion', `<b>${response.actividad.tipo}</b> : ${response.mensaje}`, 'success');
+    });
+  }
+
+  finishActivity(actividad) {
+    swal.fire({
+      title: 'Estás seguro?',
+      text: `Se finalizara la actividad.`,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#00acac',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Si, Finalizar!'
+    })
+      .then((result) => {
+        if (result.value) {
+          this.actividadService.finishActivity(actividad)
+            .subscribe((response) => {
+              if(response.status==200){
+                swal.fire('Alerta', response.mensaje, 'warning');
+              } else if(response.status == 201){
+                this.listarActividades();
+                swal.fire('Se finalizo la ACTIVIDAD!', `${response.mensaje}`, 'success');
+              } else {
+                swal.fire('Ocurrio un error', `<b>Contrato</b> : ${response.mensaje}`, 'error');
+              }
+            });
+        }
+      });
+  }
+
+  cancelActivity(actividad) {
+    swal.fire({
+      title: 'Estás seguro?',
+      text: `Se anulará la actividad.`,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#00acac',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Si, Anular!'
+    })
+      .then((result) => {
+        if (result.value) {
+          this.actividadService.cancelActivity(actividad)
+            .subscribe((response) => {
+              swal.fire('Se anulo la ACTIVIDAD!', `${response.mensaje}`, 'success');
+              this.listarActividades();
+            });
+        }
       });
   }
 

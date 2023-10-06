@@ -42,8 +42,28 @@ export class ActividadService {
     );
   }
 
-  updateActividad(actividad: Actividad): Observable<any> {
-    return this.http.put<any>(`${this.host}/${actividad.idActividad}`, actividad).pipe(
+  finishActivity(actividad: Actividad): Observable<any> {
+    return this.http.put<any>(`${this.host}/finish/${actividad.idActividad}`, actividad).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Editar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  cancelActivity(actividad: Actividad): Observable<any> {
+    return this.http.put<any>(`${this.host}/cancel/${actividad.idActividad}`, actividad).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Editar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  updateActivity(actividad: Actividad): Observable<any> {
+    return this.http.put<any>(`${this.host}/update/${actividad.idActividad}`, actividad).pipe(
       catchError(e => {
         console.log(e.error.mensaje);
         swal.fire('Error al Editar', e.error.mensaje, 'error');

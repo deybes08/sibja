@@ -31,8 +31,8 @@ public class ActividadBeneficiariaRestCtrl {
     private IPersonaService personaService;
 
     @GetMapping("/actividadBeneficiaria/{idActividad}")
-    public List<ActividadBeneficiaria> index(@PathVariable Integer idActividad) {
-        return actividadBeneficiariaService.findByIdActividad(idActividad);
+    public List<ActividadBeneficiaria> index(@PathVariable Long idActividad) {
+        return actividadBeneficiariaService.findByActividadIdActividad(idActividad);
     }
 
     @PostMapping("/actividadBeneficiaria")
@@ -44,7 +44,7 @@ public class ActividadBeneficiariaRestCtrl {
         ActividadBeneficiaria nuevoActividadBeneficiaria = new ActividadBeneficiaria();
         Persona persona = personaService.findById(actividadBeneficiaria.getIdPersona());
         
-        nuevoActividadBeneficiaria.setIdActividad(actividadBeneficiaria.getIdActividad().intValue());
+        nuevoActividadBeneficiaria.setActividad(actividadBeneficiaria.getActividad());
         nuevoActividadBeneficiaria.setPersona(persona);
         try {
             actividadBeneficiariaNew = actividadBeneficiariaService.save(nuevoActividadBeneficiaria);
