@@ -19,30 +19,30 @@ public class SwaggerConfig {
     @Bean
     public Docket apiDocket() {
         return new Docket(DocumentationType.SWAGGER_2)
-                .select()
-                .apis(RequestHandlerSelectors.basePackage("bo.gob.bja.servicios.controllers"))
-                .paths(PathSelectors.any())
-                .build()
-                .apiInfo(getApiInfo())
-                //.securityContexts(Lists.newArrayList(securityContext()))
-                .securitySchemes(Lists.newArrayList(apiKey()));
+            .select()
+            .apis(RequestHandlerSelectors.basePackage("bo.gob.bja.servicios.controllers"))
+            .paths(PathSelectors.any())
+            .build()
+            .apiInfo(getApiInfo())
+            //.securityContexts(Lists.newArrayList(securityContext()))
+            .securitySchemes(Lists.newArrayList(apiKey()));
     }
 
     private ApiInfo getApiInfo() {
         return new ApiInfo(
-                "BJA Suppv Servicios API",
-                "Servicios API Subsidio Universal Prenatal Por la Vida (SUPPV)",
-                "1.0",
-                "",
-                null,
-                "",
-                "",
-                Collections.emptyList()
+            "BJA Suppv Servicios API",
+            "Servicios API Subsidio Universal Prenatal Por la Vida (SUPPV)",
+            "1.0",
+            "",
+            null,
+            "",
+            "",
+            Collections.emptyList()
         );
     }
 
     private ApiKey apiKey() {
-        return new ApiKey("token", "Authorization", "header");
+        return new ApiKey("JWT", "Authorization", "header");
     }
 
 }
