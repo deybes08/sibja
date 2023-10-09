@@ -108,6 +108,7 @@ export class ActividadesComponent implements OnInit {
     this.getAllGestion();
     this.getAllTipoActivityEnable();
     this.getAllTipoActivityEnableEdith();
+    this.parameterBrigade.mes = '*';
     // this.listarActividades();
   }
 
@@ -160,8 +161,8 @@ export class ActividadesComponent implements OnInit {
     this.listarActividades();
   }
 
-  getAllDepartamento() {
-    this.departamentoServices
+  async getAllDepartamento() {
+    await this.departamentoServices
       .getAllDepartamentosActivosReporte()
       .subscribe((response) => {
         this.departamentos = response;
@@ -219,17 +220,19 @@ export class ActividadesComponent implements OnInit {
   }
 
   registrar() {
-    this.actividad.gestion = this.gestion;
+    this.actividad.gestion = this.parameterBrigade.gestion;
     this.actividadService
       .createActividad(this.actividad)
       .subscribe((response) => {
+        if(response.status==200){
+          swal.fire('Alerta', response.mensaje, 'warning');
+        } else if (response.status==201) {
+          this.listarActividades();
+          swal.fire('Creación!', `${response.mensaje}`, 'success');
+        } else {
+          swal.fire('Ocurrio un error', `<b>Contrato</b> : ${response.mensaje}`, 'error');
+        }
         this.ngModal.dismissAll();
-        this.listarActividades();
-        swal.fire(
-          "Nuevo Registro",
-          `<b>${response.tipo} </b> : ${response.mensaje}`,
-          "success"
-        );
       });
   }
 

@@ -46,6 +46,10 @@ public class ActividadRestCtrl {
         if(parameterBrigade.departamento.getIdDepartamento() == 0) {
             parameterBrigade.departamento.setDescripcion("*");
         }
+
+        if(parameterBrigade.tipoActividad.getIdParametrica() == 0) {
+            parameterBrigade.tipoActividad.setDescripcion("*");
+        }
         
         return actividadService.findAllActividadWithPagination(parameterBrigade.mes, 
                                                                 parameterBrigade.departamento.getDescripcion(), 
@@ -85,6 +89,7 @@ public class ActividadRestCtrl {
         String year = String.valueOf(dateSystem.getYear());
         
         if(actividad.getDesde().compareTo(actividad.getHasta())>0){
+            response.put("status", 400);
             response.put("mensaje", "La fecha final no puede ser mayor a la fecha inicial");
             return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
         }
@@ -93,6 +98,7 @@ public class ActividadRestCtrl {
             try {
                 actividadNew = actividadService.save(actividad);
             } catch (DataAccessException e) {
+                response.put("status", 500);
                 response.put("mensaje", "Error al realizar la consulta en la base de datos");
                 response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
                 return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);

@@ -1,6 +1,8 @@
+import { Actividad } from "./actividad";
+
 export class ActividadBeneficiariaDTO {
   idActividadBeneficiaria: number;
   idPersona:number;
-  idActividad:number;
+  actividad: Actividad;
 }
   

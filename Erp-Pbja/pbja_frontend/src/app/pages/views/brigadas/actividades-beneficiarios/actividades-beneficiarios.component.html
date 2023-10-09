@@ -43,14 +43,33 @@
                     <div class="card-header bg-default">
                         <h5><i class="fa fa-search"></i> Beneficiarias Disponibles </h5>
                     </div>
-                    <div class="card-body">    
+                    
+                    <div class="card-body"> 
                         <div class="input-group mb-1" *ngIf="actividad.estadoActividad== 'PENDIENTE'">
-                            <input [(ngModel)]="valorBusqueda"  type="text" class="form-control form-control-sm" placeholder="Buscar por Nro. Documento" (keyup.enter)="obtenerBeneficiariosDisponibles(valorBusqueda)">
-                            <a class="btn btn-sm btn-info text-white" (click)="obtenerBeneficiariosDisponibles(valorBusqueda)"><i class="fa fa-search"></i></a>
-                            <a class="btn btn-sm btn-default" (click)="valorBusqueda= '';"><i class="fa fa-times"></i></a>
+                            <input 
+                            [(ngModel)]="valorBusqueda"  
+                            type="text" 
+                            class="form-control form-control-sm" 
+                            placeholder="Buscar por Nro. Documento" 
+                            (keyup.enter)="obtenerBeneficiariosDisponibles(valorBusqueda)">
+                            <a 
+                            class="btn btn-sm btn-info text-white" 
+                            (click)="obtenerBeneficiariosDisponibles(valorBusqueda)">
+                                <i class="fa fa-search"></i>
+                            </a>
+                            <a 
+                            class="btn btn-sm btn-default" 
+                            (click)="valorBusqueda= '';">
+                                <i class="fa fa-times"></i>
+                            </a>
                         </div>
-                        
-                        <table class="table table-sm table-bordered table-condensed">
+                        <div class="alert m-t-10 text-center" *ngIf="carga">
+                            <span class="align-bottom text-primary">
+                                <i class="fa-pulse fa-spinner fas fa-2x"></i>
+                                <b class="ml-2">Buscando. . .</b>
+                            </span>
+                        </div>
+                        <table class="table table-sm table-bordered table-condensed" *ngIf="beneficiariosDisponibles.length>0">
                             <thead>
                                 <tr class="table-secondary">
                                     <th>Nro</th>
@@ -59,17 +78,23 @@
                                     <th>Opciones</th>
                                 </tr>
                             </thead>
+                            
                             <tbody>
                                 <tr *ngFor="let item of beneficiariosDisponibles; let i = index ">
                                     <td>{{i+1}}</td>
                                     <td>{{item.nombres}} {{item.primerApellido}} {{item.segundoApellido}}</td>
                                     <td>{{item.nroDocumento}}</td>                                 
                                     <td>   
-                                        <a class="btn btn-sm btn-success text-white" (click)="agregarBeneficiario(item)"><i class="fa fa-check"></i></a>                   
+                                        <a 
+                                        class="btn btn-sm btn-success text-white"
+                                        title="Agregar beneficiaria" 
+                                        (click)="agregarBeneficiario(item)">
+                                            <i class="fa fa-check"></i>
+                                        </a>                   
                                     </td>
                                 </tr>
                             </tbody>
-                       </table>                
+                        </table>                
                     </div>
                 </div>
             </div>
@@ -94,15 +119,28 @@
                                     <td>{{item.persona.nombres}} {{item.persona.primerApellido}} {{item.persona.segundoApellido}}</td>
                                     <td>{{item.persona.nroDocumento}}</td>                                 
                                     <td>   
-                                        <a class="btn btn-sm btn-danger text-white" (click)="confirmarQuitarBeneficiario(confirmarQuitar,item)" *ngIf="actividad.estadoActividad== 'PENDIENTE'"><i class="fa fa-times"></i></a>                   
+                                        <a 
+                                        class="btn btn-sm btn-danger text-white" 
+                                        (click)="confirmarQuitarBeneficiario(confirmarQuitar,item)" 
+                                        *ngIf="actividad.estadoActividad== 'PENDIENTE'">
+                                            <i class="fa fa-times"></i>
+                                        </a>                   
                                     </td>
                                 </tr>
                             </tbody>
-                       </table>
+                        </table>
                     </div>
                 </div>
             </div>
-        </div>   
+
+            <!-- The actual snackbar -->
+            <div id="snackbar">
+                <i class="fa fa-check-circle fa-lg"> Se agrego correctamente</i> 
+            </div>
+            <div id="snackbar1">
+                <i class="fa fa-trash fa-lg"> Se elimino correctamente</i> 
+            </div>
+        </div>
     </div>
 </panel>
 
