@@ -1,8 +1,7 @@
 package bo.gob.bja.servicios.controllers;
 
-import bo.gob.bja.servicios.entities.Departamento;
 import bo.gob.bja.servicios.response.DepartamentoResponse;
-import bo.gob.bja.servicios.response.ErrorResponse;
+import bo.gob.bja.servicios.response.ServicesResponse;
 import bo.gob.bja.servicios.services.IDepartamentoService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -10,8 +9,6 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import java.util.HashMap;
-import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -31,40 +28,44 @@ public class DepartamentoRestCtrl {
     @GetMapping("/departamentos")
     @ApiResponses(value = {
         @ApiResponse(
-            responseCode = "200",
-            description = "Petición Correcta",
-            content = {
-                @Content(mediaType = "application/json",
-                schema = @Schema(implementation = Departamento.class))
-            }
+                responseCode = "200",
+                description = "Petición Correcta",
+                content = {
+                    @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = DepartamentoResponse.class))
+                }
         ),
         @ApiResponse(
-            responseCode = "500",
-            description = "Error en el servidor",
-            content = {
-                @Content(mediaType = "application/json",
-                schema = @Schema(implementation = ErrorResponse.class))
-            }
+                responseCode = "401",
+                description = "Petición no autorizada",
+                content = {
+                    @Content(mediaType = "application/json")
+                }
+        ),
+        @ApiResponse(
+                responseCode = "500",
+                description = "Error en el procesamiento del servidor",
+                content = {
+                    @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = ServicesResponse.class))
+                }
         )
     })
     public ResponseEntity<?> listarDepartamentos() {
-        Map<String, Object> response = new HashMap<>();        
         try {
-            DepartamentoResponse departamento = new DepartamentoResponse();
-            departamento.setCode("200");
-            departamento.setMessage("Consulta exitosa");
-            departamento.setState("SUCCESS");
-            
-            
-            response.put("departamentos", departamento);
-            response.put("departamentos", departamentoService.findAll());
-            return new ResponseEntity<>(response, HttpStatus.OK);
+            DepartamentoResponse res = new DepartamentoResponse();
+            res.setCode("200");
+            res.setMessage("Petición Correcta");
+            res.setState("SUCCESS");
+            res.setDepartamentos(departamentoService.departamentosActivos());
+
+            return new ResponseEntity<>(res, HttpStatus.OK);
         } catch (Exception e) {
-            ErrorResponse error = new ErrorResponse();
-            error.setCode("500");
-            error.setMessage("Error en el procesamiento del servidor");            
-            error.setState("ERROR");
-            return new ResponseEntity<>(error, HttpStatus.INTERNAL_SERVER_ERROR);
-        }        
+            ServicesResponse res = new ServicesResponse();
+            res.setCode("500");
+            res.setMessage("Error en el procesamiento del servidor");
+            res.setState("ERROR");
+            return new ResponseEntity<>(res, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
     }
 }

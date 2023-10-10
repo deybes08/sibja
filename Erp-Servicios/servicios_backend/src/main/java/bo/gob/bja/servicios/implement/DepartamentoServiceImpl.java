@@ -1,8 +1,9 @@
 package bo.gob.bja.servicios.implement;
 
 import bo.gob.bja.servicios.dao.IDepartamentoDao;
-import bo.gob.bja.servicios.entities.Departamento;
+import bo.gob.bja.servicios.entitiesDtos.DepartamentoDTO;
 import bo.gob.bja.servicios.services.IDepartamentoService;
+import java.util.ArrayList;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -14,8 +15,22 @@ public class DepartamentoServiceImpl implements IDepartamentoService {
     private IDepartamentoDao departamentoDao;
 
     @Override
-    public List<Departamento> findAll() {
-        return departamentoDao.findAll();
+    public List<DepartamentoDTO> departamentosActivos() {
+
+        List<Object[]> datos = departamentoDao.departamentosActivos();
+        List<DepartamentoDTO> departamentos = new ArrayList<>();
+
+        for (Object[] objeto : datos) {
+            DepartamentoDTO departamento = new DepartamentoDTO();
+
+            departamento.setIdDepartamento(Long.valueOf(objeto[0].toString()));
+            departamento.setDescripcion(objeto[1].toString());
+            departamento.setCodigo(objeto[2].toString());
+
+            departamentos.add(departamento);
+        }
+        return departamentos;
+
     }
 
 }
