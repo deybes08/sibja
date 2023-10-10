@@ -2,6 +2,7 @@ package bo.gob.bja.servicios.controllers;
 
 import bo.gob.bja.servicios.response.MunicipioResponse;
 import bo.gob.bja.servicios.response.ServicesResponse;
+import bo.gob.bja.servicios.services.IDepartamentoService;
 import bo.gob.bja.servicios.services.IMunicipioService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -25,7 +26,10 @@ public class MunicipioRestCtrl {
 
     @Autowired
     private IMunicipioService municipioService;
-
+    
+    @Autowired
+    private IDepartamentoService departamentoService;
+    
     @Operation(summary = "Este endpoint devuelve un listado JSON de municipios activos por ID Departamento.")
     @GetMapping("/municipios/{idDepartamento}")
     @ApiResponses(value = {
@@ -62,6 +66,23 @@ public class MunicipioRestCtrl {
         )
     })
     public ResponseEntity<?> listarMunicipios(@Parameter(description = "Campo entero único que identifica cada departamento", example = "1") @PathVariable Long idDepartamento) {
+        
+        if (idDepartamento == null || idDepartamento.equals("")) {            
+            ServicesResponse res = new ServicesResponse();
+            res.setCode("400");
+            res.setMessage("El campo: idDepartamento es requerido");
+            res.setState("WARNING");
+            return new ResponseEntity<>(res, HttpStatus.BAD_REQUEST);
+        }
+        
+        if (departamentoService.findById(idDepartamento) == null) {
+            ServicesResponse res = new ServicesResponse();
+            res.setCode("400");
+            res.setMessage("El departamento con ID: " + idDepartamento + " no existe.");
+            res.setState("WARNING");
+            return new ResponseEntity<>(res, HttpStatus.BAD_REQUEST);
+        }
+        
         try {
             MunicipioResponse res = new MunicipioResponse();
             res.setCode("200");
