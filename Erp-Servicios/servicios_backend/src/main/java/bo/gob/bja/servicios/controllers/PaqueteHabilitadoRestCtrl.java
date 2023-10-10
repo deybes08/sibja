@@ -2,6 +2,8 @@ package bo.gob.bja.servicios.controllers;
 
 import bo.gob.bja.servicios.entitiesDtos.PaqueteHabilitadosDTO;
 import bo.gob.bja.servicios.services.IPaqueteHabilitadoService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
@@ -17,11 +19,13 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/v1")
+@Tag(name = "Paquetes Habilitados")
 public class PaqueteHabilitadoRestCtrl {
 
     @Autowired
     private IPaqueteHabilitadoService paquetehabilitadoService;
-
+    
+    @Operation(summary = "Este endpoint devuelve un listado JSON de paquetes habilitados por beneficiaria.")
     @GetMapping("/paqueteHabilitado/{nroDocumento}/{fechaNacimiento}")
     public ResponseEntity<?> show(@PathVariable String nroDocumento, @PathVariable String fechaNacimiento) {
 

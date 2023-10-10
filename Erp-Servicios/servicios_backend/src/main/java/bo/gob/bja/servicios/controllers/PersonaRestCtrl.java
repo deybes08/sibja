@@ -2,6 +2,8 @@ package bo.gob.bja.servicios.controllers;
 
 import bo.gob.bja.servicios.entitiesDtos.MedicoDTO;
 import bo.gob.bja.servicios.services.IPersonaService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -16,11 +18,13 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/v1")
+@Tag(name = "Médicos")
 public class PersonaRestCtrl {
 
     @Autowired
     private IPersonaService personaService;
-
+    
+    @Operation(summary = "Este endpoint devuelve un listado JSON de médicos activos por municipio.")
     @GetMapping("/medicos/{idMunicipio}")
     public ResponseEntity<?> show(@PathVariable Long idMunicipio) {
 

@@ -1,48 +1,32 @@
 package bo.gob.bja.servicios.configuration;
 
-import com.google.common.collect.Lists;
-import java.util.Collections;
+import io.swagger.v3.oas.models.Components;
+import io.swagger.v3.oas.models.OpenAPI;
+import io.swagger.v3.oas.models.info.Contact;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import springfox.documentation.builders.PathSelectors;
-import springfox.documentation.builders.RequestHandlerSelectors;
-import springfox.documentation.service.ApiInfo;
-import springfox.documentation.service.ApiKey;
-import springfox.documentation.spi.DocumentationType;
-import springfox.documentation.spring.web.plugins.Docket;
-import springfox.documentation.swagger2.annotations.EnableSwagger2;
+import io.swagger.v3.oas.models.info.Info;
+import io.swagger.v3.oas.models.security.SecurityRequirement;
+import io.swagger.v3.oas.models.security.SecurityScheme;
 
 @Configuration
-@EnableSwagger2
 public class SwaggerConfig {
 
     @Bean
-    public Docket apiDocket() {
-        return new Docket(DocumentationType.SWAGGER_2)
-            .select()
-            .apis(RequestHandlerSelectors.basePackage("bo.gob.bja.servicios.controllers"))
-            .paths(PathSelectors.any())
-            .build()
-            .apiInfo(getApiInfo())
-            //.securityContexts(Lists.newArrayList(securityContext()))
-            .securitySchemes(Lists.newArrayList(apiKey()));
+    public OpenAPI openAPI() {
+        return new OpenAPI().addSecurityItem(new SecurityRequirement().
+                addList("Bearer Authentication"))
+                .components(new Components().addSecuritySchemes("Bearer Authentication", createAPIKeyScheme()))
+                .info(new Info().title("BJA Servicios API Rest")
+                        .description("Servicios API Rest del Programa Bono Juana Azurduy | Subsidio Universal Prenatal Por la Vida  (SUPPV)")
+                        .version("1.0").contact(null /*new Contact().name("encargado")
+                        .email("encargado@bja.gob.bo").url("www.bja.gob.bo")*/)
+                        .license(null));
     }
 
-    private ApiInfo getApiInfo() {
-        return new ApiInfo(
-            "BJA Suppv Servicios API",
-            "Servicios API Subsidio Universal Prenatal Por la Vida (SUPPV)",
-            "1.0",
-            "",
-            null,
-            "",
-            "",
-            Collections.emptyList()
-        );
+    private SecurityScheme createAPIKeyScheme() {
+        return new SecurityScheme().type(SecurityScheme.Type.HTTP)
+                .bearerFormat("JWT")
+                .scheme("bearer");
     }
-
-    private ApiKey apiKey() {
-        return new ApiKey("JWT", "Authorization", "header");
-    }
-
 }

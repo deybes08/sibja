@@ -14,7 +14,7 @@ import org.springframework.context.annotation.Bean;
 
 @SpringBootApplication
 public class ServiciosApplication {
-    
+
     static final String topicExchangeName = "spring-boot-exchange";
 
     static final String queueName = "queue1-spring";
@@ -48,14 +48,14 @@ public class ServiciosApplication {
     MessageListenerAdapter listenerAdapter(Receiver receiver) {
         return new MessageListenerAdapter(receiver, "receiveMessage");
     }
-    
+
     public static void main(String[] args) {
 
-            SpringApplication springApp = new SpringApplication(ServiciosApplication.class);
-            //springApp.setAdditionalProfiles("dev");
-            //springApp.setAdditionalProfiles("pre");
-            //springApp.setAdditionalProfiles("prod");
-            springApp.run(args);
+        SpringApplication springApp = new SpringApplication(ServiciosApplication.class);
+        //springApp.setAdditionalProfiles("dev");
+        //springApp.setAdditionalProfiles("pre");
+        //springApp.setAdditionalProfiles("prod");
+        springApp.run(args);
     }
 
 }

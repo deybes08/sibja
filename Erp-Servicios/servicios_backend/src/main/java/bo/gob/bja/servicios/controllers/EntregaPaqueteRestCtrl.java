@@ -7,6 +7,8 @@ import bo.gob.bja.servicios.entitiesDtos.EntregaPaqueteDTO;
 import bo.gob.bja.servicios.services.IEntregaPaqueteService;
 import bo.gob.bja.servicios.services.IPaqueteHabilitadoService;
 import bo.gob.bja.servicios.services.IPuntoDistribucionSedemService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import java.sql.Date;
 import java.time.LocalTime;
 import java.util.HashMap;
@@ -22,6 +24,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/v1")
+@Tag(name = "Entrega de Paquetes")
 public class EntregaPaqueteRestCtrl {
 
     @Autowired
@@ -32,7 +35,8 @@ public class EntregaPaqueteRestCtrl {
 
     @Autowired
     private IPuntoDistribucionSedemService puntoDistribucionSedemService;
-
+    
+    @Operation(summary = "Este endpoint permite registrar la entrega de un paquete.")
     @PostMapping("/entregaPaquete")
     public ResponseEntity<?> create(@RequestBody EntregaPaqueteDTO entregaPaquete) {
 
