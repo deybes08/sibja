@@ -1,0 +1,12 @@
+package bo.gob.bja.servicios.response;
+
+import bo.gob.bja.servicios.entitiesDtos.PaqueteHabilitadosDTO;
+import java.io.Serializable;
+import java.util.List;
+import lombok.Data;
+
+@Data
+public class PaqueteHabilitadoResponse extends ServicesResponse implements Serializable {
+
+    List<PaqueteHabilitadosDTO> paqueteHabilitados;
+}

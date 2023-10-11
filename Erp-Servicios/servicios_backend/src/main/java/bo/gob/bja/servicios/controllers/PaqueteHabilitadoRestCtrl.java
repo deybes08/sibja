@@ -1,15 +1,17 @@
 package bo.gob.bja.servicios.controllers;
 
-import bo.gob.bja.servicios.entitiesDtos.PaqueteHabilitadosDTO;
+import bo.gob.bja.servicios.response.PaqueteHabilitadoResponse;
+import bo.gob.bja.servicios.response.ServicesResponse;
 import bo.gob.bja.servicios.services.IPaqueteHabilitadoService;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.time.LocalDate;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -24,27 +26,63 @@ public class PaqueteHabilitadoRestCtrl {
 
     @Autowired
     private IPaqueteHabilitadoService paquetehabilitadoService;
-    
+
     @Operation(summary = "Este endpoint devuelve un listado JSON de paquetes habilitados por beneficiaria.")
     @GetMapping("/paqueteHabilitado/{nroDocumento}/{fechaNacimiento}")
-    public ResponseEntity<?> show(@PathVariable String nroDocumento, @PathVariable String fechaNacimiento) {
-
-        List<PaqueteHabilitadosDTO> paqueteHabilitados;
-        Map<String, Object> response = new HashMap<>();
+    @ApiResponses(value = {
+        @ApiResponse(
+                responseCode = "200",
+                description = "Petición Correcta",
+                content = {
+                    @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = PaqueteHabilitadoResponse.class))
+                }
+        ),
+        @ApiResponse(
+                responseCode = "401",
+                description = "Petición no autorizada",
+                content = {
+                    @Content(mediaType = "application/json")
+                }
+        ),
+        @ApiResponse(
+                responseCode = "400",
+                description = "Petición incorrecta",
+                content = {
+                    @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = ServicesResponse.class))
+                }
+        ),
+        @ApiResponse(
+                responseCode = "500",
+                description = "Error en el procesamiento del servidor",
+                content = {
+                    @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = ServicesResponse.class))
+                }
+        )
+    })
+    public ResponseEntity<?> listarPaquetesHabilitados(
+            @Parameter(description = "Campo texto que identifica al nro. de documento de la beneficiaria", example = "6358113") @PathVariable String nroDocumento,
+            @Parameter(description = "Campo texto que identifica la fecha de nacimiento de la beneficiaria con formato yyyy-MM-dd", example = "1984-05-30") @PathVariable String fechaNacimiento) {
 
         try {
             java.sql.Date.valueOf(fechaNacimiento);
         } catch (Exception e) {
-            response.put("mensaje", "La fecha de nacimiento no es válida");
-            return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+            ServicesResponse res = new ServicesResponse();
+            res.setCode("400");
+            res.setMessage("La fecha de nacimiento es requerida y debe tener el formato yyyy-MM-dd, ej: 1984-05-30");
+            res.setState("WARNING");
+            return new ResponseEntity<>(res, HttpStatus.BAD_REQUEST);
         }
         if (nroDocumento == null || "".equals(nroDocumento)) {
-            response.put("mensaje", "El nro de documento y la fecha de nacimiento son requeridos");
-            return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
-        } else {
-
+            ServicesResponse res = new ServicesResponse();
+            res.setCode("400");
+            res.setMessage("El nro de documento es requerido.");
+            res.setState("WARNING");
+            return new ResponseEntity<>(res, HttpStatus.BAD_REQUEST);
         }
-        
+
         String[] fn = fechaNacimiento.split("-");
         String anioFn = fn[2]; // anio
         String mesFn = fn[1]; // mes
@@ -55,18 +93,20 @@ public class PaqueteHabilitadoRestCtrl {
         LocalDate fechaNacimientoBeneficiaria = LocalDate.parse(fechaNacimiento);
 
         try {
-            paqueteHabilitados = paquetehabilitadoService.paqueteHabilitadoASedem(nroDocumento, java.sql.Date.valueOf(fechaNacimientoBeneficiaria));
+            PaqueteHabilitadoResponse res = new PaqueteHabilitadoResponse();
+            res.setCode("200");
+            res.setMessage("Petición Correcta");
+            res.setState("SUCCESS");
+            res.setPaqueteHabilitados(paquetehabilitadoService.paqueteHabilitadoASedem(nroDocumento, java.sql.Date.valueOf(fechaNacimientoBeneficiaria)));
 
-        } catch (DataAccessException e) {
-            response.put("mensaje", "Error al realizar la consulta en la base de datos");
-            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
-        }
-        if (paqueteHabilitados == null) {
-            response.put("mensaje", "El ID: ".concat(nroDocumento).concat(" no existe en la Base de Datos"));
-            return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
+            return new ResponseEntity<>(res, HttpStatus.OK);
+        } catch (Exception e) {
+            ServicesResponse res = new ServicesResponse();
+            res.setCode("500");
+            res.setMessage("Error en el procesamiento del servidor");
+            res.setState("ERROR");
+            return new ResponseEntity<>(res, HttpStatus.INTERNAL_SERVER_ERROR);
         }
 
-        return new ResponseEntity<>(paqueteHabilitados, HttpStatus.OK);
     }
 }
