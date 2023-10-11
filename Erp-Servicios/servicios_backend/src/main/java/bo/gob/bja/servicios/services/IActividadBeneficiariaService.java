@@ -7,5 +7,5 @@ import java.util.List;
 
 public interface IActividadBeneficiariaService {
     
-    public List<ActividadBeneficiariaDTO> beneficiariasHabilitadasActividades(Long idDoctor,Long idMunicipio,Date fechaBrigada);
+    public List<ActividadBeneficiariaDTO> beneficiariasHabilitadasActividades(Long idMunicipio,Date fechaBrigada);
 }

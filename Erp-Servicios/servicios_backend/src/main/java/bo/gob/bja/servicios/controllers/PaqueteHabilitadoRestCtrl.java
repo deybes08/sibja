@@ -44,7 +44,7 @@ public class PaqueteHabilitadoRestCtrl {
         } else {
 
         }
-        //spliter
+        
         String[] fn = fechaNacimiento.split("-");
         String anioFn = fn[2]; // anio
         String mesFn = fn[1]; // mes

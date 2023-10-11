@@ -1,6 +1,7 @@
 package bo.gob.bja.servicios.implement;
 
 import bo.gob.bja.servicios.dao.IMunicipioDao;
+import bo.gob.bja.servicios.entities.Municipio;
 import bo.gob.bja.servicios.entitiesDtos.MunicipioDTO;
 import bo.gob.bja.servicios.services.IMunicipioService;
 import java.util.ArrayList;
@@ -32,5 +33,10 @@ public class MunicipioServiceImpl implements IMunicipioService {
             municipios.add(municipio);
         }
         return municipios;
+    }
+
+    @Override
+    public Municipio findById(Long idMunicipio) {
+        return municipioDao.findById(idMunicipio).orElse(null);
     }
 }
