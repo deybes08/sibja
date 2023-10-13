@@ -31,8 +31,10 @@ public class ActividadBeneficiaria implements Serializable {
     @Column(name = "id_actividad_beneficiaria")
     private Long idActividadBeneficiaria;
     
-    @Column(name = "id_actividad")
-    private Integer idActividad;
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_actividad")
+    private Actividad actividad;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)

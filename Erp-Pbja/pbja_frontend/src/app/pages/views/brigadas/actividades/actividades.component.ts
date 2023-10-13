@@ -1,116 +1,183 @@
-import { Component, OnInit } from '@angular/core';
-import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import { Actividad } from '../../../../entities/brigadas/actividad';
-import { Departamento } from '../../../../entities/departamento';
-import { Municipio } from '../../../../entities/municipio';
-import { MunicipioService } from '../../services/municipio/municipio.service';
-import { DepartamentoService } from '../../services/departamento/departamento.service';
-import { ActividadDTO } from '../../../../entities/brigadas/actividadDTO';
-import { ActividadService } from './actividad.service';
+import { Component, OnInit } from "@angular/core";
+import { NgbModal, NgbModalOptions } from "@ng-bootstrap/ng-bootstrap";
+import { Actividad } from "../../../../entities/brigadas/actividad";
+import { Departamento } from "../../../../entities/departamento";
+import { Municipio } from "../../../../entities/municipio";
+import { MunicipioService } from "../../services/municipio/municipio.service";
+import { DepartamentoService } from "../../services/departamento/departamento.service";
+import { ActividadDTO } from "../../../../entities/brigadas/actividadDTO";
+import { ActividadService } from "./actividad.service";
 import swal from "sweetalert2";
-import { tap } from 'rxjs/operators';
+import { tap } from "rxjs/operators";
+import { GestionService } from "../../services/gestion/gestion.service";
+import { Gestion } from "../../../../entities/bja/Gestion";
+import { ParameterBrigade } from "../../../../entities/Parametros/ParameterBrigade";
+import { TipoActividadService } from "../../services/tipo-actividad/tipo-actividad.service";
+import { TipoActividad } from "../../../../entities/brigadas/TipoActividad";
 
 @Component({
-  selector: 'app-actividades',
-  templateUrl: './actividades.component.html'
+  selector: "app-actividades",
+  templateUrl: "./actividades.component.html",
+  styleUrls: ["./actividades.component.css"],
+  styles: [
+    `
+      nz-select {
+        width: 100%;
+      }
+    `,
+  ],
 })
 export class ActividadesComponent implements OnInit {
-  
   actividades: Actividad[];
   actividad: Actividad;
-  tituloModal:string = '';
+  tituloModal: string = "";
   modalOptions: NgbModalOptions;
   modalOptionsPDF: NgbModalOptions;
   modalOptionsMd: NgbModalOptions;
-  urlActividadesBeneficiarios:string = '/actividadesBeneficiarios';
-  agregarActividad:Boolean=false;
-  meses:any=[{mes:'ENERO'}, {mes:'FEBRERO'}, {mes:'MARZO'}, {mes:'ABRIL'}, {mes:'MAYO'}, {mes:'JUNIO'},
-              {mes:'JULIO'},{mes:'AGOSTO'},{mes:'SEPTIEMBRE'},{mes:'OCTUBRE'},{mes:'NOVIEMBRE'},{mes:'DICIEMBRE'}];
-  departamentos:Departamento[];
-  departamento:Departamento;
-  municipios:Municipio[];
-  tipos:any=[{tipo:'BRIGADA'}, {tipo:'FERIA'}];  
- 
-  /*******Para paginador*******/
-  itemsPage:number;
-  currenPage:number;
-  totalElements:number;
-  totalPages:number;
-  pagina:number=0;
+  urlActividadesBeneficiarios: string = "/actividadesBeneficiarios";
+  agregarActividad: Boolean = false;
+  meses: any = [
+    { mes: "ENERO" },
+    { mes: "FEBRERO" },
+    { mes: "MARZO" },
+    { mes: "ABRIL" },
+    { mes: "MAYO" },
+    { mes: "JUNIO" },
+    { mes: "JULIO" },
+    { mes: "AGOSTO" },
+    { mes: "SEPTIEMBRE" },
+    { mes: "OCTUBRE" },
+    { mes: "NOVIEMBRE" },
+    { mes: "DICIEMBRE" },
+  ];
+  departamentos: Departamento[];
+  departamento: Departamento;
+  municipios: Municipio[];
+  tipos: any = [{ tipo: "BRIGADA" }, { tipo: "FERIA" }];
+  gestion: Gestion = new Gestion();
+  gestiones: Gestion[];
+  parameterBrigade: ParameterBrigade = new ParameterBrigade;
+  tipoActividades: TipoActividad[];
+  tipoActividadesSearch: TipoActividad[];
 
-  buscarMes:string='*';
-  buscarDepartamento:string='*';
-  buscarGestion:number=2023;
-  estado:string;
-  pageSize:number;
+  /*******Para paginador*******/
+  itemsPage: number;
+  currenPage: number;
+  totalElements: number;
+  totalPages: number;
+  pagina: number = 0;
+
+  buscarMes: string = "*";
+  buscarDepartamento: string = "*";
+  buscarGestion: number = 2023;
+  estado: string;
+  pageSize: number;
   total: number = 0;
   /*****************************/
 
   constructor(
     private ngModal: NgbModal,
-    private municipiosServices:MunicipioService,
+    private municipiosServices: MunicipioService,
     private departamentoServices: DepartamentoService,
-    private actividadService: ActividadService
+    private actividadService: ActividadService,
+    private gestionService: GestionService,
+    private tipoActividadService: TipoActividadService
   ) {
     this.modalOptionsPDF = {
       backdrop: "static",
       backdropClass: "customBackdrop",
-      keyboard: false,      
+      keyboard: false,
       size: "xl",
     };
     this.modalOptions = {
       backdrop: "static",
       backdropClass: "customBackdrop",
-      keyboard: false,      
+      keyboard: false,
       size: "lg",
     };
     this.modalOptionsMd = {
       backdrop: "static",
       backdropClass: "customBackdrop",
-      keyboard: false,      
+      keyboard: false,
       size: "md",
     };
-   }
-
-  ngOnInit() {
-    this.listarActividades();
-    this.getAllDepartamento();
   }
 
-  listarActividades(){
+  ngOnInit() {
+    this.getAllDepartamento();
+    this.getAllGestion();
+    this.getAllTipoActivityEnable();
+    this.getAllTipoActivityEnableEdith();
+    this.parameterBrigade.mes = '*';
+    // this.listarActividades();
+  }
 
-    this.actividadService.getAllActividad(this.pagina,this.buscarMes == '' ? '*' : this.buscarMes, this.buscarDepartamento == '' ? '*' : this.buscarDepartamento, this.buscarGestion)
+  getAllGestion() {
+    this.gestionService.getAllGestion().subscribe((response) => {
+      this.gestiones = response;
+      if (this.gestiones.length != 0) {
+        this.parameterBrigade.gestion = this.gestiones[0];
+      }
+    });
+  }
+
+  getAllTipoActivityEnable() {
+    this.tipoActividadService.getAllTipoActivityEnable().subscribe((response) => {
+      this.tipoActividadesSearch = response;
+      if (this.tipoActividadesSearch.length != 0) {
+        this.parameterBrigade.tipoActividad = this.tipoActividadesSearch[0];
+      }
+    });
+  }
+
+  getAllTipoActivityEnableEdith() {
+    this.tipoActividadService.getAllTipoActivityEnableEdith().subscribe((response) => {
+      this.tipoActividades = response;
+    });
+  }
+
+  listarActividades() {
+    this.parameterBrigade.pagina = this.pagina;
+    this.actividadService
+      .getAllActividad(this.parameterBrigade)
       .pipe(
-        tap(response => {
-          (response.content as Actividad[]).forEach(actividad => {});
+        tap((response) => {
+          (response.content as Actividad[]).forEach((actividad) => {});
         })
-      ).subscribe(response => {
+      )
+      .subscribe((response) => {
         this.actividades = response.content as Actividad[];
         this.total = response.totalElements;
 
         this.itemsPage = response.pageable.pageSize;
-        this.currenPage = response.pageable.pageNumber+1;
+        this.currenPage = response.pageable.pageNumber + 1;
         this.totalElements = response.totalElements;
         this.totalPages = response.totalPages;
-     
       });
   }
 
   cambioPagina(event) {
-    this.pagina = event-1;
+    this.pagina = event - 1;
     this.listarActividades();
   }
 
-  getAllDepartamento(){
-    this.departamentoServices.getAllDepartamentosActivos().subscribe((response) => {
-      this.departamentos = response;
-    });
+  async getAllDepartamento() {
+    await this.departamentoServices
+      .getAllDepartamentosActivosReporte()
+      .subscribe((response) => {
+        this.departamentos = response;
+        if (this.departamentos.length != 0) {
+          this.parameterBrigade.departamento = this.departamentos[0];
+        }
+      });
   }
 
-  getAllMunicipios(id:number){
-    this.municipiosServices.getMunicipioXDepartamento(id).subscribe((response) => {
-      this.municipios = response;
-    });
+  getAllMunicipios(id: number) {
+    this.municipiosServices
+      .getMunicipioXDepartamento(id)
+      .subscribe((response) => {
+        this.municipios = response;
+      });
   }
 
   compararDepartamento(o1: Departamento, o2: Departamento): boolean {
@@ -125,38 +192,108 @@ export class ActividadesComponent implements OnInit {
       : o1.idMunicipio === o2.idMunicipio;
   }
 
+  compararTipoActividad(o1: TipoActividad, o2: TipoActividad): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idParametrica === o2.idParametrica;
+  }
+
   close() {
     this.ngModal.dismissAll();
   }
 
-  amActividad(modalActividad, item) {    
-    if(item==null || item==undefined){
+  amActividad(modalActividad, item) {
+    if (item == null || item == undefined) {
       this.actividad = new Actividad();
-      this.tituloModal= 'Agregar Actividad';
+      this.tituloModal = "Agregar Actividad";
       this.agregarActividad = true;
-    }else{
+    } else {
       this.actividad = item;
       this.departamento = this.actividad.municipio.provincia.departamento;
-      this.getAllMunicipios(this.actividad.municipio.provincia.departamento.idDepartamento);
-      this.tituloModal= 'Editar Actividad';
+      this.getAllMunicipios(
+        this.actividad.municipio.provincia.departamento.idDepartamento
+      );
+      this.tituloModal = "Editar Actividad";
       this.agregarActividad = false;
     }
     this.ngModal.open(modalActividad, this.modalOptions);
   }
 
-  registrar(){
-    this.actividadService.createActividad(this.actividad).subscribe((response) => {
-      this.ngModal.dismissAll();
+  registrar() {
+    this.actividad.gestion = this.parameterBrigade.gestion;
+    this.actividadService
+      .createActividad(this.actividad)
+      .subscribe((response) => {
+        if(response.status==200){
+          swal.fire('Alerta', response.mensaje, 'warning');
+        } else if (response.status==201) {
+          this.listarActividades();
+          swal.fire('Creación!', `${response.mensaje}`, 'success');
+        } else {
+          swal.fire('Ocurrio un error', `<b>Contrato</b> : ${response.mensaje}`, 'error');
+        }
+        this.ngModal.dismissAll();
+      });
+  }
+
+  update(): void {
+    this.actividadService.updateActivity(this.actividad)
+    .subscribe((response) => {
+      this.close();
       this.listarActividades();
-      swal.fire(
-        "Nuevo Registro",
-        `<b>${response.tipo} </b> : ${response.mensaje}`,
-        "success"
-      );
+      swal.fire('Actualizacion', `<b>${response.actividad.tipo}</b> : ${response.mensaje}`, 'success');
     });
   }
 
-  bajaActividad(modalBajaActividad, item){
+  finishActivity(actividad) {
+    swal.fire({
+      title: 'Estás seguro?',
+      text: `Se finalizara la actividad.`,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#00acac',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Si, Finalizar!'
+    })
+      .then((result) => {
+        if (result.value) {
+          this.actividadService.finishActivity(actividad)
+            .subscribe((response) => {
+              if(response.status==200){
+                swal.fire('Alerta', response.mensaje, 'warning');
+              } else if(response.status == 201){
+                this.listarActividades();
+                swal.fire('Se finalizo la ACTIVIDAD!', `${response.mensaje}`, 'success');
+              } else {
+                swal.fire('Ocurrio un error', `<b>Contrato</b> : ${response.mensaje}`, 'error');
+              }
+            });
+        }
+      });
+  }
+
+  cancelActivity(actividad) {
+    swal.fire({
+      title: 'Estás seguro?',
+      text: `Se anulará la actividad.`,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#00acac',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Si, Anular!'
+    })
+      .then((result) => {
+        if (result.value) {
+          this.actividadService.cancelActivity(actividad)
+            .subscribe((response) => {
+              swal.fire('Se anulo la ACTIVIDAD!', `${response.mensaje}`, 'success');
+              this.listarActividades();
+            });
+        }
+      });
+  }
+
+  bajaActividad(modalBajaActividad, item) {
     this.ngModal.open(modalBajaActividad, this.modalOptionsMd);
   }
 
@@ -167,5 +304,4 @@ export class ActividadesComponent implements OnInit {
   verActividad(mActividad, item) {
     this.ngModal.open(mActividad, this.modalOptions);
   }
-
 }

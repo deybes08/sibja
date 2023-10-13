@@ -26,6 +26,8 @@ export class ActividadesBeneficiariosComponent implements OnInit {
   valorBusqueda:string = '';
   actividadBeneficiariaDTO: ActividadBeneficiariaDTO = new ActividadBeneficiariaDTO();
 
+  carga: Boolean = false;
+
   constructor(
     private route: ActivatedRoute,
     private ngModal: NgbModal,
@@ -56,6 +58,7 @@ export class ActividadesBeneficiariosComponent implements OnInit {
   obtenerActividad(){
     this.actividadService.getActividadId(this.idActividad).subscribe((response) => {
       this.actividad = response;
+      console.log('Actividad:', this.actividad);
     });
   }
 
@@ -66,18 +69,27 @@ export class ActividadesBeneficiariosComponent implements OnInit {
   }  
 
   obtenerBeneficiariosDisponibles(valorBusqueda){
-    this.beneficiarioService.findBeneficiarioDisponible(valorBusqueda).subscribe((response) => {
-      this.beneficiariosDisponibles = response;
-    });
+    if(valorBusqueda==''){
+      this.beneficiariosDisponibles = [];
+      Swal.fire('Atención!', 'Debe ingresar un número de documento para la busqueda', 'warning');
+    } else {
+      this.beneficiariosDisponibles = [];
+      this.carga = true;
+      this.beneficiarioService.findBeneficiarioDisponible(valorBusqueda).subscribe((response) => {
+        this.beneficiariosDisponibles = response;
+        this.carga = false;
+      });
+    }
   }  
 
   agregarBeneficiario(item){ 
-    this.actividadBeneficiariaDTO.idActividad = this.idActividad;
+    this.actividadBeneficiariaDTO.actividad = this.actividad;
     this.actividadBeneficiariaDTO.idPersona = item.idpersona;
     this.actividadBeneficiariaService.createActividadBeneficiaria(this.actividadBeneficiariaDTO).subscribe((response) => {
       this.obtenerBeneficiariosAgregados();
       this.valorBusqueda='';
       this.beneficiariosDisponibles=[];
+      this.successAdd();
     },(err) => {
       Swal.fire('Atención!', err.error.mensaje, 'warning');
     });
@@ -92,6 +104,7 @@ export class ActividadesBeneficiariosComponent implements OnInit {
     this.actividadBeneficiariaService.deleteActividadBeneficiaria(this.beneficiarioElegido.idActividadBeneficiaria).subscribe((response) => {
       this.obtenerBeneficiariosAgregados();
       this.close();
+      this.successDelete();
     },(err) => {
       Swal.fire('Atención!', err.error.mensaje, 'warning');
     });
@@ -102,14 +115,14 @@ export class ActividadesBeneficiariosComponent implements OnInit {
   }
 
   confirmaFinalizar(){
-    this.actividadService.updateActividad(this.actividad).subscribe((response) => {      
-      this.close();
-      this.router.navigate(
-        [`/actividades`]      
-      );
-    },(err) => {
-      Swal.fire('Atención!', err.error.mensaje, 'warning');
-    });
+    // this.actividadService.updateActividad(this.actividad).subscribe((response) => {      
+    //   this.close();
+    //   this.router.navigate(
+    //     [`/actividades`]      
+    //   );
+    // },(err) => {
+    //   Swal.fire('Atención!', err.error.mensaje, 'warning');
+    // });
   }
 
   close() {
@@ -118,6 +131,28 @@ export class ActividadesBeneficiariosComponent implements OnInit {
 
   getCargarReporte(fPdf){
     this.ngModal.open(fPdf, this.modalOptions);
+  }
+  
+  successAdd() {
+    // Get the snackbar DIV
+    var x = document.getElementById("snackbar");
+  
+    // Add the "show" class to DIV
+    x.className = "show";
+  
+    // After 3 seconds, remove the show class from DIV
+    setTimeout(function(){ x.className = x.className.replace("show", ""); }, 3000);
+  }
+
+  successDelete() {
+    // Get the snackbar DIV
+    var x = document.getElementById("snackbar1");
+  
+    // Add the "show" class to DIV
+    x.className = "show";
+  
+    // After 3 seconds, remove the show class from DIV
+    setTimeout(function(){ x.className = x.className.replace("show", ""); }, 3000);
   }
 
 }

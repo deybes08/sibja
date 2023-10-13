@@ -1,26 +1,36 @@
 <panel title="Actividades" >
     <div class="panel-body">   
         <div class="row mb-2">
-            <div class="col-lg-3">
-                <label>Departamento:</label>
-                <select class="form-control" [(ngModel)]="buscarDepartamento">
-                    <option value="*">TODOS</option>
+            <div class="col-lg-1">
+                <label class="font-weight-bold">
+                    Gestión:
+                </label>
+                <nz-select
+                nzShowSearch
+                nzPlaceHolder="Seleccione una gestión"
+                name="gestion"
+                [(ngModel)]="parameterBrigade.gestion"
+                >
+                    <nz-option
+                    *ngFor="let gestion of gestiones"
+                    [nzLabel]="gestion.gestion"
+                    [nzValue]="gestion"
+                    ></nz-option>
+                </nz-select>
+            </div>
+            <div class="col-lg-1">
+                <label class="font-weight-bold">Departamento:</label>
+                <select class="form-control" [(ngModel)]="parameterBrigade.departamento">
                     <option 
                         *ngFor="let item of departamentos" 
-                        [ngValue]="item.descripcion">
+                        [ngValue]="item">
                             {{item.descripcion}}
                     </option>
                 </select>
             </div>
-            <div class="col-lg-3">
-                <label>Gestión:</label>
-                <select class="form-control" [(ngModel)]="buscarGestion">
-                    <option value="2023">2023</option>
-                </select>
-            </div>
-            <div class="col-lg-3">
-                <label>Mes:</label>
-                <select class="form-control" [(ngModel)]="buscarMes">
+            <div class="col-lg-1">
+                <label class="font-weight-bold">Mes:</label>
+                <select class="form-control" [(ngModel)]="parameterBrigade.mes">
                     <option value="*">TODOS</option>
                     <option 
                         *ngFor="let item of meses" 
@@ -29,14 +39,37 @@
                     </option>
                 </select>
             </div>
-            <div class="col-lg-3">
+            <div class="col-lg-1">
+                <label class="font-weight-bold">Tipo:</label>
+                <select
+                    class="form-control small p-l-5 p-r-5" 
+                    name="tipoActividad"
+                    [(ngModel)]="parameterBrigade.tipoActividad" 
+                    required>
+                        <option 
+                        *ngFor="let item of tipoActividadesSearch" 
+                        [ngValue]="item">
+                            {{item.descripcion}}
+                        </option>
+                </select>
+            </div>
+            <div class="col-lg-8">
                 <label class="text-white">...</label><br>
-                <a class="btn btn-info text-white mr-2" (click)="listarActividades()"><i class="fa fa-search"></i></a>                
-                <a class="btn btn-success text-white mr-2 pull-right" (click)="amActividad(modalActividad,null)"><i class="fa fa-plus"></i> Agregar</a>                
+                <a 
+                class="btn btn-info text-white mr-2" 
+                (click)="listarActividades()">
+                    <i class="fa fa-search"></i>
+                </a>                
+                <a 
+                class="btn btn-success text-white mr-2 pull-right" 
+                (click)="amActividad(modalActividad,null)">
+                    <i class="fa fa-plus"></i> 
+                    Agregar
+                </a>                
             </div>
         </div>  
         <div class="row">
-           <table class="table table-sm table-bordered table-condensed">
+            <table class="table table-sm table-bordered table-condensed">
                 <thead>
                     <tr class="table-secondary">
                         <th>Nro</th>
@@ -53,7 +86,7 @@
                 <tbody>
                     <tr *ngFor="let item of actividades; let i = index ">
                         <td>{{i+1}} </td>
-                        <td>{{item.tipo}}</td>
+                        <td>{{item.tipoActividad.descripcion}}</td>
                         <td>{{item.mes}}</td>
                         <td>{{item.municipio.provincia.departamento.descripcion}} - {{item.municipio.descripcion}}</td>
                         <td>{{item.lugar}}</td>
@@ -61,24 +94,50 @@
                         <td>{{item.hasta}}</td>
                         <td>
                             <span class="badge badge-warning" *ngIf="item.estadoActividad=='PENDIENTE'">{{item.estadoActividad}}</span>
-                            <span class="badge badge-success" *ngIf="item.estadoActividad=='EN PROCESO'">{{item.estadoActividad}}</span>
-                            <span class="badge badge-default" *ngIf="item.estadoActividad=='FINALIZADO'">{{item.estadoActividad}}</span>
+                            <span class="badge badge-success" *ngIf="item.estadoActividad=='FINALIZADO'">{{item.estadoActividad}}</span>
+                            <span class="badge badge-danger" *ngIf="item.estadoActividad=='ANULADO'">{{item.estadoActividad}}</span>
                         </td>
-                        <td>
-                            <div *ngIf="item.estadoActividad=='PENDIENTE'">
-                                <a class="btn btn-sm btn-primary text-white mr-1" [routerLink]="[urlActividadesBeneficiarios, item.idActividad]"><i class="fa fa-user"></i></a>                                
-                                <a class="btn btn-sm btn-warning text-white mr-1" (click)="amActividad(modalActividad,item)"><i class="fa fa-edit"></i></a>
-                                <a class="btn btn-sm btn-danger text-white" (click)="bajaActividad(modalBajaActividad, item)"><i class="fa fa-times"></i></a>
-                            </div>    
-                            <div *ngIf="item.estadoActividad=='FINALIZADO'">
-                                <a class="btn btn-sm btn-info text-white" (click)="getCargarReporte(mPdf, item)"><i class="fa fa-print"></i></a>
-                            </div>                      
+                        <td class="text-center">
+                            <a 
+                            class="btn btn-sm btn-primary text-white mr-1" 
+                            [hidden]="item.estadoActividad!='PENDIENTE'"
+                            [routerLink]="[urlActividadesBeneficiarios, item.idActividad]"
+                            title="Agregar beneficiarias">
+                                <i class="fa fa-user"></i>
+                            </a>                                
+                            <a 
+                            class="btn btn-sm btn-warning text-white mr-1" 
+                            [hidden]="item.estadoActividad!='PENDIENTE'"
+                            (click)="amActividad(modalActividad,item)"
+                            title="Editar registro">
+                                <i class="fa fa-edit"></i>
+                            </a>
+                            <a 
+                            class="btn btn-sm btn-green text-white mr-1"
+                            [hidden]="item.estadoActividad!='PENDIENTE'" 
+                            (click)="finishActivity(item)"
+                            title="Finalizar actividad">
+                                <i class="fa fa-handshake"></i>
+                            </a>
+                            <a 
+                            class="btn btn-sm btn-danger text-white"
+                            [hidden]="item.estadoActividad!='PENDIENTE'" 
+                            (click)="cancelActivity(item)"
+                            title="Anular actividad">
+                                <i class="fa fa-trash"></i>
+                            </a>
+                            <a 
+                            class="btn btn-sm btn-info text-white" 
+                            [hidden]="!(item.estadoActividad=='ANULADO' || item.estadoActividad=='FINALIZADO')"
+                            (click)="cancel(item)">
+                                <i class="fa fa-eye"></i>
+                            </a>                    
                         </td>
                     </tr>
                 </tbody>
-           </table>
+            </table>
 
-           <ngb-pagination
+            <ngb-pagination
                 class="d-flex justify-content-center table-responsive"
                 *ngIf="actividades?.length>0"
                 (pageChange)="cambioPagina($event)"
@@ -103,6 +162,11 @@
     </div>
     <div class="modal-body">
         <form #myForm="ngForm">
+            <div class="row">
+                <div class="col-md-12 text-right">
+                    <h3 class="mr-3 cssFont_1">{{'GESTION ' + parameterBrigade.gestion.gestion}}</h3>
+                </div>
+            </div>
             <div class="row">
                 <div class="col-lg-6">
                     <div class="form-group">
@@ -132,14 +196,15 @@
                         <select
                             class="form-control small p-l-5 p-r-5" 
                             name="tipo"
-                            [(ngModel)]="actividad.tipo" 
+                            [compareWith]="compararTipoActividad"
+                            [(ngModel)]="actividad.tipoActividad" 
                             #tTipo="ngModel"
                             [ngClass]="{'is-invalid animated shake': tTipo?.errors && (tTipo?.touched || tTipo?.dirty), 'is-valid':tTipo?.valid}"
                             required>
                                 <option 
-                                *ngFor="let item of tipos" 
-                                [ngValue]="item.tipo">
-                                    {{item.tipo}}
+                                *ngFor="let item of tipoActividades" 
+                                [ngValue]="item">
+                                    {{item.descripcion}}
                                 </option>
                         </select>
 
@@ -263,7 +328,7 @@
         *ngIf="!agregarActividad"
         class="btn btn-warning" 
         [disabled]="myForm.invalid"
-        (click)="close()">
+        (click)="update()">
             <i class="fas fa-edit"></i> 
             Editar
         </button>
@@ -276,25 +341,6 @@
     </div>
 </ng-template>
 <!-- Fin am actividad -->
-
-<!-- Modal baja actividad -->
-<ng-template #modalBajaActividad let-c="close" let-d="dismiss">
-    <div class="modal-header bg-dark text-white">
-        <h4 class="modal-title text-white">Eliminar Actividad</h4>
-    </div>
-    <div class="modal-body">
-        BAJA 
-    </div>
-    <div class="modal-footer">
-        <button 
-        class="btn btn-secondary" 
-        (click)="close()">
-            <i class="fas fa-times"></i> 
-            Cerrar
-        </button>
-    </div>
-</ng-template>
-<!-- Fin baja actividad -->
 
 <!-- Modal reporte actividad -->
 <ng-template #mPdf let-c="close" let-d="dismiss">

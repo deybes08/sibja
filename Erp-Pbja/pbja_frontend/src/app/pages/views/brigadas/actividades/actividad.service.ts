@@ -5,6 +5,7 @@ import { catchError, map, tap  } from 'rxjs/operators';
 import { environment } from '../../../../../environments/environment';
 import swal from 'sweetalert2';
 import { Actividad } from '../../../../entities/brigadas/actividad';
+import { ParameterBrigade } from '../../../../entities/Parametros/ParameterBrigade';
 @Injectable({
   providedIn: 'root'
 })
@@ -14,8 +15,8 @@ export class ActividadService {
 
   constructor(private http: HttpClient) { }
 
-  getAllActividad(page: number, buscarMes: string, buscarDepartamento: string, buscarGestion:number): Observable<any> {
-    return this.http.get(`${this.host}/${page}/${buscarMes}/${buscarDepartamento}/${buscarGestion}`).pipe(
+  getAllActividad(parameterBrigade: ParameterBrigade): Observable<any> {
+    return this.http.post(`${this.host}/search`, parameterBrigade).pipe(
       tap((response: any) => {
         (response.content as Actividad[]).forEach(actividad => {});
       }),
@@ -41,8 +42,28 @@ export class ActividadService {
     );
   }
 
-  updateActividad(actividad: Actividad): Observable<any> {
-    return this.http.put<any>(`${this.host}/${actividad.idActividad}`, actividad).pipe(
+  finishActivity(actividad: Actividad): Observable<any> {
+    return this.http.put<any>(`${this.host}/finish/${actividad.idActividad}`, actividad).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Editar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  cancelActivity(actividad: Actividad): Observable<any> {
+    return this.http.put<any>(`${this.host}/cancel/${actividad.idActividad}`, actividad).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Editar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  updateActivity(actividad: Actividad): Observable<any> {
+    return this.http.put<any>(`${this.host}/update/${actividad.idActividad}`, actividad).pipe(
       catchError(e => {
         console.log(e.error.mensaje);
         swal.fire('Error al Editar', e.error.mensaje, 'error');

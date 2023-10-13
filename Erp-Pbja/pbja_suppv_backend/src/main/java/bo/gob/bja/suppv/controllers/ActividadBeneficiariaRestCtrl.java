@@ -1,13 +1,9 @@
 package bo.gob.bja.suppv.controllers;
 
-import bo.gob.bja.suppv.entities.ActividadBeneficiaria;
-import bo.gob.bja.suppv.entities.Persona;
-import bo.gob.bja.suppv.entitiesDtos.ActividadBeneficiariaDTO;
-import bo.gob.bja.suppv.services.IActividadBeneficiariaService;
-import bo.gob.bja.suppv.services.IPersonaService;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpStatus;
@@ -20,6 +16,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import bo.gob.bja.suppv.entities.ActividadBeneficiaria;
+import bo.gob.bja.suppv.entities.Persona;
+import bo.gob.bja.suppv.entitiesDtos.ActividadBeneficiariaDTO;
+import bo.gob.bja.suppv.services.IActividadBeneficiariaService;
+import bo.gob.bja.suppv.services.IPersonaService;
+
 @RestController
 @RequestMapping("/api")
 public class ActividadBeneficiariaRestCtrl {
@@ -31,8 +33,8 @@ public class ActividadBeneficiariaRestCtrl {
     private IPersonaService personaService;
 
     @GetMapping("/actividadBeneficiaria/{idActividad}")
-    public List<ActividadBeneficiaria> index(@PathVariable Integer idActividad) {
-        return actividadBeneficiariaService.findByIdActividad(idActividad);
+    public List<ActividadBeneficiaria> index(@PathVariable Long idActividad) {
+        return actividadBeneficiariaService.findByActividadIdActividad(idActividad);
     }
 
     @PostMapping("/actividadBeneficiaria")
@@ -44,7 +46,7 @@ public class ActividadBeneficiariaRestCtrl {
         ActividadBeneficiaria nuevoActividadBeneficiaria = new ActividadBeneficiaria();
         Persona persona = personaService.findById(actividadBeneficiaria.getIdPersona());
         
-        nuevoActividadBeneficiaria.setIdActividad(actividadBeneficiaria.getIdActividad().intValue());
+        nuevoActividadBeneficiaria.setActividad(actividadBeneficiaria.getActividad());
         nuevoActividadBeneficiaria.setPersona(persona);
         try {
             actividadBeneficiariaNew = actividadBeneficiariaService.save(nuevoActividadBeneficiaria);
