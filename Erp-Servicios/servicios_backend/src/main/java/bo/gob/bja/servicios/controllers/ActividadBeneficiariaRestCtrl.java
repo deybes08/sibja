@@ -1,10 +1,7 @@
 package bo.gob.bja.servicios.controllers;
 
 import bo.gob.bja.servicios.response.ActividadBeneficiariaResponse;
-import bo.gob.bja.servicios.response.MunicipioResponse;
 import bo.gob.bja.servicios.response.ServicesResponse;
-import java.util.HashMap;
-import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -37,7 +34,7 @@ public class ActividadBeneficiariaRestCtrl {
     private IMunicipioService municipioService;
 
     @Operation(summary = "Este endpoint devuelve un listado JSON de beneficiarias habilitadas para una brigada.")
-    @GetMapping("/actividadBeneficiaria/{idMunicipio}/{fechaBrigada}")
+    @GetMapping("/actividadBeneficiaria/{codigoMunicipio}/{fechaBrigada}")
     @ApiResponses(value = {
         @ApiResponse(
                 responseCode = "200",
@@ -72,7 +69,7 @@ public class ActividadBeneficiariaRestCtrl {
         )
     })
     public ResponseEntity<?> actividadBeneficiaria(
-            @Parameter(description = "Campo entero único que identifica cada municipio", example = "30") @PathVariable Long idMunicipio,
+            @Parameter(description = "Campo texto único que identifica el código de municipio", example = "20101") @PathVariable String codigoMunicipio,
             @Parameter(description = "Campo texto que identifica la fecha de una brigada con formato yyyy-MM-dd", example = "2023-10-05") @PathVariable String fechaBrigada) throws ParseException {
 
         Date fecha = null;
@@ -87,10 +84,10 @@ public class ActividadBeneficiariaRestCtrl {
             return new ResponseEntity<>(res, HttpStatus.BAD_REQUEST);
         }
 
-        if (municipioService.findById(idMunicipio) == null) {
+        if (municipioService.findByCodigo(codigoMunicipio) == null) {
             ServicesResponse res = new ServicesResponse();
             res.setCode("400");
-            res.setMessage("El municipio con ID: " + idMunicipio + " no existe.");
+            res.setMessage("El municipio con código: " + codigoMunicipio + " no existe.");
             res.setState("WARNING");
             return new ResponseEntity<>(res, HttpStatus.BAD_REQUEST);
         }
@@ -100,7 +97,7 @@ public class ActividadBeneficiariaRestCtrl {
             res.setCode("200");
             res.setMessage("Petición Correcta");
             res.setState("SUCCESS");
-            res.setActividadBeneficiara(actividadBeneficiariaService.beneficiariasHabilitadasActividades(idMunicipio, fecha));
+            res.setActividadBeneficiara(actividadBeneficiariaService.beneficiariasHabilitadasActividades(codigoMunicipio, fecha));
 
             return new ResponseEntity<>(res, HttpStatus.OK);
         } catch (Exception e) {

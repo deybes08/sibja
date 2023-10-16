@@ -13,4 +13,7 @@ public interface IMunicipioDao extends JpaRepository<Municipio, Long> {
             + "where p.estado_registro and d.estado_registro and m.estado_registro \n"
             + "and d.id_departamento = :idDepartamento ", nativeQuery = true)
     List<Object[]> findByIdDepartamento(Long idDepartamento);
+    
+    @Query(value = "select * from nucleo.municipio m where m.estado_registro and m.codigo = :codigo ", nativeQuery = true)
+    List<Municipio> findByCodigo(String codigo);
 }

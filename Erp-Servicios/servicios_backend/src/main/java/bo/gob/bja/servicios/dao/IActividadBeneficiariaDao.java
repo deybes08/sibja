@@ -48,13 +48,14 @@ public interface IActividadBeneficiariaDao extends JpaRepository<ActividadBenefi
             + "join nucleo.persona medico on medico.idpersona = da.idpersona \n"
             + "join subsidio.actividad_beneficiaria ab on ab.id_persona = p.idpersona \n"
             + "join subsidio.actividad a on a.id_actividad = ab.id_actividad \n"            
+            + "join nucleo.municipio m on a.id_municipio = m.id_municipio \n"            
             + "where ph.id_paquete_habilitado not in(select et.idpaquetehabilitado from subsidio.entrega_paquete et where et.estado_registro)\n"
             + "and s.numero_formulario_suppv != ''\n"
             + "and s.estado_registro = true \n"
             + "and s.estado_subsidio in ('ACTIVO','FINALIZADO') \n"
             + "and a.estado_actividad = 'FINALIZADO' \n"
-            + "and a.desde = :fechaBrigada and a.id_municipio = :idMunicipio\n"
+            + "and a.desde = :fechaBrigada and m.codigo = :codigoMunicipio\n"
             + "order by ph.numero_paquete;\n"
             + "\n", nativeQuery = true)
-    public List<Object[]> beneficiariasHabilitadasActividades(Long idMunicipio, Date fechaBrigada);
+    public List<Object[]> beneficiariasHabilitadasActividades(String codigoMunicipio, Date fechaBrigada);
 }

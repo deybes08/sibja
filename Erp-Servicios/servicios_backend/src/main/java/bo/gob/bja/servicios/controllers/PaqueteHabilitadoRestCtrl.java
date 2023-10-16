@@ -1,5 +1,6 @@
 package bo.gob.bja.servicios.controllers;
 
+import bo.gob.bja.servicios.entitiesDtos.PaqueteHabilitadosDTO;
 import bo.gob.bja.servicios.response.PaqueteHabilitadoResponse;
 import bo.gob.bja.servicios.response.ServicesResponse;
 import bo.gob.bja.servicios.services.IPaqueteHabilitadoService;
@@ -35,7 +36,7 @@ public class PaqueteHabilitadoRestCtrl {
                 description = "Petición Correcta",
                 content = {
                     @Content(mediaType = "application/json",
-                            schema = @Schema(implementation = PaqueteHabilitadoResponse.class))
+                            schema = @Schema(implementation = PaqueteHabilitadosDTO.class))
                 }
         ),
         @ApiResponse(
@@ -93,13 +94,13 @@ public class PaqueteHabilitadoRestCtrl {
         LocalDate fechaNacimientoBeneficiaria = LocalDate.parse(fechaNacimiento);
 
         try {
-            PaqueteHabilitadoResponse res = new PaqueteHabilitadoResponse();
+            /*PaqueteHabilitadoResponse res = new PaqueteHabilitadoResponse();
             res.setCode("200");
             res.setMessage("Petición Correcta");
             res.setState("SUCCESS");
             res.setPaqueteHabilitados(paquetehabilitadoService.paqueteHabilitadoASedem(nroDocumento, java.sql.Date.valueOf(fechaNacimientoBeneficiaria)));
-
-            return new ResponseEntity<>(res, HttpStatus.OK);
+            */
+            return new ResponseEntity<>(paquetehabilitadoService.paqueteHabilitadoASedem(nroDocumento, java.sql.Date.valueOf(fechaNacimientoBeneficiaria)), HttpStatus.OK);
         } catch (Exception e) {
             ServicesResponse res = new ServicesResponse();
             res.setCode("500");

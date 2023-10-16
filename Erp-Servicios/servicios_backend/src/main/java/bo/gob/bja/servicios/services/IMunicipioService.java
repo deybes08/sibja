@@ -8,4 +8,5 @@ public interface IMunicipioService {
 
     public List<MunicipioDTO> findByIdDepartamento(Long idDepartamento);
     public Municipio findById(Long idMunicipio);
+    public List<Municipio> findByCodigo(String codigo);
 }

@@ -39,4 +39,9 @@ public class MunicipioServiceImpl implements IMunicipioService {
     public Municipio findById(Long idMunicipio) {
         return municipioDao.findById(idMunicipio).orElse(null);
     }
+
+    @Override
+    public List<Municipio> findByCodigo(String codigo) {
+        return municipioDao.findByCodigo(codigo);
+    }
 }

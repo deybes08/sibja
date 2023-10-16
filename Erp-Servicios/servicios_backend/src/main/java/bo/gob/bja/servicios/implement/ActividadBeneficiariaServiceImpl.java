@@ -18,9 +18,9 @@ public class ActividadBeneficiariaServiceImpl implements IActividadBeneficiariaS
     private IActividadBeneficiariaDao actividadBeneficiarioDao;
     
     @Override
-    public List<ActividadBeneficiariaDTO> beneficiariasHabilitadasActividades(Long idMunicipio,Date fechaBrigada) {
+    public List<ActividadBeneficiariaDTO> beneficiariasHabilitadasActividades(String codigoMunicipio,Date fechaBrigada) {
 
-        List<Object[]> datos = actividadBeneficiarioDao.beneficiariasHabilitadasActividades(idMunicipio,fechaBrigada);
+        List<Object[]> datos = actividadBeneficiarioDao.beneficiariasHabilitadasActividades(codigoMunicipio,fechaBrigada);
         List<ActividadBeneficiariaDTO> paqueteHabilitados = new ArrayList<>();
         
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");

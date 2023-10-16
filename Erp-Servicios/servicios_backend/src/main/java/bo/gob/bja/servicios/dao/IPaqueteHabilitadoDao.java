@@ -25,6 +25,7 @@ public interface IPaqueteHabilitadoDao extends JpaRepository<PaqueteHabilitado, 
             + "cs.fecha_control as fecha_control_medico, \n"
             + "cs.fecha_control as fecha_limite_del, \n"
             + "ph.fecha_vigente as fecha_limite_al, \n"
+            + "m.codigo as codigo_municipio, \n"
             + "m.descripcion as municipio, \n"
             + "p.nro_documento as beneficiario_documento_identidad, \n"
             + "coalesce(p.complemento, '') as beneficiario_complemento, \n"
