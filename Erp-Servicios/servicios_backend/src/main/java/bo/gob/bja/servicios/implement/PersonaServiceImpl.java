@@ -1,8 +1,11 @@
 package bo.gob.bja.servicios.implement;
 
 import bo.gob.bja.servicios.dao.IPersonaDao;
+import bo.gob.bja.servicios.entitiesDtos.DataBeneficiariaDTO;
 import bo.gob.bja.servicios.entitiesDtos.MedicoDTO;
 import bo.gob.bja.servicios.services.IPersonaService;
+
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -44,5 +47,22 @@ public class PersonaServiceImpl implements IPersonaService {
             valorNoNullo = valor.toString();
         }
         return valorNoNullo;
+    }
+
+    @Override
+    public DataBeneficiariaDTO findDataBeneficiaria(String numeroDocumento) {
+
+        List<Object[]> dataBeneficiarias = personaDao.findDataBeneficiaria(numeroDocumento);
+
+        DataBeneficiariaDTO beneficiaria = new DataBeneficiariaDTO();
+
+        Object[] objeto = dataBeneficiarias.get(0);
+
+        beneficiaria.setFecha_nacimiento(LocalDate.parse(limpiarNulos(objeto[0])));
+        beneficiaria.setCelular(Integer.parseInt(limpiarNulos(objeto[1])));
+        beneficiaria.setTelefono(Integer.parseInt(limpiarNulos(objeto[2])));
+        beneficiaria.setDireccion(limpiarNulos(objeto[3]));
+
+        return beneficiaria;
     }
 }

@@ -20,4 +20,13 @@ public interface IPersonaDao extends JpaRepository<Persona, Long> {
             + ")\n"
             + "order by p.primer_apellido, p.segundo_apellido, p.nombres ", nativeQuery = true)
     public List<Object[]> findMedicoByIdMunicipio(Long idMunicipio);
+
+    @Query(value = "select \n"
+            + "	p.fecha_nacimiento, \n"
+            + "	p.celular, \n"
+            + "	p.telefono, \n"
+            + "	coalesce(p.direccion, '') as direccion \n"
+            + "from nucleo.persona p \n"
+            + "where concat(p.nro_documento ,p.complemento) = :numeroDocumento", nativeQuery = true)
+    public List<Object[]> findDataBeneficiaria(String numeroDocumento);
 }
