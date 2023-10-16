@@ -55,7 +55,7 @@ public interface IActividadBeneficiariaDao extends JpaRepository<ActividadBenefi
             + "and s.estado_subsidio in ('ACTIVO','FINALIZADO') \n"
             + "and a.estado_actividad = 'FINALIZADO' \n"
             + "and a.desde = :fechaBrigada and m.codigo = :codigoMunicipio\n"
-            + "order by ph.numero_paquete;\n"
+            + "order by p.primer_apellido, p.segundo_apellido, p.nombres, ph.numero_paquete ;\n"
             + "\n", nativeQuery = true)
     public List<Object[]> beneficiariasHabilitadasActividades(String codigoMunicipio, Date fechaBrigada);
 }
