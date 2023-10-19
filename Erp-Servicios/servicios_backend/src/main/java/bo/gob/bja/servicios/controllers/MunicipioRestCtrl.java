@@ -4,7 +4,6 @@ import bo.gob.bja.servicios.response.MunicipioResponse;
 import bo.gob.bja.servicios.response.ServicesResponse;
 import bo.gob.bja.servicios.services.IDepartamentoService;
 import bo.gob.bja.servicios.services.IMunicipioService;
-import io.swagger.v3.oas.annotations.Hidden;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -23,7 +22,6 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/v1")
 @Tag(name = "Municipios")
-@Hidden
 public class MunicipioRestCtrl {
 
     @Autowired

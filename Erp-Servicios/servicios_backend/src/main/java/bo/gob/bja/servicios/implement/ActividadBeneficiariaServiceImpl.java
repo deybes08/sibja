@@ -40,7 +40,7 @@ public class ActividadBeneficiariaServiceImpl implements IActividadBeneficiariaS
             paqueteHabilitado.setMes_gestacion(Integer.valueOf(objeto[9].toString()));
             paqueteHabilitado.setNombre_medico(objeto[10].toString());
             paqueteHabilitado.setBoleta_control(objeto[11].toString());
-            paqueteHabilitado.setId_tiposubsidio(Long.valueOf(objeto[12].toString()));
+            paqueteHabilitado.setTipo_subsidio(objeto[12].toString());
 
             paqueteHabilitados.add(paqueteHabilitado);
         }

@@ -19,6 +19,6 @@ public class ActividadBeneficiariaDTO implements Serializable{
     private Integer mes_gestacion;
     private String nombre_medico;
     private String boleta_control;
-    private Long id_tiposubsidio;
+    private String tipo_subsidio;
     
 }
