@@ -94,7 +94,7 @@ public class ActividadBeneficiariaRestCtrl {
             return new ResponseEntity<>(res, HttpStatus.BAD_REQUEST);
         }
 
-        //try {
+        try {
             ActividadBeneficiariaResponse res = new ActividadBeneficiariaResponse();
             res.setCode("200");
             res.setMessage("Petición Correcta");
@@ -102,13 +102,13 @@ public class ActividadBeneficiariaRestCtrl {
             res.setActividadBeneficiara(actividadBeneficiariaService.beneficiariasHabilitadasActividades(codigoMunicipio, fecha));
 
             return new ResponseEntity<>(res, HttpStatus.OK);
-        /*} catch (Exception e) {
+        } catch (Exception e) {
             ServicesResponse res = new ServicesResponse();
             res.setCode("500");
             res.setMessage("Error en el procesamiento del servidor");
             res.setState("ERROR");
             return new ResponseEntity<>(res, HttpStatus.INTERNAL_SERVER_ERROR);
-        }*/
+        }
 
     }
 
