@@ -16,6 +16,7 @@ import bo.gob.bja.servicios.response.ActividadBeneficiariaResponse;
 import bo.gob.bja.servicios.response.ServicesResponse;
 import bo.gob.bja.servicios.services.IActividadBeneficiariaService;
 import bo.gob.bja.servicios.services.IMunicipioService;
+import io.swagger.v3.oas.annotations.Hidden;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -24,6 +25,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
+@Hidden
 @RestController
 @RequestMapping("/api/v1")
 @Tag(name = "Brigadas")
