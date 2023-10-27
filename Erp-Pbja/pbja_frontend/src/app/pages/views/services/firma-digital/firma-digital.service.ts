@@ -5,6 +5,7 @@ import { catchError } from "rxjs/operators";
 import swal from "sweetalert2";
 import { environment } from "./../../../../../environments/environment";
 import { PaqueteHabilitadoDTO } from "../../../../entities/suppv/paqueteHabilitadoDTO";
+import { JacobitusDTO } from "../../../../entities/suppv/jacobitusDTO";
 
 @Injectable({
   providedIn: "root",
@@ -35,6 +36,27 @@ export class FirmaDigitalService {
 
   firmar(paqueteHabilitado: PaqueteHabilitadoDTO): Observable<any> {
     return this.http.post<any>(`${this.host}`, paqueteHabilitado).pipe(
+      catchError((e) => {
+        console.log(e.error.mensaje);
+        swal.fire("Error al Crear", e.error.mensaje, "error");
+        return throwError(e);
+      })
+    );
+  }
+
+  firmarJacobitus(data: any): Observable<any> {
+    data.alias = 'ADSIB';
+    return this.http.post<any>(`${this.hostJacobitus}/token/firmar_pdf`, data).pipe(
+      catchError((e) => {
+        console.log(e.error.mensaje);
+        swal.fire("Error al Crear", e.error.mensaje, "error");
+        return throwError(e);
+      })
+    );
+  }
+
+  subirPdfFirmado(jacobitusDTO: JacobitusDTO): Observable<any> {
+    return this.http.put<any>(`${this.host}/subirPdfFirmado/${jacobitusDTO.idPaqueteHabilitado}`, jacobitusDTO).pipe(
       catchError((e) => {
         console.log(e.error.mensaje);
         swal.fire("Error al Crear", e.error.mensaje, "error");

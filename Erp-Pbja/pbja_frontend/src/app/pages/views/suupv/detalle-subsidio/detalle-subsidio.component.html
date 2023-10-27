@@ -539,7 +539,7 @@
                             <label for="">Ingrese su PIN para la firma digital:</label>
                             <input
                                 type="password" 
-                                [(ngModel)]="paqueteHabilitadoDTO.pin"
+                                [(ngModel)]="pin"
                                 name="pin" 
                                 class="form-control"
                                 placeholder="PIN" 
@@ -584,13 +584,13 @@
             class="btn btn-success" 
             [disabled]="!fechaControlCorrecta  || nuevoPaqueteForm.idCentroSalud==0 || !nuevoPaqueteForm.idCentroSalud || !aceptar || !nuevoPaqueteForm.idParametrica" 
             (click)="guardar()">
-            <i class="fas fa-save"></i> 
+            <i class="fas fa-save"></i>
             Guardar y Firmar
         </button>  
         <button 
             *ngIf="establecimientos.length>0 && firmaHabilitada && procesoFirma==2"
             class="btn btn-success"
-            [disabled]="!fechaControlCorrecta  || nuevoPaqueteForm.idCentroSalud==0 || !nuevoPaqueteForm.idCentroSalud || !aceptar || !nuevoPaqueteForm.idParametrica || !paqueteHabilitadoDTO.pin" 
+            [disabled]="!fechaControlCorrecta  || nuevoPaqueteForm.idCentroSalud==0 || !nuevoPaqueteForm.idCentroSalud || !aceptar || !nuevoPaqueteForm.idParametrica || !pin" 
             (click)="firmar()">
             <i class="fas fa-pen-nib"></i> 
             Firmar

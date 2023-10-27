@@ -27,6 +27,7 @@ import { ReporteBeneficiariaService } from '../reporte/reporte-beneficiaria.serv
 import { ReporteDetalleSubsidioService } from '../reporte/reporte-detalle-subsidio.service';
 import { ReporteTicketService } from '../reporte/reporte-ticket.service';
 import { TipoAreaService } from '../tipo-area/tipo-area.service';
+import { JacobitusDTO } from '../../../../entities/suppv/jacobitusDTO';
 
 @Component({
   selector: 'app-detalle-subsidio',
@@ -69,6 +70,7 @@ export class DetalleSubsidioComponent implements OnInit {
   establecimientos:any=[];
   nuevoPaqueteForm:any={};
   paqueteHabilitadoDTO:PaqueteHabilitadoDTO=new PaqueteHabilitadoDTO();
+  jacobitusDTO:JacobitusDTO= new JacobitusDTO();
   fechaControlCorrecta:boolean = true;
   tipoAreas: TipoArea[];
   aceptar: boolean = false;
@@ -209,7 +211,6 @@ export class DetalleSubsidioComponent implements OnInit {
   nPaquete(paquete, mPaquete) {
     if(this.firmaHabilitada==1){
       this.firmaDigitalService.verificarStatus().subscribe((response)=>{
-        //console.log(response);
         if(response.finalizado){
           this.procesoFirma=0;
           this.firmando=false; 
@@ -278,8 +279,6 @@ export class DetalleSubsidioComponent implements OnInit {
         Swal.fire('Correcto', 'Se registró correctamente', 'success');
       });
     }else{
-        //console.log(this.paqueteHabilitadoDTO.pín);
-        //this.paqueteHabilitadoDTO.pín = this.pin;
         this.firmando=true;
         this.procesoFirma=2;   
     }
@@ -289,13 +288,30 @@ export class DetalleSubsidioComponent implements OnInit {
   firmar(){
     this.envioFirma=true;
     this.firmaDigitalService.firmar(this.paqueteHabilitadoDTO).subscribe((response)=>{  
-      let data = response.pdfFirmado;
-      let fileblob = this.b64toBlob(data, 'application/pdf');
-      this.reporteUrl = window.URL.createObjectURL(fileblob);
-      this.visualizarReporte();
-      this.procesoFirma=3;
-      this.envioFirma=false;
-      this.obtenerPaquete();
+      let idPaqueteHabilitado = response.id;
+      let data = {
+        pdf: response.ticket,
+        pin: this.pin
+      }
+      this.firmaDigitalService.firmarJacobitus(data).subscribe((response)=>{  
+        let pdf_firmado = response.datos.pdf_firmado;
+
+        this.jacobitusDTO = {
+          idPaqueteHabilitado,
+          pdf: pdf_firmado
+        }
+        this.firmaDigitalService.subirPdfFirmado(this.jacobitusDTO).subscribe((response)=>{  
+           
+          let fileblob = this.b64toBlob(pdf_firmado, 'application/pdf');
+          this.reporteUrl = window.URL.createObjectURL(fileblob);
+          this.visualizarReporte();
+          this.procesoFirma=3;
+          this.envioFirma=false;
+          this.obtenerPaquete();
+        });
+       
+      });
+
     });
   }
 

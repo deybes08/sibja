@@ -10,5 +10,4 @@ export class PaqueteHabilitadoDTO {
     idParametrica: number;
     fechaControl:string;
     idCentroSaludExterno:number;
-    pín:string;
 }

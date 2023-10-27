@@ -1,6 +1,7 @@
 package bo.gob.bja.suppv.controllers;
 
 import bo.gob.bja.suppv.entities.PaqueteHabilitado;
+import bo.gob.bja.suppv.entitiesDtos.JacobitusDTO;
 import bo.gob.bja.suppv.entitiesDtos.PaqueteHabilitadoDTO;
 import bo.gob.bja.suppv.services.IPaqueteHabilitadoService;
 import bo.gob.bja.suppv.utils.RespuestaFirmaDigital;
@@ -39,11 +40,11 @@ import org.apache.http.conn.ssl.TrustStrategy;
 import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.impl.client.HttpClients;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.core.io.ResourceLoader;
 import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.util.ResourceUtils;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestTemplate;
@@ -67,7 +68,7 @@ public class FirmaDigitalRestCtrl {
 
     @PostMapping("/firmaDigital")
     public ResponseEntity<?> firmaDigital(@RequestBody PaqueteHabilitadoDTO paqueteHabilitadoDTO) throws NoSuchAlgorithmException, KeyStoreException, KeyManagementException, IOException {
-      
+
         Map<String, Object> response = new HashMap<>();
         PaqueteHabilitado paqueteHabilitado = null;
 
@@ -89,14 +90,14 @@ public class FirmaDigitalRestCtrl {
         bodyParamMapPaqueteHabilitado.put("idParametrica", paqueteHabilitadoDTO.getIdParametrica().toString());
         bodyParamMapPaqueteHabilitado.put("fechaControl", paqueteHabilitadoDTO.getFechaControl().toString());
         bodyParamMapPaqueteHabilitado.put("idCentroSaludExterno", paqueteHabilitadoDTO.getIdCentroSaludExterno().toString());
-        bodyParamMapPaqueteHabilitado.put("firmado", Boolean.TRUE.toString());             
-        
+        bodyParamMapPaqueteHabilitado.put("firmado", Boolean.TRUE.toString());
+
         HttpEntity<Object> payload = new HttpEntity<>(bodyParamMapPaqueteHabilitado, headersPaquete);
-      
+
         RespuestaPaqueteDetalle respuestaPaquetehabilitado = (restTemplatePaquete.exchange(urlGuardarPaquete, HttpMethod.POST, payload, RespuestaPaqueteDetalle.class)).getBody();
-                
+
         if (null == respuestaPaquetehabilitado) {
-            response.put("mensaje", "El registro no es permitido, YYY");
+            response.put("mensaje", "El registro no es permitido");
             return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
         } else {
             switch (respuestaPaquetehabilitado.getCodigo()) {
@@ -114,39 +115,20 @@ public class FirmaDigitalRestCtrl {
 
                     String request = urlSuppv + "ticketSubsidio/" + id + "/" + idSubsidio;
 
-                    String urlFirmar = "https://localhost:9000/api/token/firmar_pdf";
-
                     RestTemplate restTemplate = restTemplateNoSSL();
                     try {
                         ResponseEntity result = restTemplate.exchange(request, HttpMethod.GET, entity, byte[].class);
                         byte[] content = (byte[]) result.getBody();
 
                         String base64 = Base64.getEncoder().encodeToString(content);
-                        
-                        /////// peticion de firma
-                        RestTemplate restTemplateFirmar = restTemplateNoSSL();
-                        HttpHeaders headersFirma = new HttpHeaders();
-                        headersFirma.setContentType(MediaType.APPLICATION_JSON);
-
-                        Map<String, String> bodyParamMap = new HashMap<>();
-
-                        bodyParamMap.put("pin", paqueteHabilitadoDTO.getPin());
-                        bodyParamMap.put("alias", "ADSIB");
-                        bodyParamMap.put("pdf", base64);
-                        System.out.println("params" +bodyParamMap);
-                        HttpEntity<Object> requestEntity = new HttpEntity<>(bodyParamMap, headersFirma);
-                        RespuestaFirmaDigital res = (restTemplateFirmar.exchange(urlFirmar, HttpMethod.POST, requestEntity, RespuestaFirmaDigital.class)).getBody();
-                       
-                        //////
-                        byte[] decodedBytes = Base64.getDecoder().decode(res.getDatos().getPdf_firmado());
-                        Files.write(Paths.get(rutaFirmas + id + ".pdf"), decodedBytes, StandardOpenOption.CREATE);
 
                         response.put("codigo", 1);
                         response.put("mensaje", "Se firmó correctamente");
-                        response.put("pdfFirmado", res.getDatos().getPdf_firmado());
+                        response.put("ticket", base64);
+                        response.put("id", id);
                         return new ResponseEntity<>(response, HttpStatus.OK);
 
-                    } catch (KeyManagementException | KeyStoreException | NoSuchAlgorithmException | RestClientException e) {
+                    } catch (RestClientException e) {
                         response.put("codigo", 0);
                         response.put("mensaje", e.toString());
                         return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
@@ -154,12 +136,33 @@ public class FirmaDigitalRestCtrl {
                 case 0:
                     response.put("mensaje", "Error al realizar la consulta en la base de datos");
                     return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
-                default:                    
+                default:
                     response.put("mensaje", "El registro no es permitido");
                     return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
             }
         }
 
+    }
+
+    @PutMapping("/firmaDigital/subirPdfFirmado/{id}")
+    public ResponseEntity<?> subirPdfFirmado(@RequestBody JacobitusDTO jacobitusDTO, @PathVariable Long id) throws IOException {
+        Map<String, Object> response = new HashMap<>();
+        if (jacobitusDTO.getPdf()== null) {
+            response.put("codigo", 0);
+            response.put("mensaje", "Error: No existe el archivo para subir");
+            return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
+        }
+        try {
+            byte[] decodedBytes = Base64.getDecoder().decode(jacobitusDTO.getPdf());
+            Files.write(Paths.get(rutaFirmas + id + ".pdf"), decodedBytes, StandardOpenOption.CREATE);
+        } catch (IOException e) {
+            response.put("codigo", 0);
+            response.put("mensaje", "Error al subir archivo");
+            return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
+        response.put("codigo", 1);
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
     @GetMapping("/firmaDigital/verificarServicio")
@@ -192,7 +195,7 @@ public class FirmaDigitalRestCtrl {
     public ResponseEntity<?> obtenerPDF(HttpServletResponse res, @PathVariable Long id) throws FileNotFoundException, IOException {
         Map<String, Object> response = new HashMap<>();
         try {
-            Path pdfFirmado = Paths.get(rutaFirmas).resolve(id+".pdf").toAbsolutePath();
+            Path pdfFirmado = Paths.get(rutaFirmas).resolve(id + ".pdf").toAbsolutePath();
             File file = ResourceUtils.getFile(pdfFirmado.toString());
             byte[] fileContent = Files.readAllBytes(file.toPath());
             String b64 = Base64.getEncoder().encodeToString(fileContent);
@@ -203,7 +206,7 @@ public class FirmaDigitalRestCtrl {
         } catch (Exception e) {
             response.put("codigo", 0);
             response.put("mensaje", "Error generando PDF");
-        }    
+        }
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
