@@ -278,7 +278,8 @@ export class DetalleSubsidioComponent implements OnInit {
         Swal.fire('Correcto', 'Se registró correctamente', 'success');
       });
     }else{
-        this.paqueteHabilitadoDTO.pín = this.pin;
+        //console.log(this.paqueteHabilitadoDTO.pín);
+        //this.paqueteHabilitadoDTO.pín = this.pin;
         this.firmando=true;
         this.procesoFirma=2;   
     }
