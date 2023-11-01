@@ -7,6 +7,7 @@ import lombok.Data;
 @Data
 public class ActividadBeneficiariaDTO implements Serializable{
     
+    private Long codigo_paquete_habilitado;
     private String nro_cedula;
     private String id_expedido;
     private String expedido;      

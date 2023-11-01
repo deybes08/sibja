@@ -353,6 +353,7 @@
         </div>
     </div>
     <div class="modal-body">
+        
         <div class="panel border">
             <div class="panel-body">
                 <form #myForm="ngForm" *ngIf="establecimientos.length>0 && !firmando">
@@ -560,12 +561,16 @@
                         <b class="ml-3">CARGANDO INFORMACION ...</b>
                     </span>          
                 </div>
-                <div class="alert alert-info m-t-10 text-center" *ngIf="envioFirma">
+                <div class="text-center" *ngIf="envioFirma">
+                    <img class="img-fluid" height="250px" width="250px" src="../../../../../assets/img/transparent/sing.png" alt="">
+                </div>
+                <div class="alert alert-info m-t-10 text-center" *ngIf="envioFirma">                    
                     <span class="align-bottom">
                         <i class="fa-pulse fa-spinner fas fa-2x"></i> 
                         <b class="ml-3">GENERANDO FIRMA DIGITAL...</b>
                     </span>          
                 </div>
+                
                 
             </div>
         </div>

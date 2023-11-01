@@ -308,6 +308,7 @@ export class DetalleSubsidioComponent implements OnInit {
           this.procesoFirma=3;
           this.envioFirma=false;
           this.obtenerPaquete();
+          this.pin = '';
         });
        
       });
