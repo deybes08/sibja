@@ -27,7 +27,7 @@ public class ActividadServiceImpl implements IActividadService {
         for (Object[] objeto : datos) {
             ActividadDTO actividad = new ActividadDTO();
             
-            actividad.setId_actividad(Long.valueOf(objeto[0].toString()));
+            actividad.setId_brigada(Long.valueOf(objeto[0].toString()));
             actividad.setMedico(objeto[1].toString());
             actividad.setDepartamento(objeto[2].toString());
             actividad.setProvincia(objeto[3].toString());
