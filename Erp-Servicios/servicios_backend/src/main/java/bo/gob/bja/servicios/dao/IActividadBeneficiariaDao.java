@@ -8,7 +8,7 @@ import org.springframework.data.jpa.repository.Query;
 
 public interface IActividadBeneficiariaDao extends JpaRepository<ActividadBeneficiaria, Long> {
 
-    @Query(value = "select \n"
+    @Query(value = "select ph.id_paquete_habilitado,\n"
             + "concat(p.nro_documento , coalesce(p.complemento, '')) as nro_cedula, \n"
             + "coalesce(p.\"extension\", '') as id_expedido,\n"
             + "case \n"

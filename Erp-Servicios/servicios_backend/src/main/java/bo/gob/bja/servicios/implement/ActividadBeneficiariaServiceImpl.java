@@ -27,20 +27,21 @@ public class ActividadBeneficiariaServiceImpl implements IActividadBeneficiariaS
          
         for (Object[] objeto : datos) {
             ActividadBeneficiariaDTO paqueteHabilitado = new ActividadBeneficiariaDTO();
-
-            paqueteHabilitado.setNro_cedula(objeto[0].toString());
-            paqueteHabilitado.setId_expedido(objeto[1].toString());
-            paqueteHabilitado.setExpedido(objeto[2].toString());
-            paqueteHabilitado.setNombres(objeto[3].toString());
-            paqueteHabilitado.setApellido_paterno(objeto[4].toString());
-            paqueteHabilitado.setApellido_materno(objeto[5].toString());
-            paqueteHabilitado.setTercer_ap(objeto[6].toString());            
-            paqueteHabilitado.setFecha_nacimiento(LocalDate.parse(objeto[7].toString(), formatter));
-            paqueteHabilitado.setFecha_control(LocalDate.parse(objeto[8].toString(), formatter));
-            paqueteHabilitado.setMes_gestacion(Integer.valueOf(objeto[9].toString()));
-            paqueteHabilitado.setNombre_medico(objeto[10].toString());
-            paqueteHabilitado.setBoleta_control(objeto[11].toString());
-            paqueteHabilitado.setTipo_subsidio(objeto[12].toString());
+            
+            paqueteHabilitado.setCodigo_paquete_habilitado(Long.valueOf(objeto[0].toString()));
+            paqueteHabilitado.setNro_cedula(objeto[1].toString());
+            paqueteHabilitado.setId_expedido(objeto[2].toString());
+            paqueteHabilitado.setExpedido(objeto[3].toString());
+            paqueteHabilitado.setNombres(objeto[4].toString());
+            paqueteHabilitado.setApellido_paterno(objeto[5].toString());
+            paqueteHabilitado.setApellido_materno(objeto[6].toString());
+            paqueteHabilitado.setTercer_ap(objeto[7].toString());            
+            paqueteHabilitado.setFecha_nacimiento(LocalDate.parse(objeto[8].toString(), formatter));
+            paqueteHabilitado.setFecha_control(LocalDate.parse(objeto[9].toString(), formatter));
+            paqueteHabilitado.setMes_gestacion(Integer.valueOf(objeto[10].toString()));
+            paqueteHabilitado.setNombre_medico(objeto[11].toString());
+            paqueteHabilitado.setBoleta_control(objeto[12].toString());
+            paqueteHabilitado.setTipo_subsidio(objeto[13].toString());
 
             paqueteHabilitados.add(paqueteHabilitado);
         }
