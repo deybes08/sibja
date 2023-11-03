@@ -65,14 +65,14 @@ public class ActividadBeneficiariaRestCtrl {
         )
     })
     public ResponseEntity<?> actividadBeneficiaria(
-            @Parameter(description = "Campo entero único que identifica el ID de la brigada", example = "1") @PathVariable Long id) throws ParseException {
+            @Parameter(description = "Campo entero único que identifica el ID de la brigada", example = "1") @PathVariable Long idBrigada) throws ParseException {
 
         try {
             ActividadBeneficiariaResponse res = new ActividadBeneficiariaResponse();
             res.setCode("200");
             res.setMessage("Petición Correcta");
             res.setState("SUCCESS");
-            res.setActividadBeneficiara(actividadBeneficiariaService.beneficiariasHabilitadasActividades(id));
+            res.setActividadBeneficiara(actividadBeneficiariaService.beneficiariasHabilitadasActividades(idBrigada));
 
             return new ResponseEntity<>(res, HttpStatus.OK);
         } catch (Exception e) {
