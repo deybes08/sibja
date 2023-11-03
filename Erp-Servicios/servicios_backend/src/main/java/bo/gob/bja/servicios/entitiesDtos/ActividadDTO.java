@@ -7,7 +7,7 @@ import lombok.Data;
 @Data
 public class ActividadDTO implements Serializable {
 
-    private Long id_actividad;
+    private Long id_brigada;
     private String medico;
     private String departamento;
     private String provincia;
