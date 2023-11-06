@@ -29,7 +29,7 @@ public interface IActividadDao extends JpaRepository<Actividad, Long> {
             + "  and d.descripcion like concat('%', replace(:departamento, '*', '%'), '%') \n"
             + "  and p1.descripcion like concat('%', replace(:tipoActividad, '*', '%'), '%') \n"
             + "  and a.estado_registro = true \n"
-            + "order by a.id_actividad", countQuery = "count(*) \n"
+            + "order by a.id_actividad", countQuery = "select count(*) \n"
                     + "from \n"
                     + "subsidio.actividad a \n"
                     + "inner join nucleo.municipio m on \n"
