@@ -5,5 +5,5 @@ import java.util.List;
 
 public interface IActividadService {
 
-    public List<ActividadDTO> listaActividades(String codigoMunicipio, Integer mes);
+    public List<ActividadDTO> listaActividades(String codigoMunicipio, Integer mes, Integer gestion);
 }
