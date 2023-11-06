@@ -33,7 +33,7 @@ public class ActividadRestCtrl {
     private IMunicipioService municipioService;
 
     @Operation(summary = "Este endpoint devuelve un listado JSON de brigadas habilitadas por mes y municipio.")
-    @GetMapping("/actividad/{codigoMunicipio}/{mes}")
+    @GetMapping("/actividad/{codigoMunicipio}/{mes}/{gestion}")
     @ApiResponses(value = {
         @ApiResponse(
                 responseCode = "200",
@@ -69,7 +69,8 @@ public class ActividadRestCtrl {
     })
     public ResponseEntity<?> actividadBeneficiaria(
             @Parameter(description = "Campo texto único que identifica el código de municipio", example = "20101") @PathVariable String codigoMunicipio,
-            @Parameter(description = "Campo entero que identifica el mes de una brigada (1=ENERO,2=FEBRERO...)", example = "10") @PathVariable Integer mes) throws ParseException {
+            @Parameter(description = "Campo entero que identifica el mes de una brigada (1=ENERO,2=FEBRERO...)", example = "10") @PathVariable Integer mes,
+            @Parameter(description = "Campo entero que identifica la gestión de una brigada", example = "2023") @PathVariable Integer gestion) throws ParseException {
 
         if (municipioService.findByCodigo(codigoMunicipio) == null) {
             ServicesResponse res = new ServicesResponse();
@@ -84,7 +85,7 @@ public class ActividadRestCtrl {
             res.setCode("200");
             res.setMessage("Petición Correcta");
             res.setState("SUCCESS");
-            res.setActividad(actividadService.listaActividades(codigoMunicipio, mes));
+            res.setActividad(actividadService.listaActividades(codigoMunicipio, mes, gestion));
 
             return new ResponseEntity<>(res, HttpStatus.OK);
         } catch (Exception e) {
