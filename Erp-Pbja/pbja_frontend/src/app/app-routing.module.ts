@@ -44,6 +44,7 @@ import { NuevasHabilitadasSubsidioNacionalComponent } from './pages/views/suupv/
 import { ActivacionSubsidioComponent } from './pages/views/suupv/activacion-subsidio/activacion-subsidio.component';
 import { ActivacionValidacionComponent } from './pages/views/suupv/activacion-validacion/activacion-validacion.component';
 import { ValidacionFormularioComponent } from './pages/views/suupv/activacion-validacion/validacion-formulario/validacion-formulario.component';
+import { AmpliacionComponent } from './pages/views/suupv/ampliacion/ampliacion.component';
 
 
 const routes: Routes = [
@@ -80,6 +81,7 @@ const routes: Routes = [
   { path: 'reporteNacionalGrafico', component: ReporteNacionalGraficoComponent, canActivate: [AuthGuard], data: { title: 'Reporte habilitadas nivel nacional' } },
   { path: 'nuevasHabilitadasSubsidioNacional', component: NuevasHabilitadasSubsidioNacionalComponent, canActivate: [AuthGuard], data: { title: 'Reporte nuevas habilitadas nacional' } },
   { path: 'activacionSubsidio', component: ActivacionSubsidioComponent, canActivate: [AuthGuard], data: { title: 'Activación subsidio' } },
+  { path: 'ampliaciones', component: AmpliacionComponent, canActivate: [AuthGuard], data: { title: 'Ampliación Paquetes' } },
 
   //test
   { path: 'testSedem', component: ServicioSedemComponent, canActivate: [AuthGuard], data: { title: 'Test SEDEM' } },

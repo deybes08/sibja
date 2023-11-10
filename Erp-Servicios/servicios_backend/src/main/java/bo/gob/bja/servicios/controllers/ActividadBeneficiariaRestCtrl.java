@@ -12,7 +12,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.servicios.response.ActividadBeneficiariaResponse;
 import bo.gob.bja.servicios.response.ServicesResponse;
-import bo.gob.bja.servicios.services.IActividadBeneficiariaService;
+import bo.gob.bja.servicios.services.IActividadService;
+import bo.gob.bja.servicios.services.IPaqueteHabilitadoService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -27,7 +28,10 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 public class ActividadBeneficiariaRestCtrl {
 
     @Autowired
-    private IActividadBeneficiariaService actividadBeneficiariaService;
+    private IPaqueteHabilitadoService paqueteHabilitadoService;
+    
+    @Autowired
+    private IActividadService actividadService;
 
     @Operation(summary = "Este endpoint devuelve el detalle en un listado JSON de beneficiarias habilitadas para una brigada.")
     @GetMapping("/actividadBeneficiaria/{idBrigada}")
@@ -68,11 +72,20 @@ public class ActividadBeneficiariaRestCtrl {
             @Parameter(description = "Campo entero único que identifica el ID de la brigada", example = "1") @PathVariable Long idBrigada) throws ParseException {
 
         try {
+            //verificar si la actividad existe y esta en estado 'FINALIZADO'
+            if(actividadService.findByIdActividad(idBrigada)==null){
+                ServicesResponse res = new ServicesResponse();
+                res.setCode("400");
+                res.setMessage("El ID Brigada: "+idBrigada+" no existe o no está activo");
+                res.setState("ERROR");
+                return new ResponseEntity<>(res, HttpStatus.BAD_REQUEST);
+            }
+            
             ActividadBeneficiariaResponse res = new ActividadBeneficiariaResponse();
             res.setCode("200");
             res.setMessage("Petición Correcta");
             res.setState("SUCCESS");
-            res.setActividadBeneficiara(actividadBeneficiariaService.beneficiariasHabilitadasActividades(idBrigada));
+            res.setActividadBeneficiara(paqueteHabilitadoService.paqueteHabilitadoBrigada(idBrigada));
 
             return new ResponseEntity<>(res, HttpStatus.OK);
         } catch (Exception e) {
