@@ -47,7 +47,7 @@ public class Actividad implements Serializable {
 
     private Long id_gestion;
 
-    private Long id_párametrica;
+    private Long id_parametrica;
 
     /**
      * ******************AUDITORIA*******************************

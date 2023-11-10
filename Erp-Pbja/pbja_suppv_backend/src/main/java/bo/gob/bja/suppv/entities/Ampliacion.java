@@ -24,7 +24,7 @@ import springfox.documentation.spring.web.json.Json;
 @Entity
 @Table(name = "ampliaciones", schema = "subsidio")
 @Data
-public class Ampliaciones implements Serializable {
+public class Ampliacion implements Serializable {
 
     private static final long serialVersionUID = 1L;
 

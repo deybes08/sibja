@@ -1,6 +1,7 @@
 package bo.gob.bja.servicios.implement;
 
 import bo.gob.bja.servicios.dao.IActividadDao;
+import bo.gob.bja.servicios.entities.Actividad;
 import bo.gob.bja.servicios.entitiesDtos.ActividadDTO;
 import bo.gob.bja.servicios.services.IActividadService;
 import java.time.LocalDate;
@@ -43,6 +44,11 @@ public class ActividadServiceImpl implements IActividadService {
             actividades.add(actividad);
         }
         return actividades;
+    }
+
+    @Override
+    public Actividad findByIdActividad(Long idActividad) {
+        return actividadDao.findByIdActividad(idActividad);
     }
 
 }

@@ -19,4 +19,7 @@ public interface IActividadDao extends JpaRepository<Actividad, Long> {
             + "where a.estado_registro and a.estado_actividad = 'FINALIZADO'\n"
             + "and extract(year from a.desde) = :gestion and extract(month from a.desde) = :mes and m.codigo  = :codigoMunicipio\n", nativeQuery = true)
     public List<Object[]> listaActividades(String codigoMunicipio, Integer mes, Integer gestion);
+    
+    @Query(value = "select * from subsidio.actividad where id_actividad= :idActividad and estado_actividad='FINALIZADO' ", nativeQuery = true)
+    public Actividad findByIdActividad(Long idActividad);
 }
