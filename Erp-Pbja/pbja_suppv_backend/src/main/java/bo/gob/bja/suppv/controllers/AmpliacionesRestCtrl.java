@@ -1,13 +1,16 @@
-
 package bo.gob.bja.suppv.controllers;
 
 import bo.gob.bja.suppv.entities.Ampliacion;
+import bo.gob.bja.suppv.entities.PaqueteHabilitado;
 import bo.gob.bja.suppv.services.IAmpliacionService;
+import bo.gob.bja.suppv.services.IPaqueteHabilitadoService;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -18,7 +21,6 @@ import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -27,60 +29,81 @@ import org.springframework.web.multipart.MultipartFile;
 @RestController
 @RequestMapping("/api")
 public class AmpliacionesRestCtrl {
-    
+
     @Autowired
     private IAmpliacionService ampliacionService;
+    
+    @Autowired
+    private IPaqueteHabilitadoService paqueteHabilitadoService;
 
     @Value("${ruta.archivos}")
     private String rutaarchivos;
-    
-    @PutMapping("/reclamopuntosedem/respaldo")
-    public ResponseEntity<?> updateRespaldo(@RequestParam("respaldo") MultipartFile respaldo, @RequestParam("idActividad") Long idActividad, @RequestBody Ampliacion ampliacion) {
 
-        Ampliacion ampliacionActual = ampliacionService.findById(idActividad);
-        Ampliacion ampliacionUpdate = new Ampliacion();
+    @PutMapping("/ampliacion/respaldo")
+    public ResponseEntity<?> updateRespaldo(
+        @RequestParam("respaldo") MultipartFile respaldo,
+        @RequestParam("idPaqueteHabilitado") Long idPaqueteHabilitado,
+        @RequestParam("fechaLimite") String fechaLimite,
+        @RequestParam("motivo") String motivo
+    ) {
+        System.out.println("idPaqueteHabilitado "+idPaqueteHabilitado);
+        
+        PaqueteHabilitado paqueteActual = paqueteHabilitadoService.findByid(idPaqueteHabilitado);
+        
+        Ampliacion ampliacionNew = null;
+        Ampliacion ampliacion = new Ampliacion();
         Map<String, Object> response = new HashMap<>();
 
-        if (ampliacionActual == null) {
-            response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(idActividad.toString()).concat(" no existe en la Base de Datos"));
+        try {
+            java.sql.Date.valueOf(fechaLimite);
+        } catch (Exception e) {
+            response.put("mensaje", "La fecha es requerida y debe tener el formato yyyy-MM-dd, ej: 1984-05-30");
+            response.put("error", e.getMessage());
+            return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+        }
+
+        String[] fn = fechaLimite.split("-");
+        String anioFn = fn[2]; // anio
+        String mesFn = fn[1]; // mes
+        String diaFn = fn[0]; // dia
+
+        fechaLimite = diaFn + "-" + mesFn + "-" + anioFn;
+
+        LocalDate fechaLimiteFormato = LocalDate.parse(fechaLimite);
+
+        if (paqueteActual == null) {
+            response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(idPaqueteHabilitado.toString()).concat(" no existe en la Base de Datos"));
             return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
         }
 
         if (!respaldo.isEmpty()) {
-            ampliacionUpdate.setMotivo(ampliacion.getMotivo());
-            ampliacionUpdate.setNuevaFechaLimite(ampliacion.getNuevaFechaLimite());
-                        
-            String nombreArchivoAnterior = ampliacionActual.getUrlArchivo();
-
-            if (nombreArchivoAnterior != null && nombreArchivoAnterior.length() > 0) {
-                Path rutaArchivoAnterior = Paths.get(rutaarchivos).resolve(nombreArchivoAnterior).toAbsolutePath();
-                File archivoAnterior = rutaArchivoAnterior.toFile();
-                if (archivoAnterior.exists() && archivoAnterior.canRead()) {
-                    archivoAnterior.delete();
-                }
-            }
-
-            String ruta = UUID.randomUUID().toString() + ".jpg";
+                   
+            String ruta = UUID.randomUUID().toString() + ".pdf";
             Path rutaArchivo = Paths.get(rutaarchivos).resolve(ruta).toAbsolutePath();
 
             try {
-                //Files.copy(extractobancario.getInputStream(), rutaArchivo);
-
-                BufferedImage imagen = ImageIO.read(respaldo.getInputStream());
-                BufferedImage imagenRedimensionada = ampliacionService.redimension(imagen, 1024, 768);
-                ImageIO.write(imagenRedimensionada, "jpg", new File(rutaArchivo.toString()));
-
+              
+                Files.copy(respaldo.getInputStream(), rutaArchivo);
             } catch (IOException e) {
-                response.put("mensaje", "Error al subir las imagenes");
-                response.put("error", e.getMessage());
+                response.put("mensaje", "Error al subir el archivo");
+                response.put("error", e.getMessage().concat(": ").concat(e.getCause().getMessage()));
                 return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
             }
 
-            ampliacionActual.setUrlArchivo(ruta);
+            //System.out.println("paq:: "+paqueteActual.toString());
+            
+            ampliacion.setUrlArchivo(ruta);
+            ampliacion.setMotivo(motivo);
+            ampliacion.setNuevaFechaLimite(fechaLimiteFormato);
+            ampliacion.setJsonAnterior("");
+            ampliacion.setPaqueteHabilitado(paqueteActual);
+            
+            paqueteActual.setFechaVigente(fechaLimiteFormato);
+            paqueteHabilitadoService.save(paqueteActual);
         }
 
         try {
-            ampliacionUpdate = ampliacionService.save(ampliacionActual);
+            ampliacionNew = ampliacionService.save(ampliacion);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
@@ -88,7 +111,7 @@ public class AmpliacionesRestCtrl {
         }
 
         response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
-        response.put("reclamo", ampliacionUpdate);
+        response.put("ampliacion", ampliacionNew);
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 }

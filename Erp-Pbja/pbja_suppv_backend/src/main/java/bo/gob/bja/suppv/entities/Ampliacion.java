@@ -19,7 +19,6 @@ import javax.servlet.http.HttpServletRequest;
 import lombok.Data;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
-import springfox.documentation.spring.web.json.Json;
 
 @Entity
 @Table(name = "ampliaciones", schema = "subsidio")

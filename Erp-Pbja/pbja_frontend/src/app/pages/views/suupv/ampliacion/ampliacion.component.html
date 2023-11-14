@@ -2,7 +2,7 @@
     <div class="panel-body">
         <div class="row text-center">
             <div class="col-md-12">
-                <h4>Servicio SEDEM | Detalle de paquetes habilitados por Beneficiaria</h4>
+                <h4>Ampliación de paquetes habilitados por Beneficiaria</h4>
             </div>
         </div>
         <div class="row mt-2">
@@ -26,12 +26,12 @@
                         placeholder="Complemento"                        
                     >
                     <input 
-                    type="date" 
-                    class="form-control" 
-                    name="fechanacimiento" 
-                    [(ngModel)]="buscarBeneficiario.fechaNacimiento" 
-                    placeholder="Ingrese Fecha de Nacimiento"
-                    (keyup.enter)="getServicio()">
+                        type="date" 
+                        class="form-control" 
+                        name="fechanacimiento" 
+                        [(ngModel)]="buscarBeneficiario.fechaNacimiento" 
+                        placeholder="Ingrese Fecha de Nacimiento"
+                        (keyup.enter)="getServicio()">
                     <span class="input-group-append">
                         <button 
                         class="btn btn-info" 
@@ -118,15 +118,6 @@
         <h4 class="modal-title text-white">Ampliación de Paquete</h4>
     </div>
     <div class="modal-body">
-        <!-- <div class="row">
-            <div class="col-lg-12 text-left">
-                <p><label>Beneficiaria:</label> {{paqueteElegido.beneficiario_nombres}}</p>
-                <p><label>Nro. Documento:</label> {{paqueteElegido.beneficiario_nombres}}</p>
-                <p><label>Fecha Nacimiento:</label> {{paqueteElegido.beneficiario_nombres}}</p>
-                <p><label>Fecha Nacimiento:</label> {{paqueteElegido.beneficiario_nombres}}</p>
-            </div>
-        </div> -->
-        
         <div class="row">
             <div class="col-lg-4">
                 <div class="panel border">
@@ -175,13 +166,13 @@
                     <div class="col-lg-6">
                         <div class="form-group">
                             <label>Archivo Respaldo:</label>
-                            <input type="file" class="form-control">
+                            <input type="file" class="form-control" [(ngModel)]="respaldo" (change)="seleccionarArchivo($event)">
                         </div>
                     </div>   
                     <div class="col-lg-6">
                         <div class="form-group">
                             <label>Fecha Límite:</label>
-                            <input type="date" class="form-control">
+                            <input type="date" class="form-control" [(ngModel)]="nuevaFechaLimite">
                         </div>
                     </div>    
                 </div>
@@ -189,11 +180,10 @@
                     <div class="col-lg-12">
                         <div class="form-group">
                             <label>Motivo:</label>
-                            <textarea rows="6" class="form-control"></textarea>
+                            <textarea rows="6" class="form-control" [(ngModel)]="motivo"></textarea>
                         </div>
                     </div>
                 </div>
-                
             </div>
         </div>
         

@@ -2,7 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { PaqueteHabilitadoService } from '../../services/paquete-habilitado/paquete-habilitado.service';
 import swal from "sweetalert2";
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import { EntregaPaqueteService } from '../../services/entrega-paquete/entrega-paquete.service';
+import { UploadService } from '../../upload/upload.service';
+import {HttpEventType} from '@angular/common/http';
 
 @Component({
   selector: 'app-ampliacion',
@@ -22,11 +23,14 @@ export class AmpliacionComponent implements OnInit {
   beneficiario:any={};
   paqueteElegido:any={};
   modalOptions: NgbModalOptions;
+  respaldo: File;
+  motivo: string;
+  nuevaFechaLimite:string;
 
   constructor(
     private paqueteHabilitadoService:PaqueteHabilitadoService,
-    private entregaPaqueteService: EntregaPaqueteService,
     private ngModal:NgbModal,
+    private uploadService: UploadService,
   ) { 
     this.modalOptions= {
       backdrop: 'static',
@@ -63,13 +67,40 @@ export class AmpliacionComponent implements OnInit {
     this.ngModal.open(mEntregaPaquete, this.modalOptions);   
   }
 
+  seleccionarArchivo(event) {
+    this.respaldo = event.target.files[0];
+    if (event.target.files[0].type!=='application/pdf') {
+      swal.fire(
+        'Error al selecionar el Archivo',
+        'El archivo debe ser tipo PDF',
+        'error'
+      );
+      this.respaldo = null;
+    }
+  }
+
+
   ampliarPaquete(){
 
-    // this.entregaPaqueteService.entregarPaquete(this.paqueteElegido).subscribe((response) => {  
-    //   swal.fire('Entregado', `Paquete entregado`, 'success');
-    //   this.close();
-    //   this.getServicio();
-    // });      
+    if (this.respaldo === null) {
+      swal.fire('Atencion!', 'Debe seleccionar un archivo para poder subir', 'error');
+    } else {
+
+      this.uploadService.subirArchivoAmpliacion(this.respaldo, this.paqueteElegido.codigo_paquete_habilitado, this.motivo, this.nuevaFechaLimite).subscribe((event) => {
+        if (event.type === HttpEventType.Response) {
+          const response: any = event.body;
+          this.ngModal.dismissAll();
+          swal.fire(
+            'El archivo se subio correctamente',
+            `<b>mensaje</b> : ${response.mensaje}`,
+            'success'
+          );
+          this.respaldo = null;
+          this.getServicio();
+        }
+      });
+    }
+
   }
 
   close() {
