@@ -4,20 +4,26 @@ import bo.gob.bja.suppv.entities.Ampliacion;
 import bo.gob.bja.suppv.entities.PaqueteHabilitado;
 import bo.gob.bja.suppv.services.IAmpliacionService;
 import bo.gob.bja.suppv.services.IPaqueteHabilitadoService;
+import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDate;
+import java.util.Base64;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import javax.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.util.ResourceUtils;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -111,9 +117,42 @@ public class AmpliacionesRestCtrl {
         response.put("ampliacion", ampliacionNew);
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
-
+    
+    @DeleteMapping("/ampliacion/{id}")
+    public Ampliacion deleteAmpliacion(@PathVariable Long id) {
+        
+        Ampliacion ampliacion = ampliacionService.findById(id);
+        PaqueteHabilitado paqueteHabilitado = paqueteHabilitadoService.findByid(ampliacion.getIdPaqueteHabilitado());
+        paqueteHabilitado.setFechaVigente(ampliacion.getAnteriorFechaLimite());
+        
+        ampliacion.setEstadoRegistro(Boolean.FALSE);
+        ampliacionService.save(ampliacion);
+        
+        return ampliacion;
+    }
+    
     @GetMapping("/ampliacion/{id}")
-    public List<Ampliacion> findCausaActivos(@PathVariable Long id) {
+    public List<Ampliacion> findAmpliacion(@PathVariable Long id) {
         return ampliacionService.findByIdPaquete(id);
+    }
+    
+    @GetMapping("/ampliacion/obtenerPDF/{id}")
+    public ResponseEntity<?> obtenerPDF(HttpServletResponse res, @PathVariable Long id) throws FileNotFoundException, IOException {
+        Map<String, Object> response = new HashMap<>();
+        try {
+            Ampliacion ampliacion = ampliacionService.findById(id);
+            Path pdf = Paths.get(rutaarchivos).resolve(ampliacion.getUrlArchivo()).toAbsolutePath();
+            File file = ResourceUtils.getFile(pdf.toString());
+            byte[] fileContent = Files.readAllBytes(file.toPath());
+            String b64 = Base64.getEncoder().encodeToString(fileContent);
+
+            response.put("codigo", 1);
+            response.put("mensaje", "PDF generado");
+            response.put("pdf", b64);
+        } catch (Exception e) {
+            response.put("codigo", 0);
+            response.put("mensaje", "Error generando PDF" +e );
+        }
+        return new ResponseEntity<>(response, HttpStatus.OK);
     }
 }

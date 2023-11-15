@@ -118,7 +118,7 @@
         <h4 class="modal-title text-white">Ampliación de Paquete</h4>
     </div>
     <div class="modal-body">
-        <div class="row">
+        <div class="row" [hidden]="reporteUrl!==''">
             <div class="col-lg-7">
                 <div class="btn-group">
                     <button class="btn btn-sm" [ngClass]="{'btn-primary' : tab==0, 'btn-default' : tab==1}" (click)="tab=0;">Paquete Actual</button>
@@ -174,8 +174,8 @@
                                 <td>{{item.nuevaFechaLimite}}</td>
                                 <td>{{item.motivo}}</td>
                                 <td>
-                                    <a download class="btn btn-sm btn-info text-white"> <i class="fa fa-file-pdf"></i></a>    
-                                    <a class="btn btn-sm btn-danger text-white" *ngIf="i==0"><i class="fa fa-undo"></i></a>                                
+                                    <a class="btn btn-sm btn-info text-white" (click)="getCargarReporte(item)"> <i class="fa fa-file-pdf"></i></a>    
+                                    <a class="btn btn-sm btn-danger text-white" *ngIf="i==0" (click)="deleteAmpliacion(item)"><i class="fa fa-undo"></i></a>                                
                                 </td>
                             </tr>
                         </tbody>
@@ -214,12 +214,20 @@
                 </div>
             </div>
         </div>
-        
-
+        <div class="row" [hidden]="reporteUrl==''">
+            <div class="col-lg-12">
+                <a class="btn btn-default" (click)="reporteUrl='';"><i class="fa fa-arrow-left"></i> Volver</a>
+                <div id="pdfvizualizador">
+                </div>
+            </div>
+            
+        </div>
     </div>
     <div class="modal-footer">
         <button 
+        [hidden]="reporteUrl!==''"
         class="btn btn-success" 
+        [disabled]="motivo=='' || nuevaFechaLimite=='' || !respaldo"
         (click)="ampliarPaquete()">
             <i class="fas fa-save"></i> 
             Ampliar Paquete
@@ -228,7 +236,7 @@
         class="btn btn-danger" 
         (click)="close()">
             <i class="fas fa-times"></i> 
-            Cancelar
+            Cerrar
         </button>
     </div>
 </ng-template>

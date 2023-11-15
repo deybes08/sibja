@@ -16,4 +16,12 @@ export class AmpliacionService {
     return this.http.get<any[]>(`${this.host}/${id}`);
   }
 
+  obtenerPdf(id: number): Observable<any> {
+    return this.http.get<any>(`${this.host}/obtenerPDF/${id}`);
+  }
+
+  deleteAmpliacion(id: number): Observable<any> {
+    return this.http.delete<any>(`${this.host}/${id}`);
+  }
+
 }

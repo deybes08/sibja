@@ -29,6 +29,8 @@ export class AmpliacionComponent implements OnInit {
   nuevaFechaLimite:string;
   tab:number=0;
   ampliaciones:any=[];
+  cargandoReporte: boolean=false;
+  reporteUrl:string='';
 
   constructor(
     private paqueteHabilitadoService:PaqueteHabilitadoService,
@@ -48,7 +50,7 @@ export class AmpliacionComponent implements OnInit {
     this.getServicio();
   }
 
-  getCausasGraduacion(id) {
+  getHistorial(id) {
     this.ampliacionesService.getHistorialAmpliaciones(id).subscribe((response) => {
       this.ampliaciones = response;
     });
@@ -73,7 +75,7 @@ export class AmpliacionComponent implements OnInit {
   }
 
   modalEntrega(item, mEntregaPaquete){
-    this.getCausasGraduacion(item.codigo_paquete_habilitado);
+    this.getHistorial(item.codigo_paquete_habilitado);
     this.paqueteElegido= item;
     this.ngModal.open(mEntregaPaquete, this.modalOptions);   
     this.ampliaciones = [];
@@ -119,6 +121,66 @@ export class AmpliacionComponent implements OnInit {
 
   close() {
     this.ngModal.dismissAll();
+  }
+
+  b64toBlob (b64Data, contentType='', sliceSize=512) {
+    const byteCharacters = atob(b64Data);
+    const byteArrays = [];
+
+    for (let offset = 0; offset < byteCharacters.length; offset += sliceSize) {
+      const slice = byteCharacters.slice(offset, offset + sliceSize);
+
+      const byteNumbers = new Array(slice.length);
+      for (let i = 0; i < slice.length; i++) {
+        byteNumbers[i] = slice.charCodeAt(i);
+      }
+
+      const byteArray = new Uint8Array(byteNumbers);
+      byteArrays.push(byteArray);
+    }
+
+    const blob = new Blob(byteArrays, {type: contentType});
+    return blob;
+  }
+
+  visualizarReporte() {
+    const reporte = document.createElement('embed');
+    reporte.setAttribute('style', 'display:block;');
+    reporte.src = this.reporteUrl;
+    reporte.type = 'application/pdf';
+    reporte.width = '100%';
+    reporte.height = '600px';
+    document.getElementById('pdfvizualizador').appendChild(reporte);
+  }
+
+  getCargarReporte(item) {
+
+    const removetag = document.getElementById('pdfvizualizador');
+    while (removetag.firstChild) {
+      removetag.removeChild(removetag.firstChild);
+    }
+
+    //console.log(item);
+    this.cargandoReporte = true;
+    this.ampliacionesService.obtenerPdf(item.idAmpliacion).subscribe((response)=>{
+      //console.log(response);
+      let data = response.pdf;
+      let fileblob = this.b64toBlob(data, 'application/pdf');
+      this.reporteUrl = window.URL.createObjectURL(fileblob);      
+      this.visualizarReporte(); 
+      this.cargandoReporte = false;
+    });     
+  }
+
+  deleteAmpliacion(item) {
+    this.ampliacionesService.deleteAmpliacion(item.idAmpliacion).subscribe((response) => {
+      this.ngModal.dismissAll();
+      swal.fire(
+        'Se eliminó la ampliación',
+        'success'
+      );
+      this.getServicio();
+    });
   }
 
 }
