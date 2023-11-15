@@ -4,6 +4,7 @@ import swal from "sweetalert2";
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { UploadService } from '../../upload/upload.service';
 import {HttpEventType} from '@angular/common/http';
+import { AmpliacionService } from '../../services/ampliacion/ampliacion.service';
 
 @Component({
   selector: 'app-ampliacion',
@@ -26,9 +27,12 @@ export class AmpliacionComponent implements OnInit {
   respaldo: File;
   motivo: string;
   nuevaFechaLimite:string;
+  tab:number=0;
+  ampliaciones:any=[];
 
   constructor(
     private paqueteHabilitadoService:PaqueteHabilitadoService,
+    private ampliacionesService:AmpliacionService,
     private ngModal:NgbModal,
     private uploadService: UploadService,
   ) { 
@@ -42,6 +46,12 @@ export class AmpliacionComponent implements OnInit {
 
   ngOnInit() {
     this.getServicio();
+  }
+
+  getCausasGraduacion(id) {
+    this.ampliacionesService.getHistorialAmpliaciones(id).subscribe((response) => {
+      this.ampliaciones = response;
+    });
   }
 
   getServicio(){
@@ -63,8 +73,13 @@ export class AmpliacionComponent implements OnInit {
   }
 
   modalEntrega(item, mEntregaPaquete){
+    this.getCausasGraduacion(item.codigo_paquete_habilitado);
     this.paqueteElegido= item;
     this.ngModal.open(mEntregaPaquete, this.modalOptions);   
+    this.ampliaciones = [];
+    this.motivo = '';
+    this.nuevaFechaLimite = '';
+    this.respaldo = null;
   }
 
   seleccionarArchivo(event) {
@@ -78,7 +93,6 @@ export class AmpliacionComponent implements OnInit {
       this.respaldo = null;
     }
   }
-
 
   ampliarPaquete(){
 

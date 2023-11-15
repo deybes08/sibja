@@ -4,22 +4,22 @@ import bo.gob.bja.suppv.entities.Ampliacion;
 import bo.gob.bja.suppv.entities.PaqueteHabilitado;
 import bo.gob.bja.suppv.services.IAmpliacionService;
 import bo.gob.bja.suppv.services.IPaqueteHabilitadoService;
-import java.awt.image.BufferedImage;
-import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import javax.imageio.ImageIO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -32,7 +32,7 @@ public class AmpliacionesRestCtrl {
 
     @Autowired
     private IAmpliacionService ampliacionService;
-    
+
     @Autowired
     private IPaqueteHabilitadoService paqueteHabilitadoService;
 
@@ -41,15 +41,14 @@ public class AmpliacionesRestCtrl {
 
     @PutMapping("/ampliacion/respaldo")
     public ResponseEntity<?> updateRespaldo(
-        @RequestParam("respaldo") MultipartFile respaldo,
-        @RequestParam("idPaqueteHabilitado") Long idPaqueteHabilitado,
-        @RequestParam("fechaLimite") String fechaLimite,
-        @RequestParam("motivo") String motivo
+            @RequestParam("respaldo") MultipartFile respaldo,
+            @RequestParam("idPaqueteHabilitado") Long idPaqueteHabilitado,
+            @RequestParam("fechaLimite") String fechaLimite,
+            @RequestParam("motivo") String motivo
     ) {
-        System.out.println("idPaqueteHabilitado "+idPaqueteHabilitado);
-        
+
         PaqueteHabilitado paqueteActual = paqueteHabilitadoService.findByid(idPaqueteHabilitado);
-        
+
         Ampliacion ampliacionNew = null;
         Ampliacion ampliacion = new Ampliacion();
         Map<String, Object> response = new HashMap<>();
@@ -77,12 +76,12 @@ public class AmpliacionesRestCtrl {
         }
 
         if (!respaldo.isEmpty()) {
-                   
+
             String ruta = UUID.randomUUID().toString() + ".pdf";
             Path rutaArchivo = Paths.get(rutaarchivos).resolve(ruta).toAbsolutePath();
 
             try {
-              
+
                 Files.copy(respaldo.getInputStream(), rutaArchivo);
             } catch (IOException e) {
                 response.put("mensaje", "Error al subir el archivo");
@@ -90,14 +89,12 @@ public class AmpliacionesRestCtrl {
                 return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
             }
 
-            //System.out.println("paq:: "+paqueteActual.toString());
-            
             ampliacion.setUrlArchivo(ruta);
             ampliacion.setMotivo(motivo);
             ampliacion.setNuevaFechaLimite(fechaLimiteFormato);
-            ampliacion.setJsonAnterior("");
-            ampliacion.setPaqueteHabilitado(paqueteActual);
-            
+            ampliacion.setAnteriorFechaLimite(paqueteActual.getFechaVigente());
+            ampliacion.setIdPaqueteHabilitado(paqueteActual.getIdPaqueteHabilitado());
+
             paqueteActual.setFechaVigente(fechaLimiteFormato);
             paqueteHabilitadoService.save(paqueteActual);
         }
@@ -113,5 +110,10 @@ public class AmpliacionesRestCtrl {
         response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
         response.put("ampliacion", ampliacionNew);
         return new ResponseEntity<>(response, HttpStatus.CREATED);
+    }
+
+    @GetMapping("/ampliacion/{id}")
+    public List<Ampliacion> findCausaActivos(@PathVariable Long id) {
+        return ampliacionService.findByIdPaquete(id);
     }
 }

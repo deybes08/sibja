@@ -12,25 +12,25 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class AmpliacionServiceImpl implements IAmpliacionService {
-    
+
     @Autowired
     private IAmpliacionDao ampliacionDao;
-    
+
     @Override
     public List<Ampliacion> findAll() {
         return ampliacionDao.findAll();
     }
-    
+
     @Override
     public Ampliacion findById(Long id) {
         return ampliacionDao.findById(id).orElse(null);
     }
-    
+
     @Override
     public Ampliacion save(Ampliacion ampliacion) {
         return ampliacionDao.save(ampliacion);
     }
-    
+
     @Override
     public void delete(Long id) {
         ampliacionDao.deleteById(id);
@@ -47,5 +47,10 @@ public class AmpliacionServiceImpl implements IAmpliacionService {
         g.dispose();
         return imagenRedimensionada;
     }
-    
+
+    @Override
+    public List<Ampliacion> findByIdPaquete(Long id) {
+        return ampliacionDao.findByIdPaquete(id);
+    }
+
 }

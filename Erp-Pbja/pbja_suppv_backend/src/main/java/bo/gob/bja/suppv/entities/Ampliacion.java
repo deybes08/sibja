@@ -1,17 +1,13 @@
 package bo.gob.bja.suppv.entities;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import javax.persistence.Column;
 import javax.persistence.Entity;
-import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
 import javax.persistence.PrePersist;
 import javax.persistence.PreUpdate;
 import javax.persistence.Table;
@@ -36,13 +32,11 @@ public class Ampliacion implements Serializable {
     private String motivo;
     @Column(name = "nueva_fecha_limite")
     private LocalDate nuevaFechaLimite;
-    @Column(name = "json_anterior", length=1024)
-    private String jsonAnterior;
+    @Column(name = "anterior_fecha_limite")
+    private LocalDate anteriorFechaLimite;
     
-    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_paquete_habilitado")
-    private PaqueteHabilitado paqueteHabilitado;
+    @Column(name = "id_paquete_habilitado")
+    private Long idPaqueteHabilitado;
 
     /**
      * ******************AUDITORIA*******************************
