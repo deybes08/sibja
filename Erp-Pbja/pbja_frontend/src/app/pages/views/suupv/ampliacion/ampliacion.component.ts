@@ -47,7 +47,8 @@ export class AmpliacionComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.getServicio();
+    this.getServicio(); 
+    this.respaldo = null;   
   }
 
   getHistorial(id) {
@@ -84,9 +85,10 @@ export class AmpliacionComponent implements OnInit {
     this.respaldo = null;
   }
 
-  seleccionarArchivo(event) {
-    this.respaldo = event.target.files[0];
-    if (event.target.files[0].type!=='application/pdf') {
+  seleccionarArchivo(event) {    
+    const file = event.target.files[0];
+    this.respaldo = file;
+    if (file.type!=='application/pdf') {
       swal.fire(
         'Error al selecionar el Archivo',
         'El archivo debe ser tipo PDF',
@@ -98,7 +100,7 @@ export class AmpliacionComponent implements OnInit {
 
   ampliarPaquete(){
 
-    if (this.respaldo === null) {
+    if (this.respaldo === undefined) {
       swal.fire('Atencion!', 'Debe seleccionar un archivo para poder subir', 'error');
     } else {
 
