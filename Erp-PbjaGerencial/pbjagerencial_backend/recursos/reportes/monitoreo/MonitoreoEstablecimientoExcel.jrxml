@@ -30,79 +30,73 @@
 	<parameter name="redSalud" class="java.lang.String"/>
 	<parameter name="centroSalud" class="java.lang.String"/>
 	<queryString language="SQL">
-		<![CDATA[WITH pagos (codigo, descripcion, codigoRed, descripcionRed, codigoEst, descripcionEst, totalPagado)  
-AS  
-(  
-    SELECT dep.codigo,dep.[Descripcion], rs.codigo  as codigoRed, rs.Nombre as descripcionRed,
-    est.Codigo as codigoEst, est.Nombre as descripcionEst,
-    SUM(a.MONTO) as totalActivado
-	FROM [BJAEnlaceSintesis].dbo.[vActivaciones] a
-	inner join  BDRetornoSintesis.dbo.BDBJAPagos bp on a.CodigoTransferencia=bp.[Codigo Transferencia]
-	inner join BJACENTRAL.dbo.Municipios mun on mun.Codigo=a.CodigoMun and mun.EstadoRegistro!=2
-	inner join BJACENTRAL.dbo.Provincias pro on pro.Id =mun.IdProvincia and pro.EstadoRegistro!=2
-	inner join BJACENTRAL.dbo.Departamentos dep on dep.id=pro.Iddepartamento and dep.EstadoRegistro!=2	
-	inner join BJACENTRAL.dbo.EstablecimientosSalud est on est.Id = a.IdEstablecimientoSalud
-	inner join BJACENTRAL.dbo.RedesSalud rs on rs.Id=est.IdRedSalud
-	where dep.Codigo like LTRIM($P{departamento})
-	and rs.Codigo like LTRIM( $P{redSalud})
-	and est.Codigo like LTRIM( $P{centroSalud})
-	and convert(date,bp.[Fecha de Pago]) between  $P{fechaInicio}  and  $P{fechaFin} 	
-	GROUP BY dep.codigo,dep.[Descripcion],rs.codigo,rs.Nombre,est.codigo,est.Nombre 
-  
-), 
-  
-Activaciones (codigo, descripcion, codigoRed, descripcionRed, codigoEst, descripcionEst, totalActivado)  
-AS  
-(  
-    SELECT dep.codigo,dep.[Descripcion], rs.codigo  as codigoRed, rs.Nombre as descripcionRed,
-    est.Codigo as codigoEst, est.Nombre as descripcionEst,
-    SUM(a.MONTO) as totalActivado
-	FROM [BJAEnlaceSintesis].dbo.[vActivaciones] a
-	inner join BJACENTRAL.dbo.Municipios mun on mun.Codigo=a.CodigoMun and mun.EstadoRegistro!=2
-	inner join BJACENTRAL.dbo.Provincias pro on pro.Id =mun.IdProvincia and pro.EstadoRegistro!=2
-	inner join BJACENTRAL.dbo.Departamentos dep on dep.id=pro.Iddepartamento and dep.EstadoRegistro!=2
-	inner join BJACENTRAL.dbo.EstablecimientosSalud est on est.Id = a.IdEstablecimientoSalud
-	inner join BJACENTRAL.dbo.RedesSalud rs on rs.Id=est.IdRedSalud
-	where dep.Codigo like LTRIM($P{departamento})
-	and rs.Codigo like LTRIM( $P{redSalud})
-	and est.Codigo like LTRIM( $P{centroSalud})
-	and a.fechaMigracion between $P{fechaInicio}  and $P{fechaFin}
-	GROUP BY dep.codigo,dep.[Descripcion],rs.codigo,rs.Nombre,est.codigo,est.Nombre
-),
-
-Alafecha (codigo, descripcion, codigoRed, descripcionRed, codigoEst, descripcionEst, totalCobradofecha)  
-AS  
-(  
-    SELECT dep.codigo,dep.[Descripcion], rs.codigo  as codigoRed, rs.Nombre as descripcionRed,
-    est.Codigo as codigoEst, est.Nombre as descripcionEst,
-    SUM(bp.MONTO) as totalPagado
-	FROM [BJAEnlaceSintesis].dbo.[vActivaciones] a
-	inner join  BDRetornoSintesis.dbo.BDBJAPagos bp on a.CodigoTransferencia=bp.[Codigo Transferencia]
-	inner join BJACENTRAL.dbo.Municipios mun on mun.Codigo=a.CodigoMun and mun.EstadoRegistro!=2
-	inner join BJACENTRAL.dbo.Provincias pro on pro.Id =mun.IdProvincia and pro.EstadoRegistro!=2
-	inner join BJACENTRAL.dbo.Departamentos dep on dep.id=pro.Iddepartamento and dep.EstadoRegistro!=2
-	inner join BJACENTRAL.dbo.EstablecimientosSalud est on est.Id = a.IdEstablecimientoSalud
-	inner join BJACENTRAL.dbo.RedesSalud rs on rs.Id=est.IdRedSalud
-	where dep.Codigo like LTRIM($P{departamento})
-	and rs.Codigo like LTRIM( $P{redSalud})
-	and est.Codigo like LTRIM( $P{centroSalud})
-	and bp.[Fecha de Pago] = $P{fechaFin}
-	 
-	GROUP BY dep.codigo,dep.[Descripcion],rs.codigo,rs.Nombre,est.codigo,est.Nombre
-)
-
-select a.codigo, a.descripcion, a.codigoRed, a.descripcionRed, a.codigoEst, a.descripcionEst,
- COALESCE (a.totalActivado,NULL,0) as totalActivado, COALESCE (p.totalPagado,NULL,0) as totalPagado,
-  COALESCE (cast((cast(COALESCE(p.totalPagado,NULL,0) as numeric(15,2))/cast(COALESCE(a.totalActivado,NULL,0) as numeric(15,2)))*100 as numeric(15,2)),0) as porcentaje ,
-  COALESCE (COALESCE (a.totalActivado,NULL,0) - COALESCE (p.totalPagado,NULL,0),0) as porcobrar,
-  COALESCE (cast((cast(COALESCE (a.totalActivado,NULL,0) - COALESCE (p.totalPagado,NULL,0)  as numeric(15,2))/cast(a.totalActivado as numeric(15,2)))*100 as numeric(15,2)),0)  AS porcentajeCobrar,
-  COALESCE (af.totalCobradofecha,0) as totalCobradofecha,
-  case  cast((COALESCE (a.totalActivado,0) - COALESCE (p.totalPagado,0))  as numeric(15,2)) when 0 then 0 else 
-  COALESCE (cast((cast(af.totalCobradofecha as numeric(15,2))/cast((COALESCE (a.totalActivado,0) - COALESCE (p.totalPagado,0))  as numeric(15,2)))*100 as numeric(15,2)),0) end as porcentajeFecha 
+		<![CDATA[WITH
+	   pagos (codigo, descripcion, codigoRed, descripcionRed, codigoEst, descripcionEst, totalPagado)  
+		AS  
+		(  
+		    SELECT dep.codigo,dep.[Descripcion], rs.codigo  as codigoRed, rs.Nombre as descripcionRed,
+		    est.Codigo as codigoEst, est.Nombre as descripcionEst,
+		    SUM(a.MONTO) as totalPagado
+			FROM [BJAEnlaceSintesis].dbo.[vActivaciones] a
+			inner join  BDRetornoSintesis.dbo.BDBJAPagos bp on a.CodigoTransferencia=bp.[Codigo Transferencia]
+			inner join BJACENTRAL.dbo.EstablecimientosSalud est on est.Id = a.IdEstablecimientoSalud and est.EstadoRegistro!=2	
+			inner join BJACENTRAL.dbo.RedesSalud rs on rs.Id=est.IdRedSalud and rs.EstadoRegistro!=2	
+			inner join BJACENTRAL.dbo.Departamentos dep on dep.id=rs.IdDepartamento and dep.EstadoRegistro!=2	
+			where dep.Codigo like LTRIM($P{departamento})
+			and rs.Codigo like LTRIM( $P{redSalud})
+			and est.Codigo like LTRIM( $P{centroSalud})
+			and convert(date,bp.[Fecha de Pago]) between  $P{fechaInicio}  and  $P{fechaFin} 	
+			GROUP BY dep.codigo,dep.[Descripcion],rs.codigo,rs.Nombre,est.codigo,est.Nombre	  
+		), 
+		  
+		Activaciones (codigo, descripcion, codigoRed, descripcionRed, codigoEst, descripcionEst, totalActivado)  
+		AS  
+		(  
+		    SELECT dep.codigo,dep.[Descripcion], rs.codigo  as codigoRed, rs.Nombre as descripcionRed,
+		    est.Codigo as codigoEst, est.Nombre as descripcionEst,
+		    SUM(a.MONTO) as totalActivado
+			FROM [BJAEnlaceSintesis].dbo.[vActivaciones] a
+			inner join BJACENTRAL.dbo.EstablecimientosSalud est on est.Id = a.IdEstablecimientoSalud and est.EstadoRegistro!=2	
+			inner join BJACENTRAL.dbo.RedesSalud rs on rs.Id=est.IdRedSalud and rs.EstadoRegistro!=2	
+			inner join BJACENTRAL.dbo.Departamentos dep on dep.id=rs.IdDepartamento and dep.EstadoRegistro!=2	
+			where dep.Codigo like LTRIM($P{departamento})
+			and rs.Codigo like LTRIM( $P{redSalud})
+			and est.Codigo like LTRIM( $P{centroSalud})
+			and a.fechaMigracion between $P{fechaInicio}  and $P{fechaFin}
+			GROUP BY dep.codigo,dep.[Descripcion],rs.codigo,rs.Nombre,est.codigo,est.Nombre  	
+		),
+		
+		Alafecha (codigo, descripcion, codigoRed, descripcionRed, codigoEst, descripcionEst, totalCobradofecha)  
+		AS  
+		(  
+		    SELECT dep.codigo,dep.[Descripcion], rs.codigo  as codigoRed, rs.Nombre as descripcionRed,
+		    est.Codigo as codigoEst, est.Nombre as descripcionEst,
+		    SUM(bp.MONTO) as totalCobradofecha
+			FROM [BJAEnlaceSintesis].dbo.[vActivaciones] a
+			inner join  BDRetornoSintesis.dbo.BDBJAPagos bp on a.CodigoTransferencia=bp.[Codigo Transferencia]
+			inner join BJACENTRAL.dbo.EstablecimientosSalud est on est.Id = a.IdEstablecimientoSalud and est.EstadoRegistro!=2	
+			inner join BJACENTRAL.dbo.RedesSalud rs on rs.Id=est.IdRedSalud and rs.EstadoRegistro!=2	
+			inner join BJACENTRAL.dbo.Departamentos dep on dep.id=rs.IdDepartamento and dep.EstadoRegistro!=2	
+			where dep.Codigo like LTRIM($P{departamento})
+			and rs.Codigo like LTRIM( $P{redSalud})
+			and est.Codigo like LTRIM( $P{centroSalud})
+			and bp.[Fecha de Pago] = $P{fechaFin}			 
+			GROUP BY dep.codigo,dep.[Descripcion],rs.codigo,rs.Nombre,est.codigo,est.Nombre
+		)
+		
+select DISTINCT a.codigo, a.descripcion, a.codigoRed, a.descripcionRed, a.codigoEst, a.descripcionEst,
+COALESCE (a.totalActivado,NULL,0) as totalActivado, 
+COALESCE (p.totalPagado,NULL,0) as totalPagado,
+COALESCE (cast((cast(COALESCE(p.totalPagado,NULL,0) as numeric(15,2))/cast(COALESCE(a.totalActivado,NULL,0) as numeric(15,2)))*100 as numeric(15,2)),0) as porcentaje ,
+COALESCE (COALESCE (a.totalActivado,NULL,0) - COALESCE (p.totalPagado,NULL,0),0) as porcobrar,
+COALESCE (cast((cast(COALESCE (a.totalActivado,NULL,0) - COALESCE (p.totalPagado,NULL,0)  as numeric(15,2))/cast(a.totalActivado as numeric(15,2)))*100 as numeric(15,2)),0)  AS porcentajeCobrar,
+COALESCE (af.totalCobradofecha,0) as totalCobradofecha,
+case  cast((COALESCE (a.totalActivado,0) - COALESCE (p.totalPagado,0))  as numeric(15,2)) when 0 then 0 else 
+COALESCE (cast((cast(af.totalCobradofecha as numeric(15,2))/cast((COALESCE (a.totalActivado,0) - COALESCE (p.totalPagado,0))  as numeric(15,2)))*100 as numeric(15,2)),0) end as porcentajeFecha 
 from Activaciones a
-  left join pagos p on p.codigo=a.codigo and p.codigoRed=a.codigoRed and p.codigoEst=a.codigoEst
-  left join Alafecha af on af.codigo=a.codigo and af.codigoRed=a.codigoRed and af.codigoEst=a.codigoEst
-  order by codigo asc, codigoRed asc, porcentaje desc, codigoEst ASC]]>
+left join pagos p on p.descripcionEst=a.descripcionEst and p.codigo=a.codigo and p.codigoRed=a.codigoRed and p.codigoEst=a.codigoEst 
+left join Alafecha af on p.descripcionEst=a.descripcionEst and af.codigo=a.codigo and af.codigoRed=a.codigoRed and af.codigoEst=a.codigoEst   
+order by codigo asc, codigoRed asc, porcentaje desc, codigoEst ASC]]>
 	</queryString>
 	<field name="codigo" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="codigo"/>
