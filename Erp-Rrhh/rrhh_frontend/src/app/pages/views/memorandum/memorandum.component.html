@@ -857,7 +857,7 @@
     </div>
     <div class="panel-body">
       <div class="row">
-        <div class="col-lg-5">
+        <div class="col-lg-4">
           <div class="alert alert-warning">
             Solo son aceptados archivos tipo: PDF
           </div>
@@ -865,27 +865,11 @@
             <label>Archivo de Respaldo:</label>
             <input type="file" (change)="seleccionarArchivoPDF($event)">
           </div>
+          <hr>
           <button class="btn btn-primary" (click)="cargarArchivoPDF()"><i class="fa fa-upload"></i> Subir</button>
         </div>
-        <div class="col-lg-7">
-          <div class="table-responsive">
-            <table class="table table-condensed table-bordered table-sm">
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>Archivo</th>
-                  <th>Opciones</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td></td>
-                  <td></td>
-                  <td></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>          
+        <div class="col-lg-8">
+          <div id="pdfvizualizadorRespaldo"></div>   
         </div>
       </div>
     </div>    

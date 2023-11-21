@@ -259,4 +259,9 @@ export class MemorandumService {
   getMunicipiosActivosMemorandum(memorandum: Memorandum): Observable<AsignacionMunicipio[]> {
     return this.http.get<AsignacionMunicipio[]>(`${this.hostDesignacion}/municipiosActivos/${memorandum.idMemorandum}`);
   }
+
+  obtenerPdf(id: number): Observable<any> {
+    return this.http.get<any>(`${this.host}/obtenerPDF/${id}`);
+  }
+
 }

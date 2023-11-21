@@ -267,7 +267,7 @@ public class MemorandumRestCtrl {
     }
     
     
-    @GetMapping("/ampliacion/obtenerPDF/{id}")
+    @GetMapping("/memorandum/obtenerPDF/{id}")
     public ResponseEntity<?> obtenerPDF(HttpServletResponse res, @PathVariable Long id) throws FileNotFoundException, IOException {
         Map<String, Object> response = new HashMap<>();
         try {
