@@ -118,6 +118,7 @@ export class MemorandumComponent implements OnInit {
   estaDesabilitado: boolean;
   smsArchivoNoValido: string;
   rutaArchivosMemorandum = '/gestorarchivosmemorandum';
+  archivo:File;
 
   habilitarBotonNuevoMemorandum: boolean;
   opciones: Opciones[];
@@ -166,8 +167,7 @@ export class MemorandumComponent implements OnInit {
       backdrop: 'static',
       backdropClass: 'customBackdrop',
       keyboard: false,
-      centered: true,
-      size: 'xl'
+      size: 'lg'
     };
   }
 
@@ -861,6 +861,36 @@ export class MemorandumComponent implements OnInit {
     this.unidadOrganizacionalService.getAllUnidadOrganizacional()
     .subscribe((response) => {
       this.unidadesOrganizacionales = response;
+    });
+  }
+
+  modalUploadPDF(memorandumDesignacion, subirArchivoPDF){
+    this.idMemorandum = memorandumDesignacion.idMemorandum;
+    console.log(memorandumDesignacion.nombreArchivo);
+    this.archivo = null;
+    this.ngModal.open(subirArchivoPDF, this.modalUploadOptions);
+  }
+
+  seleccionarArchivoPDF(event){
+    this.archivo = event.target.files[0];    
+    if(this.archivo.type!=='application/pdf'){
+      this.archivo = null;
+      swal.fire(
+        'Atención',
+        `El documento no es PDF`,
+        'error'
+      ).then(() => this.ngModal.dismissAll());
+    }
+  }
+
+  cargarArchivoPDF(){
+
+    this.memorandumService.subirRespaldoPDF(this.archivo, this.idMemorandum).subscribe((response) => {
+      swal.fire(
+        'Correcto',
+        `Se subio el documento correctamente`,
+        'success'
+      ).then(() => this.ngModal.dismissAll());
     });
   }
 }
