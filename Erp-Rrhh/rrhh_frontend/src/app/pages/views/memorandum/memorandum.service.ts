@@ -173,6 +173,20 @@ export class MemorandumService {
     );
   }
 
+  subirRespaldoPDF(archivo: File, idMemorandum: number): Observable<HttpEvent<{}>> {
+    const formData =  new FormData();
+    formData.append('respaldo', archivo);
+    formData.append('idMemorandum', idMemorandum.toString());
+    const request = new HttpRequest('PUT', `${this.host}/respaldoPDF/`, formData, { reportProgress: true });
+
+    return this.http.request(request).pipe(
+      catchError((e) => {       
+        swal.fire('Error al Subir el Archivo ', e.error.message, 'error');
+        return throwError(e);
+      })
+    );
+  }
+  
   listarMemorandumsByIdFilePersonal(idFilePersonal: number): Observable<Memorandum[]> {
     return this.http.get<Memorandum[]>(`${this.host}/file/${idFilePersonal}`);
   }
@@ -245,4 +259,9 @@ export class MemorandumService {
   getMunicipiosActivosMemorandum(memorandum: Memorandum): Observable<AsignacionMunicipio[]> {
     return this.http.get<AsignacionMunicipio[]>(`${this.hostDesignacion}/municipiosActivos/${memorandum.idMemorandum}`);
   }
+
+  obtenerPdf(id: number): Observable<any> {
+    return this.http.get<any>(`${this.host}/obtenerPDF/${id}`);
+  }
+
 }

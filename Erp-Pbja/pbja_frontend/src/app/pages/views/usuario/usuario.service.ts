@@ -15,6 +15,8 @@ export class UsuarioService {
   private host=`${environment.host_registrarSistema}/api/persona`;
 
   private hostDepartamento=`${environment.host_registrarSistema}/api/departamento`;
+
+  private hostSuppv=`${environment.host}/api/departamento`;
   
   constructor(private http: HttpClient) { }
 
@@ -72,6 +74,16 @@ export class UsuarioService {
       catchError(e => {
         console.log(e.error.mensaje);
         swall.fire('Error al Crear', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  getAllDepartamentosUsuarioBase(): Observable<any> {
+    return this.http.get<any>(`${this.hostSuppv}/departamentosUsuario`).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swall.fire('Error al obtener', e.error.mensaje, 'error');
         return throwError(e);
       })
     );

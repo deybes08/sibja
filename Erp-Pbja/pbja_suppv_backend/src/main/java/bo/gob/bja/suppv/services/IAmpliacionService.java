@@ -15,4 +15,6 @@ public interface IAmpliacionService {
     public void delete(Long id);
     
     public BufferedImage redimension(BufferedImage imagen, int width, int height);
+    
+    public List<Ampliacion> findByIdPaquete(Long id);
 }

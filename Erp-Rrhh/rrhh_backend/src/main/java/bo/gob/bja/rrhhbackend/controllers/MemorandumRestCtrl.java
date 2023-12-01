@@ -22,6 +22,12 @@ import org.springframework.web.bind.annotation.*;
 
 import bo.gob.bja.rrhhbackend.entities.Memorandum;
 import bo.gob.bja.rrhhbackend.services.IMemorandumService;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.nio.file.Paths;
+import java.util.Base64;
+import javax.servlet.http.HttpServletResponse;
+import org.springframework.util.ResourceUtils;
 import org.springframework.web.multipart.MultipartFile;
 
 @RestController
@@ -192,6 +198,39 @@ public class MemorandumRestCtrl {
 
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
+    
+    @PutMapping("/memorandum/respaldoPDF")
+    public ResponseEntity<?> updateRespaldoPDF(@RequestParam("respaldo") MultipartFile respaldo, @RequestParam("idMemorandum") Long idMemorandum) {
+
+        Memorandum memorandum = memorandumService.findById(idMemorandum);
+        Map<String, Object> response = new HashMap<>();
+
+        if (!respaldo.isEmpty()) {
+
+            String ruta = UUID.randomUUID().toString() + ".pdf";
+            Path rutaArchivo = Paths.get("recursos/uploads/memorandums").resolve(ruta).toAbsolutePath();
+            try {
+                //nombreArchivo = UUID.randomUUID().toString();
+                //Path rutaArchivo = uploadService.getPath("memorandums/" + nombreArchivo + ".pdf");
+                Files.copy(respaldo.getInputStream(), rutaArchivo);
+            } catch (IOException e) {
+                response.put("mensaje", "Error al subir el respaldo "+e);
+                response.put("error", e);
+                System.out.println("error "+e);
+                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+            }
+
+            String nombreArchivoAnterior = memorandum.getNombreArchivo() + ".pdf";
+            uploadService.eliminarArchivos(nombreArchivoAnterior, "recursos/uploads/memorandums");
+            memorandum.setNombreArchivo(ruta);
+            memorandumService.save(memorandum);
+
+            response.put("memorandum", memorandum);
+            response.put("mensaje", "Has subido correctamente la imagen: " + ruta);
+        }
+
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
+    }
 
     @GetMapping("/memorandum/file/{idFilePersonal}")
     public List<Memorandum> listarMemorandumsByIdFilePersonal(@PathVariable Long idFilePersonal) {
@@ -225,5 +264,26 @@ public class MemorandumRestCtrl {
                                         @PathVariable Long idFilePersonal) {
         return memorandumService.findByMemorandumsByFilePersonal(idFilePersonal, nroMemorandum,
                 PageRequest.of(page, 12));
+    }
+    
+    
+    @GetMapping("/memorandum/obtenerPDF/{id}")
+    public ResponseEntity<?> obtenerPDF(HttpServletResponse res, @PathVariable Long id) throws FileNotFoundException, IOException {
+        Map<String, Object> response = new HashMap<>();
+        try {
+            Memorandum memorandum = memorandumService.findById(id);
+            Path pdf = Paths.get("recursos/uploads/memorandums").resolve(memorandum.getNombreArchivo()).toAbsolutePath();
+            File file = ResourceUtils.getFile(pdf.toString());
+            byte[] fileContent = Files.readAllBytes(file.toPath());
+            String b64 = Base64.getEncoder().encodeToString(fileContent);
+
+            response.put("codigo", 1);
+            response.put("mensaje", "PDF generado");
+            response.put("pdf", b64);
+        } catch (Exception e) {
+            response.put("codigo", 0);
+            response.put("mensaje", "Error generando PDF" +e );
+        }
+        return new ResponseEntity<>(response, HttpStatus.OK);
     }
 }

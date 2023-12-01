@@ -116,7 +116,9 @@ public interface IPaqueteHabilitadoDao extends JpaRepository<PaqueteHabilitado, 
             + "and p.fecha_nacimiento = :fechaNacimiento \n"
             + "and s.numero_formulario_suppv != '' \n"
             + "and s.estado_registro = true \n"
-            + "and s.estado_subsidio in ('ACTIVO','FINALIZADO') order by ph.numero_paquete\n"
+            + "and s.estado_subsidio in ('ACTIVO','FINALIZADO')"
+            + "and cs.fecha_control > TO_DATE(extract(year from current_date) || '-' || TO_CHAR((extract(month from current_date ) - 11), 'fm00') || '-01','YYYY-MM-DD')"
+            + "order by ph.numero_paquete\n"
             + "\n", nativeQuery = true)
     public List<Object[]> paqueteHabilitadoASedem(String nroDocumento, Date fechaNacimiento);
 
@@ -226,6 +228,8 @@ public interface IPaqueteHabilitadoDao extends JpaRepository<PaqueteHabilitado, 
             + "and s.numero_formulario_suppv != '' \n"
             + "and s.estado_registro = true \n"
             + "and ab.estado_registro = true \n"
-            + "and s.estado_subsidio in ('ACTIVO','FINALIZADO') order by ph.numero_paquete", nativeQuery = true)
+            + "and s.estado_subsidio in ('ACTIVO','FINALIZADO')"
+            + "--and cs.fecha_control > TO_DATE(extract(year from current_date) || '-' || TO_CHAR((extract(month from current_date ) - 11), 'fm00') || '-01','YYYY-MM-DD')"
+            + "order by ph.numero_paquete", nativeQuery = true)
     public List<Object[]> paqueteHabilitadoBrigada(Long idActividad);
 }

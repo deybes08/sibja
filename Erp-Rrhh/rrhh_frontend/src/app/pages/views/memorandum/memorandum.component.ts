@@ -118,6 +118,7 @@ export class MemorandumComponent implements OnInit {
   estaDesabilitado: boolean;
   smsArchivoNoValido: string;
   rutaArchivosMemorandum = '/gestorarchivosmemorandum';
+  archivo:File;
 
   habilitarBotonNuevoMemorandum: boolean;
   opciones: Opciones[];
@@ -166,8 +167,7 @@ export class MemorandumComponent implements OnInit {
       backdrop: 'static',
       backdropClass: 'customBackdrop',
       keyboard: false,
-      centered: true,
-      size: 'xl'
+      size: 'lg'
     };
   }
 
@@ -863,4 +863,81 @@ export class MemorandumComponent implements OnInit {
       this.unidadesOrganizacionales = response;
     });
   }
+
+  modalUploadPDF(memorandumDesignacion, subirArchivoPDF){
+    this.idMemorandum = memorandumDesignacion.idMemorandum;
+    console.log(memorandumDesignacion.nombreArchivo);
+    this.archivo = null;
+    this.getCargarPDFRespaldo(this.idMemorandum);
+    this.ngModal.open(subirArchivoPDF, this.modalUploadOptions);
+  }
+
+  seleccionarArchivoPDF(event){
+    this.archivo = event.target.files[0];    
+    if(this.archivo.type!=='application/pdf'){
+      this.archivo = null;
+      swal.fire(
+        'Atención',
+        `El documento no es PDF`,
+        'error'
+      ).then(() => this.ngModal.dismissAll());
+    }
+  }
+
+  cargarArchivoPDF(){
+
+    this.memorandumService.subirRespaldoPDF(this.archivo, this.idMemorandum).subscribe((response) => {
+      swal.fire(
+        'Correcto',
+        `Se subio el documento correctamente`,
+        'success'
+      ).then(() => this.ngModal.dismissAll());
+    });
+  }
+
+  b64toBlob (b64Data, contentType='', sliceSize=512) {
+    const byteCharacters = atob(b64Data);
+    const byteArrays = [];
+
+    for (let offset = 0; offset < byteCharacters.length; offset += sliceSize) {
+      const slice = byteCharacters.slice(offset, offset + sliceSize);
+
+      const byteNumbers = new Array(slice.length);
+      for (let i = 0; i < slice.length; i++) {
+        byteNumbers[i] = slice.charCodeAt(i);
+      }
+
+      const byteArray = new Uint8Array(byteNumbers);
+      byteArrays.push(byteArray);
+    }
+
+    const blob = new Blob(byteArrays, {type: contentType});
+    return blob;
+  }
+
+  visualizarPDFRespaldo() {
+    const reporte = document.createElement('embed');
+    reporte.setAttribute('style', 'display:block;');
+    reporte.src = this.reporteUrl;
+    reporte.type = 'application/pdf';
+    reporte.width = '100%';
+    reporte.height = '600px';
+    document.getElementById('pdfvizualizadorRespaldo').appendChild(reporte);
+  }
+
+  getCargarPDFRespaldo(idMemorandum) {
+
+    // const removetag = document.getElementById('pdfvizualizadorRespaldo');
+    // while (removetag.firstChild) {
+    //   removetag.removeChild(removetag.firstChild);
+    // }
+
+    this.memorandumService.obtenerPdf(idMemorandum).subscribe((response)=>{ 
+      let data = response.pdf;
+      let fileblob = this.b64toBlob(data, 'application/pdf');
+      this.reporteUrl = window.URL.createObjectURL(fileblob);      
+      this.visualizarPDFRespaldo(); 
+    });     
+  }
+
 }
