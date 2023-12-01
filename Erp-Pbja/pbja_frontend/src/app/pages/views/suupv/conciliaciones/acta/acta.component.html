@@ -1,0 +1,65 @@
+<panel title="Acta de Conciliación" class="m-b-0">
+    <div class="panel-body p-5">     
+      <div class="row p-b-5">
+
+        <div class="col-md-3">
+          <div class="form-group">
+            <label for="gestion" class="col-form-label text-right">Gestión:</label>
+            <select
+              name="gestion"
+              id="gestion"
+              class="form form-control"
+              [(ngModel)]="gestion"
+            >
+              <option *ngFor="let item of gestiones" [value]="item.gestion">{{ item.gestion }}</option>
+            </select>
+          </div>  
+        </div>
+
+        <div class="col-md-3">
+          <div class="form-group">
+            <label for="dpto" class="col-form-label text-right">Mes:</label>
+            <select
+              name="mes"
+              id="mes"
+              class="form form-control"
+              [(ngModel)]="mes"
+            >
+              <option *ngFor="let item of meses" [value]="item.idMes">{{ item.mes }}</option>
+            </select>
+          </div>  
+        </div>
+
+        <div class="col-md-3">
+          <div class="form-group">
+            <label for="dpto" class="col-form-label text-right">Departamento:</label>
+            <select
+              name="dpto"
+              id="dpto"
+              class="form form-control"
+              [(ngModel)]="idDepartamento"
+            >
+              <option *ngFor="let dpto of dptosUsuario" [value]="dpto.idDepartamento">{{ dpto.descripcion }}</option>
+            </select>
+          </div>  
+        </div>
+
+        <div class="col-md-3 text-right">
+          <div class="form-group">
+            <label for="" class="text-white mt-2">...</label><br>
+            <button class="btn btn-success m-l-5" type="button" (click)="getCargarReporte('pdf')" title="Generar Acta de Conciliación"><i class="fa fa-file-pdf"></i> Generar Acta </button>          
+          </div>          
+        </div>
+
+      </div>
+    </div>  
+    <hr class="m-5"/>  
+    <div class="row-fluid p-t-10" data-scrollbar="true" data-height="280px">
+      <div class="alert alert-info" *ngIf="cargando">
+        <span class="spinner align-bottom"></span> <br>
+        <p class="text text-center text-blue"><b>CARGANDO INFORMACION ...</b></p>  
+      </div>  
+      <div id="pdfvizualizador"></div>  
+    </div>  
+</panel>
+  
