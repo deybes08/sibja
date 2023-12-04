@@ -1,6 +1,5 @@
 package bo.gob.bja.suppv.controllers;
 
-import bo.gob.bja.suppv.entities.Departamento;
 import bo.gob.bja.suppv.entities.Usuario;
 import bo.gob.bja.suppv.services.IDepartamentoService;
 import bo.gob.bja.suppv.services.IMunicipioService;
@@ -223,7 +222,7 @@ public class ReporteSuppvRestCtrl {
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();
         Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();
         Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();
-        Path reporte = Paths.get(rutareporte + "/paquetesSedem").resolve("paquetesEntregados.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte + "/paquetesSedem").resolve("paquetesEntregadosSedem.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
