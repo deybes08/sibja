@@ -2,7 +2,7 @@
 <!-- Created with Jaspersoft Studio version 6.20.5.final using JasperReports Library version 6.20.5-3efcf2e67f959db3888d79f73dde2dbd7acb4f8e  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Seguimiento Paquetes Habilitados" pageWidth="612" pageHeight="1133" columnWidth="556" leftMargin="28" rightMargin="28" topMargin="28" bottomMargin="28" uuid="96c6c665-4bf6-447a-8308-e0ceedd853bc">
 	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="localhost-PG"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="bja"/>
 	<property name="com.jaspersoft.studio.report.description" value=""/>
 	<property name="com.jaspersoft.studio.unit.topMargin" value="cm"/>
 	<property name="com.jaspersoft.studio.unit.bottomMargin" value="cm"/>
@@ -48,33 +48,36 @@
 	<parameter name="departamento" class="java.lang.String"/>
 	<parameter name="municipio" class="java.lang.String"/>
 	<queryString language="SQL">
-		<![CDATA[select extract(year from paq.fecha_control) as gestion, extract(month from paq.fecha_control) as mes, d.codigo as cod_Dep, d.descripcion as departamento,
+		<![CDATA[select extract(year from paq.fecha_entrega) as gestion, extract(month from paq.fecha_entrega) as mes, d.codigo as cod_Dep, d.descripcion as departamento,
 p.codigo as cod_Prov, p.descripcion as provincia, m.codigo as cod_Mun, m.descripcion as municipio, sum(paq.p1) as p1, sum(paq.p2) as p2, sum(paq.p3) as p3, sum(paq.p4) as p4
 from (
-	select split_part(key,'-',1)::int8 as id_centro_salud, concat(split_part(key,'-',2)::int4,'-',split_part(key,'-',3)::int4,'-',split_part(key,'-',4)::int4)::date as fecha_control, 
+	select split_part(key,'-',1)::int8 as id_municipio, concat(split_part(key,'-',2)::int4,'-',split_part(key,'-',3)::int4,'-',split_part(key,'-',4)::int4)::date as fecha_entrega, 
 	coalesce(p1,'0') as p1, coalesce(p2,'0') as p2, coalesce(p3,'0') as p3, coalesce(p4,'0') as p4
 	from crosstab(
-	'select concat(acs.id_centro_salud,chr(45), extract(year from cs.fecha_control),chr(45), extract(month from cs.fecha_control),chr(45),extract(day from cs.fecha_control)) as key, 
-	ph.numero_paquete, count(ph.numero_paquete) as cantidad from subsidio.paquete_habilitado ph  
-    inner join rrhh.asignacion_centro_salud acs on  acs.id_asignacion_centrosalud = ph.id_asignacion_centrosalud 
-    inner join subsidio.control_subsidio cs on cs.id_control_subsidio = ph.idcontrolsubsidio
-	inner join subsidio.entrega_paquete ep on ep.idpaquetehabilitado = ph.id_paquete_habilitado 
+	'select concat(pds.id_municipio , chr(45), extract(year from ep.fecha_entrega),chr(45), extract(month from ep.fecha_entrega),chr(45),extract(day from ep.fecha_entrega)) as key, 
+		ph.numero_paquete, count(ph.numero_paquete) as cantidad 
+	from subsidio.paquete_habilitado ph  
+	join subsidio.entrega_paquete ep on ep.idpaquetehabilitado = ph.id_paquete_habilitado 
+	join subsidio.punto_distribucion_sedem pds on pds.id_punto_distribucion_sedem = ep.idpuntodistribucionsedem 
 	where ep.estado_registro
-	group by id_centro_salud, fecha_control,  numero_paquete order by 1, 2,3',	
+	group by pds.id_municipio, fecha_entrega, numero_paquete
+	order by 1,2,3',	
 	'select distinct numero_paquete as paquete from subsidio.paquete_habilitado order by 1'
 	) as ct (key text,p1 int4, p2 int4, p3 int4,p4 int4 )	
 ) paq
-inner join nucleo.asignacion_redsalud_centrosalud arc on arc.id_centro_salud = paq.id_centro_salud
-inner join nucleo.red_salud rs on rs.id_red_salud = arc.id_red_salud
-inner join nucleo.centro_salud cs on cs.id_centro_salud = paq.id_centro_salud
-inner join nucleo.municipio m on m.id_municipio = cs.id_municipio 
+inner join nucleo.municipio m on m.id_municipio = paq.id_municipio 
 inner join nucleo.provincia p on p.id_provincia = m.id_provincia 
 inner join nucleo.departamento d on d.id_departamento = p.id_departamento
-where paq.fecha_control between  $P{fechaInicio}  and $P{fechaFin} 
-and d.id_departamento::text ilike  $P{idDepartamento}  and m.id_municipio::text ilike $P{idMunicipio} 
-group by extract(year from paq.fecha_control),  extract(month from paq.fecha_control), d.codigo, d.descripcion,
+where 
+paq.fecha_entrega between  $P{fechaInicio}  and $P{fechaFin}  and 
+ d.id_departamento::text ilike  $P{idDepartamento}  and m.id_municipio::text ilike $P{idMunicipio} 
+group by extract(year from paq.fecha_entrega),  extract(month from paq.fecha_entrega), d.codigo, d.descripcion,
 p.codigo, p.descripcion, m.codigo, m.descripcion
-order by 3, 2]]>
+order by 3,2
+
+
+
+]]>
 	</queryString>
 	<field name="gestion" class="java.math.BigDecimal">
 		<property name="com.jaspersoft.studio.field.name" value="gestion"/>
@@ -147,26 +150,12 @@ order by 3, 2]]>
 		<initialValueExpression><![CDATA[0]]></initialValueExpression>
 	</variable>
 	<variable name="sumPaq4" class="java.lang.Integer" calculation="Sum">
-		<variableExpression><![CDATA[$F{p3}]]></variableExpression>
+		<variableExpression><![CDATA[$F{p4}]]></variableExpression>
 		<initialValueExpression><![CDATA[0]]></initialValueExpression>
 	</variable>
 	<background>
 		<band height="556" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="cm"/>
-			<image scaleImage="FillFrame" vAlign="Middle">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="453" width="569" height="103" uuid="541da480-e52b-442c-b62a-c4200d4c419d">
-					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<box>
-					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-				<imageExpression><![CDATA[$P{dirlogopie}]]></imageExpression>
-			</image>
 		</band>
 	</background>
 	<pageHeader>
