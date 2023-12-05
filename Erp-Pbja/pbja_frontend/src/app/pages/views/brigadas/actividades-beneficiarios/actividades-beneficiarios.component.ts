@@ -127,8 +127,6 @@ export class ActividadesBeneficiariosComponent implements OnInit {
               if(response.status==200){
                 Swal.fire('Alerta', response.mensaje, 'warning');
               } else if(response.status == 201){
-                //this.listarActividades();
-                //redirect
                 this.router.navigate(['/actividades']);
                 Swal.fire('Se finalizó la ACTIVIDAD!', `${response.mensaje}`, 'success');
               } else {
