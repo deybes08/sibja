@@ -301,6 +301,7 @@ export class ActividadesComponent implements OnInit {
   }
 
   verActividad(mActividad, item) {
+    this.actividad = item;
     this.ngModal.open(mActividad, this.modalOptions);
   }
 }

@@ -122,6 +122,7 @@ export class AmpliacionComponent implements OnInit {
   }
 
   close() {
+    this.reporteUrl='';
     this.ngModal.dismissAll();
   }
 

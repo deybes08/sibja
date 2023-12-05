@@ -367,7 +367,21 @@
         <h4 class="modal-title text-white">Actividad</h4>
     </div>
     <div class="modal-body">
-        Detalle Actividad
+        <div class="row">
+            <div class="col-lg-6">
+                <p><strong>Tipo Actividad:</strong> {{actividad.tipoActividad.descripcion}}</p>
+                <p><strong>Mes:</strong> {{actividad.mes}}</p>
+                <p><strong>Gestión:</strong> {{actividad.gestion.gestion}}</p>
+                <p><strong>Estado:</strong> {{actividad.estadoActividad}}</p>   
+            </div>
+            <div class="col-lg-6">
+                <p><strong>Departamento:</strong> {{actividad.municipio.provincia.departamento.descripcion}}</p>
+                <p><strong>Municipio:</strong> {{actividad.municipio.descripcion}}</p>
+                <p><strong>Lugar:</strong> {{actividad.lugar}}</p>
+                <p><strong>Desde:</strong> {{actividad.desde}}</p>
+                <p><strong>Hasta:</strong> {{actividad.hasta}}</p>
+            </div>
+        </div>     
     </div>
     <div class="modal-footer">
         <button 
