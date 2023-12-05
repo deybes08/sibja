@@ -39,9 +39,7 @@ and ep.entregado_brigada
 and d.id_departamento=$P{idDepartamento}
 and extract(month from ep.fecha_entrega) = $P{mes}
 and extract(year from ep.fecha_entrega) = $P{gestion}
-group by pds.nombre, m.descripcion, a.desde, pds.id_municipio 
-
-]]>
+group by pds.nombre, m.descripcion, a.desde, pds.id_municipio]]>
 	</queryString>
 	<field name="id" class="java.lang.Integer">
 		<property name="com.jaspersoft.studio.field.name" value="id"/>
@@ -317,7 +315,7 @@ group by pds.nombre, m.descripcion, a.desde, pds.id_municipio
 		</band>
 	</detail>
 	<summary>
-		<band height="148">
+		<band height="178">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<staticText>
 				<reportElement positionType="Float" mode="Opaque" x="3" y="-1" width="339" height="10" forecolor="#030000" backcolor="#63B4F6" uuid="7b1dc7dd-5e72-45b0-bb6d-128f53f23bfa">
@@ -389,14 +387,14 @@ group by pds.nombre, m.descripcion, a.desde, pds.id_municipio
 				<text><![CDATA[Dando conformidad a lo precedente, firmamos al pie de la misma.]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="30" y="120" width="170" height="20" uuid="a8ecfb4a-e370-4137-bd72-e9969c9001da"/>
+				<reportElement x="30" y="152" width="170" height="20" uuid="a8ecfb4a-e370-4137-bd72-e9969c9001da"/>
 				<textElement textAlignment="Center">
 					<font size="7" isBold="true"/>
 				</textElement>
 				<text><![CDATA[RESPONSABLE DE LA DISTRIBUIDORA O RESPONSABLE DE LA AGENCIA DEL SEDEM]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="321" y="120" width="150" height="20" uuid="7fc1726c-1f98-42e3-8154-2f1da7a3b9d2"/>
+				<reportElement x="321" y="152" width="150" height="20" uuid="7fc1726c-1f98-42e3-8154-2f1da7a3b9d2"/>
 				<textElement textAlignment="Center">
 					<font size="7" isBold="true"/>
 				</textElement>

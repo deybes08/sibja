@@ -109,7 +109,7 @@ export class ActividadesComponent implements OnInit {
     this.getAllTipoActivityEnable();
     this.getAllTipoActivityEnableEdith();
     this.parameterBrigade.mes = '*';
-    // this.listarActividades();
+    this.listarActividades();
   }
 
   getAllGestion() {
@@ -148,7 +148,6 @@ export class ActividadesComponent implements OnInit {
       .subscribe((response) => {
         this.actividades = response.content as Actividad[];
         this.total = response.totalElements;
-
         this.itemsPage = response.pageable.pageSize;
         this.currenPage = response.pageable.pageNumber + 1;
         this.totalElements = response.totalElements;

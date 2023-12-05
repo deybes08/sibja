@@ -23,6 +23,9 @@ import org.springframework.web.bind.annotation.RestController;
 import bo.gob.bja.suppv.Parametros.ParameterBrigade;
 import bo.gob.bja.suppv.entities.Actividad;
 import bo.gob.bja.suppv.entities.ActividadBeneficiaria;
+import bo.gob.bja.suppv.entities.Departamento;
+import bo.gob.bja.suppv.entities.Gestion;
+import bo.gob.bja.suppv.entities.TipoActividad;
 import bo.gob.bja.suppv.services.IActividadBeneficiariaService;
 import bo.gob.bja.suppv.services.IActividadService;
 
@@ -38,17 +41,28 @@ public class ActividadRestCtrl {
 
     @PostMapping("/actividad/search")
     public Page<Actividad> index(@RequestBody ParameterBrigade parameterBrigade) {
-
-        if(parameterBrigade.mes == "0") {
+                
+        if("0".equals(parameterBrigade.mes)) {
             parameterBrigade.mes = "*";
         }
-
-        if(parameterBrigade.departamento.getIdDepartamento() == 0) {
+        
+        if(parameterBrigade.departamento==null){
+            parameterBrigade.departamento = new Departamento();
+            parameterBrigade.departamento.setDescripcion("*");
+        }else if(parameterBrigade.departamento.getIdDepartamento() == 0){
             parameterBrigade.departamento.setDescripcion("*");
         }
-
-        if(parameterBrigade.tipoActividad.getIdParametrica() == 0) {
+        
+        if(parameterBrigade.tipoActividad==null){
+            parameterBrigade.tipoActividad = new TipoActividad();
             parameterBrigade.tipoActividad.setDescripcion("*");
+        }else if(parameterBrigade.departamento.getIdDepartamento() == 0){
+            parameterBrigade.tipoActividad.setDescripcion("*");
+        }
+        
+        if(parameterBrigade.gestion==null){
+            parameterBrigade.gestion = new Gestion();
+            parameterBrigade.gestion.setIdGestion(3L);
         }
         
         return actividadService.findAllActividadWithPagination(parameterBrigade.mes, 
