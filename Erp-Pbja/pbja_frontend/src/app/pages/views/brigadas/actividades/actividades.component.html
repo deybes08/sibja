@@ -129,7 +129,7 @@
                             <a 
                             class="btn btn-sm btn-info text-white" 
                             [hidden]="!(item.estadoActividad=='ANULADO' || item.estadoActividad=='FINALIZADO')"
-                            (click)="cancel(item)">
+                            (click)="verActividad(mActividad, item)">
                                 <i class="fa fa-eye"></i>
                             </a>                    
                         </td>
