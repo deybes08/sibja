@@ -64,11 +64,11 @@ export class EntregaPaqueteService {
   entregarPaquete(entregaPaqueteDTO: EntregaPaqueteDTO): Observable<any> {
     return this.http.post<any>(`${this.hostServicioSedem}`, entregaPaqueteDTO).pipe(
       catchError(e => {
-        console.log(e.error.mensaje);
-        swal.fire('Error al Crear', e.error.mensaje, 'error');
+        swal.fire('Error al Crear', e.error.message, 'error');
         return throwError(e);
       })
     );
   }
+
 
 }

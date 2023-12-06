@@ -14,14 +14,7 @@
 	<parameter name="gestion" class="java.lang.Integer"/>
 	<queryString language="SQL">
 		<![CDATA[select 1 as id, pds.nombre as distribuidora, m.descripcion as municipio, a.desde::text as fecha_viaje, count(bc.idpersona) as total_entregados, pds.id_municipio,
-(	
-	select count(ab.id_persona)
-	from subsidio.actividad_beneficiaria ab
-	join subsidio.actividad a on ab.id_actividad = a.id_actividad 
-	where a.mes = $P{mes_literal}
-	and a.id_municipio = pds.id_municipio 
-	and a.estado_registro and ab.estado_registro 
-)  as total_atendidas
+count(*) as total_atendidas
 from subsidio.entrega_paquete ep 
 join subsidio.paquete_habilitado ph on ep.idpaquetehabilitado = ph.id_paquete_habilitado 
 join subsidio.control_subsidio cs on ph.idcontrolsubsidio = cs.id_control_subsidio 

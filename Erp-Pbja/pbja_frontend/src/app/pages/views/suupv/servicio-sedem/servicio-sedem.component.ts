@@ -19,14 +19,16 @@ import { PuntoDistribucionService } from '../punto-distribucion/punto-distribuci
 export class ServicioSedemComponent implements OnInit {
 
   tituloPanel:string='Test Servicio SEDEM';
-  buscarBeneficiario:any={};
+  buscarBeneficiario:any={
+    nroDocumento:'12380211',
+    fechaNacimiento:'1994-06-13'
+  };
   total:number=0;
   carga:boolean=false;
   paquetes:any;
   beneficiario:any={};
   paqueteElegido:any={};
   modalOptions: NgbModalOptions;
-  fechaEntrega: Date = new Date();
   puntosDistribucion : TipoPuntoDistribucion[];
   idPuntoDistribucionSedem: number = 0;
 
@@ -40,7 +42,7 @@ export class ServicioSedemComponent implements OnInit {
       backdrop: 'static',
       backdropClass: 'customBackdrop',      
       keyboard: false,
-      size: 'lg'
+      size: 'md'
     };
   }
 
@@ -75,27 +77,40 @@ export class ServicioSedemComponent implements OnInit {
 
   modalEntrega(item, mEntregaPaquete){
     this.paqueteElegido= {
-      "fechaEntrega":"2023-05-31",
-      "horaEntrega":"10:00",
+      "fechaEntrega":this.formatoFecha(new Date()),
+      "horaEntrega":this.formatoHora(new Date()),
       "nroDistribucion":1,
-      "entregadoBrigada":true,
+      "entregadoBrigada":false,
       "idPaqueteHabilitado":item.codigo_paquete_habilitado,
       "idPuntoDistribucionSedem":1
     };
     this.ngModal.open(mEntregaPaquete, this.modalOptions);   
   }
 
-  entregarPaquete(){
-    this.paqueteElegido.idPuntoDistribucionSedem = this.idPuntoDistribucionSedem;
-    this.entregaPaqueteService.entregarPaquete(this.paqueteElegido).subscribe((response) => {  
+  entregarPaquete(){    
+    this.entregaPaqueteService.entregarPaquete(this.paqueteElegido).subscribe((response) => {        
       swal.fire('Entregado', `Paquete entregado`, 'success');
       this.close();
       this.getServicio();
-    });      
+    });
   }
 
   close() {
     this.ngModal.dismissAll();
+  }
+
+  formatoFecha(fecha:Date){
+    let dia = (fecha.getDate()).toString().padStart(2, '0');  
+    let mes = (fecha.getMonth()+1).toString().padStart(2, '0');
+    let anio = fecha.getFullYear();
+    return `${anio}-${mes}-${dia}`;
+  }
+
+  formatoHora(fecha:Date){
+    let hora = (fecha.getHours()).toString().padStart(2, '0');
+    let minuto = (fecha.getMinutes()).toString().padStart(2, '0');
+    let segundo = (fecha.getSeconds()).toString().padStart(2, '0');
+    return `${hora}:${minuto}:${segundo}`;
   }
 
 }

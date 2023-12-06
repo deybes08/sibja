@@ -16,4 +16,6 @@ public interface IPaqueteHabilitadoService {
     public PaqueteHabilitado verificarPaqueteEntregado(Long id);
     
     public List<PaqueteHabilitadosDTO> paqueteHabilitadoBrigada(Long idActividad);
+    
+    public List<PaqueteHabilitado> verificarBrigada(Long idPaquete);
 }

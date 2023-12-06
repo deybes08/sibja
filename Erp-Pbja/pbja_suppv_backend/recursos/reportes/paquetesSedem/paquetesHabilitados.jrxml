@@ -165,7 +165,7 @@ order by 3, 2]]>
 		<initialValueExpression><![CDATA[0]]></initialValueExpression>
 	</variable>
 	<variable name="sumPaq4" class="java.lang.Integer" calculation="Sum">
-		<variableExpression><![CDATA[$F{p3}]]></variableExpression>
+		<variableExpression><![CDATA[$F{p4}]]></variableExpression>
 		<initialValueExpression><![CDATA[0]]></initialValueExpression>
 	</variable>
 	<background>

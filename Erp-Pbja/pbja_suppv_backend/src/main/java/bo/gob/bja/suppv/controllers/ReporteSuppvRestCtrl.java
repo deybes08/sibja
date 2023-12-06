@@ -65,7 +65,7 @@ public class ReporteSuppvRestCtrl {
     
     @GetMapping("/reportesSuppv/reportePaquetesHabilitados/{desde}/{hasta}/{tipo}/{idDepartamento}/{idMunicipio}")
     public void reportePaquetesHabilitados(HttpServletResponse response, @PathVariable Date desde, @PathVariable Date hasta, @PathVariable String tipo, @PathVariable Long idDepartamento, @PathVariable Long idMunicipio) throws JRException, IOException, SQLException {
-        
+
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         Usuario usuario = usuarioService.findByUsuario(auth.getName());
                 
