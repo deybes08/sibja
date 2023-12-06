@@ -29,7 +29,7 @@
                                 <div class="mb-2">
                                     <a class="btn btn-sm btn-default mr-1" [routerLink]="[urlVolver]"><i class="fa fa-arrow-left"></i> Volver</a>
                                     <a class="btn btn-info btn-sm text-white mr-1" (click)="getCargarReporte(fPdf)"><i class="fa fa-search"></i> Ver más...</a> 
-                                    <a class="btn btn-success btn-sm text-white" (click)="finalizar(modalFinalizar)" *ngIf="actividad.estadoActividad== 'PENDIENTE' && beneficiariosAgregados.length>0"><i class="fa fa-check"></i> FINALIZAR</a> 
+                                    <a class="btn btn-success btn-sm text-white" (click)="finishActivity(actividad)" *ngIf="actividad.estadoActividad== 'PENDIENTE' && beneficiariosAgregados.length>0"><i class="fa fa-check"></i> FINALIZAR</a> 
                                 </div>                                 
                             </div>
                         </div>                

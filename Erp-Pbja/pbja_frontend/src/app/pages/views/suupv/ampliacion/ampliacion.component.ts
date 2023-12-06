@@ -122,6 +122,7 @@ export class AmpliacionComponent implements OnInit {
   }
 
   close() {
+    this.reporteUrl='';
     this.ngModal.dismissAll();
   }
 
@@ -162,10 +163,8 @@ export class AmpliacionComponent implements OnInit {
       removetag.removeChild(removetag.firstChild);
     }
 
-    //console.log(item);
     this.cargandoReporte = true;
     this.ampliacionesService.obtenerPdf(item.idAmpliacion).subscribe((response)=>{
-      //console.log(response);
       let data = response.pdf;
       let fileblob = this.b64toBlob(data, 'application/pdf');
       this.reporteUrl = window.URL.createObjectURL(fileblob);      

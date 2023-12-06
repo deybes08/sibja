@@ -288,14 +288,13 @@ group by d.descripcion, m.descripcion, pds.nombre, pds.id_punto_distribucion_sed
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="12" splitType="Stretch">
+		<band height="20" splitType="Stretch">
 			<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField textAdjust="StretchHeight">
-				<reportElement stretchType="ElementGroupHeight" x="3" y="0" width="88" height="12" uuid="7fbf96ef-1a34-4294-8793-936ac25d651b">
+				<reportElement stretchType="ElementGroupHeight" x="3" y="0" width="88" height="20" uuid="7fbf96ef-1a34-4294-8793-936ac25d651b">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
 					<pen lineWidth="1.0" lineStyle="Solid"/>
@@ -310,9 +309,8 @@ group by d.descripcion, m.descripcion, pds.nombre, pds.id_punto_distribucion_sed
 				<textFieldExpression><![CDATA[$F{departamento}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,###">
-				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="345" y="0" width="77" height="12" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="76952078-5971-4237-b872-00daec52cab1">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="345" y="0" width="77" height="20" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="76952078-5971-4237-b872-00daec52cab1">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.spacingBefore" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.firstLineIndent" value="px"/>
 				</reportElement>
@@ -330,7 +328,7 @@ group by d.descripcion, m.descripcion, pds.nombre, pds.id_punto_distribucion_sed
 				<textFieldExpression><![CDATA[$F{total_entregados}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,##0.##">
-				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="422" y="0" width="68" height="12" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="98b667f3-f88e-4e09-a2fd-6b29d78ba5f0">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="422" y="0" width="68" height="20" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="98b667f3-f88e-4e09-a2fd-6b29d78ba5f0">
 					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -349,10 +347,9 @@ group by d.descripcion, m.descripcion, pds.nombre, pds.id_punto_distribucion_sed
 				<textFieldExpression><![CDATA[$F{total_madres}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,##0.##">
-				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="289" y="0" width="56" height="12" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="cd4d8f7d-e2fe-4c48-b513-9e81adbd2c5d">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="289" y="0" width="56" height="20" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="cd4d8f7d-e2fe-4c48-b513-9e81adbd2c5d">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
 					<pen lineWidth="1.0"/>
@@ -368,11 +365,12 @@ group by d.descripcion, m.descripcion, pds.nombre, pds.id_punto_distribucion_sed
 				<textFieldExpression><![CDATA[$F{brigada}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,##0">
-				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="91" y="0" width="86" height="12" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="c617b7ff-5171-462c-8639-a9925c053ab9">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="91" y="0" width="86" height="20" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="c617b7ff-5171-462c-8639-a9925c053ab9">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.spacingBefore" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.firstLineIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box rightPadding="0">
 					<pen lineWidth="1.0"/>
@@ -388,10 +386,9 @@ group by d.descripcion, m.descripcion, pds.nombre, pds.id_punto_distribucion_sed
 				<textFieldExpression><![CDATA[$F{agencia}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,###">
-				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="233" y="0" width="56" height="12" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="165929af-8cbf-481f-ac6f-9f1c1ef30aed">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="233" y="0" width="56" height="20" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="165929af-8cbf-481f-ac6f-9f1c1ef30aed">
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="cm"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box rightPadding="0">
 					<pen lineWidth="1.0"/>
@@ -407,9 +404,8 @@ group by d.descripcion, m.descripcion, pds.nombre, pds.id_punto_distribucion_sed
 				<textFieldExpression><![CDATA[$F{rural}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,##0">
-				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="177" y="0" width="56" height="12" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="2c7d19b8-a36c-413f-988a-19582718c0b0">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="177" y="0" width="56" height="20" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="2c7d19b8-a36c-413f-988a-19582718c0b0">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box rightPadding="0">
 					<pen lineWidth="1.0"/>

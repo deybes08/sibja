@@ -110,19 +110,31 @@ export class ActividadesBeneficiariosComponent implements OnInit {
     });
   }
 
-  finalizar(modalFinalizar){        
-    this.ngModal.open(modalFinalizar, this.modalOptionsMd);
-  }
-
-  confirmaFinalizar(){
-    // this.actividadService.updateActividad(this.actividad).subscribe((response) => {      
-    //   this.close();
-    //   this.router.navigate(
-    //     [`/actividades`]      
-    //   );
-    // },(err) => {
-    //   Swal.fire('Atención!', err.error.mensaje, 'warning');
-    // });
+  finishActivity(actividad) {
+    Swal.fire({
+      title: 'Estás seguro?',
+      text: `Se finalizara la actividad.`,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#00acac',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Si, Finalizar!'
+    })
+      .then((result) => {
+        if (result.value) {
+          this.actividadService.finishActivity(actividad)
+            .subscribe((response) => {
+              if(response.status==200){
+                Swal.fire('Alerta', response.mensaje, 'warning');
+              } else if(response.status == 201){
+                this.router.navigate(['/actividades']);
+                Swal.fire('Se finalizó la ACTIVIDAD!', `${response.mensaje}`, 'success');
+              } else {
+                Swal.fire('Ocurrio un error', `${response.mensaje}`, 'error');
+              }
+            });
+        }
+      });
   }
 
   close() {

@@ -9,7 +9,6 @@ import java.io.OutputStream;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.sql.Connection;
-import java.sql.Date;
 import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.Map;
@@ -36,7 +35,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api")
 public class ConciliacionesRestCtrl {
-    
+
     @Autowired
     @Qualifier("primaryDataSource")
     private DataSource primaryDataSource;
@@ -48,19 +47,19 @@ public class ConciliacionesRestCtrl {
     private String rutareporte;
 
     private static org.slf4j.Logger logger = LoggerFactory.getLogger(ReporteSuppvRestCtrl.class);
-    
+
     @Autowired
     private IUsuarioService usuarioService;
-    
+
     @Autowired
     private IDepartamentoService departamentoService;
-    
+
     @GetMapping("/conciliacion/acta/{gestion}/{mes}/{idDepartamento}")
     public void reportePaquetesHabilitados(HttpServletResponse response, @PathVariable Integer gestion, @PathVariable Integer mes, @PathVariable Long idDepartamento) throws JRException, IOException, SQLException {
-                
+
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         Usuario usuario = usuarioService.findByUsuario(auth.getName());
-                
+
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();
         Path dirlogominsal = Paths.get(rutalogo).resolve("logo_min_salud.jpg").toAbsolutePath();
         Path dirlogosedem = Paths.get(rutalogo).resolve("logo_sedem.png").toAbsolutePath();
@@ -70,9 +69,9 @@ public class ConciliacionesRestCtrl {
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
-                
-        String tipo = "pdf";        
-        
+
+        String tipo = "pdf";
+
         Map<String, Object> datos = new HashMap<>();
         datos.put("dirlogo", dirlogo.toString());
         datos.put("dirlogominsal", dirlogominsal.toString());
@@ -88,7 +87,7 @@ public class ConciliacionesRestCtrl {
         datos.put("idDepartamento", idDepartamento);
         datos.put("departamento", departamentoService.findById(idDepartamento).getDescripcion());
 
-        try ( Connection conexion = primaryDataSource.getConnection();) {
+        try (Connection conexion = primaryDataSource.getConnection();) {
 
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
             response.setContentType("application/x-pdf");
@@ -101,49 +100,49 @@ public class ConciliacionesRestCtrl {
             logger.error(e.toString());
         }
     }
-    
-    public String formatoMes (Integer mes){
+
+    public String formatoMes(Integer mes) {
         String mesLiteral = "";
         switch (mes) {
-            case 1:    
+            case 1:
                 mesLiteral = "ENERO";
                 break;
-            case 2:                
+            case 2:
                 mesLiteral = "FEBRERO";
                 break;
-            case 3:                
+            case 3:
                 mesLiteral = "MARZO";
                 break;
-            case 4:                
+            case 4:
                 mesLiteral = "ABRIL";
                 break;
-            case 5:                
+            case 5:
                 mesLiteral = "MAYO";
                 break;
-            case 6:                
+            case 6:
                 mesLiteral = "JUNIO";
                 break;
-            case 7:                
+            case 7:
                 mesLiteral = "JULIO";
                 break;
-            case 8:                
+            case 8:
                 mesLiteral = "AGOSTO";
                 break;
-            case 9:                
+            case 9:
                 mesLiteral = "SEPTIEMBRE";
                 break;
-            case 10:                
+            case 10:
                 mesLiteral = "OCTUBRE";
                 break;
-            case 11:                
+            case 11:
                 mesLiteral = "NOVIEMBRE";
                 break;
-            case 12:                
+            case 12:
                 mesLiteral = "DICIEMBRE";
                 break;
             default:
                 throw new AssertionError();
         }
         return mesLiteral;
-    } 
+    }
 }
