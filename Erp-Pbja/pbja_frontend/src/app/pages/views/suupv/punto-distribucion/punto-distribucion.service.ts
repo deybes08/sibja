@@ -5,6 +5,7 @@ import { Observable, throwError } from 'rxjs';
 import { catchError, map, tap } from 'rxjs/operators';
 import { Municipio } from '../../../../entities/municipio';
 import { PuntoDistribucionSedem } from '../../../../entities/suppv/puntoDistribucionSedem';
+import { TipoPuntoDistribucion } from '../../../../entities/suppv/tipo-punto-distribucion';
 
 @Injectable({
   providedIn: 'root'
@@ -14,6 +15,10 @@ export class PuntoDistribucionService {
   private host=`${environment.host}/api/puntoDistribucionSedem`;
 
   constructor(private http: HttpClient) { }
+
+  getAllPuntoDistribucion(): Observable<TipoPuntoDistribucion[]> {
+    return this.http.get<TipoPuntoDistribucion[]>(this.host);
+  }
 
   getPuntoDistribucionByMunicipio(page: number, municipio: Municipio): Observable<any> {
     
