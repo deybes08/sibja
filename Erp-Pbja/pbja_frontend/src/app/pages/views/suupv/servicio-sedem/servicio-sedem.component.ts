@@ -20,8 +20,8 @@ export class ServicioSedemComponent implements OnInit {
 
   tituloPanel:string='Test Servicio SEDEM';
   buscarBeneficiario:any={
-    nroDocumento:'12380211',
-    fechaNacimiento:'1994-06-13'
+    nroDocumento:'',
+    fechaNacimiento:''
   };
   total:number=0;
   carga:boolean=false;
