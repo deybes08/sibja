@@ -5,9 +5,10 @@ import { Departamento } from "../../../../entities/departamento";
 import { Municipio } from "../../../../entities/municipio";
 import { MunicipioService } from "../../services/municipio/municipio.service";
 import { DepartamentoService } from "../../services/departamento/departamento.service";
-import { ActividadDTO } from "../../../../entities/brigadas/actividadDTO";
 import { ActividadService } from "./actividad.service";
-import swal from "sweetalert2";
+import {catchError} from 'rxjs/operators';
+import swal from 'sweetalert2';
+import {throwError} from 'rxjs';
 import { tap } from "rxjs/operators";
 import { GestionService } from "../../services/gestion/gestion.service";
 import { Gestion } from "../../../../entities/bja/Gestion";
@@ -59,6 +60,9 @@ export class ActividadesComponent implements OnInit {
   parameterBrigade: ParameterBrigade = new ParameterBrigade;
   tipoActividades: TipoActividad[];
   tipoActividadesSearch: TipoActividad[];
+  tipo:string;
+  reporteUrl:string;
+  cargando:boolean;
 
   /*******Para paginador*******/
   itemsPage: number;
@@ -220,8 +224,7 @@ export class ActividadesComponent implements OnInit {
 
   registrar() {
     this.actividad.gestion = this.parameterBrigade.gestion;
-    this.actividadService
-      .createActividad(this.actividad)
+    this.actividadService.createActividad(this.actividad)
       .subscribe((response) => {
         if(response.status==200){
           swal.fire('Alerta', response.mensaje, 'warning');
@@ -296,12 +299,68 @@ export class ActividadesComponent implements OnInit {
     this.ngModal.open(modalBajaActividad, this.modalOptionsMd);
   }
 
-  getCargarReporte(mPdf, item) {
-    this.ngModal.open(mPdf, this.modalOptionsPDF);
-  }
-
   verActividad(mActividad, item) {
     this.actividad = item;
     this.ngModal.open(mActividad, this.modalOptions);
+  }
+
+  getCargarReporte(mPdf, item, tipo:string){
+    //console.log(item);
+    this.cargando = true;
+    let id = item.idActividad;
+    if (tipo === 'pdf') {
+      this.ngModal.open(mPdf, this.modalOptionsPDF);
+      this.tipo = 'pdf';
+      this.deletehijo(id);
+    } else {
+      this.tipo = 'xlsx';
+      this.getReporte(id);
+    }
+  }
+
+  deletehijo(id) {
+    const removetag = document.getElementById('pdfvizualizador');
+    while (removetag.firstChild) {
+      removetag.removeChild(removetag.firstChild);
+    }
+    this.getReporte(id);
+  }
+
+  getReporte(id:number) { 
+    this.actividadService.getReporteActividad(id, this.tipo).pipe(
+      catchError(e => {
+        swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        this.cargando = false;
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/' + this.tipo});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.cargando = false;
+      this.visualizarReporte();
+    });    
+  }
+
+  visualizarReporte() {
+    if (this.tipo === 'pdf') {
+
+      const reporte = document.createElement('embed');
+      reporte.setAttribute('style', 'display:block;');
+      reporte.src = this.reporteUrl;
+      reporte.type = 'application/pdf';
+      reporte.width = '100%';
+      reporte.height = '600px';
+      document.getElementById('pdfvizualizador').appendChild(reporte);
+    }
+
+    if (this.tipo === 'xlsx') {
+      const reporte = document.createElement('a');
+      reporte.setAttribute('style', 'display:none;');
+      document.body.appendChild(reporte);
+      reporte.href = this.reporteUrl;
+      reporte.download = 'Actividad.' + this.tipo;
+      reporte.click();
+    }
+
   }
 }

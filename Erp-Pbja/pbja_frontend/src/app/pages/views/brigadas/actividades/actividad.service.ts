@@ -6,12 +6,16 @@ import { environment } from '../../../../../environments/environment';
 import swal from 'sweetalert2';
 import { Actividad } from '../../../../entities/brigadas/actividad';
 import { ParameterBrigade } from '../../../../entities/Parametros/ParameterBrigade';
+import { httpOptionsPDF } from '../../../../config/constantes';
+
 @Injectable({
   providedIn: 'root'
 })
 export class ActividadService {
 
   private host = `${environment.host}/api/actividad`;
+
+  private hostReportes = `${environment.host}/api/reporte`;
 
   constructor(private http: HttpClient) { }
 
@@ -92,4 +96,7 @@ export class ActividadService {
     );
   }
   
+  getReporteActividad(id:number, tipo:string): Observable<any> {
+    return this.http.get<any>(`${this.hostReportes}/reportesActividad/${id}/${tipo}`, httpOptionsPDF);
+  }
 }
