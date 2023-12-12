@@ -17,6 +17,7 @@ public interface IActividadDao extends JpaRepository<Actividad, Long> {
             + "join seguridad.usuario u on u.usuario = a.usuario_creacion \n"
             + "join nucleo.persona p2 on u.idpersona = p2.idpersona \n"
             + "where a.estado_registro and a.estado_actividad = 'FINALIZADO'\n"
+            + "and current_date between a.desde and a.hasta \n"
             + "and extract(year from a.desde) = :gestion and extract(month from a.desde) = :mes and m.codigo  = :codigoMunicipio\n", nativeQuery = true)
     public List<Object[]> listaActividades(String codigoMunicipio, Integer mes, Integer gestion);
     

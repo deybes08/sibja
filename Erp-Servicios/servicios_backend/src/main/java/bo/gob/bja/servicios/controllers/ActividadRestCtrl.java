@@ -40,7 +40,7 @@ public class ActividadRestCtrl {
                 description = "Petición Correcta",
                 content = {
                     @Content(mediaType = "application/json",
-                            schema = @Schema(implementation = ActividadBeneficiariaResponse.class))
+                            schema = @Schema(implementation = ActividadResponse.class))
                 }
         ),
         @ApiResponse(

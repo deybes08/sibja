@@ -159,6 +159,14 @@ public class EntregaPaqueteRestCtrl {
             res.setState("WARNING");
             return new ResponseEntity<>(res, HttpStatus.BAD_REQUEST);
         }
+                
+        //verificar si es entregado en brigada debe estar en una brigada o feria
+        if (entregaPaquete.getEntregadoBrigada() && (paqueteHabilitadoService.verificarBrigada(entregaPaquete.getIdPaqueteHabilitado())).isEmpty() ) {
+            res.setCode("400");
+            res.setMessage("El paquete con ID: " + entregaPaquete.getIdPaqueteHabilitado() + " no es parte de una brigada");
+            res.setState("WARNING");
+            return new ResponseEntity<>(res, HttpStatus.BAD_REQUEST);
+        }
 
         try {
             PaqueteHabilitado paqueteHabilitado = paqueteHabilitadoService.findById(entregaPaquete.getIdPaqueteHabilitado());

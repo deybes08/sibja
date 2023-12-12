@@ -112,7 +112,9 @@ public interface IPaqueteHabilitadoDao extends JpaRepository<PaqueteHabilitado, 
             + ") medico on \n"
             + "ph.id_asignacion_centrosalud = medico.id_asignacion_centrosalud \n"
             + "where ph.id_paquete_habilitado not in(select et.idpaquetehabilitado from subsidio.entrega_paquete et where et.estado_registro) and \n"
-            + "concat(p.nro_documento, p.complemento) = :nroDocumento \n"
+            + "p.idpersona not in (select ab.id_persona  from subsidio.actividad_beneficiaria ab join subsidio.actividad a on a.id_actividad = ab.id_actividad\n" 
+            + "where ab.estado_registro and current_date between a.desde and a.hasta ) \n"
+            + "and concat(p.nro_documento, p.complemento) = :nroDocumento \n"
             + "and p.fecha_nacimiento = :fechaNacimiento \n"
             + "and s.numero_formulario_suppv != '' \n"
             + "and s.estado_registro = true \n"
@@ -222,14 +224,28 @@ public interface IPaqueteHabilitadoDao extends JpaRepository<PaqueteHabilitado, 
             + "inner join rrhh.asignacion_centro_salud acs on \n"
             + "	acs.id_documento_asignacion = da.id_documento_asignacion \n"
             + ") medico on \n"
-            + "ph.id_asignacion_centrosalud = medico.id_asignacion_centrosalud             \n"
+            + "ph.id_asignacion_centrosalud = medico.id_asignacion_centrosalud join subsidio.actividad a on ab.id_actividad = a.id_actividad \n"
             + "where ph.id_paquete_habilitado not in(select et.idpaquetehabilitado from subsidio.entrega_paquete et where et.estado_registro)  \n"
             + "and ab.id_actividad = :idActividad\n"
             + "and s.numero_formulario_suppv != '' \n"
             + "and s.estado_registro = true \n"
             + "and ab.estado_registro = true \n"
+            + "and current_date between a.desde and a.hasta \n"
             + "and s.estado_subsidio in ('ACTIVO','FINALIZADO')"
             + "--and cs.fecha_control > TO_DATE(extract(year from current_date) || '-' || TO_CHAR((extract(month from current_date ) - 11), 'fm00') || '-01','YYYY-MM-DD')"
             + "order by ph.numero_paquete", nativeQuery = true)
     public List<Object[]> paqueteHabilitadoBrigada(Long idActividad);
+
+    @Query(value = " select ph.*\n"
+            + "from subsidio.paquete_habilitado ph\n"
+            + "join subsidio.control_subsidio cs on ph.idcontrolsubsidio = cs.id_control_subsidio \n"
+            + "join subsidio.subsidio s on s.id_subsidio = cs.idsubsidio\n"
+            + "join nucleo_bono.embarazo e on e.id_inscripcion = s.idinscripcion\n"
+            + "join nucleo_bono.beneficiario_condicion bc on e.id_beneficiario_condicion = bc.id_beneficiario_condicion \n"
+            + "join subsidio.actividad_beneficiaria ab on ab.id_persona = bc.idpersona \n"
+            + "where id_paquete_habilitado = :idPaquete\n"
+            + "and ph.estado_registro and ph.estado = 'ACTIVO'\n"
+            + "and cs.estado_registro and s.estado_registro \n"
+            + "and bc.estado_registro and ab.estado_registro ", nativeQuery = true)
+    public List<PaqueteHabilitado> verificarBrigada(Long idPaquete);
 }

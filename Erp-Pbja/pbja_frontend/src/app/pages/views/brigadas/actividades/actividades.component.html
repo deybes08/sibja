@@ -129,7 +129,7 @@
                             <a 
                             class="btn btn-sm btn-info text-white" 
                             [hidden]="!(item.estadoActividad=='ANULADO' || item.estadoActividad=='FINALIZADO')"
-                            (click)="verActividad(mActividad, item)">
+                            (click)="getCargarReporte(mPdf, item, 'pdf')">
                                 <i class="fa fa-eye"></i>
                             </a>                    
                         </td>
@@ -348,7 +348,11 @@
         <h4 class="modal-title text-white">Reporte Actividad</h4>
     </div>
     <div class="modal-body">
-        PDF
+        <div class="alert alert-info" *ngIf="cargando">
+            <span class="spinner align-bottom"></span> <br>
+            <p class="text text-center text-blue"><b>CARGANDO INFORMACION ...</b></p>  
+        </div>  
+        <div id="pdfvizualizador"></div>  
     </div>
     <div class="modal-footer">
         <button 

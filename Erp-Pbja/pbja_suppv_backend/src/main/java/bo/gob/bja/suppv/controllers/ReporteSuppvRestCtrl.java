@@ -65,7 +65,7 @@ public class ReporteSuppvRestCtrl {
     
     @GetMapping("/reportesSuppv/reportePaquetesHabilitados/{desde}/{hasta}/{tipo}/{idDepartamento}/{idMunicipio}")
     public void reportePaquetesHabilitados(HttpServletResponse response, @PathVariable Date desde, @PathVariable Date hasta, @PathVariable String tipo, @PathVariable Long idDepartamento, @PathVariable Long idMunicipio) throws JRException, IOException, SQLException {
-        
+
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         Usuario usuario = usuarioService.findByUsuario(auth.getName());
                 
@@ -222,7 +222,7 @@ public class ReporteSuppvRestCtrl {
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();
         Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();
         Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();
-        Path reporte = Paths.get(rutareporte + "/paquetesSedem").resolve("paquetesEntregadosSedem.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte + "/paquetesSedem").resolve("paquetesEntregados.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
@@ -290,7 +290,7 @@ public class ReporteSuppvRestCtrl {
     
     @GetMapping("/reportesSuppv/paquetesEntregadosSedem/{desde}/{hasta}/{tipo}/{idDepartamento}/{idMunicipio}")
     public void paquetesEntregadosSedem(HttpServletResponse response, @PathVariable Date desde, @PathVariable Date hasta, @PathVariable String tipo, @PathVariable Long idDepartamento, @PathVariable Long idMunicipio) throws JRException, IOException, SQLException {
-        
+       
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         Usuario usuario = usuarioService.findByUsuario(auth.getName());
                 

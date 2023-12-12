@@ -15,8 +15,8 @@ export class AmpliacionComponent implements OnInit {
 
   tituloPanel:string='Test Servicio SEDEM';
   buscarBeneficiario:any={
-    nroDocumento: '8558768',
-    fechaNacimiento: '1988-08-15'
+    nroDocumento: '',
+    fechaNacimiento: ''
   };
   total:number=0;
   carga:boolean=false;
@@ -47,7 +47,6 @@ export class AmpliacionComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.getServicio(); 
     this.respaldo = null;   
   }
 
