@@ -87,11 +87,6 @@ where a.id_actividad = $P{id}]]>
 		<property name="com.jaspersoft.studio.field.label" value="observacion"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="actividad"/>
 	</field>
-	<field name="tipo" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="tipo"/>
-		<property name="com.jaspersoft.studio.field.label" value="tipo"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="actividad"/>
-	</field>
 	<field name="usuario_creacion" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="usuario_creacion"/>
 		<property name="com.jaspersoft.studio.field.label" value="usuario_creacion"/>
