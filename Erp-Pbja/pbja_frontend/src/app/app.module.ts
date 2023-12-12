@@ -101,6 +101,7 @@ import { AmpliacionComponent } from './pages/views/suupv/ampliacion/ampliacion.c
 import { ReportePaquetesComponent } from './pages/views/suupv/reporte-suppv/reporte-paquetes.component';
 import { ReportePaquetesSedemComponent } from './pages/views/suupv/reporte-suppv-sedem/reporte-paquetes-sedem.component';
 import { ActaComponent } from './pages/views/suupv/conciliaciones/acta/acta.component';
+import { EntregaBrigadasComponent } from './pages/views/brigadas/entrega-brigadas/entrega-brigadas.component';
 
 @NgModule({
   declarations: [
@@ -159,6 +160,7 @@ import { ActaComponent } from './pages/views/suupv/conciliaciones/acta/acta.comp
     ReportePaquetesComponent,
     ReportePaquetesSedemComponent,
     ActaComponent,
+    EntregaBrigadasComponent,
   ],
   imports: [
     AppRoutingModule,

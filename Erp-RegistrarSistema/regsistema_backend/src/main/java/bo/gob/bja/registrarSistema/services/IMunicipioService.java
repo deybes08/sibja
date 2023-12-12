@@ -35,4 +35,6 @@ public interface IMunicipioService {
     public List<Municipio> findMunicipiosPorDepartamento(Long idDepartamento);
 
     public List<Municipio> findMunicipiosByDepartamento(Long idDepartamento);
+
+    public List<Municipio> findAllMunicipiosActivos();
 }

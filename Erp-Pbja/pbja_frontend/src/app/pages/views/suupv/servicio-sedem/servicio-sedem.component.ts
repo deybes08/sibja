@@ -78,7 +78,7 @@ export class ServicioSedemComponent implements OnInit {
       "fechaEntrega":"2023-05-31",
       "horaEntrega":"10:00",
       "nroDistribucion":1,
-      "entregadoBrigada":true,
+      "entregadoBrigada":false,
       "idPaqueteHabilitado":item.codigo_paquete_habilitado,
       "idPuntoDistribucionSedem":1
     };

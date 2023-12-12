@@ -16,6 +16,10 @@ export class MunicipioService {
 
   constructor(private http: HttpClient) { }
 
+  getAllMunicipiosActivosBolivia(): Observable<Municipio[]> {
+    return this.http.get<Municipio[]>(`${this.host}/activos`);
+  }
+
   getAllMunicipiosActivos(provincia: Provincia): Observable<Municipio[]> {
     return this.http.get<Municipio[]>(`${this.host}/activos/${provincia.idProvincia}`);
   }
