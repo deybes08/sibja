@@ -2,7 +2,7 @@ package bo.gob.bja.suppv.entities;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.io.Serializable;
-import java.sql.Date;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -39,8 +39,8 @@ public class Actividad implements Serializable{
     private Municipio municipio;   
     
     private String lugar;
-    private Date desde;
-    private Date hasta;
+    private LocalDate desde;
+    private LocalDate hasta;
     private String observacion;
     @Column(name = "estado_actividad")
     private String estadoActividad;
