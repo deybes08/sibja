@@ -95,7 +95,7 @@ public class ActividadRestCtrl {
 
     @PostMapping("/actividad")
     public ResponseEntity<?> create(@RequestBody Actividad actividad) {
-
+                
         Actividad actividadNew = null;
         Map<String, Object> response = new HashMap<>();
 

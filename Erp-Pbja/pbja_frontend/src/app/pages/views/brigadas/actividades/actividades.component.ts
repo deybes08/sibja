@@ -224,6 +224,7 @@ export class ActividadesComponent implements OnInit {
 
   registrar() {
     this.actividad.gestion = this.parameterBrigade.gestion;
+    //console.log(this.actividad);
     this.actividadService.createActividad(this.actividad)
       .subscribe((response) => {
         if(response.status==200){
