@@ -61,22 +61,6 @@ export class ReportePaquetesSedemComponent implements OnInit {
     }
 
   }
-  getCargarReporteExcel(tipo:string){
-    // this.cargando = true;
-
-    // this.reporteService.getReportePaquetesSedem(this.parametrosReportePersonal).pipe(
-    //   catchError(e => {
-    //     swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
-    //     this.cargando = false;
-    //     return throwError(e);
-    //   })
-    // ).subscribe(data => {
-    //   const file = new Blob([data], {type: 'application/' + this.parametrosReportePersonal.tipo});
-    //   this.reporteUrl = window.URL.createObjectURL(file);
-    //   this.cargando = false;
-    //   this.visualizarReporte();
-    // });
-  }
 
   deletehijo() {
     const removetag = document.getElementById('pdfvizualizador');

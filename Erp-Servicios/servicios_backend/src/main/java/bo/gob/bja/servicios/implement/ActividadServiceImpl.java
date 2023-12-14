@@ -39,7 +39,7 @@ public class ActividadServiceImpl implements IActividadService {
             actividad.setCodigo_provincia(objeto[7].toString());
             actividad.setCodigo_municipio(objeto[8].toString());
 
-            actividad.setTotal_paquetes(Integer.valueOf(objeto[9].toString()));
+            actividad.setTotal_beneficiarias(Integer.valueOf(objeto[9].toString()));
 
             actividades.add(actividad);
         }
