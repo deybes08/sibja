@@ -4,7 +4,6 @@ import { Actividad } from "../../../../entities/brigadas/actividad";
 import { Departamento } from "../../../../entities/departamento";
 import { Municipio } from "../../../../entities/municipio";
 import { MunicipioService } from "../../services/municipio/municipio.service";
-import { DepartamentoService } from "../../services/departamento/departamento.service";
 import { ActividadService } from "./actividad.service";
 import {catchError} from 'rxjs/operators';
 import swal from 'sweetalert2';
@@ -15,6 +14,7 @@ import { Gestion } from "../../../../entities/bja/Gestion";
 import { ParameterBrigade } from "../../../../entities/Parametros/ParameterBrigade";
 import { TipoActividadService } from "../../services/tipo-actividad/tipo-actividad.service";
 import { TipoActividad } from "../../../../entities/brigadas/TipoActividad";
+import { UsuarioService } from "../../usuario/usuario.service";
 
 @Component({
   selector: "app-actividades",
@@ -82,7 +82,7 @@ export class ActividadesComponent implements OnInit {
   constructor(
     private ngModal: NgbModal,
     private municipiosServices: MunicipioService,
-    private departamentoServices: DepartamentoService,
+    private usuarioService: UsuarioService,
     private actividadService: ActividadService,
     private gestionService: GestionService,
     private tipoActividadService: TipoActividadService
@@ -164,7 +164,16 @@ export class ActividadesComponent implements OnInit {
     this.listarActividades();
   }
 
-  async getAllDepartamento() {
+  getAllDepartamento () {
+    this.usuarioService.getAllDepartamentosUsuarioBase().subscribe((data) => {
+      this.departamentos = data.departamentos;
+      if (this.departamentos.length != 0) {
+        this.parameterBrigade.departamento = this.departamentos[0];
+      }
+    });
+  }
+  
+  /*async getAllDepartamento() {
     await this.departamentoServices
       .getAllDepartamentosActivosReporte()
       .subscribe((response) => {
@@ -173,7 +182,7 @@ export class ActividadesComponent implements OnInit {
           this.parameterBrigade.departamento = this.departamentos[0];
         }
       });
-  }
+  }*/
 
   getAllMunicipios(id: number) {
     this.municipiosServices
