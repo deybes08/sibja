@@ -117,7 +117,7 @@ public interface IPaqueteHabilitadoDao extends JpaRepository<PaqueteHabilitado, 
             + "and s.numero_formulario_suppv != '' \n"
             + "and s.estado_registro = true \n"
             + "and s.estado_subsidio in ('ACTIVO','FINALIZADO')\n"
-            + "and cs.fecha_control > TO_DATE(extract(year from current_date) || '-' || TO_CHAR((extract(month from current_date ) - 11), 'fm00') || '-01','YYYY-MM-DD')\n"
+            + "and cs.fecha_control > cast(current_date - interval '12 month' as date)\n"
             + "--and current_date <= ph.fecha_vigente \n"
             + "order by ph.numero_paquete\n"
             + "\n", nativeQuery = true)
@@ -231,7 +231,7 @@ public interface IPaqueteHabilitadoDao extends JpaRepository<PaqueteHabilitado, 
             + "and ab.estado_registro = true \n"
             + "and current_date between a.desde and a.hasta \n"
             + "and s.estado_subsidio in ('ACTIVO','FINALIZADO')"
-            + "--and cs.fecha_control > TO_DATE(extract(year from current_date) || '-' || TO_CHAR((extract(month from current_date ) - 11), 'fm00') || '-01','YYYY-MM-DD')"
+            + "--and cs.fecha_control > cast(current_date - interval '12 month' as date)"
             + "order by ph.numero_paquete", nativeQuery = true)
     public List<Object[]> paqueteHabilitadoBrigada(Long idActividad);
 
