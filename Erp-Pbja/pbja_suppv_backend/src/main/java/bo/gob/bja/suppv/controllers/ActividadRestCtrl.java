@@ -48,21 +48,21 @@ public class ActividadRestCtrl {
         
         if(parameterBrigade.departamento==null){
             parameterBrigade.departamento = new Departamento();
-            parameterBrigade.departamento.setDescripcion("*");
+            parameterBrigade.departamento.setDescripcion("%");
         }else if(parameterBrigade.departamento.getIdDepartamento() == 0){
-            parameterBrigade.departamento.setDescripcion("*");
+            parameterBrigade.departamento.setDescripcion("%");
         }
         
-        if(parameterBrigade.tipoActividad==null){
+        if(parameterBrigade.tipoActividad==null || parameterBrigade.tipoActividad.idParametrica==0){
             parameterBrigade.tipoActividad = new TipoActividad();
-            parameterBrigade.tipoActividad.setDescripcion("*");
+            parameterBrigade.tipoActividad.setDescripcion("%");
         }else if(parameterBrigade.departamento.getIdDepartamento() == 0){
-            parameterBrigade.tipoActividad.setDescripcion("*");
+            parameterBrigade.tipoActividad.setDescripcion("%");
         }
         
         if(parameterBrigade.gestion==null){
             parameterBrigade.gestion = new Gestion();
-            parameterBrigade.gestion.setIdGestion(3L);
+            parameterBrigade.gestion.setIdGestion(4L);
         }
         
         return actividadService.findAllActividadWithPagination(parameterBrigade.mes, 

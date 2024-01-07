@@ -26,8 +26,8 @@ public interface IActividadDao extends JpaRepository<Actividad, Long> {
             + "where \n"
             + "  a.mes like concat('%', replace(:mes, '*', '%'), '%') \n"
             + "  and a.id_gestion = :gestion \n"
-            + "  and d.descripcion like concat('%', replace(:departamento, '*', '%'), '%') \n"
-            + "  and p1.descripcion like concat('%', replace(:tipoActividad, '*', '%'), '%') \n"
+            + "  and d.descripcion like concat('%', :departamento, '%') \n"
+            + "  and p1.descripcion like concat('%', :tipoActividad, '%') \n"
             + "  and a.estado_registro = true \n"
             + "order by a.id_actividad desc", countQuery = "select count(*) \n"
                     + "from \n"
@@ -45,8 +45,8 @@ public interface IActividadDao extends JpaRepository<Actividad, Long> {
                     + "where \n"
                     + "a.mes like concat('%', replace(:mes, '*', '%'), '%') \n"
                     + "and a.id_gestion = :gestion \n"
-                    + "and d.descripcion like concat('%', replace(:departamento, '*', '%'), '%') \n"
-                    + "and p1.descripcion like concat('%', replace(:tipoActividad, '*', '%'), '%') \n"
+                    + "and d.descripcion like concat('%', :departamento, '%') \n"
+                    + "and p1.descripcion like concat('%', :tipoActividad, '%') \n"
                     + "and a.estado_registro = true", nativeQuery = true)
     Page<Actividad> findAllActividadWithPagination(String mes, String departamento, Pageable pageable, Long gestion,
             String tipoActividad);
