@@ -93,6 +93,7 @@ public interface IPaqueteHabilitadoDao extends JpaRepository<PaqueteHabilitado, 
             + "	s.id_subsidio = ats.id_subsidio \n"
             + "where \n"
             + "	ats.estado_registro = true \n"
+            + " and ats.estado \n"
             + ") titular on \n"
             + "titular.id_subsidio = s.id_subsidio \n"
             + "inner join ( \n"
