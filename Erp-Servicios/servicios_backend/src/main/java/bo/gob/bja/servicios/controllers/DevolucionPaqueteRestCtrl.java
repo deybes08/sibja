@@ -90,7 +90,7 @@ public class DevolucionPaqueteRestCtrl {
         try {
             PaqueteHabilitado paqueteHabilitado = paqueteHabilitadoService.findById(idPaqueteHabilitado);
 
-            paqueteHabilitado.setEstado("PENDIENTE");
+            paqueteHabilitado.setEstado("ACTIVO");
             paqueteHabilitadoService.save(paqueteHabilitado);
 
             EntregaPaquete entregaPaquete = entregaPaqueteService.findByIdPaqueteHabilitado(idPaqueteHabilitado);
