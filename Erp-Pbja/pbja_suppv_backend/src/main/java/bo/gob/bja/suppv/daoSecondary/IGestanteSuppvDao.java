@@ -41,7 +41,7 @@ public interface IGestanteSuppvDao extends JpaRepository<GestanteSuppv, Long> {
         + "on cm.id = co.IdCorresponsabilidadMadre \n"
         + "where cm.Id = cr.Id and (co.PesoKg != 0 and co.TallaCm != 0) \n"
         + "and co.NumeroControl not in (5,6))) = convert(date,cm.FechaControlReal) \n"
-        + "and DateDiff(Month, cr.FechaUltimaMenstruacion, GETDATE() + 1) > 5 \n"
+        ///+ "and DateDiff(Month, cr.FechaUltimaMenstruacion, GETDATE() + 1) > 5 \n"
         + "and ma.DocumentoIdentidad = :documento and cast(ma.FechaNacimiento as date) = :nacimiento"
         , nativeQuery = true)
         List<GestanteSuppv> buscaDatosPersonaGestanteBja(String documento, Date nacimiento);
