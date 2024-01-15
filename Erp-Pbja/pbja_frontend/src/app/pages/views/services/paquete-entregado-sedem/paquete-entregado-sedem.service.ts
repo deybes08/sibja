@@ -13,7 +13,7 @@ import { catchError, map, tap } from 'rxjs/operators';
 export class PaqueteEntregadoSedemService {
 
   private host = `${environment.host}/api/paqueteEntregadoSedem`;
-  private hostSedem = `https://api-pruebas.sedem.gob.bo/apipedido//api/Bono/obtieneEntregaPaquete`;
+  private hostSedem = `https://api-produccion.subsidio.gob.bo/apipedido/api/Bono/obtieneEntregaPaquete`;
 
   private keySedem = keySedem;
 
