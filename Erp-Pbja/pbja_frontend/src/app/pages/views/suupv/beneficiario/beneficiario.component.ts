@@ -192,6 +192,8 @@ export class BeneficiarioComponent implements OnInit {
       this.beneficiario = item;
     }
 
+    this.beneficiario.complemento = '';
+    this.beneficiario.extension = '';
     this.ngModal.open(verificar, this.modalOptions);   
   }
 
@@ -212,12 +214,14 @@ export class BeneficiarioComponent implements OnInit {
       this.beneficiario.pais = pais;
       this.pais = pais;
     }
+
     if(tipoDocumento.idTipoDocumento == 1) {
       this.verElementosComplemento = true;
       this.verElementosExpedido = true;
     } else if(tipoDocumento.idTipoDocumento == 5 || tipoDocumento.idTipoDocumento == 4){
       this.verElementosComplemento = true;
       this.verElementosExpedido = false;
+      this.beneficiario.extension = '';
     }else {
       this.verElementosComplemento = false;
       this.verElementosExpedido = false;
