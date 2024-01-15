@@ -79,7 +79,6 @@ public class ReportePersonalRestCtrl {
         datos.put("idInfraestructura", idInfraestructura);
         datos.put("tipo", parametrosReportePersonal.getTipo());
 
-
         try ( Connection conexion = primaryDataSource.getConnection();) {
 
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
@@ -165,7 +164,9 @@ public class ReportePersonalRestCtrl {
 
     @PostMapping("/reportePersonal/administrativo")
     public void reportePersonalAdministrativo(HttpServletResponse response, @RequestBody ParametrosReportePersonal parametrosReportePersonal) throws JRException, IOException, SQLException {
-
+        
+        System.out.println("parametro "+ parametrosReportePersonal);
+        
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();
         Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();
         Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();

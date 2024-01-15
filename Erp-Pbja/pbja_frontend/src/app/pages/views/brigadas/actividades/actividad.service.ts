@@ -1,10 +1,13 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
-import { catchError, map, tap } from 'rxjs/operators';
+import { catchError, map, tap  } from 'rxjs/operators';
 import { environment } from '../../../../../environments/environment';
 import swal from 'sweetalert2';
 import { Actividad } from '../../../../entities/brigadas/actividad';
+import { ParameterBrigade } from '../../../../entities/Parametros/ParameterBrigade';
+import { httpOptionsPDF } from '../../../../config/constantes';
+
 @Injectable({
   providedIn: 'root'
 })
@@ -12,10 +15,25 @@ export class ActividadService {
 
   private host = `${environment.host}/api/actividad`;
 
+  private hostReportes = `${environment.host}/api/reporte`;
+
   constructor(private http: HttpClient) { }
 
-  getAllActividad(): Observable<Actividad[]> {
-    return this.http.get<Actividad[]>(this.host);
+  getAllActividad(parameterBrigade: ParameterBrigade): Observable<any> {
+    return this.http.post(`${this.host}/search`, parameterBrigade).pipe(
+      tap((response: any) => {
+        (response.content as Actividad[]).forEach(actividad => {});
+      }),
+      map((response: any) => {
+        (response.content as Actividad[]).map(actividad => {
+          return actividad;
+        });
+        return response;
+      }),
+      tap(response => {
+        (response.content as Actividad[]).forEach(actividad => {});
+      })
+    );
   }
 
   getActividadId(id: number): Observable<any> {
@@ -28,8 +46,28 @@ export class ActividadService {
     );
   }
 
-  updateActividad(actividad: Actividad): Observable<any> {
-    return this.http.put<any>(`${this.host}/${actividad.idActividad}`, actividad).pipe(
+  finishActivity(actividad: Actividad): Observable<any> {
+    return this.http.put<any>(`${this.host}/finish/${actividad.idActividad}`, actividad).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Editar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  cancelActivity(actividad: Actividad): Observable<any> {
+    return this.http.put<any>(`${this.host}/cancel/${actividad.idActividad}`, actividad).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Editar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  updateActivity(actividad: Actividad): Observable<any> {
+    return this.http.put<any>(`${this.host}/update/${actividad.idActividad}`, actividad).pipe(
       catchError(e => {
         console.log(e.error.mensaje);
         swal.fire('Error al Editar', e.error.mensaje, 'error');
@@ -58,4 +96,7 @@ export class ActividadService {
     );
   }
   
+  getReporteActividad(id:number, tipo:string): Observable<any> {
+    return this.http.get<any>(`${this.hostReportes}/reportesActividad/${id}/${tipo}`, httpOptionsPDF);
+  }
 }

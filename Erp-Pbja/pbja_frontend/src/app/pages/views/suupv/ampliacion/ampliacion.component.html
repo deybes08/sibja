@@ -1,0 +1,243 @@
+<panel title="{{tituloPanel}}" >
+    <div class="panel-body">
+        <div class="row text-center">
+            <div class="col-md-12">
+                <h4>Ampliación de paquetes habilitados por Beneficiaria</h4>
+            </div>
+        </div>
+        <div class="row mt-2">
+            <div class="col-md-3 text-left">
+                <h5>Paquetes habilitados: {{total}}</h5>
+            </div>
+            <div class="col-md-6">
+                <div class="input-group">
+                    <input
+                        type="text" 
+                        [(ngModel)]="buscarBeneficiario.nroDocumento"
+                        name="nroDocumento" 
+                        class="form-control"
+                        placeholder="Documento Identidad"
+                    >
+                    <input
+                        type="text" 
+                        [(ngModel)]="buscarBeneficiario.complemento"
+                        name="complemento" 
+                        class="form-control"
+                        placeholder="Complemento"                        
+                    >
+                    <input 
+                        type="date" 
+                        class="form-control" 
+                        name="fechanacimiento" 
+                        [(ngModel)]="buscarBeneficiario.fechaNacimiento" 
+                        placeholder="Ingrese Fecha de Nacimiento"
+                        (keyup.enter)="getServicio()">
+                    <span class="input-group-append">
+                        <button 
+                        class="btn btn-info" 
+                        type="button" 
+                        (click)="getServicio()"                        
+                        [disabled]="!buscarBeneficiario.fechaNacimiento || !buscarBeneficiario.nroDocumento">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </span>
+                </div>
+            </div>            
+            <div class="col-md-3"></div>
+
+        </div>
+
+        <div class="alert alert-info m-t-10 text-center" *ngIf="carga">
+            <span class="align-bottom">
+                <i class="fa-pulse fa-spinner fas fa-2x"></i> 
+                <b class="ml-3">CARGANDO INFORMACION ...</b>
+            </span>          
+        </div>
+
+        <div class="row">          
+            <div class="col-lg-12">
+                <div class="mt-3" data-scrollbar="true" data-height="280px">
+                    <div class="table-responsive">
+                        <div class="alert alert-info mt-3" *ngIf="paquetes?.length == 0 && carga==false">
+                            <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+                        </div>
+                        <table class="table table-bordered table-condensed table-sm" *ngIf="paquetes?.length>0 && carga==false">
+                            <thead>
+                                <tr class="bg-light">
+                                    <th>Nro. Paquete</th>   
+                                    <th width="16%">Beneficiaria</th>                                   
+                                    <th>Área</th>
+                                    <th>Nro. Formulario</th>
+                                    <th>Mes Gestación</th>
+                                    <th>Fecha Control Médico</th>
+                                    <th width="10%">Fecha limite</th>
+                                    <th>Municipio</th>
+                                    <th width="16%">Persona Autorizada</th>
+                                    <th width="10%">Médico BJA</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let item of paquetes; let i = index ">
+                                    <td class="text-center heading-panel-paquete2">
+                                        <h5>{{ item.numero_paquete }}</h5>
+                                    </td>
+                                                                       
+                                    <td>{{ item.beneficiario_nombres}} {{ item.beneficiario_primer_apellido!=null?item.beneficiario_primer_apellido:''}} {{ item.beneficiario_segundo_apellido!=null?item.beneficiario_segundo_apellido:''}} {{ item.beneficiario_tercer_apellido!=null?item.beneficiario_tercer_apellido:''}} <br> {{ item.beneficiario_documento_identidad }} {{ item.beneficiario_complemento }} - {{ item.beneficiario_expedido }} <br> {{ item.beneficiario_fecha_nacimiento | date:'dd-MM-yyyy'}}</td>                                                                      
+                                    <td>{{ item.tipo_paquete }}</td>
+                                    <td class="text-center">{{ item.numero_formulario }}</td>
+                                    <td class="text-center">{{ item.mes_gestacion}}</td>
+                                    <td>{{ item.fecha_control_medico | date:'dd-MM-yyyy'}} </td>
+                                    <td>
+                                        <span>Del: {{ item.fecha_limite_del | date:'dd-MM-yyyy'}} </span> <br>
+                                        <span>Al: {{ item.fecha_limite_al | date:'dd-MM-yyyy'}} </span>
+                                    </td>                                 
+                                    <td>{{ item.municipio }}</td>
+                                    <td>
+                                        {{ item.persona_autorizada_nombre_completo }} <br>
+                                        {{ item.persona_autorizada_documento_identidad }} <br>
+                                        {{ item.persona_autorizada_fecha_nacimiento | date:'dd-MM-yyyy'}}
+                                    </td>                             
+                                    <td>{{ item.medico_nombre_completo }}</td>
+                                    <td class="text-center">
+                                        <a class="btn btn-success btn-sm text-white" (click)="modalEntrega(item, mEntregaPaquete)"> Ampliación</a>
+                                    </td> 
+                                </tr>
+                            </tbody>
+                        </table>                    
+                    </div>
+                </div>
+            </div>
+        </div>  
+    </div>
+</panel>
+
+<!-- Modal entrega paquete -->
+<ng-template #mEntregaPaquete let-c="close" let-d="dismiss">
+    <div class="modal-header bg-dark text-white">
+        <h4 class="modal-title text-white">Ampliación de Paquete</h4>
+    </div>
+    <div class="modal-body">
+        <div class="row" [hidden]="reporteUrl!==''">
+            <div class="col-lg-7">
+                <div class="btn-group">
+                    <button class="btn btn-sm" [ngClass]="{'btn-primary' : tab==0, 'btn-default' : tab==1}" (click)="tab=0;">Paquete Actual</button>
+                    <button class="btn btn-sm" [ngClass]="{'btn-default' : tab==0, 'btn-primary' : tab==1}" (click)="tab=1;">Historial</button>
+                </div>
+                <hr>
+                <div class="panel border d-flex justify-content-center" *ngIf="tab==0">
+                    <div class="panel-heading heading-panel-paquete2">
+                        <div class="col-md-6">
+                            <h1>{{paqueteElegido.numero_paquete}}</h1>
+                        </div>
+                    </div>
+                    <div class="panel-body height-panel-paquete-habil">    
+                        <div class="row mb-2">
+                            <div class="col lg-12 text-center">
+                                <h5>Mes de Gestación: {{paqueteElegido.mes_gestacion}}</h5>
+                            </div>                              
+                        </div>   
+                        <div class="row">
+                            <div class="col-lg-12 text-center">
+                                <b class="mr-2">Fecha Control Médico:</b> {{paqueteElegido.fecha_control_medico | date: 'dd-MM-yyyy'}} <br>
+                            </div>                                 
+                            <hr>                       
+                            <b class="alert text-center col-md-12 mt-2 alert-warning">
+                                Fecha límite de recojo del paquete: <br> 
+                                {{paqueteElegido.fecha_limite_al | date: 'dd-MM-yyyy'}}
+                            </b>
+                        </div>                     
+                        <div class="row">
+                            <div class="col-lg-12 text-center">
+                                <b class="mr-2">Medico BJA:</b>
+                                <p>{{paqueteElegido.medico_nombre_completo}}</p>
+                            </div>                            
+                        </div>
+                    </div>
+                </div>
+                <div class="table-responsive"  *ngIf="tab==1">
+                    <h3>Historial de Ampliaciones</h3>
+                    <table class="table table-bordered table-sm">
+                        <thead>
+                            <tr>
+                                <th>Nro</th>
+                                <th>Fecha Anterior</th>
+                                <th>Nueva Fecha</th>
+                                <th>Motivo</th>
+                                <th>Respaldo</th>
+                            </tr>
+                        </thead>
+                        <tbody> 
+                            <tr *ngFor="let item of ampliaciones; let i = index ">
+                                <td>{{i+1}}</td>
+                                <td>{{item.anteriorFechaLimite}}</td>
+                                <td>{{item.nuevaFechaLimite}}</td>
+                                <td>{{item.motivo}}</td>
+                                <td>
+                                    <a class="btn btn-sm btn-info text-white" (click)="getCargarReporte(item)"> <i class="fa fa-file-pdf"></i></a>    
+                                    <a class="btn btn-sm btn-danger text-white" *ngIf="i==0" (click)="deleteAmpliacion(item)"><i class="fa fa-undo"></i></a>                                
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <p><strong>Beneficiaria:</strong> {{paqueteElegido.beneficiario_nombres}} {{paqueteElegido.beneficiario_primer_apellido}} {{paqueteElegido.beneficiario_segundo_apellido}}</p>
+                        <p><strong>Nro. Documento:</strong> {{paqueteElegido.beneficiario_documento_identidad}}</p>
+                        <p><strong>Fecha Nacimiento:</strong> {{paqueteElegido.beneficiario_fecha_nacimiento}}</p>
+                    </div>
+                </div>                
+                <div class="row"> 
+                    <div class="col-lg-6">
+                        <div class="form-group">
+                            <label>Archivo Respaldo:</label>
+                            <input type="file" class="form-control" name="respaldo" (change)="seleccionarArchivo($event)">
+                        </div>
+                    </div>   
+                    <div class="col-lg-6">
+                        <div class="form-group">
+                            <label>Fecha Límite:</label>
+                            <input type="date" class="form-control" [(ngModel)]="nuevaFechaLimite">
+                        </div>
+                    </div>    
+                </div>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="form-group">
+                            <label>Motivo:</label>
+                            <textarea rows="6" class="form-control" [(ngModel)]="motivo"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row" [hidden]="reporteUrl==''">
+            <div class="col-lg-12">
+                <a class="btn btn-default" (click)="reporteUrl='';"><i class="fa fa-arrow-left"></i> Volver</a>
+                <div id="pdfvizualizador">
+                </div>
+            </div>
+            
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button 
+        [hidden]="reporteUrl!==''"
+        class="btn btn-success" 
+        [disabled]="motivo=='' || nuevaFechaLimite=='' || !respaldo"
+        (click)="ampliarPaquete()">
+            <i class="fas fa-save"></i> 
+            Ampliar Paquete
+        </button>
+        <button 
+        class="btn btn-danger" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cerrar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin modal entrega paquete -->

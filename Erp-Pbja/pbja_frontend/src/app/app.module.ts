@@ -97,6 +97,11 @@ import { NuevasHabilitadasSubsidioNacionalComponent } from './pages/views/suupv/
 import { ActivacionSubsidioComponent } from './pages/views/suupv/activacion-subsidio/activacion-subsidio.component';
 import { ActivacionValidacionComponent } from './pages/views/suupv/activacion-validacion/activacion-validacion.component';
 import { ValidacionFormularioComponent } from './pages/views/suupv/activacion-validacion/validacion-formulario/validacion-formulario.component';
+import { AmpliacionComponent } from './pages/views/suupv/ampliacion/ampliacion.component';
+import { ReportePaquetesComponent } from './pages/views/suupv/reporte-suppv/reporte-paquetes.component';
+import { ReportePaquetesSedemComponent } from './pages/views/suupv/reporte-suppv-sedem/reporte-paquetes-sedem.component';
+import { ActaComponent } from './pages/views/suupv/conciliaciones/acta/acta.component';
+import { EntregaBrigadasComponent } from './pages/views/brigadas/entrega-brigadas/entrega-brigadas.component';
 
 @NgModule({
   declarations: [
@@ -151,6 +156,11 @@ import { ValidacionFormularioComponent } from './pages/views/suupv/activacion-va
     ActivacionSubsidioComponent,
     ActivacionValidacionComponent,
     ValidacionFormularioComponent,
+    AmpliacionComponent,
+    ReportePaquetesComponent,
+    ReportePaquetesSedemComponent,
+    ActaComponent,
+    EntregaBrigadasComponent,
   ],
   imports: [
     AppRoutingModule,

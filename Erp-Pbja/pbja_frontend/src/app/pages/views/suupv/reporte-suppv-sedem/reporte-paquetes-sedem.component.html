@@ -1,0 +1,73 @@
+<panel title="Reportes SUPPV SEDEM" class="m-b-0">
+    <div class="panel-body p-5">
+      <div class="row mb-1">
+        <div class="btn-group">
+          <button class="btn" [ngClass]="{'btn-primary': repo, 'btn-default' : !repo }" (click)="repo=!repo;">Paquetes Habilitados</button>
+          <button class="btn" [ngClass]="{'btn-default': repo, 'btn-primary' : !repo }" (click)="repo=!repo;">Paquetes Entregados</button>
+        </div>
+      </div>
+      <div class="row p-b-5">
+
+        <div class="col-md-2">
+          <div class="form-group">
+            <label for="dpto" class="col-form-label text-right p-r-5">Departamentos:</label>
+            <select
+              name="dpto"
+              id="dpto"
+              class="form form-control"
+              [(ngModel)]="idDepartamento"
+              (change)="getAllMunicipios()"
+            >
+              <option value="0" selected>Todos</option>
+              <option *ngFor="let dpto of dptosUsuario" [value]="dpto.idDepartamento">{{ dpto.descripcion }}</option>
+            </select>
+          </div>  
+        </div>
+        <div class="col-md-2">
+          <div class="form-group">
+            <label for="idMunicipio" class="col-form-label text-right p-r-5">Municipios:</label>
+            <select
+              name="idMunicipio"
+              id="idMunicipio"
+              class="form form-control"
+              [(ngModel)]="idMunicipio"
+            >
+              <option value="0" selected>Todos</option>
+              <option *ngFor="let item of municipios" [value]="item.idMunicipio">{{ item.descripcion }}</option>
+            </select>
+          </div>  
+        </div>
+        <div class="col-md-2">
+          <div class="form-group">
+            <label class="col-form-label text-right p-r-5">Fecha Inicio:</label>
+            <input class="form-control" type="date" [(ngModel)]="desde">
+          </div>
+        </div>
+        <div class="col-md-2">
+          <div class="form-group">
+            <label class="col-form-label text-right p-r-5">Fecha Fin:</label>
+            <input class="form-control" type="date" [(ngModel)]="hasta">
+          </div>
+        </div>
+        <div class="col-md-4 text-right">
+          <br><br>          
+          <button class="btn btn-danger m-l-5" type="button" (click)="getCargarReporte('pdf')" title="Generar Pdf"><i class="fa fa-file-pdf"></i> PDF </button>
+          <button class="btn btn-success m-l-5" type="button" (click)="getCargarReporte('xlsx')" title="Generar Excel con Formato"><i class="fa fa-file-excel"></i> Excel </button>
+          <!-- <button class="btn btn-outline-success m-l-5" type="button" (click)="getCargarReporteExcel('xlsx')" title="Generar Excel sin Formato"><i class="fa fa-file-excel"></i> Excel </button> -->
+        </div>
+
+      </div>
+    </div>
+  
+    <hr class="m-5"/>
+  
+    <div class="row-fluid p-t-10" data-scrollbar="true" data-height="280px">
+      <div class="alert alert-info" *ngIf="cargando">
+        <span class="spinner align-bottom"></span> <br>
+        <p class="text text-center text-blue"><b>CARGANDO INFORMACION ...</b></p>  
+      </div>  
+      <div id="pdfvizualizador"></div>  
+    </div>
+  
+  </panel>
+  

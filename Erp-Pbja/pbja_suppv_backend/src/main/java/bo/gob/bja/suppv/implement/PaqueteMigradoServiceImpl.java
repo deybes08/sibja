@@ -22,6 +22,12 @@ public class PaqueteMigradoServiceImpl implements IPaqueteMigradoService{
 	public PaqueteMigrado save(PaqueteMigrado paqueteMigrado) {
         return paqueteMigradoDao.save(paqueteMigrado);
 	}
+
+	@Override
+	public PaqueteMigrado findByControlSubsidioIdControlSubsidio(Long id) {
+		
+		return paqueteMigradoDao.findByControlSubsidioIdControlSubsidio(id); 
+	}
     
     
 	

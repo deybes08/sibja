@@ -14,6 +14,7 @@ public class PaqueteHabilitadosDTO implements Serializable {
     private String fecha_control_medico;
     private String fecha_limite_del;
     private String fecha_limite_al;
+    private String codigo_municipio;
     private String municipio;
     private String beneficiario_documento_identidad;
     private String beneficiario_complemento;

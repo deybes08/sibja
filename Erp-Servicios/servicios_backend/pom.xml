@@ -85,6 +85,13 @@
             <version>2.8.7</version>
             <type>jar</type>
         </dependency>
+                
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-ui</artifactId>
+            <version>1.7.0</version>
+        </dependency>
+        
     </dependencies>
 
     <dependencyManagement>

@@ -8,6 +8,7 @@ import bo.gob.bja.suppv.services.ICausaService;
 import bo.gob.bja.suppv.services.IPaqueteHabilitadoService;
 import bo.gob.bja.suppv.services.ISubsidioService;
 import bo.gob.bja.suppv.services.ISuspencionSubsidioService;
+import java.time.Clock;
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
@@ -56,7 +57,7 @@ public class SubsidioRestCtrl {
 
     @PutMapping("/subsidio/cambiaEstado/{id}/{estado}")
     public ResponseEntity<?> update(@RequestBody Subsidio subsidio, @PathVariable Long id, @PathVariable String estado) {
-        
+                
         Map<String, Object> response = new HashMap<>();
         
         if(cambiosPermitidos(id) && "FINALIZADO".equals(estado)){
@@ -70,6 +71,19 @@ public class SubsidioRestCtrl {
 
             if (verificarSubsidioCompleto(subsidio.getIdSubsidio())) {
                 subsidioActual.setSubsidioCompleto(Boolean.TRUE);
+            }            
+            
+            Clock cl = Clock.systemUTC();            
+            LocalDate lt = LocalDate.now(cl);
+        
+            if(subsidio.getFechaConclusion().isAfter(lt)){
+                response.put("mensaje", "La fecha de conclusiòn no puede ser superior a la fecha actual");
+                return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+            }
+            
+            if(verificarFechaMinima(id, subsidio.getFechaConclusion())){
+                response.put("mensaje", "La fecha de conclusiòn no puede ser menor a la fecha máxima de entrega del último paquete");
+                return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
             }
 
             try {
@@ -145,7 +159,15 @@ public class SubsidioRestCtrl {
                 response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
                 return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
             }
-
+            
+            Clock cl = Clock.systemUTC();            
+            LocalDate lt = LocalDate.now(cl);
+        
+            if(subsidio.getFechaConclusion().isAfter(lt)){
+                response.put("mensaje", "La fecha de suspención no puede ser superior a la fecha actual");
+                return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+            }
+            
             try {
                 subsidioActual.setMotivo(causa.getDescripcion());
                 subsidioActual.setEstadoSubsidio("SUSPENDIDO");
@@ -223,6 +245,14 @@ public class SubsidioRestCtrl {
         if(subsidioService.findByIdSubsidioAndEstadoSubsidio(id, "ACTIVO")==null){
             return false;
         }
+        return true;
+    }
+    
+    public Boolean verificarFechaMinima(Long id, LocalDate fechaConlusion){        
+        PaqueteHabilitado paquete = paqueteHabilitadoService.getFechaUltimoPaquete(id);        
+        if(paquete.getControlSubsidio().getFechaControl().isBefore(fechaConlusion)){
+            return false;
+        }        
         return true;
     }
 }

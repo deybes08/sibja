@@ -3,36 +3,51 @@ import { PaqueteHabilitadoService } from '../../services/paquete-habilitado/paqu
 import swal from "sweetalert2";
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { EntregaPaqueteService } from '../../services/entrega-paquete/entrega-paquete.service';
+import { TipoPuntoDistribucion } from '../../../../entities/suppv/tipo-punto-distribucion';
+import { PuntoDistribucionService } from '../punto-distribucion/punto-distribucion.service';
 
 @Component({
   selector: 'app-servicio-sedem',
   templateUrl: './servicio-sedem.component.html',
-  styleUrls: ['./servicio-sedem.component.css']
+  styleUrls: ['./servicio-sedem.component.css'],
+  styles: [
+    `nz-select {
+      width: 100%;
+    }`
+  ]
 })
 export class ServicioSedemComponent implements OnInit {
 
   tituloPanel:string='Test Servicio SEDEM';
-  buscarBeneficiario:any={};
+  buscarBeneficiario:any={
+    nroDocumento:'',
+    fechaNacimiento:''
+  };
   total:number=0;
   carga:boolean=false;
   paquetes:any;
   beneficiario:any={};
   paqueteElegido:any={};
   modalOptions: NgbModalOptions;
+  puntosDistribucion : TipoPuntoDistribucion[];
+  idPuntoDistribucionSedem: number = 0;
 
   constructor(
     private paqueteHabilitadoService:PaqueteHabilitadoService,
     private entregaPaqueteService: EntregaPaqueteService,
     private ngModal:NgbModal,
+    private puntosDistribucionService: PuntoDistribucionService
   ) { 
     this.modalOptions= {
       backdrop: 'static',
       backdropClass: 'customBackdrop',      
-      keyboard: false
+      keyboard: false,
+      size: 'md'
     };
   }
 
   ngOnInit() {
+    this.getAllPuntosDistribucion();
   }
 
   getServicio(){
@@ -53,10 +68,17 @@ export class ServicioSedemComponent implements OnInit {
     }    
   }
 
+  getAllPuntosDistribucion() {
+    this.puntosDistribucionService.getAllPuntoDistribucion()
+    .subscribe((response) => {
+      this.puntosDistribucion = response;
+    });
+  }
+
   modalEntrega(item, mEntregaPaquete){
     this.paqueteElegido= {
-      "fechaEntrega":"2023-05-31",
-      "horaEntrega":"10:00",
+      "fechaEntrega":this.formatoFecha(new Date()),
+      "horaEntrega":this.formatoHora(new Date()),
       "nroDistribucion":1,
       "entregadoBrigada":false,
       "idPaqueteHabilitado":item.codigo_paquete_habilitado,
@@ -65,16 +87,30 @@ export class ServicioSedemComponent implements OnInit {
     this.ngModal.open(mEntregaPaquete, this.modalOptions);   
   }
 
-  entregarPaquete(){
-    this.entregaPaqueteService.entregarPaquete(this.paqueteElegido).subscribe((response) => {  
+  entregarPaquete(){    
+    this.entregaPaqueteService.entregarPaquete(this.paqueteElegido).subscribe((response) => {        
       swal.fire('Entregado', `Paquete entregado`, 'success');
       this.close();
       this.getServicio();
-    });      
+    });
   }
 
   close() {
     this.ngModal.dismissAll();
+  }
+
+  formatoFecha(fecha:Date){
+    let dia = (fecha.getDate()).toString().padStart(2, '0');  
+    let mes = (fecha.getMonth()+1).toString().padStart(2, '0');
+    let anio = fecha.getFullYear();
+    return `${anio}-${mes}-${dia}`;
+  }
+
+  formatoHora(fecha:Date){
+    let hora = (fecha.getHours()).toString().padStart(2, '0');
+    let minuto = (fecha.getMinutes()).toString().padStart(2, '0');
+    let segundo = (fecha.getSeconds()).toString().padStart(2, '0');
+    return `${hora}:${minuto}:${segundo}`;
   }
 
 }

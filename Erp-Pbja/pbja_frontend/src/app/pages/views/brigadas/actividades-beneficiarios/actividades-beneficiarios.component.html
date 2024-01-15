@@ -7,7 +7,7 @@
                         <h5>Actividad</h5>
                     </div>
                     <div class="card-body">
-                        <div class="row">
+                        <div class="row" *ngIf="actividad">
                             <div class="col-lg-4">
                                 <p><strong><i class="fa fa-list-alt"></i> Tipo Actividad:</strong> {{actividad.tipo}}</p>
                                 <p><strong><i class="fa fa-calendar"></i> Desde:</strong> {{actividad.desde}}</p>
@@ -15,12 +15,11 @@
                                 
                             </div>
                             <div class="col-lg-4">
-                                <p><strong><i class="fa fa-map-marker"></i> Departamento:</strong> {{actividad.departamento}}</p>
-                                <p><strong><i class="fa fa-map-marker"></i> Municipio:</strong> {{actividad.municipio}}</p>
+                                <p><strong><i class="fa fa-map-marker"></i> Departamento:</strong> {{actividad.municipio.provincia.departamento.descripcion}}</p>
+                                <p><strong><i class="fa fa-map-marker"></i> Municipio:</strong> {{actividad.municipio.descripcion}}</p>
                                 <p><strong><i class="fa fa-map-marker"></i> Lugar:</strong> {{actividad.lugar}}</p>
                             </div>
                             <div class="col-lg-4">
-                                <p><strong><i class="fa fa-list-alt"></i> Observaciones:</strong> {{actividad.observacion}}</p>
                                 <div class="alert-warning" *ngIf="actividad.estadoActividad== 'PENDIENTE'">
                                     <h5 class="p-5"><i class="fa fa-info-circle"></i> {{actividad.estadoActividad}}</h5>
                                 </div>
@@ -29,8 +28,8 @@
                                 </div>
                                 <div class="mb-2">
                                     <a class="btn btn-sm btn-default mr-1" [routerLink]="[urlVolver]"><i class="fa fa-arrow-left"></i> Volver</a>
-                                    <a class="btn btn-info btn-sm text-white mr-1" (click)="getCargarReporte(mPdf)"><i class="fa fa-search"></i> Ver más...</a> 
-                                    <a class="btn btn-success btn-sm text-white" (click)="finalizar(fPdf, actividad)" *ngIf="actividad.estadoActividad== 'PENDIENTE'"><i class="fa fa-check"></i> FINALIZAR</a> 
+                                    <a class="btn btn-info btn-sm text-white mr-1" (click)="getCargarReporte(fPdf)"><i class="fa fa-search"></i> Ver más...</a> 
+                                    <a class="btn btn-success btn-sm text-white" (click)="finishActivity(actividad)" *ngIf="actividad.estadoActividad== 'PENDIENTE' && beneficiariosAgregados.length>0"><i class="fa fa-check"></i> FINALIZAR</a> 
                                 </div>                                 
                             </div>
                         </div>                
@@ -38,20 +37,42 @@
                 </div>
             </div>           
         </div>     
-        <div class="row mt-2">
+        <div class="row mt-2" *ngIf="actividad">
             <div class="col-md-5">
                 <div class="card">
                     <div class="card-header bg-default">
-                        <h5><i class="fa fa-search"></i> Beneficiarios Disponibles ({{beneficiariosDisponibles.length}})</h5>
+                        <h5><i class="fa fa-search"></i> Beneficiarias Disponibles </h5>
                     </div>
-                    <div class="card-body">    
-                        <div class="input-group mb-1">
-                            <input [(ngModel)]="valorBusqueda"  type="text" class="form-control form-control-sm" placeholder="Buscar por Nro. Documento, Nombres...">
-                            <a class="btn btn-sm btn-info text-white" (click)="obtenerBeneficiariosDisponibles(valorBusqueda)"><i class="fa fa-search"></i></a>
-                            <a class="btn btn-sm btn-default" (click)="valorBusqueda= ''; "><i class="fa fa-times"></i></a>
+                    
+                    <div class="card-body"> 
+                        <div class="input-group mb-1" *ngIf="actividad.estadoActividad== 'PENDIENTE'">
+                            <input 
+                            [(ngModel)]="valorBusqueda"  
+                            type="text" 
+                            class="form-control form-control-sm" 
+                            placeholder="Buscar por Nro. Documento" 
+                            (keyup.enter)="obtenerBeneficiariosDisponibles(valorBusqueda)">
+                            <a 
+                            class="btn btn-sm btn-info text-white" 
+                            (click)="obtenerBeneficiariosDisponibles(valorBusqueda)">
+                                <i class="fa fa-search"></i>
+                            </a>
+                            <a 
+                            class="btn btn-sm btn-default" 
+                            (click)="valorBusqueda= '';">
+                                <i class="fa fa-times"></i>
+                            </a>
                         </div>
-                        
-                        <table class="table table-sm table-bordered table-condensed">
+                        <div class="alert m-t-10 text-center" *ngIf="carga">
+                            <span class="align-bottom text-primary">
+                                <i class="fa-pulse fa-spinner fas fa-2x"></i>
+                                <b class="ml-2">Buscando. . .</b>
+                            </span>
+                        </div>
+                        <div class="alert alert-info mt-1" *ngIf="beneficiariosDisponibles?.length == 0 && carga==false">
+                            <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+                        </div>
+                        <table class="table table-sm table-bordered table-condensed" *ngIf="beneficiariosDisponibles.length>0">
                             <thead>
                                 <tr class="table-secondary">
                                     <th>Nro</th>
@@ -60,17 +81,23 @@
                                     <th>Opciones</th>
                                 </tr>
                             </thead>
+                            
                             <tbody>
                                 <tr *ngFor="let item of beneficiariosDisponibles; let i = index ">
                                     <td>{{i+1}}</td>
-                                    <td>{{item.nombres}}</td>
+                                    <td>{{item.nombres}} {{item.primerApellido}} {{item.segundoApellido}}</td>
                                     <td>{{item.nroDocumento}}</td>                                 
                                     <td>   
-                                        <a class="btn btn-sm btn-success text-white" (click)="agregarBeneficiario(item)"><i class="fa fa-check"></i></a>                   
+                                        <a 
+                                        class="btn btn-sm btn-success text-white"
+                                        title="Agregar beneficiaria" 
+                                        (click)="agregarBeneficiario(item)">
+                                            <i class="fa fa-check"></i>
+                                        </a>                   
                                     </td>
                                 </tr>
                             </tbody>
-                       </table>                
+                        </table>                
                     </div>
                 </div>
             </div>
@@ -92,23 +119,36 @@
                             <tbody>
                                 <tr *ngFor="let item of beneficiariosAgregados; let i = index ">
                                     <td>{{i+1}}</td>
-                                    <td>{{item.nombres}}</td>
-                                    <td>{{item.nroDocumento}}</td>                                 
+                                    <td>{{item.persona.nombres}} {{item.persona.primerApellido}} {{item.persona.segundoApellido}}</td>
+                                    <td>{{item.persona.nroDocumento}}</td>                                 
                                     <td>   
-                                        <a class="btn btn-sm btn-danger text-white" (click)="quitarBeneficiario(item)"><i class="fa fa-times"></i></a>                   
+                                        <a 
+                                        class="btn btn-sm btn-danger text-white" 
+                                        (click)="confirmarQuitarBeneficiario(confirmarQuitar,item)" 
+                                        *ngIf="actividad.estadoActividad== 'PENDIENTE'">
+                                            <i class="fa fa-times"></i>
+                                        </a>                   
                                     </td>
                                 </tr>
                             </tbody>
-                       </table>
+                        </table>
                     </div>
                 </div>
             </div>
-        </div>   
+
+            <!-- The actual snackbar -->
+            <div id="snackbar">
+                <i class="fa fa-check-circle fa-lg"> Se agrego correctamente</i> 
+            </div>
+            <div id="snackbar1">
+                <i class="fa fa-trash fa-lg"> Se elimino correctamente</i> 
+            </div>
+        </div>
     </div>
 </panel>
 
 <!-- Modal reporte actividad -->
-<ng-template #mPdf let-c="close" let-d="dismiss">
+<ng-template #fPdf let-c="close" let-d="dismiss">
     <div class="modal-header bg-dark text-white">
         <h4 class="modal-title text-white">Reporte Actividad</h4>
     </div>
@@ -127,14 +167,24 @@
 <!-- Fin reporte actividad -->
 
 <!-- Modal reporte actividad -->
-<ng-template #fPdf let-c="close" let-d="dismiss">
+<ng-template #modalFinalizar let-c="close" let-d="dismiss">
     <div class="modal-header bg-dark text-white">
         <h4 class="modal-title text-white">Finalizar Actividad</h4>
     </div>
     <div class="modal-body">
-        Finalizar
+        <div class="alert alert-success">
+            <h5>¿Está seguro de finalizar la actividad?</h5>
+            <p>Beneficiarias agregadas: {{beneficiariosAgregados.length}}</p>
+        </div>
     </div>
     <div class="modal-footer">
+        <button
+            class="btn btn-success"
+            (click)="confirmaFinalizar()"
+            >
+            <i class="fas fa-check"></i>
+            Si, Finalizar
+        </button>
         <button 
         class="btn btn-secondary" 
         (click)="close()">
@@ -144,3 +194,31 @@
     </div>
 </ng-template>
 <!-- Fin reporte actividad --> 
+
+<!-- Modal Anular Inscripcion  -->
+<ng-template #confirmarQuitar let-c="close" let-d="dismiss" >
+    <div class="modal-header">
+        <h4 class="modal-title">Quitar Beneficiaria</h4>        
+    </div>
+    <div class="modal-body">
+        <div class="alert alert-danger">
+            <h5>¿Está seguro de quitar a {{beneficiarioElegido.persona.nombres}} {{beneficiarioElegido.persona.primerApellido}} {{beneficiarioElegido.persona.segundoApellido}}?</h5>
+        </div>
+    </div>
+    <div class="modal-footer">  
+        <button
+            class="btn btn-danger"
+            (click)="procesarQuitarBeneficiario()"
+            >
+            <i class="fas fa-ban"></i>
+            Si, quitar
+        </button>
+        <button
+            class="btn btn-default"
+            (click)="close()">
+            <i class="fas fa-times"></i>
+            Cerrar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin Modal Anular Inscripcion  -->

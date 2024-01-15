@@ -29,4 +29,5 @@ public class PaqueteHabilitadoDTO implements Serializable {
     @Column(name = "fecha_control")
     private LocalDate fechaControl;
     private Long idCentroSaludExterno;
+    private Boolean firmado;
 }

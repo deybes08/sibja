@@ -10,7 +10,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import bo.gob.bja.suppv.dao.IPaqueteHabilitadoDao;
 import bo.gob.bja.suppv.entities.PaqueteHabilitado;
-import bo.gob.bja.suppv.entitiesDtos.BeneficiarioSuppvDTO;
 import bo.gob.bja.suppv.entitiesDtos.PackageToActivateDTO;
 import bo.gob.bja.suppv.services.IPaqueteHabilitadoService;
 
@@ -72,4 +71,10 @@ public class PaqueteHabilitadoServiceImpl implements IPaqueteHabilitadoService {
         }
         return packagesToActive;
     }
+
+    @Override
+    public PaqueteHabilitado getFechaUltimoPaquete(Long idSubsidio) {
+        return paqueteHabilitadoDao.getFechaUltimoPaquete(idSubsidio);
+    }
+
 }

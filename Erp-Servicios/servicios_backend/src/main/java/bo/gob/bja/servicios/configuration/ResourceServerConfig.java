@@ -21,10 +21,10 @@ public class ResourceServerConfig extends ResourceServerConfigurerAdapter {
 
     @Override
     public void configure(HttpSecurity http) throws Exception {
-        http.authorizeRequests()
-                .antMatchers(HttpMethod.GET, "/api/sistema/*").permitAll()
-                .anyRequest().authenticated()
-                .and().cors().configurationSource(corsConfigurationSource());
+        http
+            .authorizeRequests()
+            .antMatchers("/swagger-ui.html/**").permitAll()
+            .antMatchers("/api/**").authenticated();
     }
 
     @Bean

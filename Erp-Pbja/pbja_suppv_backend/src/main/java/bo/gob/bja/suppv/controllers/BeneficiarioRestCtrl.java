@@ -20,7 +20,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.suppv.entities.Beneficiario;
+import bo.gob.bja.suppv.entities.Persona;
 import bo.gob.bja.suppv.services.IBeneficiarioService;
+import bo.gob.bja.suppv.services.IPersonaService;
 import java.io.File;
 import java.io.IOException;
 import java.io.OutputStream;
@@ -58,6 +60,9 @@ public class BeneficiarioRestCtrl {
 
     @Autowired
     private IBeneficiarioService beneficiarioService;
+    
+    @Autowired
+    private IPersonaService personaService;
 
     private static org.slf4j.Logger logger = LoggerFactory.getLogger(ReporteTicketSubsidioRestCtrl.class);
 
@@ -263,6 +268,11 @@ public class BeneficiarioRestCtrl {
             logger.error("Error");
             logger.error(e.toString());
         }
+    }
+    
+    @GetMapping("/beneficiario/obtenerBeneficiariosDisponibles/{nroDocumento}")
+    public List<Persona> findBeneficiarioDisponible(@PathVariable String nroDocumento) {
+        return personaService.findBeneficiarioDisponible(nroDocumento);
     }
 
 }

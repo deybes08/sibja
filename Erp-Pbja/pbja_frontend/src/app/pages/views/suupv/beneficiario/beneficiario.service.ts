@@ -6,6 +6,7 @@ import { environment } from '../../../../../environments/environment';
 import swal from 'sweetalert2';
 import { formatdatepicker } from '../../../../config/constantes';
 import { Beneficiario } from '../../../../entities/bja/beneficiario';
+import { Persona } from '../../../../entities/persona';
 @Injectable({
   providedIn: 'root'
 })
@@ -102,8 +103,7 @@ export class BeneficiarioService {
 
     var documento = buscarBeneficiario.nroDocumento;
     if(buscarBeneficiario.complemento != undefined) {
-      //documento = buscarBeneficiario.nroDocumento + '-' + buscarBeneficiario.complemento;
-      documento = buscarBeneficiario.nroDocumento + buscarBeneficiario.complemento;
+      documento = buscarBeneficiario.nroDocumento + '-' + buscarBeneficiario.complemento;
     }
 
     return this.http.get<any>(`${this.host2}/gestanteSuppv/buscarTres/${documento}/${buscarBeneficiario.fechaNacimiento}`).pipe(
@@ -113,6 +113,10 @@ export class BeneficiarioService {
         return throwError(e);
       })
     );
+  }
+
+  findBeneficiarioDisponible(nroDocumento: string): Observable<Persona[]> {
+    return this.http.get<Persona[]>(`${this.host}/obtenerBeneficiariosDisponibles/${nroDocumento}`);
   }
   
 }

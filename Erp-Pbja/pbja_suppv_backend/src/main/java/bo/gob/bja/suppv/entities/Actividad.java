@@ -2,7 +2,7 @@ package bo.gob.bja.suppv.entities;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.io.Serializable;
-import java.sql.Date;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -31,9 +31,7 @@ public class Actividad implements Serializable{
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_actividad")
     private Long idActividad;
-    private String mes;
-    private Integer gestion;
-    private String tipo;   
+    private String mes; 
     
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
@@ -41,11 +39,21 @@ public class Actividad implements Serializable{
     private Municipio municipio;   
     
     private String lugar;
-    private Date desde;
-    private Date hasta;
+    private LocalDate desde;
+    private LocalDate hasta;
     private String observacion;
     @Column(name = "estado_actividad")
     private String estadoActividad;
+
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_gestion")
+    private Gestion gestion; 
+
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_parametrica")
+    private TipoActividad tipoActividad; 
     
     /**
      * ******************AUDITORIA*******************************

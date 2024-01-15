@@ -8,6 +8,7 @@ import { catchError } from 'rxjs/operators';
 import { throwError } from 'rxjs';
 import Swal from 'sweetalert2';
 import { bloquearRetrocesoNavegador } from '../../../../config/constantes';
+import { ReporteDetalleSubsidioService } from '../reporte/reporte-detalle-subsidio.service';
 
 @Component({
   selector: 'app-administrador-suppv',
@@ -32,13 +33,15 @@ export class AdministradorSuppvComponent implements OnInit {
   modalOptionsPdf: NgbModalOptions;
   subsidios:any=[];
   tituloReporte: string = 'DATOS DE LA BENEFICIARIA';
+  cargando:boolean=false;
 
   constructor(
     private ngModal: NgbModal,
     private route: ActivatedRoute,
     private beneficiarioService: BeneficiarioService,
     private subsidioService: SubsidioService,
-    private reporteBeneficiaria: ReporteBeneficiariaService
+    private reporteBeneficiaria: ReporteBeneficiariaService,
+    private reporteDetalleSubsidioService: ReporteDetalleSubsidioService
   ) { 
     this.modalOptions = {
       backdrop: "static",
@@ -66,14 +69,17 @@ export class AdministradorSuppvComponent implements OnInit {
       this.beneficiario = response.beneficiario;  
       this.beneficiario.menorDeEdadMensaje = response.menorDeEdadMensaje;
       this.beneficiario.edadPersona = response.edadPersona;
+      //console.log(this.beneficiario);
     });
   }  
 
   verificarSubsidioActivo() {
+    this.cargando=true;
     this.subsidioService.verificarSubsidio(this.idPersona).subscribe((response) => {
       if(response.length>0){
         this.subsidioActivo=true;
         this.idSubsidio = response[0].idSubsidio;
+        this.cargando=false;
       }      
     });
   } 
@@ -81,6 +87,7 @@ export class AdministradorSuppvComponent implements OnInit {
   listarSubsidiosAsignados() {
     this.subsidioService.subsidiosAsignados(this.idPersona).subscribe((response) => {
       this.subsidios= response;
+      //console.log(this.subsidios);
     });
   } 
   
@@ -126,6 +133,36 @@ export class AdministradorSuppvComponent implements OnInit {
     reporte.width = '100%';
     reporte.height = '600px';
     document.getElementById('pdfvizualizador').appendChild(reporte);
+  }
+
+  getDetalleSubsidioReporte(detallePdf, idSubsidio) {
+    this.ngModal.open(detallePdf, this.modalOptionsPdf);
+    this.cargandoReporte = true;
+    this.deletehijoDetalleSubsidio(idSubsidio);
+  }
+
+  deletehijoDetalleSubsidio(idPaqueteHabilitado) {
+    const removetag = document.getElementById('pdfvizualizador');
+    while (removetag.firstChild) {
+      removetag.removeChild(removetag.firstChild);
+    }
+    this.getReporteDetalleSubsidio(idPaqueteHabilitado);
+  }
+
+  getReporteDetalleSubsidio(idSubsidio) {    
+    this.tituloReporte = 'Reporte detalle subsidio';
+    this.reporteDetalleSubsidioService.getReporteDetalleSubsidioPdf(idSubsidio).pipe(
+      catchError(e => {
+        Swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        this.cargandoReporte = false;
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/pdf'});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.cargandoReporte = false;
+      this.visualizarReporte();
+    });
   }
 
 }

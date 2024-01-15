@@ -118,10 +118,87 @@
     </div>
     <div class="modal-body">
         <div class="row">
-            <div class="col-lg-12 text-left">
-                <pre>
-                    {{ paqueteElegido | json}}
-                </pre>
+            <div class="col-md-12">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped table-condensed table-sm">
+                        <thead>
+                            <tr>
+                                <td>Paquete Habilitado</td>
+                                <td>{{paqueteElegido.idPaqueteHabilitado}}</td>
+                            </tr>
+                            <tr>
+                                <td>Fecha:</td>
+                                <td>{{paqueteElegido.fechaEntrega }}</td>
+                            </tr>
+                            <tr>
+                                <td>Hora:</td>
+                                <td>{{ paqueteElegido.horaEntrega }}</td>
+                            </tr>
+                            <tr>
+                                <td>Nro. Distribución:</td>
+                                <td>{{paqueteElegido.nroDistribucion}}</td>
+                            </tr>
+                            <tr>
+                                <td>Entregado Brigada:</td>
+                                <td>
+                                    <select 
+                                        class="form-control"
+                                        name="entregadoBrigada"
+                                        [(ngModel)]="paqueteElegido.entregadoBrigada"
+                                    >
+                                        <option value="true">SI</option>
+                                        <option value="false">NO</option>
+                                    </select>
+                                </td>
+                            </tr>                            
+                            <tr>
+                                <td>Punto de Distribución SEDEM:</td>
+                                <td>
+                                    <nz-select                                                               
+                                        nzShowSearch
+                                        nzPlaceHolder="Seleccione punto de distribucion"
+                                        name="idPuntoDistribucionSedem"
+                                        [(ngModel)]="paqueteElegido.idPuntoDistribucionSedem"
+                                        #idPuntoDistribucionSedem="ngModel" 
+                                    >
+                                        <option disabled value="0">Seleccione</option>
+                                        <nz-option
+                                            *ngFor="let item of puntosDistribucion"
+                                            [nzLabel]="item.nombre"
+                                            [nzValue]="item.idPuntoDistribucionSedem"
+                                        ></nz-option>
+                                    </nz-select>
+                                </td>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+                <!-- <table class="table table-striped">
+                    <thead>
+                        <th>Fecha entrega</th>
+                        <th>Hora entrega</th>
+                        <th>Punto de distribución</th>
+                    </thead>
+                    <tbody>
+                        <td>{{ fechaEntrega | date: 'dd-MM-yyyy' }}</td>
+                        <td>{{ fechaEntrega | date: 'HH:mm' }}</td>
+                        <td>
+                            <nz-select                                                               
+                                nzShowSearch
+                                nzPlaceHolder="Seleccione punto de distribucion"
+                                name="idPuntoDistribucionSedem"
+                                [(ngModel)]="idPuntoDistribucionSedem"
+                            >
+                                <option disabled value="0">Seleccione</option>
+                                <nz-option
+                                    *ngFor="let item of puntosDistribucion"
+                                    [nzLabel]="item.nombre"
+                                    [nzValue]="item.idPuntoDistribucionSedem"
+                                ></nz-option>
+                            </nz-select>
+                        </td>
+                    </tbody>
+                </table> -->
             </div>
         </div>
     </div>

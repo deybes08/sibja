@@ -42,6 +42,11 @@ public class MunicipioRestCtrl {
         return municipioService.findAll();
     }
 
+    @GetMapping("/municipio/activos")
+    public List<Municipio> findAllMunicipiosActivos() {
+        return municipioService.findAllMunicipiosActivos();
+    }
+
     @GetMapping("/municipio/reporte/{idDepartamento}")
     public List<Municipio> findMunicipiosByDepartamento(@PathVariable Long idDepartamento) {
         
