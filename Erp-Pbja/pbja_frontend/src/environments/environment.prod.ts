@@ -5,7 +5,7 @@ export const environment = {
   host_rrhh: `${serverHost}:8784/app-rrhh`,
   host_registrarSistema: `${serverHost}:8781/app-registrarSistema`,
   host: `${serverHost}:8789/app-suppv`,
-  hostServicioSedem: `${serverHost}:8800/app-servicios`,
+  hostServicioSedem: `${serverHost}:8788/app-servicios`,
   hostJacobitus: `https://localhost:9000/api`,
   recurso: 'assets/',
   entorno: 'prod'

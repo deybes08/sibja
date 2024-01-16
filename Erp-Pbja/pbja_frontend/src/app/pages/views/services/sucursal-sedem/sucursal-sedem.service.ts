@@ -13,7 +13,7 @@ import { SucursalSedem } from '../../../../entities/suppv/sucursalSedemDTO';
 export class SucursalSedemService {
 
   private host = `${environment.host}/api/sucursalSedem`;
-  private hostSedem = `https://api-pruebas.sedem.gob.bo/apipedido/api/Bono/obtieneSucursalCoordenada`;
+  private hostSedem = `https://api-produccion.subsidio.gob.bo/apipedido/api/Bono/obtieneSucursalCoordenada`;
 
   private keySedem = keySedem;
 
