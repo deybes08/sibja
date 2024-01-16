@@ -60,6 +60,29 @@ public class SuppvDTOServiceImpl implements ISuppvDTOService{
     	}
     		return beneficiarioSuppvDTO;	
 	}
+	
+	@Override
+    @Transactional(readOnly = true)
+	public List<BeneficiarioSuppvDTO> getAllBeneficiarioSuppvGlobal(String gestion, String busqueda, String verificado) {
+		
+		List<Object[]> listBeneficiarioSuppv= suppvDTODao.getAllBeneficiarioSuppvGlobal(gestion, busqueda, verificado);    	
+    	List<BeneficiarioSuppvDTO> beneficiarioSuppvDTO = new ArrayList<BeneficiarioSuppvDTO>(); 
+    	
+    	for( Object[]  listbeneficiario : listBeneficiarioSuppv ) {	    		
+    		BeneficiarioSuppvDTO beneficiario = new BeneficiarioSuppvDTO();
+    		
+    		beneficiario.setIdMadre(Long.parseLong(listbeneficiario[0].toString()));
+    		beneficiario.setNombreCompleto(listbeneficiario[1].toString()); 
+    		beneficiario.setDocumentoIdentidad(listbeneficiario[2].toString());
+    		beneficiario.setFechaNacimiento(LocalDate.parse(listbeneficiario[3].toString()));
+    		beneficiario.setEmbarazos(Integer.parseInt(listbeneficiario[4].toString()));
+    		beneficiario.setIdestablecimiento(Long.parseLong(listbeneficiario[5].toString()));
+    		beneficiario.setCodigo(listbeneficiario[6].toString());
+    		
+    		beneficiarioSuppvDTO.add(beneficiario);				
+    	}
+    		return beneficiarioSuppvDTO;	
+	}
 
 	@Override
     @Transactional(readOnly = true)

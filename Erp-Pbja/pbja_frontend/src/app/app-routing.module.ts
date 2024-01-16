@@ -49,6 +49,8 @@ import { ReportePaquetesComponent } from './pages/views/suupv/reporte-suppv/repo
 import { ReportePaquetesSedemComponent } from './pages/views/suupv/reporte-suppv-sedem/reporte-paquetes-sedem.component';
 import { ActaComponent } from './pages/views/suupv/conciliaciones/acta/acta.component';
 import { EntregaBrigadasComponent } from './pages/views/brigadas/entrega-brigadas/entrega-brigadas.component';
+import { ValidacionSubsidioComponent } from './pages/views/suupv/validacion-subsidio/validacion-subsidio.component';
+import { ValidacionFormularioSubsidioComponent } from './pages/views/suupv/validacion-subsidio/validacion-formulario-subsidio/validacion-formulario-subsidio.component';
 
 
 const routes: Routes = [
@@ -98,8 +100,8 @@ const routes: Routes = [
   { path: 'beneficiario', component: BeneficiarioComponent, canActivate: [AuthGuard], data: { title: 'Beneficiario' } },
 
 //validacion
-  { path: 'validacion', component: ValidacionComponent, canActivate: [AuthGuard], data: { title: 'Validacion' } },
-  { path: 'correcionFormulario', component: CorrecionFormularioComponent, canActivate: [AuthGuard], data: { title: 'Correccion de Formulario' } },
+ // { path: 'validacion', component: ValidacionComponent, canActivate: [AuthGuard], data: { title: 'Validacion' } },
+ // { path: 'correcionFormulario', component: CorrecionFormularioComponent, canActivate: [AuthGuard], data: { title: 'Correccion de Formulario' } },
   
   //brigadas
   { path: 'actividades', component: ActividadesComponent, canActivate: [AuthGuard], data: { title: 'Actividades' } },
@@ -111,8 +113,10 @@ const routes: Routes = [
   { path: 'listadoCalculos', component: ListadoCalculosComponent, canActivate: [AuthGuard], data: { title: 'Listado Cálculos' } },
   { path: 'calculadora', component: CalculadoraGestacionalComponent, canActivate: [AuthGuard], data: { title: 'Calculadora Gestacional' } },
 
-  { path: 'activacionValidacion', component: ActivacionValidacionComponent, canActivate: [AuthGuard], data: { title: 'Activacion Validacion' } },
-  { path: 'validacionFormulario', component: ValidacionFormularioComponent, canActivate: [AuthGuard], data: { title: 'Validacion Formulario' } },
+  { path: 'validacionSubsidio', component: ValidacionSubsidioComponent, canActivate: [AuthGuard], data: { title: 'Activacion Validacion' } },
+  { path: 'validacionFormularioSubsidio', component: ValidacionFormularioSubsidioComponent, canActivate: [AuthGuard], data: { title: 'Validacion Formulario' } },
+
+
 ];
 
 @NgModule({
