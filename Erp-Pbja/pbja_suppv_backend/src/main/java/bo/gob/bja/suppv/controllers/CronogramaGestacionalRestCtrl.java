@@ -79,7 +79,7 @@ public class CronogramaGestacionalRestCtrl {
         try {
             edadesGestacional = edadGestacionalService.findEdadGestacionalMayorCuartoMes(); 
 
-            fecha5toMes = fum.plusWeeks(edadesGestacional.get(0).getSemanaInicial()).minusDays(6);
+            fecha5toMes = fum.plusWeeks(edadesGestacional.get(0).getSemanaInicial()).minusDays(1);
 
             if(fechaControlMedico.compareTo(fechaSistema) > 0) {
                 response.put("codigo", 0);
@@ -90,14 +90,14 @@ public class CronogramaGestacionalRestCtrl {
     
                     for (EdadGestacional edadGestacional : edadesGestacional) {
                         if(edadGestacional.getDescripcion().equals("8°")){
-                            fechaDesde = fum.plusWeeks(edadGestacional.getSemanaInicial()).minusDays(6);
+                            fechaDesde = fum.plusWeeks(edadGestacional.getSemanaInicial()).minusDays(1);
                             fechaDesde = fechaDesde.plusDays(edadGestacional.getDiasInicial());
                             fechaHasta = fum.plusWeeks(44);
                             cronogramaGestacional.setMesGestacion(edadGestacional.getDescripcion() + " mes gestación o más");
                         } else {
-                            fechaHasta = fum.plusWeeks(edadGestacional.getSemanaFinal());
+                            fechaHasta = fum.plusWeeks(edadGestacional.getSemanaFinal()).minusDays(1);
                             fechaHasta = fechaHasta.plusDays(edadGestacional.getDiasFinal());
-                            fechaDesde = fum.plusWeeks(edadGestacional.getSemanaInicial()).minusDays(6);
+                            fechaDesde = fum.plusWeeks(edadGestacional.getSemanaInicial()).minusDays(1);
                             cronogramaGestacional.setMesGestacion(edadGestacional.getDescripcion() + " mes gestación");
                         }
     

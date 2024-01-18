@@ -25,7 +25,13 @@
             </div>
             <div class="col-lg-6">
                 <label class="text-white">...</label><br>
-                <button class="btn btn-success text-white" (click)="confirmar(mConfirmarCalculo)" [disabled]="!fechaControl || !fechaUltimaMenstruacion"><i class="fa fa-calendar-check"></i> Evaluar</button>
+                <button 
+                class="btn btn-success text-white" 
+                (click)="confirmar(mConfirmarCalculo)" 
+                [disabled]="!fechaControl || !fechaUltimaMenstruacion">
+                    <i class="fa fa-calendar-check"></i> 
+                    Evaluar
+                </button>
                 <a class="btn btn-secondary pull-right text-white" (click)="verAyuda(mAyuda)"><i class="fa fa-list"></i> Ayuda</a>
             </div>
         </div>   
