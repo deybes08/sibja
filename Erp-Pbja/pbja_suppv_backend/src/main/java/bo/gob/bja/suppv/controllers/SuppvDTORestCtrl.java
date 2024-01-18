@@ -64,6 +64,29 @@ public class SuppvDTORestCtrl {
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);	
     }
     
+    @GetMapping("/suppvDTO/beneficiariosSuppvGlobal/{page}/{gestion}/{busqueda}/{verificado}")
+    public ResponseEntity<?> findAllBeneficiariosSuppv(@PathVariable Integer page, @PathVariable String gestion, @PathVariable String busqueda, @PathVariable String verificado){
+
+    	List<BeneficiarioSuppvDTO> beneficiariosSuppv = null;		
+        Map<String, Object> response = new HashMap<>();
+
+        try {
+        	beneficiariosSuppv = suppvDTOService.getAllBeneficiarioSuppvGlobal(gestion, busqueda, verificado);
+            
+            if (beneficiariosSuppv==null) {
+                response.put("mensaje", "El Codigo de establecimiento: ".concat(" no tiene registros en la gestion".concat(gestion)));
+                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+            }             
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        response.put("mensaje", "Se ha obtenido los datos correctamente");
+        response.put("beneficiarioSuppv", Functions.convertToPage(beneficiariosSuppv, PageRequest.of(page, 10)));
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);	
+    }
+    
     @GetMapping("/suppvDTO/formulariosSuppv/{gestion}/{idMadre}")
     public ResponseEntity<?> findAllFormulariosSuppv(@PathVariable String gestion, @PathVariable Long idMadre){
 

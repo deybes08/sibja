@@ -23,6 +23,10 @@ export class ValidacionService {
       return this.http.get<any>(`${this.host}/beneficiariosSuppv/${page}/${gestion}/${codigo}/${buscar}/${verificado}`);
     }
 
+    getAllBeneficiariosSuppvGlobal(page:number,gestion:String,buscar:String, verificado:String): Observable<any> {
+      return this.http.get<any>(`${this.host}/beneficiariosSuppvGlobal/${page}/${gestion}/${buscar}/${verificado}`);
+    }
+
     getAllFormulariosSuppv(gestion:String,idmadre:number): Observable<any> {
       return this.http.get<any>(`${this.host}/formulariosSuppv/${gestion}/${idmadre}`);
     }

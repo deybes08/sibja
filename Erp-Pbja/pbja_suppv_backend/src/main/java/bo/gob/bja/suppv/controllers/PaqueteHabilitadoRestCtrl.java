@@ -411,7 +411,9 @@ public class PaqueteHabilitadoRestCtrl {
             paqueteHabilitado.setFechaDesde(cronograma.get(0).getDesde());
             paqueteHabilitado.setFechaHasta(cronograma.get(0).getHasta());
             paqueteHabilitado.setMesGestacion(cronograma.get(0).getMesGestacion());
-
+            paqueteHabilitado.setIdCentroSaludExterno(0L);
+            paqueteHabilitado.setFirmado(Boolean.FALSE);
+            
             PaqueteHabilitado paqueteHabilitadoNew = null;
 
             try {
@@ -469,6 +471,8 @@ public class PaqueteHabilitadoRestCtrl {
                 paqueteHabilitado.setTipoArea(tipoArea);
                 paqueteHabilitado.setMesGestacion(cronogramaGestacional.getMesGestacion());
                 paqueteHabilitado.setAsignacionCentroSalud(asignacionCentroSalud);
+                paqueteHabilitado.setIdCentroSaludExterno(0L);
+                paqueteHabilitado.setFirmado(Boolean.FALSE);
 
                 paqueteNew = paquetehabilitadoService.save(paqueteHabilitado);
             } catch (DataAccessException e) {
