@@ -39,6 +39,9 @@ public class SubsidioRestCtrl {
 
     @Autowired
     private IPaqueteHabilitadoService paqueteHabilitadoService;
+    
+    @Autowired
+    private EmbarazoRestCtrl embarazoRestCtrl;
 
     @GetMapping("/subsidio/{id}")
     public Subsidio show(@PathVariable Long id) {
@@ -47,6 +50,8 @@ public class SubsidioRestCtrl {
 
     @GetMapping("/subsidio/verificarSubsidios/{idPersona}")
     public List<Subsidio> verificar(@PathVariable Long idPersona) {
+    	
+    	embarazoRestCtrl.verificarSubsidioEnProceso(idPersona);
         return subsidioService.verificarSubsidiosActivos(idPersona);
     }
 

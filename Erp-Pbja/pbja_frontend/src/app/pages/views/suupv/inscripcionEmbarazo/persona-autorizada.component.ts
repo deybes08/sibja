@@ -204,6 +204,7 @@ export class PersonaAutorizadaComponent implements OnInit {
   }
 
   registrarPersonaAutorizada(){
+    this.nuevaPersona.correoElectronico = " ";
     this.asignacionTitularSuppvService.createPersonaAutorizada(this.nuevaPersona, this.idSubsidio).subscribe((response) => {  
       this.close();
       this.router.navigate(
