@@ -42,7 +42,7 @@ public class Persona implements Serializable {
     private String segundoApellido;
     @Column(name = "tercer_apellido", length = 100)
     private String tercerApellido;
-    @Column(name = "correo_electronico", nullable = false, length = 100)
+    @Column(name = "correo_electronico", nullable = true, length = 100)
     private String correoElectronico;
     @Column(length = 200)
     private String foto;

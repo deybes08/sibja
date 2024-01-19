@@ -166,6 +166,7 @@ export class CambiarTitularComponent implements OnInit {
     } else if(tipoDocumento.idTipoDocumento == 5 || tipoDocumento.idTipoDocumento == 4){
       this.verElementosComplemento = true;
       this.verElementosExpedido = false;
+      this.nuevaPersona.extension = '';
     }else {
       this.verElementosComplemento = false;
       this.verElementosExpedido = false;
@@ -186,6 +187,7 @@ export class CambiarTitularComponent implements OnInit {
   }
 
   registrarPersonaAutorizada(){
+    console.log(this.nuevaPersona);
     this.asignacionTitularSuppvService.createPersonaAutorizada(this.nuevaPersona, this.idSubsidio).subscribe((response) => {  
       this.close();
       this.router.navigate(

@@ -168,7 +168,7 @@
 </ng-template>
 <!-- Fin modal beneficiaria -->
 
-<!-- Modal Datos Beneficiaria -->
+<!-- Modal nueva persona autorizada -->
 <ng-template #nuevaPersonaAutorizada let-c="close" let-d="dismiss" >
     <div class="modal-header">
         <h4 class="modal-title">{{ tituloModal }}</h4>
@@ -221,14 +221,14 @@
                                             class="form-control"
                                             placeholder="Documento" 
                                             #documento="ngModel"
-                                            [ngClass]="{'is-invalid': documento?.errors && (documento?.touched || documento?.dirty),
+                                            [ngClass]="{'is-invalid animated shake': documento?.errors && (documento?.touched || documento?.dirty),
                                             'is-valid':documento?.valid}" 
                                             (ngModelChange)="nuevaPersona.nroDocumento = $event.toUpperCase()" 
                                             required>
-                                    </div>
-                                    
-                                    <div class="invalid-feedback">
-                                        <strong *ngIf="documento?.errors?.required">Campo requerido</strong>
+                                        
+                                        <div class="invalid-feedback">
+                                            <strong *ngIf="documento?.errors?.required">Campo requerido</strong>
+                                        </div>
                                     </div>
                                 </div>
 
@@ -381,9 +381,17 @@
                                         <input 
                                             type="date" 
                                             [(ngModel)]="nuevaPersona.fechaNacimiento" 
+                                            #fecha="ngModel"
+                                            [ngClass]="{'is-invalid animated shake': fecha?.errors && (fecha?.touched || fecha?.dirty), 'is-valid':fecha?.valid}"
                                             name="fechaNacimiento" 
                                             class="form-control"
+                                            required
                                         >
+                                        <div class="invalid-feedback">
+                                            <strong *ngIf="fecha?.errors?.required">
+                                            Campo requerido
+                                            </strong>
+                                        </div>
                                     </div>
                                 </div>  
                             </div>
@@ -472,25 +480,6 @@
                                     required>
                                     <div class="invalid-feedback">
                                         <strong *ngIf="direccion?.errors?.required">
-                                            Campo requerido
-                                        </strong>
-                                    </div>
-                                </div>
-                                <div class="col-md-1">
-                                    <b class="text-danger">*</b><label>Correo</label>
-                                </div>
-                                <div class="col-md-5">
-                                    <input 
-                                    type="text" 
-                                    [(ngModel)]="nuevaPersona.correoElectronico" 
-                                    name="correoElectronico" 
-                                    class="form-control"
-                                    #correoElectronico="ngModel" 
-                                    [ngClass]="{'is-invalid animated shake': correoElectronico?.errors && (correoElectronico?.touched || correoElectronico?.dirty), 'is-valid':correoElectronico?.valid}"
-                                    autocomplete="off"
-                                    required>
-                                    <div class="invalid-feedback">
-                                        <strong *ngIf="correoElectronico?.errors?.required">
                                             Campo requerido
                                         </strong>
                                     </div>
