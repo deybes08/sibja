@@ -1,35 +1,32 @@
 package bo.gob.bja.suppv.controllers;
 
-import bo.gob.bja.suppv.entities.AsignacionTitularSuppv;
-import bo.gob.bja.suppv.entities.Persona;
-import bo.gob.bja.suppv.entities.Subsidio;
-import bo.gob.bja.suppv.entities.Titular;
+import java.time.LocalDate;
+import java.time.Period;
+import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import bo.gob.bja.suppv.entities.AsignacionTitularSuppv;
+import bo.gob.bja.suppv.entities.Persona;
+import bo.gob.bja.suppv.entities.Subsidio;
+import bo.gob.bja.suppv.entities.Titular;
 import bo.gob.bja.suppv.entitiesDtos.AsignacionTitularSuppvDTO;
 import bo.gob.bja.suppv.services.IAsignacionTitularSuppvService;
 import bo.gob.bja.suppv.services.IPersonaService;
 import bo.gob.bja.suppv.services.ISubsidioService;
 import bo.gob.bja.suppv.services.ITitularService;
-import java.time.LocalDate;
-import java.time.Period;
-import java.time.format.DateTimeFormatter;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Objects;
-import java.util.Set;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 
 @RestController
 @RequestMapping("/api")
@@ -115,7 +112,7 @@ public class AsignacionTitularSuppvRestCtrl {
 
                     AsignacionTitularSuppv titulares = asignacionTitularSuppvService.findAsignacionTitularSuppvByIdSubsidio(idSubsidio);
                     if (titulares != null) {
-                        titulares.setEstadoRegistro(Boolean.FALSE);
+                        titulares.setEstado(Boolean.FALSE);
                         asignacionTitularSuppvService.save(titulares);
                     }
 
@@ -124,6 +121,7 @@ public class AsignacionTitularSuppvRestCtrl {
                     titular.setPersona(personaNew);
                     titularNew = titularService.save(titular);
                     asignacionTitularSuppv.setEstadoRegistro(Boolean.TRUE);
+                    asignacionTitularSuppv.setEstado(Boolean.TRUE);
                     asignacionTitularSuppv.setTitular(titularNew);
                     asignacionTitularSuppv.setSubsidio(subsidio);
                     asignacionTitularSuppvNew = asignacionTitularSuppvService.save(asignacionTitularSuppv);
