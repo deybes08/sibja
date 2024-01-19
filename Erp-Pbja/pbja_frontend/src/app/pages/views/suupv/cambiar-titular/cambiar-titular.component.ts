@@ -187,7 +187,6 @@ export class CambiarTitularComponent implements OnInit {
   }
 
   registrarPersonaAutorizada(){
-    console.log(this.nuevaPersona);
     this.asignacionTitularSuppvService.createPersonaAutorizada(this.nuevaPersona, this.idSubsidio).subscribe((response) => {  
       this.close();
       this.router.navigate(
