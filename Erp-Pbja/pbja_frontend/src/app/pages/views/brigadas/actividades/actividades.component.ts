@@ -233,7 +233,6 @@ export class ActividadesComponent implements OnInit {
 
   registrar() {
     this.actividad.gestion = this.parameterBrigade.gestion;
-    //console.log(this.actividad);
     this.actividadService.createActividad(this.actividad)
       .subscribe((response) => {
         if(response.status==200){
@@ -315,7 +314,6 @@ export class ActividadesComponent implements OnInit {
   }
 
   getCargarReporte(mPdf, item, tipo:string){
-    //console.log(item);
     this.cargando = true;
     let id = item.idActividad;
     if (tipo === 'pdf') {
