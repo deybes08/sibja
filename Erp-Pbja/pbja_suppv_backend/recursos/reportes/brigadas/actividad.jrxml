@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.20.5.final using JasperReports Library version 6.20.5-3efcf2e67f959db3888d79f73dde2dbd7acb4f8e  -->
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Seguimiento Paquetes Habilitados" pageWidth="612" pageHeight="1133" columnWidth="556" leftMargin="28" rightMargin="28" topMargin="28" bottomMargin="28" uuid="96c6c665-4bf6-447a-8308-e0ceedd853bc">
 	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="bja"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="localhostBjaMigrado"/>
 	<property name="com.jaspersoft.studio.report.description" value=""/>
 	<property name="com.jaspersoft.studio.unit.topMargin" value="cm"/>
 	<property name="com.jaspersoft.studio.unit.bottomMargin" value="cm"/>
@@ -105,11 +105,6 @@ where a.id_actividad = $P{id}]]>
 	<field name="id_gestion" class="java.lang.Long">
 		<property name="com.jaspersoft.studio.field.name" value="id_gestion"/>
 		<property name="com.jaspersoft.studio.field.label" value="id_gestion"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="actividad"/>
-	</field>
-	<field name="id_párametrica" class="java.lang.Long">
-		<property name="com.jaspersoft.studio.field.name" value="id_párametrica"/>
-		<property name="com.jaspersoft.studio.field.label" value="id_párametrica"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="actividad"/>
 	</field>
 	<field name="id_parametrica" class="java.lang.Long">

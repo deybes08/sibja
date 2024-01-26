@@ -1,12 +1,5 @@
 package bo.gob.bja.suppv.controllers;
 
-import bo.gob.bja.suppv.entities.PaqueteHabilitado;
-import bo.gob.bja.suppv.entitiesDtos.JacobitusDTO;
-import bo.gob.bja.suppv.entitiesDtos.PaqueteHabilitadoDTO;
-import bo.gob.bja.suppv.services.IPaqueteHabilitadoService;
-import bo.gob.bja.suppv.utils.RespuestaFirmaDigital;
-import bo.gob.bja.suppv.utils.RespuestaPaqueteDetalle;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -17,9 +10,20 @@ import java.nio.file.StandardOpenOption;
 import java.security.KeyManagementException;
 import java.security.KeyStoreException;
 import java.security.NoSuchAlgorithmException;
+import java.security.cert.X509Certificate;
+import java.util.Arrays;
+import java.util.Base64;
 import java.util.HashMap;
 import java.util.Map;
 
+import javax.net.ssl.SSLContext;
+import javax.servlet.http.HttpServletResponse;
+
+import org.apache.http.conn.ssl.SSLConnectionSocketFactory;
+import org.apache.http.conn.ssl.TrustStrategy;
+import org.apache.http.impl.client.CloseableHttpClient;
+import org.apache.http.impl.client.HttpClients;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
@@ -27,27 +31,23 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-import java.security.cert.X509Certificate;
-import java.util.Arrays;
-import java.util.Base64;
-import javax.net.ssl.SSLContext;
-import javax.servlet.http.HttpServletResponse;
-import org.apache.http.conn.ssl.SSLConnectionSocketFactory;
-import org.apache.http.conn.ssl.TrustStrategy;
-import org.apache.http.impl.client.CloseableHttpClient;
-import org.apache.http.impl.client.HttpClients;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.util.ResourceUtils;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestTemplate;
+
+import bo.gob.bja.suppv.entities.PaqueteHabilitado;
+import bo.gob.bja.suppv.entitiesDtos.JacobitusDTO;
+import bo.gob.bja.suppv.entitiesDtos.PaqueteHabilitadoDTO;
+import bo.gob.bja.suppv.services.IPaqueteHabilitadoService;
+import bo.gob.bja.suppv.utils.RespuestaPaqueteDetalle;
 
 @RestController
 @RequestMapping("/api")

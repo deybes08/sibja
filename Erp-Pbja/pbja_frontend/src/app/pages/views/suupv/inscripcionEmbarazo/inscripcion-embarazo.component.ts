@@ -12,6 +12,7 @@ import { TipoEmbarazoService } from '../tipo-embarazo/tipo-embarazo.service';
 import { TipoEmbarazo } from '../../../../entities/bja/tipoEmbarazo';
 import { EmbarazoDTO } from '../../../../entities/bja/embarazoDTO';
 import { CronograGestacionalService } from '../../services/cronograma-gestacional/cronograma-gestacional.service';
+import { NgForm } from '@angular/forms';
 
 @Component({
   selector: 'app-inscripcion-embarazo',
@@ -41,6 +42,8 @@ export class InscripcionEmbarazoComponent implements OnInit {
   formHabilitacionActivo=true;
   tituloReporte: string = 'DATOS DE LA BENEFICIARIA';
 
+  formularioEnviado = false;
+
   constructor(
     private ngModal: NgbModal,
     private route: ActivatedRoute,
@@ -48,9 +51,9 @@ export class InscripcionEmbarazoComponent implements OnInit {
     private beneficiarioService: BeneficiarioService,
     private reporteBeneficiaria: ReporteBeneficiariaService,
     private corresponsabilidadSuppv: CorresponsabilidadSuppvService,
-    private embarazoService: EmbarazoService,
     private tipoEmbarazoService: TipoEmbarazoService,
-    private cronogramaGestacionalService: CronograGestacionalService    
+    private cronogramaGestacionalService: CronograGestacionalService,    
+    private embarazoService: EmbarazoService
   ) {
     this.modalOptions = {
       backdrop: "static",
@@ -196,24 +199,28 @@ export class InscripcionEmbarazoComponent implements OnInit {
     this.ngModal.dismissAll();
   }
 
-  registrarEmbarazo() {
+  registrarEmbarazo(form: NgForm) {
     this.embarazo.fechaControl = this.fechaControl;
     this.embarazo.idPersona = this.idpersona;
+
+    if (!this.formularioEnviado) {
+        this.embarazoService.createEmbarazo(this.embarazo).subscribe((response) => {
+          for (let i = 0; i < this.cronograma.length; i++) {
+            const fila = this.cronograma[i];
+            if(fila.nroPaquete!=null){
+              this.cronogramaGestacionalService.createCronograma(fila, response.subsidio.idSubsidio).subscribe((response) => {
+              });        
+            } 
+            if(i==(this.cronograma.length-1)){
+              this.router.navigate(
+                [`/registroControlPaquete/${this.idpersona}/${response.subsidio.idSubsidio}/${response.controlSubsidio.idControlSubsidio}`]
+              );  
+            }
+          }
+        });
+      this.formularioEnviado = true;
+    }
     
-    this.embarazoService.createEmbarazo(this.embarazo).subscribe((response) => {
-      for (let i = 0; i < this.cronograma.length; i++) {
-        const fila = this.cronograma[i];
-        if(fila.nroPaquete!=null){
-          this.cronogramaGestacionalService.createCronograma(fila, response.subsidio.idSubsidio).subscribe((response) => {
-          });        
-        } 
-        if(i==(this.cronograma.length-1)){
-          this.router.navigate(
-            [`/registroControlPaquete/${this.idpersona}/${response.subsidio.idSubsidio}/${response.controlSubsidio.idControlSubsidio}`]
-          );  
-        }
-      }
-    });
   }
 
   formatoFecha(formato) {   

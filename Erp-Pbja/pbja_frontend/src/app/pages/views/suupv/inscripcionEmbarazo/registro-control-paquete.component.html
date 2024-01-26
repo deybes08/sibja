@@ -218,22 +218,25 @@
                                                         </tbody>
                                                     </table>
                                                 </div>
-                                                <div class="row">
-                                                    <div class="col-md-12 text-right">
-                                                        <button 
-                                                        class="btn btn-success text-white" 
-                                                        (click)="registrarPaquete()" 
-                                                        [disabled]="!paqueteHabilitadoDTO.idCentroSalud || paqueteHabilitadoDTO.idCentroSalud==0 || 
-                                                                    !paqueteHabilitadoDTO.idParametrica || paqueteHabilitadoDTO.idParametrica==0 || (externo && !paqueteHabilitadoDTO.idCentroSaludExterno)"> 
-                                                            Siguiente >>
-                                                        </button>
-                                                        <a class="btn btn-danger text-white" 
-                                                        (click)="anular(anularInscripcion)">
-                                                            <i class="fa fa-times"></i> 
-                                                            Anular
-                                                        </a>
-                                                    </div>
-                                                </div>                                             
+                                                <form #miFormulario="ngForm" (ngSubmit)="registrarPaquete(miFormulario)">
+                                                    <div class="row">
+                                                        <div class="col-md-12 text-right">
+                                                            <button 
+                                                            type="submit"
+                                                            class="btn btn-success text-white" 
+                                                            [hidden]="!paqueteHabilitadoDTO.idCentroSalud || paqueteHabilitadoDTO.idCentroSalud==0 || 
+                                                                        !paqueteHabilitadoDTO.idParametrica || paqueteHabilitadoDTO.idParametrica==0 || (externo && !paqueteHabilitadoDTO.idCentroSaludExterno)"
+                                                            [disabled]="formularioEnviado"> 
+                                                                Siguiente >>
+                                                            </button>
+                                                            <a class="btn btn-danger text-white" 
+                                                            (click)="anular(anularInscripcion)">
+                                                                <i class="fa fa-times"></i> 
+                                                                Anular
+                                                            </a>
+                                                        </div>
+                                                    </div>                                             
+                                                </form>
                                             </div>
                                         </div>  
                                     </div>

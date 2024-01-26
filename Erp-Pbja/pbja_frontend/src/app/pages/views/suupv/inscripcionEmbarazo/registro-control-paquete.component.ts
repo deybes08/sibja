@@ -19,6 +19,7 @@ import { CronograGestacionalService } from '../../services/cronograma-gestaciona
 import { TipoAreaService } from '../tipo-area/tipo-area.service';
 import { TipoArea } from '../../../../entities/suppv/TipoArea';
 import { bloquearRetrocesoNavegador } from '../../../../config/constantes';
+import { NgForm } from '@angular/forms';
 
 @Component({
   selector: 'app-registro-control-paquete',
@@ -60,6 +61,8 @@ export class RegistroControlPaqueteComponent implements OnInit {
   externo:boolean=false;
   isLoading = false;
   searchChange$ = new BehaviorSubject('');
+  
+  formularioEnviado = false;
 
   constructor(
     private ngModal: NgbModal,
@@ -205,18 +208,23 @@ export class RegistroControlPaqueteComponent implements OnInit {
     });       
   }
 
-  registrarPaquete(){
+  registrarPaquete(form: NgForm){
     this.paqueteHabilitadoDTO.idControlSubsidio= this.idControlSubsidio;
     this.paqueteHabilitadoDTO.idPersona= this.idpersona;
     this.paqueteHabilitadoDTO.idSubsidio = this.idSubsidio;
     if(this.externo==false){
       this.paqueteHabilitadoDTO.idCentroSaludExterno=0;     
     }
-    this.paqueteHabilitadoService.createPaqueteHabilitado(this.paqueteHabilitadoDTO).subscribe((response) => {
-      this.router.navigate(
-        [`/personaAutorizada/${this.idpersona}/${this.idSubsidio}`]      
-      );
-    });
+
+    if (!this.formularioEnviado) {
+      this.paqueteHabilitadoService.createPaqueteHabilitado(this.paqueteHabilitadoDTO).subscribe((response) => {
+        this.router.navigate(
+          [`/personaAutorizada/${this.idpersona}/${this.idSubsidio}`]      
+        );
+      });
+      this.formularioEnviado = true;
+    }
+    
   }
   
   getTipoAreaActivos() {

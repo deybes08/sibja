@@ -20,6 +20,7 @@ import { Subsidio } from '../../../../entities/suppv/subsidio';
 import { SubsidioService } from '../../services/subsidio/subsidio.service';
 import { EmbarazoService } from '../../services/embarazo/embarazo.service';
 import { bloquearRetrocesoNavegador } from '../../../../config/constantes';
+import { NgForm } from '@angular/forms';
 
 @Component({
   selector: 'app-persona-autorizada',
@@ -65,6 +66,8 @@ export class PersonaAutorizadaComponent implements OnInit {
   asignacionTitularSuppvDTO: AsignacionTitularSuppvDTO=new AsignacionTitularSuppvDTO(); 
   subsidio:Subsidio =new Subsidio();
   tituloReporte: string = 'DATOS DE LA BENEFICIARIA';
+  
+  formularioEnviado = false;
 
   constructor(
     private ngModal: NgbModal,
@@ -204,26 +207,32 @@ export class PersonaAutorizadaComponent implements OnInit {
     this.ngModal.open(nuevePersonaAutorizada, this.modalOptions);    
   }
 
-  registrarPersonaAutorizada(){
-    this.nuevaPersona.correoElectronico = " ";
-    this.asignacionTitularSuppvService.createPersonaAutorizada(this.nuevaPersona, this.idSubsidio).subscribe((response) => {  
-      this.close();
-      this.router.navigate(
-        [`/finalizado/${this.idpersona}/${this.idSubsidio}`]      
-      );
-    });
-    
+  registrarPersonaAutorizada(form: NgForm){
+      this.nuevaPersona.correoElectronico = " ";
+      if (!this.formularioEnviado) {
+        this.asignacionTitularSuppvService.createPersonaAutorizada(this.nuevaPersona, this.idSubsidio).subscribe((response) => {  
+          this.close();
+          this.router.navigate(
+            [`/finalizado/${this.idpersona}/${this.idSubsidio}`]      
+          );
+        });
+        this.formularioEnviado = true;
+      }
   }
 
-  confirmarPersona(idPersona){    
+  confirmarPersona(form: NgForm, idPersona){  
     this.asignacionTitularSuppvDTO.idPersona = idPersona;
     this.asignacionTitularSuppvDTO.idSubsidio = this.idSubsidio;
-    this.asignacionTitularSuppvService.createAsignacionTitularSuppv(this.asignacionTitularSuppvDTO).subscribe((response) => {    
-      this.close();
-      this.router.navigate(
-        [`/finalizado/${this.idpersona}/${this.idSubsidio}`]      
-      );
-    });
+
+    if (!this.formularioEnviado) {
+      this.asignacionTitularSuppvService.createAsignacionTitularSuppv(this.asignacionTitularSuppvDTO).subscribe((response) => {    
+        this.close();
+        this.router.navigate(
+          [`/finalizado/${this.idpersona}/${this.idSubsidio}`]      
+        );
+      });
+      this.formularioEnviado = true;
+    }
   }
 
   anular(anularInscripcion) {

@@ -46,15 +46,22 @@
                         <div class="panel" style="border-color: #D3DADF !important; border: 1px; border-style: solid;">                                
                             <div class="panel-body" [hidden]="!pregunta">
                                 <div class="alert alert-warning">
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <h5>¿Este paquete será recogido por la beneficiaria?</h5>                                    
-                                        </div>
-                                        <div class="col-md-4">
-                                            <a class="btn btn-default mr-3" (click)="confirmarPersona(idpersona)">SI</a>
-                                            <a class="btn btn-default" (click)="verBuscador()">NO</a>
-                                        </div>                                    
-                                    </div>                                
+                                    <form #miFormulario="ngForm" (ngSubmit)="confirmarPersona(miFormulario, idpersona)">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <h5>¿Este paquete será recogido por la beneficiaria?</h5>                                    
+                                            </div>
+                                            <div class="col-md-4">
+                                                <button 
+                                                type="submit"
+                                                class="btn btn-default mr-3" 
+                                                [disabled]="formularioEnviado">
+                                                    SI
+                                                </button>
+                                                <a class="btn btn-default" (click)="verBuscador()">NO</a>
+                                            </div>                                    
+                                        </div>                                
+                                    </form>
                                 </div>
                             </div>
                             <div class="panel-body" [hidden]="pregunta">
@@ -491,7 +498,6 @@
                             </div>
                             <p>
                             <div class="row">
-                              
                                 <div class="col-md-1">
                                     <b class="text-danger">*</b><label>Dirección</label>
                                 </div>
@@ -519,22 +525,25 @@
             </div>
         </form>
     </div>
-    <div class="modal-footer">  
-        <button
-            [disabled]="!myForm.valid"
-            class="btn btn-success"
-            (click)="registrarPersonaAutorizada()">
-            <i class="fas fa-save"></i>
-            Registrar
-        </button>
-        <button
-            class="btn btn-default"
-            (click)="close()">
-            <i class="fas fa-times"></i>
-            Cerrar
-        </button>
+    <div class="modal-footer">
+        <form #miFormulario="ngForm" (ngSubmit)="registrarPersonaAutorizada(miFormulario)">
+            <button
+            type="submit"
+            [disabled]="!myForm.valid || validarBoton || formularioEnviado"
+            class="btn btn-success">
+                <i class="fas fa-save"></i>
+                Registrar
+            </button>
+            <a
+                class="btn btn-default"
+                (click)="close()">
+                <i class="fas fa-times"></i>
+                Cerrar
+            </a>
+        </form>  
     </div>
 </ng-template>
+<!-- Fin Modal Datos Beneficiaria -->
 
 <!-- Modal confirmar Persona Autorizada -->
 <ng-template #confirmarPersonaAutorizada let-c="close" let-d="dismiss" >
@@ -551,21 +560,25 @@
             <p>¿Está seguro que desea confirmar a la <strong>Persona Autorizada</strong>?</p>
         </div>
     </div>
-    <div class="modal-footer">  
-        <button
+    <form #miFormulario="ngForm" (ngSubmit)="confirmarPersona(miFormulario, personaAutorizadaElegida.idpersona)">
+        <div class="modal-footer">  
+            <button
+            type="submit"
             class="btn btn-success"
-            (click)="confirmarPersona(personaAutorizadaElegida.idpersona)">
-            <i class="fas fa-check"></i>
-            Si, Confirmar
-        </button>
-        <button
+            [disabled]="formularioEnviado">
+                <i class="fas fa-check"></i>
+                Si, Confirmar
+            </button>
+            <a
             class="btn btn-default"
             (click)="close()">
-            <i class="fas fa-times"></i>
-            Cerrar
-        </button>
-    </div>
+                <i class="fas fa-times"></i>
+                Cerrar
+            </a>
+        </div>
+    </form>
 </ng-template>
+<!-- Fin confirmar Persona Autorizada -->
 
 <!-- Modal Anular Inscripcion -->
 <ng-template #anularInscripcion let-c="close" let-d="dismiss" >
@@ -611,3 +624,4 @@
         </button>
     </div>
 </ng-template>
+<!-- Fin Modal Anular Inscripcion -->

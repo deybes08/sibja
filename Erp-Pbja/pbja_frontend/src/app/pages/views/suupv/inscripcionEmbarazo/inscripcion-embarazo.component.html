@@ -41,7 +41,7 @@
                             <a class="btn btn-default disabled"><h5>2 Registro de Control y paquete</h5></a>
                             <a class="btn btn-default disabled"><h5>3 Persona Autorizada</h5></a>
                             <a class="btn btn-default disabled"><h5>4 Finalizado</h5></a>
-                        </div>       
+                        </div> 
                         <div class="panel" style="border-color: #D3DADF !important; border: 1px; border-style: solid;" *ngIf="!cargando">        
                             <div class="panel-body" [hidden]="verFormulario">
                                 <h4>Corresponsabilidades Encontradas:</h4>      
@@ -254,18 +254,22 @@
                                                 </div>
                                                 <div class="row" [hidden]="!verCronograma">
                                                     <div class="col-md-12 text-right">
-                                                        <a 
-                                                        class="btn btn-default ml-2" 
-                                                        (click)="cancelarEmbarazoElegido()" 
-                                                        [hidden]="!cronograma.length>0"> 
-                                                            <i class="fa fa-undo"></i> Volver a Calcular
-                                                        </a>
-                                                        <a 
-                                                        class="btn btn-success text-white" 
-                                                        (click)="registrarEmbarazo()" 
-                                                        [hidden]="!cronograma.length>0"> 
-                                                            Aceptar Cronograma >>
-                                                        </a>
+                                                        <form #miFormulario="ngForm" (ngSubmit)="registrarEmbarazo(miFormulario)">
+                                                            <a 
+                                                            class="btn btn-default ml-2" 
+                                                            (click)="cancelarEmbarazoElegido()" 
+                                                            [hidden]="!cronograma.length>0"
+                                                            > 
+                                                                <i class="fa fa-undo"></i> Volver a Calcular
+                                                            </a>
+                                                            <button 
+                                                            type="submit"
+                                                            class="btn btn-success text-white" 
+                                                            [hidden]="!cronograma.length>0"
+                                                            [disabled]="formularioEnviado"> 
+                                                                Aceptar Cronograma >>
+                                                            </button>
+                                                        </form> 
                                                     </div>                                                    
                                                 </div>                                                
                                             </div>
@@ -279,7 +283,7 @@
                                 <i class="fa-pulse fa-spinner fas fa-2x"></i> 
                                 <b class="ml-3">CARGANDO INFORMACION ...</b>
                             </span>          
-                        </div>
+                        </div>     
                     </div>
                 </div>
             </div>            

@@ -54,7 +54,6 @@ export class PersonaService {
   }
 
   buscarPersonaAutorizada(buscarBeneficiario: any): Observable<any> {
-    console.log(buscarBeneficiario.fechaNacimiento);
     let documento = buscarBeneficiario.nroDocumento;
     if(buscarBeneficiario.complemento != undefined) {
       documento = buscarBeneficiario.nroDocumento + '-' + buscarBeneficiario.complemento;

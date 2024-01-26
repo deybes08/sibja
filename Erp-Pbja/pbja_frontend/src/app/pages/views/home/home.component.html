@@ -2,12 +2,49 @@
 <panel title="{{tituloPanel}}">
   <div class="panel-body">
     <div class="row p-b-5">
-      <div class="col-md-12 text-center">
-        <img class="logo_presidencia" src="./assets/img/logo/logoPresidencia.png">
-      </div>
-      <div class="col-md-12 text-center">
-        <h2>"MODULO PBJA"</h2> 
-        <h3>"Una Oportunidad Por La Vida"</h3>
+      <div class="col-md-12">
+        <div class="col-md-6">
+          <section class="wrapper mr-1">
+            <figure class="card">
+              <div data-scrollbar="true" data-height="280px">
+                <div class="table-responsive">
+                  <h3>ESTABLECIMIENTOS ASIGNADOS</h3>
+                  <div class="alert alert-info" *ngIf="establecimientos.length == 0">
+                    <p class="text text-center">
+                      <b>NO TIENE ESTABLECIMIENTOS DE SALUD ASIGNADOS</b>
+                    </p>
+                  </div>
+                  <table class="table table-hover table-stripet" *ngIf="establecimientos?.length>0">
+                    <thead class="bg-light text-black">
+                        <tr>
+                        <th>NRO.</th>
+                        <th>DEPARTAMENTO</th>
+                        <th>CODIGO - MUNICIPIO</th>
+                        <th>CODIGO - ESTABLECIMIENTO DE SALUD</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let item of establecimientos; let i = index " >
+                        <td>{{i + 1}}</td>
+                        <td>
+                          <b class="text-blue">{{item.municipio.provincia.departamento.descripcion}}</b>
+                        </td>
+                        <td>
+                          <label><b>{{item.municipio.codigo}}</b></label>
+                          <label class="text-blue"><b>{{' - ' + item.municipio.descripcion}}</b></label>
+                        </td>
+                        <td>
+                          <label><b>{{item.codigo}}</b></label>
+                          <label class="text-blue"><b>{{' - ' + item.nombreCentroSalud}}</b></label>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </figure>
+          </section>
+        </div>
       </div>
     </div>
   </div> 
