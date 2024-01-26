@@ -27,7 +27,7 @@ public interface ICorresponsabilidadSuppvDao extends JpaRepository<Corresponsabi
     		+ "inner join (select cm1.IdMadre , cm1.FechaUltimaMenstruacion, COUNT(*) cantidadad \n"
     		+ "				from CorresponsabilidadMadres cm1 \n"
     		+ "              	where cm1.EstadoRegistro!=2 and cm1.IdMadre = :id  \n"
-    		+ "                      --and cm1.IdTipoSalidaMadre in (1) \n"
+    		+ "                and cm1.IdTipoSalidaMadre not in (9,12) \n"
     		+ "              	group by cm1.IdMadre,cm1.FechaUltimaMenstruacion \n"
     		+ "              	having COUNT(*)>1) duplifum on duplifum.IdMadre=corm.IdMadre \n"
     		+ "				and corm.FechaUltimaMenstruacion=duplifum.FechaUltimaMenstruacion\n"
@@ -39,9 +39,7 @@ public interface ICorresponsabilidadSuppvDao extends JpaRepository<Corresponsabi
     		+ "      and cm.FechaControlReal<= corm.FechaUltimaMenstruacion\n"
     		+ "	  and cm.EstadoPago!=4\n"
     		+ "group by corm.IdMadre ,corm.id, corm.FechaUltimaMenstruacion) caso50 on caso50.Id=cm.id\n"
-    		+ "where caso50.Id is null and cm.IdMadre=:id"
-            ,
-            nativeQuery = true)
+    		+ "where caso50.Id is null and cm.IdTipoSalidaMadre not in (9,12) and  cm.IdTipoSalidaMadre in (1)  and cm.IdMadre=:id" ,  nativeQuery = true)
     List<CorresponsabilidadesSuppv> buscarCorresponsabilidadesMadre(Long id);
     
     @Query(value = "select cm.IdMadre, cm.NumeroEmbarazo, cm.FechaRegistro, cm.FechaUltimaMenstruacion, \n"
@@ -55,6 +53,6 @@ public interface ICorresponsabilidadSuppvDao extends JpaRepository<Corresponsabi
     		+ "and cast(cm.FechaUltimaMenstruacion as Date)  = :fum\n"
     		+ "and cm.NumeroEmbarazo = :numEmbarzo \n"
     		+ "and cm.EstadoRegistro !=2 \n"
-    		+ "and cmd.EstadoRegistro !=2 ", nativeQuery = true)
+    		+ "and cmd.EstadoRegistro !=2 and cm.IdTipoSalidaMadre not in (9,12)", nativeQuery = true)
     CorresponsabilidadesSuppv buscarCorresponsabilidadMadre(Long id, LocalDate fum, Integer numEmbarzo);
 }
