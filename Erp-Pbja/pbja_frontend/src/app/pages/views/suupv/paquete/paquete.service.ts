@@ -66,4 +66,14 @@ export class PaqueteService {
     );
   }
 
+  getPaquete(idpaquete: number): Observable<any> {
+    return this.http.get<any>(`${this.host}/${idpaquete}`).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al retornar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
 }
