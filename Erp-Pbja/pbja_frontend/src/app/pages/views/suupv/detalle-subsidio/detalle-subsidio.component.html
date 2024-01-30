@@ -576,36 +576,38 @@
         </div>
     </div>
     <div class="modal-footer">
-        <button 
-            *ngIf="establecimientos.length>0 && !firmaHabilitada"
-            class="btn btn-green" 
-            [disabled]="!fechaControlCorrecta  || nuevoPaqueteForm.idCentroSalud==0 || !nuevoPaqueteForm.idCentroSalud || !aceptar || !nuevoPaqueteForm.idParametrica" 
-            (click)="guardar()">
-            <i class="fas fa-save"></i> 
-            Guardar
-        </button>
-        <button 
-            *ngIf="establecimientos.length>0 && firmaHabilitada && procesoFirma!=2 && procesoFirma!=3"
-            class="btn btn-success" 
-            [disabled]="!fechaControlCorrecta  || nuevoPaqueteForm.idCentroSalud==0 || !nuevoPaqueteForm.idCentroSalud || !aceptar || !nuevoPaqueteForm.idParametrica" 
-            (click)="guardar()">
-            <i class="fas fa-save"></i>
-            Guardar y Firmar
-        </button>  
-        <button 
-            *ngIf="establecimientos.length>0 && firmaHabilitada && procesoFirma==2"
-            class="btn btn-success"
-            [disabled]="!fechaControlCorrecta  || nuevoPaqueteForm.idCentroSalud==0 || !nuevoPaqueteForm.idCentroSalud || !aceptar || !nuevoPaqueteForm.idParametrica || !pin" 
-            (click)="firmar()">
-            <i class="fas fa-pen-nib"></i> 
-            Firmar
-        </button>    
-        <button 
-            class="btn btn-danger" 
-            (click)="close()">
-            <i class="fas fa-times"></i> 
-            Cerrar
-        </button>
+        <form #miFormulario="ngForm" (ngSubmit)="guardar(miFormulario)">
+            <button 
+                type="submit"
+                *ngIf="establecimientos.length>0 && !firmaHabilitada"
+                class="btn btn-green" 
+                [disabled]="!fechaControlCorrecta  || nuevoPaqueteForm.idCentroSalud==0 || !nuevoPaqueteForm.idCentroSalud || !aceptar || !nuevoPaqueteForm.idParametrica || formularioEnviado">
+                <i class="fas fa-save"></i> 
+                Guardar
+            </button>
+            <button 
+                *ngIf="establecimientos.length>0 && firmaHabilitada && procesoFirma!=2 && procesoFirma!=3"
+                class="btn btn-success" 
+                [disabled]="!fechaControlCorrecta  || nuevoPaqueteForm.idCentroSalud==0 || !nuevoPaqueteForm.idCentroSalud || !aceptar || !nuevoPaqueteForm.idParametrica" 
+                (click)="guardar()">
+                <i class="fas fa-save"></i>
+                Guardar y Firmar
+            </button>  
+            <button 
+                *ngIf="establecimientos.length>0 && firmaHabilitada && procesoFirma==2"
+                class="btn btn-success"
+                [disabled]="!fechaControlCorrecta  || nuevoPaqueteForm.idCentroSalud==0 || !nuevoPaqueteForm.idCentroSalud || !aceptar || !nuevoPaqueteForm.idParametrica || !pin" 
+                (click)="firmar()">
+                <i class="fas fa-pen-nib"></i> 
+                Firmar
+            </button>    
+            <a 
+                class="btn btn-danger" 
+                (click)="close()">
+                <i class="fas fa-times"></i> 
+                Cerrar
+            </a>
+        </form>
     </div>
 </ng-template>
 <!-- Fin Registro de Nuevo Paquete -->

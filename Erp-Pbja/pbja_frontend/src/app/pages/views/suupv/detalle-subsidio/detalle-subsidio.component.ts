@@ -28,6 +28,7 @@ import { ReporteDetalleSubsidioService } from '../reporte/reporte-detalle-subsid
 import { ReporteTicketService } from '../reporte/reporte-ticket.service';
 import { TipoAreaService } from '../tipo-area/tipo-area.service';
 import { JacobitusDTO } from '../../../../entities/suppv/jacobitusDTO';
+import { NgForm } from '@angular/forms';
 
 @Component({
   selector: 'app-detalle-subsidio',
@@ -92,6 +93,8 @@ export class DetalleSubsidioComponent implements OnInit {
   pin:string='';
   envioFirma:boolean=false;
   /* fin firma digital*/
+
+  formularioEnviado = false;
 
   constructor(
     private ngModal:NgbModal,
@@ -209,6 +212,8 @@ export class DetalleSubsidioComponent implements OnInit {
   }
 
   nPaquete(paquete, mPaquete) {
+    this.formularioEnviado = false;
+
     if(this.firmaHabilitada==1){
       this.firmaDigitalService.verificarStatus().subscribe((response)=>{
         if(response.finalizado){
@@ -258,7 +263,7 @@ export class DetalleSubsidioComponent implements OnInit {
     });
   }
 
-  guardar(){
+  guardar(form: NgForm){
     this.paqueteHabilitadoDTO.fechaVigente=this.nuevoPaqueteForm.fechaVigente;
     this.paqueteHabilitadoDTO.idCentroSalud= this.nuevoPaqueteForm.idCentroSalud;
     this.paqueteHabilitadoDTO.idPersona=this.idpersona;
@@ -272,15 +277,18 @@ export class DetalleSubsidioComponent implements OnInit {
       this.paqueteHabilitadoDTO.idCentroSaludExterno=0;
     }
 
-    if(this.firmaHabilitada==0){
-      this.paqueteHabilitadoService.createPaqueteHabilitadoDetalle(this.paqueteHabilitadoDTO).subscribe((response)=>{
-        this.close();
-        this.obtenerPaquete();
-        Swal.fire('Correcto', 'Se registró correctamente', 'success');
-      });
-    }else{
-        this.firmando=true;
-        this.procesoFirma=2;   
+    if (!this.formularioEnviado) {
+      if(this.firmaHabilitada==0){
+        this.paqueteHabilitadoService.createPaqueteHabilitadoDetalle(this.paqueteHabilitadoDTO).subscribe((response)=>{
+          this.close();
+          this.obtenerPaquete();
+          Swal.fire('Correcto', 'Se registró correctamente', 'success');
+        });
+      }else{
+          this.firmando=true;
+          this.procesoFirma=2;   
+      }
+      this.formularioEnviado = true;
     }
 
   }
