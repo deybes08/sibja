@@ -51,6 +51,8 @@ import { ActaComponent } from './pages/views/suupv/conciliaciones/acta/acta.comp
 import { EntregaBrigadasComponent } from './pages/views/brigadas/entrega-brigadas/entrega-brigadas.component';
 import { ValidacionSubsidioComponent } from './pages/views/suupv/validacion-subsidio/validacion-subsidio.component';
 import { ValidacionFormularioSubsidioComponent } from './pages/views/suupv/validacion-subsidio/validacion-formulario-subsidio/validacion-formulario-subsidio.component';
+import { ActualizarDatosComponent } from './pages/views/suupv/actualizar-datos/actualizar-datos.component';
+
 
 
 const routes: Routes = [
@@ -116,7 +118,8 @@ const routes: Routes = [
   { path: 'validacionSubsidio', component: ValidacionSubsidioComponent, canActivate: [AuthGuard], data: { title: 'Activacion Validacion' } },
   { path: 'validacionFormularioSubsidio', component: ValidacionFormularioSubsidioComponent, canActivate: [AuthGuard], data: { title: 'Validacion Formulario' } },
 
-
+  // Servicios sedem
+  { path: 'actualizarDatos', component: ActualizarDatosComponent, canActivate: [AuthGuard], data: { title: 'Actualizar datos' } },
 ];
 
 @NgModule({

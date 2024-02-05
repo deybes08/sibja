@@ -104,6 +104,7 @@ import { ActaComponent } from './pages/views/suupv/conciliaciones/acta/acta.comp
 import { EntregaBrigadasComponent } from './pages/views/brigadas/entrega-brigadas/entrega-brigadas.component';
 import { ValidacionSubsidioComponent } from './pages/views/suupv/validacion-subsidio/validacion-subsidio.component';
 import { ValidacionFormularioSubsidioComponent } from './pages/views/suupv/validacion-subsidio/validacion-formulario-subsidio/validacion-formulario-subsidio.component';
+import { ActualizarDatosComponent } from './pages/views/suupv/actualizar-datos/actualizar-datos.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -163,7 +164,8 @@ import { ValidacionFormularioSubsidioComponent } from './pages/views/suupv/valid
     ActaComponent,
     EntregaBrigadasComponent,
     ValidacionSubsidioComponent,
-    ValidacionFormularioSubsidioComponent
+    ValidacionFormularioSubsidioComponent,
+    ActualizarDatosComponent
   ],
   imports: [
     AppRoutingModule,

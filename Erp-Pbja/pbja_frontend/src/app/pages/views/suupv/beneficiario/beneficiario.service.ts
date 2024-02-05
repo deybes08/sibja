@@ -44,10 +44,10 @@ export class BeneficiarioService {
   }
 
   updateBeneficiario(beneficiario: Beneficiario): Observable<any> {
-    return this.http.put<any>(`${this.host}/${beneficiario.idpersona}`, beneficiario).pipe(
+    return this.http.put<any>(`${this.host}/update/${beneficiario.idpersona}`, beneficiario).pipe(
       catchError(e => {
         console.log(e.error.mensaje);
-        swal.fire('Error al Editar', e.error.mensaje, 'error');
+        swal.fire('Error al Editar', e.error.error, 'error');
         return throwError(e);
       })
     );
