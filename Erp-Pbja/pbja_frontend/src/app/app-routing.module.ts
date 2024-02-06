@@ -47,7 +47,13 @@ import { ValidacionFormularioSubsidioComponent } from './pages/views/suupv/valid
 import { ValidacionSubsidioComponent } from './pages/views/suupv/validacion-subsidio/validacion-subsidio.component';
 import { PerfilusuarioComponent } from './pages/views/usuario/perfilusuario.component';
 import { UsuarioComponent } from './pages/views/usuario/usuario.component';
+import { CorrecionFormularioComponent } from './pages/views/suupv/validacion/correcionFormulario/correcionFormulario.component';
+
+import { ActivacionValidacionComponent } from './pages/views/suupv/activacion-validacion/activacion-validacion.component';
+import { ValidacionFormularioComponent } from './pages/views/suupv/activacion-validacion/validacion-formulario/validacion-formulario.component';
+import { ActualizarDatosComponent } from './pages/views/suupv/actualizar-datos/actualizar-datos.component';
 import { PaqueteBeneficiariaComponent } from './pages/views/suupv/paqueteBeneficiaria/paqueteBeneficiaria.component';
+
 
 
 const routes: Routes = [
@@ -115,6 +121,9 @@ const routes: Routes = [
   //elimarPaquete
   { path: 'paqueteBeneficiaria', component: PaqueteBeneficiariaComponent, canActivate: [AuthGuard], data: { title: 'Test SEDEM' } },
 
+
+  // Servicios sedem
+  { path: 'actualizarDatos', component: ActualizarDatosComponent, canActivate: [AuthGuard], data: { title: 'Actualizar datos' } },
 ];
 
 @NgModule({

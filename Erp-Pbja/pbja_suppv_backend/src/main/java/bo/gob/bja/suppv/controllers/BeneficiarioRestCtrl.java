@@ -1,15 +1,34 @@
 package bo.gob.bja.suppv.controllers;
 
+import java.io.File;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.sql.Connection;
 import java.sql.Date;
+import java.sql.SQLException;
+import java.time.LocalDate;
+import java.time.Period;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import javax.servlet.http.HttpServletResponse;
+import javax.sql.DataSource;
+
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.dao.DataAccessException;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.util.ResourceUtils;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -18,31 +37,24 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.client.RestTemplate;
+
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 import bo.gob.bja.suppv.entities.Beneficiario;
 import bo.gob.bja.suppv.entities.Persona;
+import bo.gob.bja.suppv.entitiesDtos.PersonaSedemDto;
+import bo.gob.bja.suppv.entitiesDtos.ResponseSedemPersonaDTO;
 import bo.gob.bja.suppv.services.IBeneficiarioService;
+import bo.gob.bja.suppv.services.IGestanteSuppvService;
 import bo.gob.bja.suppv.services.IPersonaService;
-import java.io.File;
-import java.io.IOException;
-import java.io.OutputStream;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.sql.Connection;
-import java.sql.SQLException;
-import java.time.LocalDate;
-import java.time.Period;
-import javax.servlet.http.HttpServletResponse;
-import javax.sql.DataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperCompileManager;
 import net.sf.jasperreports.engine.JasperExportManager;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.JasperReport;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.util.ResourceUtils;
 
 @RestController
 @RequestMapping("/api")
@@ -64,11 +76,20 @@ public class BeneficiarioRestCtrl {
     @Autowired
     private IPersonaService personaService;
 
+    @Autowired
+    private IGestanteSuppvService gestanteService;
+
+    @Value("${url.restTemplatePersona}")
+    private String urlSedem;
+
     private static org.slf4j.Logger logger = LoggerFactory.getLogger(ReporteTicketSubsidioRestCtrl.class);
 
     // revisar la busqueda a beneficiaros en la base de datos postgres
     @Value("${ruta.archivos}")
     private String rutaarchivos;
+
+    private final static RestTemplate restTemplatePersona = new RestTemplate();
+    private final static String token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJHVVNUQVZPIEFSVEVBR0EgIEFMSUFHQSIsImp0aSI6Ijc3M2YwZjgyLTIwZjYtNDk3OS1hNmFiLTY4OGZhNzFjYzU4MCIsInVpZCI6IjMwIiwiaXAiOiIxOTIuMTY4LjEwLjExNyIsIkluc3RpdHVjaW9uIjoiR0VSRU5DSUEgREUgU1VCU0lESU8iLCJzdWN1cnNhbCI6IkRJU1RSSUJVSURPUkEgTEEgUEFaIC0gU09QT0NBQ0hJIiwiSWRJbnN0aXR1Y2lvbiI6IjEiLCJJZFN1Y3Vyc2FsIjoiMSIsIkxvZ3VpbiI6IkdBUlRFQUdBLkFETUJKQSIsIlBlcmZpbCI6IkFETUlOX1VOSVZFUlNBTCIsIklkUGVyZmlsIjoiMjEiLCJFeHBlZGlkbyI6IkxBIFBBWiIsIk5yb0NJIjoiNjE2NzAyNyIsImV4cCI6MTcwNzIyMjk0MSwiaXNzIjoiQWRtaW5TdWIiLCJhdWQiOiJBZG1pblN1YiJ9.qVEG04XjfiY45P9voluvQkjynoY4ZcdbSD2uOLI0qSA";
 
     @GetMapping("/beneficiario")
     public List<Beneficiario> index() {
@@ -275,4 +296,80 @@ public class BeneficiarioRestCtrl {
         return personaService.findBeneficiarioDisponible(nroDocumento);
     }
 
+    @PutMapping("/beneficiario/update/{id}")
+    public ResponseEntity<?> updateBeneficiaria(@RequestBody Beneficiario beneficiario, @PathVariable Long id) throws JsonProcessingException {
+
+        Beneficiario beneficiarioActual = beneficiarioService.findById(id);
+        Beneficiario beneficiarioUpdate = null;
+        Map<String, Object> response = new HashMap<>();
+
+        if (beneficiarioActual == null) {
+            response.put("mensaje",
+                    "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+        }
+
+        beneficiarioActual.setTipoDocumento(beneficiario.getTipoDocumento());
+        beneficiarioActual.setNroDocumento(beneficiario.getNroDocumento());
+        beneficiarioActual.setComplemento(beneficiario.getComplemento());
+        beneficiarioActual.setExtension(beneficiario.getExtension());
+        beneficiarioActual.setNombres(beneficiario.getNombres());
+        beneficiarioActual.setGenero(beneficiario.getGenero());
+        beneficiarioActual.setFechaNacimiento(beneficiario.getFechaNacimiento());
+        beneficiarioActual.setPrimerApellido(beneficiario.getPrimerApellido());
+        beneficiarioActual.setSegundoApellido(beneficiario.getSegundoApellido());
+        beneficiarioActual.setTercerApellido(beneficiario.getTercerApellido());
+        beneficiarioActual.setTelefono(beneficiario.getTelefono());
+        beneficiarioActual.setCelular(beneficiario.getCelular());
+        beneficiarioActual.setPais(beneficiario.getPais());
+        beneficiarioActual.setDireccion(beneficiario.getDireccion());
+        beneficiarioActual.setPioc(beneficiario.getPioc());
+
+        PersonaSedemDto personaSedem = new PersonaSedemDto();
+
+        personaSedem.setACasada("tercero");
+        personaSedem.setAMaterno(beneficiario.getSegundoApellido());
+        personaSedem.setAPaterno(beneficiario.getPrimerApellido());
+        personaSedem.setCedula(beneficiario.getNroDocumento());
+        personaSedem.setFechaNacimiento(beneficiario.getFechaNacimiento().toString());
+        personaSedem.setIdcExpedido(2);
+        personaSedem.setNombre(beneficiario.getNombres());
+        personaSedem.setCelular(beneficiario.getCelular());
+
+        ResponseEntity<ResponseSedemPersonaDTO> respuestaServicioRest;
+
+        try {
+
+            beneficiarioUpdate = beneficiarioService.save(beneficiarioActual);
+            gestanteService.updateDataBeneficiaria(beneficiario.getPrimerApellido(), beneficiario.getNroDocumento());
+
+            ObjectMapper objectMapper = new ObjectMapper();
+            String jsonPersona = "{ \"persona\":" + objectMapper.writeValueAsString(personaSedem) + "}";
+            System.out.println("Json: " + jsonPersona);
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_JSON);
+            headers.setBearerAuth(token);
+
+            String request = urlSedem + beneficiario.getNroDocumento();
+
+            HttpEntity<?> requestEntity = new HttpEntity<>(jsonPersona, headers);
+
+            System.out.println("Url:" + request);
+            System.out.println("header:" + headers);
+
+            respuestaServicioRest = restTemplatePersona.exchange(request, HttpMethod.PUT, requestEntity, ResponseSedemPersonaDTO.class);
+
+            System.out.println("Response:" + respuestaServicioRest);
+
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al actualizar en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
+        response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
+        response.put("beneficiario", respuestaServicioRest);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+    }
 }

@@ -102,6 +102,7 @@ import { ValidacionComponent } from './pages/views/suupv/validacion/validacion.c
 import { PerfilusuarioComponent } from './pages/views/usuario/perfilusuario.component';
 import { UsuarioComponent } from './pages/views/usuario/usuario.component';
 import { PaqueteBeneficiariaComponent } from './pages/views/suupv/paqueteBeneficiaria/paqueteBeneficiaria.component';
+import { ActualizarDatosComponent } from './pages/views/suupv/actualizar-datos/actualizar-datos.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -163,6 +164,7 @@ import { PaqueteBeneficiariaComponent } from './pages/views/suupv/paqueteBenefic
     ValidacionSubsidioComponent,
     ValidacionFormularioSubsidioComponent,
     PaqueteBeneficiariaComponent,
+    ActualizarDatosComponent
   ],
   imports: [
     AppRoutingModule,
