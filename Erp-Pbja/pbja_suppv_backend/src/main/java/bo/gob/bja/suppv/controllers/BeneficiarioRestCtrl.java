@@ -9,6 +9,7 @@ import java.sql.Connection;
 import java.sql.Date;
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.Period;
 import java.util.HashMap;
 import java.util.List;
@@ -89,7 +90,7 @@ public class BeneficiarioRestCtrl {
     private String rutaarchivos;
 
     private final static RestTemplate restTemplatePersona = new RestTemplate();
-    private final static String token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJHVVNUQVZPIEFSVEVBR0EgIEFMSUFHQSIsImp0aSI6Ijc3M2YwZjgyLTIwZjYtNDk3OS1hNmFiLTY4OGZhNzFjYzU4MCIsInVpZCI6IjMwIiwiaXAiOiIxOTIuMTY4LjEwLjExNyIsIkluc3RpdHVjaW9uIjoiR0VSRU5DSUEgREUgU1VCU0lESU8iLCJzdWN1cnNhbCI6IkRJU1RSSUJVSURPUkEgTEEgUEFaIC0gU09QT0NBQ0hJIiwiSWRJbnN0aXR1Y2lvbiI6IjEiLCJJZFN1Y3Vyc2FsIjoiMSIsIkxvZ3VpbiI6IkdBUlRFQUdBLkFETUJKQSIsIlBlcmZpbCI6IkFETUlOX1VOSVZFUlNBTCIsIklkUGVyZmlsIjoiMjEiLCJFeHBlZGlkbyI6IkxBIFBBWiIsIk5yb0NJIjoiNjE2NzAyNyIsImV4cCI6MTcwNzIyMjk0MSwiaXNzIjoiQWRtaW5TdWIiLCJhdWQiOiJBZG1pblN1YiJ9.qVEG04XjfiY45P9voluvQkjynoY4ZcdbSD2uOLI0qSA";
+    private final static String token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJHVVNUQVZPIEFSVEVBR0EgIEFMSUFHQSIsImp0aSI6Ijk1NWYwNDIyLTY2ZmItNGJlYy1hOWQwLWZhM2NlZDZhODgxOSIsInVpZCI6IjMwIiwiaXAiOiIxOTIuMTY4LjEwLjExNyIsIkluc3RpdHVjaW9uIjoiR0VSRU5DSUEgREUgU1VCU0lESU8iLCJzdWN1cnNhbCI6IkRJU1RSSUJVSURPUkEgTEEgUEFaIC0gU09QT0NBQ0hJIiwiSWRJbnN0aXR1Y2lvbiI6IjEiLCJJZFN1Y3Vyc2FsIjoiMSIsIkxvZ3VpbiI6IkdBUlRFQUdBLkFETUJKQSIsIlBlcmZpbCI6IkFETUlOX1VOSVZFUlNBTCIsIklkUGVyZmlsIjoiMjEiLCJFeHBlZGlkbyI6IkxBIFBBWiIsIk5yb0NJIjoiNjE2NzAyNyIsImV4cCI6MTcwNzQxMTU1OCwiaXNzIjoiQWRtaW5TdWIiLCJhdWQiOiJBZG1pblN1YiJ9.B_A2E1fGTBZG6Nnj_yRiIOzz9_3VjRlmkql7P6J9qxk";
 
     @GetMapping("/beneficiario")
     public List<Beneficiario> index() {
@@ -327,7 +328,7 @@ public class BeneficiarioRestCtrl {
 
         PersonaSedemDto personaSedem = new PersonaSedemDto();
 
-        personaSedem.setACasada("tercero");
+        personaSedem.setACasada(" ");
         personaSedem.setAMaterno(beneficiario.getSegundoApellido());
         personaSedem.setAPaterno(beneficiario.getPrimerApellido());
         personaSedem.setCedula(beneficiario.getNroDocumento());
@@ -341,7 +342,22 @@ public class BeneficiarioRestCtrl {
         try {
 
             beneficiarioUpdate = beneficiarioService.save(beneficiarioActual);
-            gestanteService.updateDataBeneficiaria(beneficiario.getPrimerApellido(), beneficiario.getNroDocumento());
+            
+            String primerNombre = beneficiario.getNombres(); 
+            String segundoNombre = " ";
+            String tercerNombre = " ";
+            
+          /*  if(beneficiario.getNombres().split(" ")  0 ) {
+                String[] parts = beneficiario.getNombres().split(" ");
+                
+                String primerNombre = parts[0]; 
+                String segundoNombre = parts[1];
+                String tercerNombre = parts[2];
+            }else {}
+           */
+            
+            gestanteService.updateDataBeneficiaria(primerNombre, segundoNombre, tercerNombre,beneficiario.getPrimerApellido(), beneficiario.getSegundoApellido(), 
+            		beneficiario.getTercerApellido(),beneficiario.getFechaNacimiento(),beneficiario.getNroDocumento());
 
             ObjectMapper objectMapper = new ObjectMapper();
             String jsonPersona = "{ \"persona\":" + objectMapper.writeValueAsString(personaSedem) + "}";
@@ -370,6 +386,7 @@ public class BeneficiarioRestCtrl {
 
         response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
         response.put("beneficiario", respuestaServicioRest);
+        response.put("nombre", beneficiario.getNombres().concat(" ").concat(beneficiario.getPrimerApellido()).concat(beneficiario.getSegundoApellido()));
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
 }

@@ -1,6 +1,7 @@
 package bo.gob.bja.suppv.daoSecondary;
 
 import java.sql.Date;
+import java.time.LocalDate;
 import java.util.List;
 
 import javax.transaction.Transactional;
@@ -167,8 +168,15 @@ public interface IGestanteSuppvDao extends JpaRepository<GestanteSuppv, Long> {
 
     @Modifying
     @Transactional
-    @Query(value = "update BJACENTRAL.dbo.Madres set PrimerApellido = :primerApellido where DocumentoIdentidad = :nroDocumento ;\n"
-            + "update BJACENTRAL.dbo.Tutores set PrimerApellido = :primerApellido where DocumentoIdentidad = :nroDocumento ;", nativeQuery = true)
-    void updateDataBeneficiaria(String primerApellido, String nroDocumento);
-
+    @Query(value = "update BJACENTRAL.dbo.Madres set PrimerNombre = :primerNombre, SegundoNombre = :segundoNombre, TercerNombre = :tercerNombre,\n"
+    		+ "PrimerApellido = :primerApellido, SegundoApellido = :segundoApellido, TercerApellido = :tercerApellido,\n"
+    		+ "NombreCompleto = CONCAT(:primerNombre,' ',:segundoNombre,' ',:tercerNombre,' ',:primerApellido,' ',:segundoApellido,' ',:tercerApellido), \n"
+    		+ "DocumentoIdentidad = :nroDocumento, FechaNacimiento = :fechaNacimiento\n"
+    		+ "where DocumentoIdentidad = :nroDocumento ;\n"
+    		+ "update BJACENTRAL.dbo.Tutores set PrimerNombre = :primerNombre, SegundoNombre = :segundoNombre, TercerNombre = :tercerNombre,\n"
+    		+ "PrimerApellido = :primerApellido, SegundoApellido = :segundoApellido, TercerApellido = :tercerApellido,\n"
+    		+ "NombreCompleto = CONCAT(:primerNombre,' ',:segundoNombre,' ',:tercerNombre,' ',:primerApellido,' ',:segundoApellido,' ',:tercerApellido), \n"
+    		+ "DocumentoIdentidad = :nroDocumento, FechaNacimiento = :fechaNacimiento\n"
+    		+ "where DocumentoIdentidad = :nroDocumento ;", nativeQuery = true)
+    void updateDataBeneficiaria(String primerNombre,String segundoNombre,String tercerNombre,String primerApellido,String segundoApellido,String tercerApellido, LocalDate fechaNacimiento, String nroDocumento);
 }

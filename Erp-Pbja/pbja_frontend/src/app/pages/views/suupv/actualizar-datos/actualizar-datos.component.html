@@ -242,7 +242,7 @@
                                     [(ngModel)]="beneficiario.extension"
                                     #extension="ngModel"
                                     [ngClass]="{'is-invalid animated shake': extension?.errors && (extension?.touched || extension?.dirty), 'is-valid':extension?.valid}"
-                                    required>
+                                    required [value]="beneficiario.extension">
                                         <option value="CH">CH</option>
                                         <option value="LP">LP</option>
                                         <option value="CB">CB</option>

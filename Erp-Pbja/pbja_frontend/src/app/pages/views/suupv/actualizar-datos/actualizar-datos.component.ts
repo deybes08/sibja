@@ -114,7 +114,7 @@ export class ActualizarDatosComponent implements OnInit {
       this.getBeneficiario();
       swal.fire(
         "Nuevo Registro",
-        `<b>${response.beneficiario.nombres} ${response.beneficiario.primerApellido} ${response.beneficiario.segundoApellido!=null?response.beneficiario.segundoApellido:''} ${response.beneficiario.tercerApellido!=null?response.beneficiario.tercerApellido:'' } </b> : ${response.mensaje}`,
+        `<b>${response.nombre} </b> : ${response.mensaje} </br> <b> Sedem: </b>  ${response.beneficiario.body.message}`,
         "success"
       );
     });
@@ -160,6 +160,8 @@ export class ActualizarDatosComponent implements OnInit {
     if(tipoDocumento.idTipoDocumento == 1) {
       this.verElementosComplemento = true;
       this.verElementosExpedido = true;
+
+      console.log(this.beneficiario.extension)
     } else if(tipoDocumento.idTipoDocumento == 5 || tipoDocumento.idTipoDocumento == 4){
       this.verElementosComplemento = true;
       this.verElementosExpedido = false;
@@ -191,6 +193,7 @@ export class ActualizarDatosComponent implements OnInit {
   }
 
   close() {
+    this.beneficiario = null;
     this.ngModal.dismissAll();
   }
 }

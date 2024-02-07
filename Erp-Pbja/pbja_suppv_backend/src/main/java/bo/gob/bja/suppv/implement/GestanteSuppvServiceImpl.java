@@ -1,6 +1,7 @@
 package bo.gob.bja.suppv.implement;
 
 import java.sql.Date;
+import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -49,7 +50,7 @@ public class GestanteSuppvServiceImpl implements IGestanteSuppvService {
 
 	@Override
 	@Transactional
-	public void updateDataBeneficiaria(String primerApellido, String nroDocumento) {
-		gestanteSuppvDao.updateDataBeneficiaria(primerApellido, nroDocumento);
+	public void updateDataBeneficiaria(String primerNombre,String segundoNombre,String tercerNombre,String primerApellido,String segundoApellido,String tercerApellido, LocalDate fechaNacimiento, String nroDocumento) {
+		gestanteSuppvDao.updateDataBeneficiaria(primerNombre, segundoNombre, tercerNombre, primerApellido, segundoApellido, tercerApellido, fechaNacimiento, nroDocumento);
 	}
 }
