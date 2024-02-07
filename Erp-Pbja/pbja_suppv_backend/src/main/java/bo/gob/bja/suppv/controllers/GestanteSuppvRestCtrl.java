@@ -228,6 +228,49 @@ public class GestanteSuppvRestCtrl {
         }
         
     }
+
+    //busca los datos del beneficiario en SQL serve y Postgres
+    @GetMapping("/gestanteSuppv/buscarPostgres/{documento}/{nacimiento}")
+    public ResponseEntity<?> buscaGestantePostgres(@PathVariable String documento,@PathVariable String nacimiento) {       
+        
+        Map<String, Object> response = new HashMap<>(); 
+        try {
+            Date.valueOf(nacimiento);
+        } catch (Exception e) {
+            response.put("mensaje", "La fecha de nacimiento no es válida");
+            return new ResponseEntity<>(response,HttpStatus.BAD_REQUEST);
+        }
+        if(documento==null || "".equals(documento)){
+            response.put("mensaje", "El nro de documento y la fecha de nacimiento son requeridos");
+            return new ResponseEntity<>(response,HttpStatus.BAD_REQUEST);
+        }else{
+            Date fechaNacimiento = Date.valueOf(nacimiento);        
+            List<Beneficiario> beneficiario = beneficiarioService.findByDocumentoAndFechaNacimiento(documento.trim(), fechaNacimiento);
+
+            try {
+                if(!beneficiario.isEmpty()){
+
+                    response.put("beneficiario", beneficiario);
+                    response.put("edadCadena", edadCadena(beneficiario.get(0).getFechaNacimiento()));
+                    response.put("menorDeEdadMensaje", menosEdadMensaje(beneficiario.get(0).getFechaNacimiento()));                
+                    response.put("origen", "Postgres");       
+
+                }else{
+                    // no hay resultados
+                    response.put("edadCadena", "");
+                    response.put("menorDeEdadMensaje", "");  
+                    response.put("origen", "Sin resultados");       
+                    response.put("beneficiario", beneficiario);
+                    response.put("repetido", "no");
+                }          
+                return new ResponseEntity<>(response, HttpStatus.OK);
+            } catch (DataAccessException e) {
+                response.put("mensaje", "Error al realizar la consulta en la base de datos");
+                response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+                return new ResponseEntity<>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+            }
+        }
+    }
     
     public Boolean esNumero(String s){
     if (s == null || s.equals("")) {
