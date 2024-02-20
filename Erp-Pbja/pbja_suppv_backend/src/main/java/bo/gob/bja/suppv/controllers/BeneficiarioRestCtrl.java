@@ -300,6 +300,8 @@ public class BeneficiarioRestCtrl {
     @PutMapping("/beneficiario/update/{id}")
     public ResponseEntity<?> updateBeneficiaria(@RequestBody Beneficiario beneficiario, @PathVariable Long id) throws JsonProcessingException {
 
+        System.out.println("Datos beneficiario" + beneficiario);
+
         Beneficiario beneficiarioActual = beneficiarioService.findById(id);
         Beneficiario beneficiarioUpdate = null;
         Map<String, Object> response = new HashMap<>();
@@ -311,8 +313,6 @@ public class BeneficiarioRestCtrl {
         }
 
         beneficiarioActual.setTipoDocumento(beneficiario.getTipoDocumento());
-        beneficiarioActual.setNroDocumento(beneficiario.getNroDocumento());
-        beneficiarioActual.setComplemento(beneficiario.getComplemento());
         beneficiarioActual.setExtension(beneficiario.getExtension());
         beneficiarioActual.setNombres(beneficiario.getNombres());
         beneficiarioActual.setGenero(beneficiario.getGenero());
@@ -327,13 +327,46 @@ public class BeneficiarioRestCtrl {
         beneficiarioActual.setPioc(beneficiario.getPioc());
 
         PersonaSedemDto personaSedem = new PersonaSedemDto();
-
-        personaSedem.setACasada(" ");
+        personaSedem.setACasada(beneficiario.getTercerApellido());
         personaSedem.setAMaterno(beneficiario.getSegundoApellido());
         personaSedem.setAPaterno(beneficiario.getPrimerApellido());
         personaSedem.setCedula(beneficiario.getNroDocumento());
         personaSedem.setFechaNacimiento(beneficiario.getFechaNacimiento().toString());
-        personaSedem.setIdcExpedido(2);
+
+        if(beneficiario.getTipoDocumento().getIdTipoDocumento()==5) {
+            personaSedem.setIdcExpedido(10);
+        } else {
+            switch (beneficiario.getExtension()) {
+                case "LP":
+                    personaSedem.setIdcExpedido(2);
+                    break;
+                case "CH":
+                    personaSedem.setIdcExpedido(1);
+                    break;
+                case "CB":
+                    personaSedem.setIdcExpedido(3);
+                    break;
+                case "PT":
+                    personaSedem.setIdcExpedido(5);
+                    break;
+                case "TJ":
+                    personaSedem.setIdcExpedido(6);
+                    break;
+                case "SC":
+                    personaSedem.setIdcExpedido(7);
+                    break;
+                case "BE":
+                    personaSedem.setIdcExpedido(8);
+                    break;
+                case "PD":
+                    personaSedem.setIdcExpedido(9);
+                    break;
+                case "OR":
+                    personaSedem.setIdcExpedido(4);
+                    break;
+            }
+        }
+
         personaSedem.setNombre(beneficiario.getNombres());
         personaSedem.setCelular(beneficiario.getCelular());
 
