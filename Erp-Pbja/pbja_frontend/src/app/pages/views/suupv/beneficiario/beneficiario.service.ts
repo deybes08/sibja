@@ -108,8 +108,7 @@ export class BeneficiarioService {
 
     return this.http.get<any>(`${this.host2}/gestanteSuppv/buscarTres/${documento}/${buscarBeneficiario.fechaNacimiento}`).pipe(
       catchError(e => {
-        console.log(e.error.mensaje);
-        swal.fire('Error al Crear', e.error.mensaje, 'error');
+        swal.fire('Ocurrio un error al obtener los datos', '<b>'+e.error.message+'<b>', 'error');
         return throwError(e);
       })
     );
