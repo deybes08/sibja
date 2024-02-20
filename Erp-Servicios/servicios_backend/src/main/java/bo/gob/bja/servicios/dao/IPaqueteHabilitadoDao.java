@@ -118,8 +118,7 @@ public interface IPaqueteHabilitadoDao extends JpaRepository<PaqueteHabilitado, 
     		+ "and current_date between a.desde and a.hasta \n"
     		+ "and s.estado_subsidio in ('ACTIVO','FINALIZADO')\n"
     		+ "--and cs.fecha_control > cast(current_date - interval '12 month' as date)\n"
-    		+ "order by ph.numero_paquete \n"
-    		+ "limit 1", nativeQuery = true)
+    		+ "order by ph.numero_paquete", nativeQuery = true)
     public List<Object[]> paqueteHabilitadoBrigada(Long idActividad);
 
     @Query(value = " select ph.*\n"
