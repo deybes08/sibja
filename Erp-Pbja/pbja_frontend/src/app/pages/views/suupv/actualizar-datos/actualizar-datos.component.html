@@ -201,6 +201,7 @@
                                         [ngClass]="{'is-invalid': documento?.errors && (documento?.touched || documento?.dirty),
                                         'is-valid':documento?.valid}"
                                         (ngModelChange)="beneficiario.nroDocumento = $event.toUpperCase()"
+                                        [disabled]="true"
                                         required>
                                     </div>
 
@@ -218,18 +219,17 @@
                                     [(ngModel)]="beneficiario.complemento"
                                     name="complemento"
                                     class="form-control"
-                                    [disabled]="verSubsidio"
+                                    [disabled]="true"
                                     #complemento="ngModel"
                                     [ngClass]="{'is-invalid': complemento?.errors && (complemento?.touched || complemento?.dirty),
-                                    'is-valid':complemento?.valid}"
-                                    >
+                                    'is-valid':complemento?.valid}">
                                 </div>
 
 
                                 <div class="col-md-6" *ngIf="verElementosExpedido">
                                     <label class="font-weight-bold">
                                         <span class="text-danger">*</span> Expedido en:
-                                    </label>
+                                    </label>{{beneficiario.extension}}
                                     <span
                                     class="text-blue-lighter ml-2"
                                     *ngIf="!verSubsidio">
@@ -346,7 +346,7 @@
                                     class="form-control"
                                     #primerApellido="ngModel"
                                     [ngClass]="{'is-invalid animated shake': primerApellido?.errors && (primerApellido?.touched || primerApellido?.dirty), 'is-valid':primerApellido?.valid}"
-                                    (ngModelChange)="titular.beneficiario.primerApellido = $event.toUpperCase()"
+                                    (ngModelChange)="beneficiario.primerApellido = $event.toUpperCase()"
                                     required>
 
                                     <div class="invalid-feedback">

@@ -72,6 +72,7 @@ export class ActualizarDatosComponent implements OnInit {
   
         this.carga = false;      
         this.beneficiarios= response.beneficiario;
+        console.log('beneficiario:', this.beneficiarios);
         this.total = response.beneficiario.length;
         this.edadPersona = response.edadCadena;
         this.menorDeEdadMensaje = response.menorDeEdadMensaje;
@@ -110,6 +111,7 @@ export class ActualizarDatosComponent implements OnInit {
 
   updateBeneficiario(): void {
     this.beneficiarioService.updateBeneficiario(this.beneficiario).subscribe((response) => {
+      console.log("beneficiarioUpdate:", this.beneficiario);
       this.ngModal.dismissAll();
       this.getBeneficiario();
       swal.fire(

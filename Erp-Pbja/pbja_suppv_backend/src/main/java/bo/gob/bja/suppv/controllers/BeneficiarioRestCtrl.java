@@ -89,7 +89,7 @@ public class BeneficiarioRestCtrl {
     private String rutaarchivos;
 
     private final static RestTemplate restTemplatePersona = new RestTemplate();
-    private final static String token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJHVVNUQVZPIEFSVEVBR0EgIEFMSUFHQSIsImp0aSI6Ijc3M2YwZjgyLTIwZjYtNDk3OS1hNmFiLTY4OGZhNzFjYzU4MCIsInVpZCI6IjMwIiwiaXAiOiIxOTIuMTY4LjEwLjExNyIsIkluc3RpdHVjaW9uIjoiR0VSRU5DSUEgREUgU1VCU0lESU8iLCJzdWN1cnNhbCI6IkRJU1RSSUJVSURPUkEgTEEgUEFaIC0gU09QT0NBQ0hJIiwiSWRJbnN0aXR1Y2lvbiI6IjEiLCJJZFN1Y3Vyc2FsIjoiMSIsIkxvZ3VpbiI6IkdBUlRFQUdBLkFETUJKQSIsIlBlcmZpbCI6IkFETUlOX1VOSVZFUlNBTCIsIklkUGVyZmlsIjoiMjEiLCJFeHBlZGlkbyI6IkxBIFBBWiIsIk5yb0NJIjoiNjE2NzAyNyIsImV4cCI6MTcwNzIyMjk0MSwiaXNzIjoiQWRtaW5TdWIiLCJhdWQiOiJBZG1pblN1YiJ9.qVEG04XjfiY45P9voluvQkjynoY4ZcdbSD2uOLI0qSA";
+    private final static String token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJHVVNUQVZPIEFSVEVBR0EgIEFMSUFHQSIsImp0aSI6Ijk1NWYwNDIyLTY2ZmItNGJlYy1hOWQwLWZhM2NlZDZhODgxOSIsInVpZCI6IjMwIiwiaXAiOiIxOTIuMTY4LjEwLjExNyIsIkluc3RpdHVjaW9uIjoiR0VSRU5DSUEgREUgU1VCU0lESU8iLCJzdWN1cnNhbCI6IkRJU1RSSUJVSURPUkEgTEEgUEFaIC0gU09QT0NBQ0hJIiwiSWRJbnN0aXR1Y2lvbiI6IjEiLCJJZFN1Y3Vyc2FsIjoiMSIsIkxvZ3VpbiI6IkdBUlRFQUdBLkFETUJKQSIsIlBlcmZpbCI6IkFETUlOX1VOSVZFUlNBTCIsIklkUGVyZmlsIjoiMjEiLCJFeHBlZGlkbyI6IkxBIFBBWiIsIk5yb0NJIjoiNjE2NzAyNyIsImV4cCI6MTcwNzQxMTU1OCwiaXNzIjoiQWRtaW5TdWIiLCJhdWQiOiJBZG1pblN1YiJ9.B_A2E1fGTBZG6Nnj_yRiIOzz9_3VjRlmkql7P6J9qxk";
 
     @GetMapping("/beneficiario")
     public List<Beneficiario> index() {
@@ -299,6 +299,8 @@ public class BeneficiarioRestCtrl {
     @PutMapping("/beneficiario/update/{id}")
     public ResponseEntity<?> updateBeneficiaria(@RequestBody Beneficiario beneficiario, @PathVariable Long id) throws JsonProcessingException {
 
+        System.out.println("Datos beneficiario" + beneficiario);
+
         Beneficiario beneficiarioActual = beneficiarioService.findById(id);
         Beneficiario beneficiarioUpdate = null;
         Map<String, Object> response = new HashMap<>();
@@ -310,8 +312,6 @@ public class BeneficiarioRestCtrl {
         }
 
         beneficiarioActual.setTipoDocumento(beneficiario.getTipoDocumento());
-        beneficiarioActual.setNroDocumento(beneficiario.getNroDocumento());
-        beneficiarioActual.setComplemento(beneficiario.getComplemento());
         beneficiarioActual.setExtension(beneficiario.getExtension());
         beneficiarioActual.setNombres(beneficiario.getNombres());
         beneficiarioActual.setGenero(beneficiario.getGenero());
@@ -327,12 +327,48 @@ public class BeneficiarioRestCtrl {
 
         PersonaSedemDto personaSedem = new PersonaSedemDto();
 
-        personaSedem.setACasada("tercero");
+
+
+        personaSedem.setACasada(beneficiario.getTercerApellido());
         personaSedem.setAMaterno(beneficiario.getSegundoApellido());
         personaSedem.setAPaterno(beneficiario.getPrimerApellido());
         personaSedem.setCedula(beneficiario.getNroDocumento());
         personaSedem.setFechaNacimiento(beneficiario.getFechaNacimiento().toString());
-        personaSedem.setIdcExpedido(2);
+
+        if(beneficiario.getTipoDocumento().getIdTipoDocumento()==5) {
+            personaSedem.setIdcExpedido(10);
+        } else {
+            switch (beneficiario.getExtension()) {
+                case "LP":
+                    personaSedem.setIdcExpedido(2);
+                    break;
+                case "CH":
+                    personaSedem.setIdcExpedido(1);
+                    break;
+                case "CB":
+                    personaSedem.setIdcExpedido(3);
+                    break;
+                case "PT":
+                    personaSedem.setIdcExpedido(5);
+                    break;
+                case "TJ":
+                    personaSedem.setIdcExpedido(6);
+                    break;
+                case "SC":
+                    personaSedem.setIdcExpedido(7);
+                    break;
+                case "BE":
+                    personaSedem.setIdcExpedido(8);
+                    break;
+                case "PD":
+                    personaSedem.setIdcExpedido(9);
+                    break;
+                case "OR":
+                    personaSedem.setIdcExpedido(4);
+                    break;
+            }
+        }
+
         personaSedem.setNombre(beneficiario.getNombres());
         personaSedem.setCelular(beneficiario.getCelular());
 
