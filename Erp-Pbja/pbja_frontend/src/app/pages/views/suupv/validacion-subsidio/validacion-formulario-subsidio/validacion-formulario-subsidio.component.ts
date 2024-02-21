@@ -370,7 +370,7 @@ export class ValidacionFormularioSubsidioComponent implements OnInit {
   }
 
   getAllTipoEdadGestacionalInactivos(){
-    this.tipoEdadGestacionalService.getAllTipoEdadGestacionalInactivos().subscribe((response) => {
+    this.tipoEdadGestacionalService.getAllTipoEdadGestacionalActivos().subscribe((response) => {//cambiado a activos para cargar todos los cronogramas
       this.dtipoEdadGestacionals = response;
 
     })

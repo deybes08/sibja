@@ -10,4 +10,6 @@ public interface IActividadBeneficiariaService {
     public ActividadBeneficiaria save(ActividadBeneficiaria actividadBeneficiaria);
     
     public void delete(Long id);
+
+    public ActividadBeneficiaria findByPersonaIdpersonaAndActividadIdActividad(Long idpersona, Long idActividad);
 }

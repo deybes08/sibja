@@ -9,6 +9,7 @@ import java.sql.Connection;
 import java.sql.Date;
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.Period;
 import java.util.HashMap;
 import java.util.List;
@@ -327,8 +328,6 @@ public class BeneficiarioRestCtrl {
 
         PersonaSedemDto personaSedem = new PersonaSedemDto();
 
-
-
         personaSedem.setACasada(beneficiario.getTercerApellido());
         personaSedem.setAMaterno(beneficiario.getSegundoApellido());
         personaSedem.setAPaterno(beneficiario.getPrimerApellido());
@@ -377,7 +376,22 @@ public class BeneficiarioRestCtrl {
         try {
 
             beneficiarioUpdate = beneficiarioService.save(beneficiarioActual);
-            gestanteService.updateDataBeneficiaria(beneficiario.getPrimerApellido(), beneficiario.getNroDocumento());
+            
+            String primerNombre = beneficiario.getNombres(); 
+            String segundoNombre = " ";
+            String tercerNombre = " ";
+            
+          /*  if(beneficiario.getNombres().split(" ")  0 ) {
+                String[] parts = beneficiario.getNombres().split(" ");
+                
+                String primerNombre = parts[0]; 
+                String segundoNombre = parts[1];
+                String tercerNombre = parts[2];
+            }else {}
+           */
+            
+            gestanteService.updateDataBeneficiaria(primerNombre, segundoNombre, tercerNombre,beneficiario.getPrimerApellido(), beneficiario.getSegundoApellido(), 
+            		beneficiario.getTercerApellido(),beneficiario.getFechaNacimiento(),beneficiario.getNroDocumento());
 
             ObjectMapper objectMapper = new ObjectMapper();
             String jsonPersona = "{ \"persona\":" + objectMapper.writeValueAsString(personaSedem) + "}";
@@ -406,6 +420,7 @@ public class BeneficiarioRestCtrl {
 
         response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
         response.put("beneficiario", respuestaServicioRest);
+        response.put("nombre", beneficiario.getNombres().concat(" ").concat(beneficiario.getPrimerApellido()).concat(beneficiario.getSegundoApellido()));
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
 }

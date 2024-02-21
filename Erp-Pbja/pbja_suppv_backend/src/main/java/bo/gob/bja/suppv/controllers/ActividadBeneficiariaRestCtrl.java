@@ -48,6 +48,7 @@ public class ActividadBeneficiariaRestCtrl {
         
         nuevoActividadBeneficiaria.setActividad(actividadBeneficiaria.getActividad());
         nuevoActividadBeneficiaria.setPersona(persona);
+
         try {
             actividadBeneficiariaNew = actividadBeneficiariaService.save(nuevoActividadBeneficiaria);
         } catch (DataAccessException e) {
@@ -55,6 +56,7 @@ public class ActividadBeneficiariaRestCtrl {
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
+
         response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
         response.put("actividadBeneficiaria", actividadBeneficiariaNew);
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
@@ -74,5 +76,10 @@ public class ActividadBeneficiariaRestCtrl {
         response.put("mensaje", "Se ha eliminado correctamente en la Base de Datos");
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
         
+    }
+
+    @GetMapping("/actividadBeneficiaria/persona/{idPersona}/{idActividad}")
+    public ActividadBeneficiaria getBeneficiaria(@PathVariable Long idPersona, @PathVariable Long idActividad) {
+        return actividadBeneficiariaService.findByPersonaIdpersonaAndActividadIdActividad(idPersona, idActividad);
     }
 }
