@@ -327,7 +327,6 @@ public class BeneficiarioRestCtrl {
         beneficiarioActual.setPioc(beneficiario.getPioc());
 
         PersonaSedemDto personaSedem = new PersonaSedemDto();
-
         personaSedem.setACasada(beneficiario.getTercerApellido());
         personaSedem.setAMaterno(beneficiario.getSegundoApellido());
         personaSedem.setAPaterno(beneficiario.getPrimerApellido());
