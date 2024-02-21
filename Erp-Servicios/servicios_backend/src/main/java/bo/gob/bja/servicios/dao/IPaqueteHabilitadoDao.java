@@ -62,7 +62,8 @@ public interface IPaqueteHabilitadoDao extends JpaRepository<PaqueteHabilitado, 
     		+ "and s.estado_subsidio in ('ACTIVO','FINALIZADO')\n"
     		+ "and cs.fecha_control > cast(current_date - interval '12 month' as date)\n"
     		+ "--and current_date <= ph.fecha_vigente \n"
-    		+ "order by ph.numero_paquete", nativeQuery = true)
+    		+ "order by ph.numero_paquete \n"
+    		+ "limit 1", nativeQuery = true)
     public List<Object[]> paqueteHabilitadoASedem(String nroDocumento, Date fechaNacimiento);
 
     @Query(value = "select ph.id_paquete_habilitado as codigo_paquete_habilitado,pm.descripcion as tipo_paquete, s.numero_formulario_suppv as numero_formulario, \n"
