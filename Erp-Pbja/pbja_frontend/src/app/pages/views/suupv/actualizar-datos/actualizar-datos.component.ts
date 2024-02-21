@@ -68,16 +68,29 @@ export class ActualizarDatosComponent implements OnInit {
     if (this.buscarBeneficiario.nroDocumento != "" && this.buscarBeneficiario.fechaNacimiento != undefined) {
       this.carga = true;
       this.beneficiarioService.getGestanteV3(this.buscarBeneficiario)
-      .subscribe((response) => { 
-  
-        this.carga = false;      
-        this.beneficiarios= response.beneficiario;
-        console.log('beneficiario:', this.beneficiarios);
+      .subscribe((response) => {   
+        this.carga = false; 
+        //console.log('beneficiario:', this.beneficiarios);
+        //console.log('beneficiario:', this.beneficiarios[0].idpersona);
+        if(response.beneficiario[0].idpersona == null){
+         // this.beneficiarios=[];
+          swal.fire(
+            "Alerta!!",
+            `<b>No se puede editar </b> : no cuenta con registro de SUPPV `,
+            "warning"
+          );
+          
+        }
+        else{
+             
+          this.beneficiarios= response.beneficiario;
+      //  this.beneficiarios= response.beneficiario;
+        console.log('beneficiariodfssdfsd:', this.beneficiarios);
         this.total = response.beneficiario.length;
         this.edadPersona = response.edadCadena;
         this.menorDeEdadMensaje = response.menorDeEdadMensaje;
         this.origen = response.origen;
-
+        }
         if(response.repetido=='si'){
           swal.fire(
             "Alerta - Registro Repetido",
@@ -103,12 +116,25 @@ export class ActualizarDatosComponent implements OnInit {
     this.getAllPais();
     this.tituloModal = "Actualizar datos de la beneficiaria";
     this.beneficiario = item;  
+    console.log("item benfeiciar",item);
+    if(this.beneficiario.complemento!=""){
+      this.verElementosComplemento=true;      
+    }
+    else {
+      this.verElementosComplemento=false;
+    }
 
-    this.beneficiario.complemento = '';
-    this.beneficiario.extension = '';
+    if(this.beneficiario.tipoDocumento.idTipoDocumento == 1){
+      this.verElementosExpedido= true;
+    } 
+    else {
+    this.verElementosExpedido = false;
+    }
+
+  //  this.beneficiario.complemento = '';
+   // this.beneficiario.extension = '';
     this.ngModal.open(verificar, this.modalOptions);   
   }
-
   updateBeneficiario(): void {
     this.beneficiarioService.updateBeneficiario(this.beneficiario).subscribe((response) => {
       console.log("beneficiarioUpdate:", this.beneficiario);

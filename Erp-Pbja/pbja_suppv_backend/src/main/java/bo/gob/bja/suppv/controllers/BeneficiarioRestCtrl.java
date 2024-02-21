@@ -90,7 +90,7 @@ public class BeneficiarioRestCtrl {
     private String rutaarchivos;
 
     private final static RestTemplate restTemplatePersona = new RestTemplate();
-    private final static String token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJHVVNUQVZPIEFSVEVBR0EgIEFMSUFHQSIsImp0aSI6Ijk1NWYwNDIyLTY2ZmItNGJlYy1hOWQwLWZhM2NlZDZhODgxOSIsInVpZCI6IjMwIiwiaXAiOiIxOTIuMTY4LjEwLjExNyIsIkluc3RpdHVjaW9uIjoiR0VSRU5DSUEgREUgU1VCU0lESU8iLCJzdWN1cnNhbCI6IkRJU1RSSUJVSURPUkEgTEEgUEFaIC0gU09QT0NBQ0hJIiwiSWRJbnN0aXR1Y2lvbiI6IjEiLCJJZFN1Y3Vyc2FsIjoiMSIsIkxvZ3VpbiI6IkdBUlRFQUdBLkFETUJKQSIsIlBlcmZpbCI6IkFETUlOX1VOSVZFUlNBTCIsIklkUGVyZmlsIjoiMjEiLCJFeHBlZGlkbyI6IkxBIFBBWiIsIk5yb0NJIjoiNjE2NzAyNyIsImV4cCI6MTcwNzQxMTU1OCwiaXNzIjoiQWRtaW5TdWIiLCJhdWQiOiJBZG1pblN1YiJ9.B_A2E1fGTBZG6Nnj_yRiIOzz9_3VjRlmkql7P6J9qxk";
+    private final static String token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJHVVNUQVZPIEFSVEVBR0EgIEFMSUFHQSIsImp0aSI6ImVhZmRlYzE3LTRkOWQtNGU0OS1iODllLTQwODdlNTFlZjdjMiIsInVpZCI6IjMwIiwiaXAiOiIxOTIuMTY4LjEwLjExNyIsIkluc3RpdHVjaW9uIjoiR0VSRU5DSUEgREUgU1VCU0lESU8iLCJzdWN1cnNhbCI6IkRJU1RSSUJVSURPUkEgTEEgUEFaIC0gU09QT0NBQ0hJIiwiSWRJbnN0aXR1Y2lvbiI6IjEiLCJJZFN1Y3Vyc2FsIjoiMSIsIkxvZ3VpbiI6IkdBUlRFQUdBLkFETUJKQSIsIlBlcmZpbCI6IkFETUlOX1VOSVZFUlNBTCIsIklkUGVyZmlsIjoiMjEiLCJFeHBlZGlkbyI6IkxBIFBBWiIsIk5yb0NJIjoiNjE2NzAyNyIsImV4cCI6MTcwODYxOTM5MSwiaXNzIjoiQWRtaW5TdWIiLCJhdWQiOiJBZG1pblN1YiJ9.BI8ODfRsc6uO4W2sRqw7rWO5VrTH-BkeAAMl9eWV4TE";
 
     @GetMapping("/beneficiario")
     public List<Beneficiario> index() {
@@ -376,19 +376,35 @@ public class BeneficiarioRestCtrl {
 
             beneficiarioUpdate = beneficiarioService.save(beneficiarioActual);
             
-            String primerNombre = beneficiario.getNombres(); 
+            String primerNombre = "" ;
             String segundoNombre = " ";
             String tercerNombre = " ";
             
-          /*  if(beneficiario.getNombres().split(" ")  0 ) {
+            int cantidadEspacios = 0;            
+              for(int i=0 ; i<beneficiario.getNombres().length(); i++){
+                if(beneficiario.getNombres().charAt(i)==' '){
+                    cantidadEspacios++;
+                }              
+              }   
+              System.out.println("La cantidad de espacios es: " + cantidadEspacios);        
+             if(cantidadEspacios==0){
+                 primerNombre = beneficiario.getNombres(); 
+                 segundoNombre = " ";
+                 tercerNombre = " ";
+             }
+             else{
+            if(cantidadEspacios==2) {
                 String[] parts = beneficiario.getNombres().split(" ");
-                
-                String primerNombre = parts[0]; 
-                String segundoNombre = parts[1];
-                String tercerNombre = parts[2];
-            }else {}
-           */
-            
+                 primerNombre = parts[0]; 
+                 segundoNombre = parts[1];
+                 tercerNombre =  parts[2];
+            }else if(cantidadEspacios==1){
+                String[] parts = beneficiario.getNombres().split(" ");
+                 primerNombre = parts[0]; 
+                 segundoNombre = parts[1];
+                 tercerNombre =  " ";
+            }
+            }            
             gestanteService.updateDataBeneficiaria(primerNombre, segundoNombre, tercerNombre,beneficiario.getPrimerApellido(), beneficiario.getSegundoApellido(), 
             		beneficiario.getTercerApellido(),beneficiario.getFechaNacimiento(),beneficiario.getNroDocumento());
 
