@@ -59,7 +59,7 @@ export class AmpliacionComponent implements OnInit {
   getServicio(){
     this.carga= true;
     if(this.buscarBeneficiario.nroDocumento != "" && this.buscarBeneficiario.fechaNacimiento != undefined){
-      this.paqueteHabilitadoService.servicioSedem(this.buscarBeneficiario).subscribe((response) => {   
+      this.paqueteHabilitadoService.servicioSedemTodos(this.buscarBeneficiario).subscribe((response) => {   
         this.paquetes=response;
         this.total= this.paquetes.length;
         this.carga= false;

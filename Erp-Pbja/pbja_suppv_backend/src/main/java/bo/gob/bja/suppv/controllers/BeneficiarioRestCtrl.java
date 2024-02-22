@@ -308,6 +308,11 @@ public class BeneficiarioRestCtrl {
         Beneficiario beneficiarioUpdate = null;
         Map<String, Object> response = new HashMap<>();
 
+        beneficiario.setNombres(beneficiario.getNombres().trim());
+        beneficiario.setPrimerApellido(beneficiario.getPrimerApellido().trim());
+        beneficiario.setSegundoApellido(beneficiario.getSegundoApellido().trim());
+        beneficiario.setTercerApellido(beneficiario.getTercerApellido().trim());
+
         if (beneficiarioActual == null) {
             response.put("mensaje",
                     "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
@@ -415,6 +420,7 @@ public class BeneficiarioRestCtrl {
                     tercerNombre = " ";
                 }
             }
+
             gestanteService.updateDataBeneficiaria(primerNombre, segundoNombre, tercerNombre,
                     beneficiario.getPrimerApellido(), beneficiario.getSegundoApellido(),
                     beneficiario.getTercerApellido(), beneficiario.getFechaNacimiento(), numeroDocumento);

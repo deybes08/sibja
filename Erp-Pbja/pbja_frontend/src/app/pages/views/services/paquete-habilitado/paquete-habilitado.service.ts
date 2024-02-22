@@ -104,6 +104,22 @@ export class PaqueteHabilitadoService {
     );
   }
 
+  servicioSedemTodos(buscarBeneficiario: any): Observable<any> {
+    console.log('Ingresa al servicio');
+    let documento = buscarBeneficiario.nroDocumento;
+    if(buscarBeneficiario.complemento != undefined && buscarBeneficiario.complemento != '' && buscarBeneficiario.complemento != null) {
+      documento = buscarBeneficiario.nroDocumento + '-' + buscarBeneficiario.complemento;
+    }
+
+    return this.http.get<any>(`${this.hostServicioSedem}/todos/${documento}/${buscarBeneficiario.fechaNacimiento}`).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Crear', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
   createPaqueteHabilitadoValidacion(paqueteHabilitado: PaqueteHabilitadoDTO): Observable<any> {
     return this.http.post<any>(`${this.host}/validacion`, paqueteHabilitado).pipe(
       catchError(e => {
