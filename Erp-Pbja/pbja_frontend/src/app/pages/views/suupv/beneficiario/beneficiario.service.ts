@@ -7,6 +7,7 @@ import swal from 'sweetalert2';
 import { formatdatepicker } from '../../../../config/constantes';
 import { Beneficiario } from '../../../../entities/bja/beneficiario';
 import { Persona } from '../../../../entities/persona';
+import { Console } from 'console';
 @Injectable({
   providedIn: 'root'
 })
@@ -44,6 +45,7 @@ export class BeneficiarioService {
   }
 
   updateBeneficiario(beneficiario: Beneficiario): Observable<any> {
+    console.log("idjj",beneficiario.idpersona);
     return this.http.put<any>(`${this.host}/update/${beneficiario.idpersona}`, beneficiario).pipe(
       catchError(e => {
         console.log(e.error.mensaje);

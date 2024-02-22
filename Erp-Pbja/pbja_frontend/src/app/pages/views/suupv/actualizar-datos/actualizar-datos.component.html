@@ -82,6 +82,7 @@
                     <thead>
                         <tr>
                             <th>Nro.</th>
+                        
                             <th>Nro. Documento</th>
                             <th>Complemento</th>
                             <th>Expedido</th>
@@ -94,7 +95,7 @@
                     </thead>
                     <tbody>
                         <tr *ngFor="let item of beneficiarios; let i = index " >
-                            <td>{{i + 1}}</td>
+                            <td>{{i + 1}}</td>                         
                             <td>{{ item.nroDocumento }}</td>
                             <td>{{ item.complemento }}</td>
                             <td>{{ item.extension}}</td>
@@ -210,7 +211,7 @@
                                     </div>
                                 </div>
 
-                                <div class="col-md-5 mb-3" *ngIf="verElementosComplemento">
+                                <div class="col-md-5 mb-3" *ngIf="verElementosComplemento == true">
                                     <label class="font-weight-bold">
                                         Complemento:
                                     </label>
@@ -222,11 +223,13 @@
                                     [disabled]="true"
                                     #complemento="ngModel"
                                     [ngClass]="{'is-invalid': complemento?.errors && (complemento?.touched || complemento?.dirty),
-                                    'is-valid':complemento?.valid}">
+                                    'is-valid':complemento?.valid}"
+                                    (ngModelChange)="beneficiario.complemento = $event.toUpperCase()">
+
                                 </div>
 
 
-                                <div class="col-md-6" *ngIf="verElementosExpedido">
+                                <div class="col-md-6" *ngIf="verElementosExpedido == true">
                                     <label class="font-weight-bold">
                                         <span class="text-danger">*</span> Expedido en:
                                     </label>{{beneficiario.extension}}
