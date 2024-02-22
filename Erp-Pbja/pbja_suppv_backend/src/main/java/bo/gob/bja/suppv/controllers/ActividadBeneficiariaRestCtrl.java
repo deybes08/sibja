@@ -69,7 +69,7 @@ public class ActividadBeneficiariaRestCtrl {
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
         } else {
             response.put("status", 406);
-            response.put("mensaje", "No se realizo el registro, por que tiene una adenda activa");
+            response.put("mensaje", "No se realizo el registro, la beneficiaria ya fue agregada a la brigada actual");
         }
 
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);

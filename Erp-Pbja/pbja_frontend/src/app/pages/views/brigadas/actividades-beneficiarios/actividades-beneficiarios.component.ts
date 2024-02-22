@@ -86,10 +86,17 @@ export class ActividadesBeneficiariosComponent implements OnInit {
     this.actividadBeneficiariaDTO.actividad = this.actividad;
     this.actividadBeneficiariaDTO.idPersona = item.idpersona;
     this.actividadBeneficiariaService.createActividadBeneficiaria(this.actividadBeneficiariaDTO).subscribe((response) => {
-      this.obtenerBeneficiariosAgregados();
-      this.valorBusqueda='';
-      this.beneficiariosDisponibles=[];
-      this.successAdd();
+      
+      if(response.status == 201) {
+        this.obtenerBeneficiariosAgregados();
+        this.valorBusqueda='';
+        this.beneficiariosDisponibles=[];
+        this.successAdd();
+      } else if( response.status == 406) {
+        Swal.fire('Alerta', response.mensaje, 'warning');
+      } else {
+        Swal.fire('Ocurrio un error', `<b>Contrato</b> : ${response.mensaje}`, 'error');
+      }
     },(err) => {
       Swal.fire('Atención!', err.error.mensaje, 'warning');
     });

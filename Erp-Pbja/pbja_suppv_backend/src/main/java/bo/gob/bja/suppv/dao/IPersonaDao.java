@@ -30,7 +30,7 @@ public interface IPersonaDao extends IPersonaBaseDao<Persona> {
                         + "    where p.nro_documento = :nroDocumento \n"
                         + "    and type_class ='BENEFICIARIO' and ph.estado  = 'ACTIVO' \n"
                         + "    and p.idpersona not in (select ab.id_persona from subsidio.actividad_beneficiaria ab \n"
-                        + "     inner join subsidio.actividad a on a.id_actividad = ab.id_actividad where ab.estado_registro and a.estado_actividad != 'ANULADO') \n"
+                        + "     inner join subsidio.actividad a on a.id_actividad = ab.id_actividad where ab.estado_registro and a.estado_actividad != 'ANULADO' and a.hasta >= current_date) \n"
                         + "    limit 1", nativeQuery = true)
         List<Persona> findBeneficiarioDisponible(String nroDocumento);
 }
