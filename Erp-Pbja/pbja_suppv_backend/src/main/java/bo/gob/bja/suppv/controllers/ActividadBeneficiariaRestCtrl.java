@@ -41,22 +41,37 @@ public class ActividadBeneficiariaRestCtrl {
     public ResponseEntity<?> create(@RequestBody ActividadBeneficiariaDTO actividadBeneficiaria) {
         
         ActividadBeneficiaria actividadBeneficiariaNew = null;
+
         Map<String, Object> response = new HashMap<>();
         
         ActividadBeneficiaria nuevoActividadBeneficiaria = new ActividadBeneficiaria();
         Persona persona = personaService.findById(actividadBeneficiaria.getIdPersona());
+
+        ActividadBeneficiaria actividadBeneficiariaExist = actividadBeneficiariaService.findByPersonaIdpersonaAndActividadIdActividad(actividadBeneficiaria.getIdPersona(), actividadBeneficiaria.getActividad().getIdActividad());
         
-        nuevoActividadBeneficiaria.setActividad(actividadBeneficiaria.getActividad());
-        nuevoActividadBeneficiaria.setPersona(persona);
-        try {
-            actividadBeneficiariaNew = actividadBeneficiariaService.save(nuevoActividadBeneficiaria);
-        } catch (DataAccessException e) {
-            response.put("mensaje", "Error al realizar la consulta en la base de datos");
-            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+        
+        
+        if(actividadBeneficiariaExist == null) {
+            nuevoActividadBeneficiaria.setActividad(actividadBeneficiaria.getActividad());
+            nuevoActividadBeneficiaria.setPersona(persona);
+
+            try {
+                actividadBeneficiariaNew = actividadBeneficiariaService.save(nuevoActividadBeneficiaria);
+            } catch (DataAccessException e) {
+                response.put("mensaje", "Error al realizar la consulta en la base de datos");
+                response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+            }
+
+            response.put("status", 201);
+            response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
+            response.put("actividadBeneficiaria", actividadBeneficiariaNew);
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+        } else {
+            response.put("status", 406);
+            response.put("mensaje", "No se realizo el registro, la beneficiaria ya fue agregada a la brigada actual");
         }
-        response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
-        response.put("actividadBeneficiaria", actividadBeneficiariaNew);
+
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
     
@@ -74,5 +89,10 @@ public class ActividadBeneficiariaRestCtrl {
         response.put("mensaje", "Se ha eliminado correctamente en la Base de Datos");
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
         
+    }
+
+    @GetMapping("/actividadBeneficiaria/persona/{idPersona}/{idActividad}")
+    public ActividadBeneficiaria getBeneficiaria(@PathVariable Long idPersona, @PathVariable Long idActividad) {
+        return actividadBeneficiariaService.findByPersonaIdpersonaAndActividadIdActividad(idPersona, idActividad);
     }
 }

@@ -30,4 +30,9 @@ public class ActividadBeneficiariaServiceImpl implements IActividadBeneficiariaS
     public void delete(Long id) {
         actividadBeneficiariaDao.deleteById(id);
     }
+
+    @Override
+    public ActividadBeneficiaria findByPersonaIdpersonaAndActividadIdActividad(Long idpersona, Long idActividad) {
+        return actividadBeneficiariaDao.findByPersonaIdpersonaAndActividadIdActividad(idpersona, idActividad);
+    }
 }
