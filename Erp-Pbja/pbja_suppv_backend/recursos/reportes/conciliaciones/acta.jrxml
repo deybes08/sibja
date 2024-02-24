@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.20.5.final using JasperReports Library version 6.20.5-3efcf2e67f959db3888d79f73dde2dbd7acb4f8e  -->
+<!-- Created with Jaspersoft Studio version 9.0.0.final using JasperReports Library version 6.21.0-4f56c4f36cd19e17675219a9ac4692d5f0f13b06  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Seguimiento Paquetes Habilitados" pageWidth="612" pageHeight="792" columnWidth="556" leftMargin="28" rightMargin="28" topMargin="28" bottomMargin="28" uuid="96c6c665-4bf6-447a-8308-e0ceedd853bc">
 	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="bja"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="DataAdapter1.jrdax"/>
 	<property name="com.jaspersoft.studio.report.description" value=""/>
 	<property name="com.jaspersoft.studio.unit." value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
@@ -76,7 +76,7 @@
 	<detail>
 		<band height="100">
 			<subreport>
-				<reportElement x="28" y="9" width="500" height="91" uuid="90c4f1a2-ef05-4984-bbe5-3db811cdc93d">
+				<reportElement x="28" y="7" width="500" height="91" uuid="90c4f1a2-ef05-4984-bbe5-3db811cdc93d">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<subreportParameter name="mes_literal">
@@ -95,12 +95,12 @@
 					<subreportParameterExpression><![CDATA[$P{departamento}]]></subreportParameterExpression>
 				</subreportParameter>
 				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
-				<subreportExpression><![CDATA["recursos/reportes/conciliaciones/maestro.jasper"]]></subreportExpression>
+				<subreportExpression><![CDATA["maestro.jrxml"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="207">
+		<band height="374">
 			<subreport>
-				<reportElement x="30" y="2" width="500" height="200" uuid="f1ee3d98-20e1-460c-bd35-febf6fff26fc">
+				<reportElement x="30" y="38" width="500" height="200" uuid="f1ee3d98-20e1-460c-bd35-febf6fff26fc">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
@@ -120,8 +120,13 @@
 					<subreportParameterExpression><![CDATA[$P{departamento}]]></subreportParameterExpression>
 				</subreportParameter>
 				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
-				<subreportExpression><![CDATA["recursos/reportes/conciliaciones/detalle.jasper"]]></subreportExpression>
+				<subreportExpression><![CDATA["detalle.jasper"]]></subreportExpression>
 			</subreport>
+			<textField>
+				<reportElement x="100" y="2" width="280" height="30" uuid="15af6ade-26ae-4fd2-8cc9-faa000500fca"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA["CUADRO CONSOLIDADO \n BRIGADAS MÓVILES - " + $P{departamento}]]></textFieldExpression>
+			</textField>
 		</band>
 	</detail>
 	<pageFooter>

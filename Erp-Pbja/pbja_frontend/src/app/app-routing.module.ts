@@ -53,6 +53,8 @@ import { ActivacionValidacionComponent } from './pages/views/suupv/activacion-va
 import { ValidacionFormularioComponent } from './pages/views/suupv/activacion-validacion/validacion-formulario/validacion-formulario.component';
 import { ActualizarDatosComponent } from './pages/views/suupv/actualizar-datos/actualizar-datos.component';
 import { PaqueteBeneficiariaComponent } from './pages/views/suupv/paqueteBeneficiaria/paqueteBeneficiaria.component';
+import { PaquetesEntregadosBeneficiariaComponent } from './pages/views/suupv/reportes/paquetesEntregadosBeneficiaria/paquetesEntregadosBeneficiaria.component';
+import { PaquetesHabilitadosBeneficiariaComponent } from './pages/views/suupv/reportes/paquetesHabilitadosBeneficiaria/paquetesHabilitadosBeneficiaria.component';
 
 
 
@@ -115,7 +117,7 @@ const routes: Routes = [
   //calculadora gestacional
   { path: 'listadoCalculos', component: ListadoCalculosComponent, canActivate: [AuthGuard], data: { title: 'Listado Cálculos' } },
   { path: 'calculadora', component: CalculadoraGestacionalComponent, canActivate: [AuthGuard], data: { title: 'Calculadora Gestacional' } },
-
+  //validarSubsidios
   { path: 'validacionSubsidio', component: ValidacionSubsidioComponent, canActivate: [AuthGuard], data: { title: 'Activacion Validacion' } },
   { path: 'validacionFormularioSubsidio', component: ValidacionFormularioSubsidioComponent, canActivate: [AuthGuard], data: { title: 'Validacion Formulario' } },
   //elimarPaquete
@@ -124,6 +126,10 @@ const routes: Routes = [
 
   // Servicios sedem
   { path: 'actualizarDatos', component: ActualizarDatosComponent, canActivate: [AuthGuard], data: { title: 'Actualizar datos' } },
+
+  //reporteDetallado beneficiaria
+  { path: 'paquetesEntregadosBeneficiaria', component: PaquetesEntregadosBeneficiariaComponent, canActivate: [AuthGuard], data: { title: 'Paquetes Entregados' } },
+  { path: 'paquetesHabilitadosBeneficiaria', component: PaquetesHabilitadosBeneficiariaComponent, canActivate: [AuthGuard], data: { title: 'Paquetes Habilitados' } },
 ];
 
 @NgModule({

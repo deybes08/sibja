@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbCalendar, NgbDatepickerI18n, NgbDateStruct, NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import { danio, ddia, dfechafin, dfechainicio, dmes, formatdatepicker, verificadorFiltroReporte } from '../../../../config/constantes';
+import { danio, ddia, dfechafin, dfechainicio, dmes, formatdatepicker, verificadorFiltroReporte } from './../../../../../config/constantes'
 import { ParametrosReporte } from './../../../../../entities/parametrosReporte';
 import { LoginService } from '../../../login/login.service';
 import { Departamento } from '../../../../../entities/departamento';
@@ -10,6 +10,8 @@ import { CentroSaludService } from '../../../services/centro-salud/centro-salud.
 import { UsuarioService } from '../../../usuario/usuario.service';
 import { ReportesService } from './../reportes.service';
 import { CustomDatepickerI18nService, I18n} from '../../../../../config/datepicker-i18n.module';
+import { RedSalud } from '../../../../../entities/red-salud';
+import { RedSaludService } from '../../../services/red-salud/red-salud.service';
 
 @Component({
   selector: 'app-paquetesEntregadosBeneficiaria',
@@ -46,7 +48,7 @@ export class PaquetesEntregadosBeneficiariaComponent implements OnInit {
   dusuario: Usuario = new Usuario();
 
 
-  constructor(private ReportesService: ReportesService, private loginService : LoginService,
+  constructor(private reportesService: ReportesService, private loginService : LoginService,
     private redSaludService: RedSaludService, private centroSaludService: CentroSaludService, private calendar: NgbCalendar,
     private ngModal:NgbModal,private usuarioService: UsuarioService) {
       this.modalOptions = {
@@ -82,7 +84,7 @@ export class PaquetesEntregadosBeneficiariaComponent implements OnInit {
       this.dredSaluds = [];
       this.dcentroSaluds = [];
     }else{
-      this.redSaludService.getAllRedSaluds(departamento.codigo)
+      this.redSaludService.getAllHealthRedAssignedDepartamento(departamento)
       .subscribe((response) => {
         this.dredSaluds = response;
       });
@@ -94,7 +96,7 @@ export class PaquetesEntregadosBeneficiariaComponent implements OnInit {
     if(redSalud === undefined || redSalud === "undefined"){
       this.dcentroSaluds = [];
     }else{
-      this.centroSaludService.getAllCentroSaludsRedSalud(redSalud.id)
+      this.centroSaludService.getAllHealthCenterAssignedRedHealth(redSalud)
       .subscribe((response) => {
         this.dcentroSaluds = response;
       });
@@ -109,7 +111,7 @@ export class PaquetesEntregadosBeneficiariaComponent implements OnInit {
     if(tipo === 'pdf'){
       this.deletehijo();
     }
-    this.getSeguimientoActPagEstablecimiento();
+    this.getPaquetesEntregadosBeneficiaria();
   }
 
   deletehijo(){
@@ -119,8 +121,8 @@ export class PaquetesEntregadosBeneficiariaComponent implements OnInit {
     }
   }
 
-  getSeguimientoActPagEstablecimiento(){
-    this.seguimientoActPagService.getSeguimientoActPagEstablecimiento(this.dparametrosReporte).subscribe( data=> {
+  getPaquetesEntregadosBeneficiaria(){
+    this.reportesService.getPaquetesEntregadosBeneficiaria(this.dparametrosReporte).subscribe( data=> {
       const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });
       this.reporteURL = window.URL.createObjectURL(file);
       this.carga = false;
@@ -133,11 +135,11 @@ export class PaquetesEntregadosBeneficiariaComponent implements OnInit {
     this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);
     this.carga = true;
     //this.deletehijo();
-    this.getSeguimientoActPagEstablecimientoExcel();
+    this.getPaquetesEntregadosBeneficiariaExcel();
   }
 
-  getSeguimientoActPagEstablecimientoExcel(){
-    this.seguimientoActPagService.getSeguimientoActPagEstablecimientoExcel(this.dparametrosReporte).subscribe( data=> {
+  getPaquetesEntregadosBeneficiariaExcel(){
+    this.reportesService.getPaquetesEntregadosBeneficiariaExcel(this.dparametrosReporte).subscribe( data=> {
       const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });
       this.reporteURL = window.URL.createObjectURL(file);
       this.carga = false;

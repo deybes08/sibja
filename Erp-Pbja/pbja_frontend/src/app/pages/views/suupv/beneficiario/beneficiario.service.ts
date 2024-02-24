@@ -7,7 +7,6 @@ import swal from 'sweetalert2';
 import { formatdatepicker } from '../../../../config/constantes';
 import { Beneficiario } from '../../../../entities/bja/beneficiario';
 import { Persona } from '../../../../entities/persona';
-import { Console } from 'console';
 @Injectable({
   providedIn: 'root'
 })
