@@ -9,7 +9,7 @@
                         type="date" 
                         name="fechaUltimaMenstruacion"
                         [(ngModel)]="fechaUltimaMenstruacion"
-                        (keyup.enter)="confirmar(mConfirmarCalculo)">
+                        (keyup.enter)="calcular()">
                 </div>                
             </div>
             <div class="col-lg-3">
@@ -20,7 +20,7 @@
                         type="date" 
                         name="fechaControl"
                         [(ngModel)]="fechaControl"
-                        (keyup.enter)="confirmar(mConfirmarCalculo)">
+                        (keyup.enter)="calcular()">
                 </div>
             </div>
             <div class="col-lg-6">
@@ -28,11 +28,24 @@
                 <button 
                 class="btn btn-success text-white" 
                 (click)="confirmar(mConfirmarCalculo)" 
-                [disabled]="!fechaControl || !fechaUltimaMenstruacion">
+                [disabled]="!fechaControl || !fechaUltimaMenstruacion"
+                [hidden]="true">
                     <i class="fa fa-calendar-check"></i> 
                     Evaluar
                 </button>
-                <a class="btn btn-secondary pull-right text-white" (click)="verAyuda(mAyuda)"><i class="fa fa-list"></i> Ayuda</a>
+                <a 
+                class="btn btn-secondary pull-right text-white" 
+                (click)="verAyuda(mAyuda)"
+                [hidden]="true">
+                    <i class="fa fa-list"></i> 
+                    Ayuda
+                </a>
+                <button 
+                    class="btn btn-success" 
+                    (click)="calcular()">
+                    <i class="fas fa-check"></i> 
+                    Calcular
+                </button>
             </div>
         </div>   
         <hr>
@@ -96,7 +109,13 @@
                 </div>
             </div>            
         </div>   
-        <a class="btn btn-secondary text-white" (click)="finalizar()"><i class="fa fa-arrow-left"></i> Finalizar</a>  
+        <a 
+        class="btn btn-secondary text-white" 
+        (click)="finalizar()"
+        [hidden]="true">
+            <i class="fa fa-arrow-left"></i> 
+            Finalizar
+        </a>  
     </div>
 </panel>
 

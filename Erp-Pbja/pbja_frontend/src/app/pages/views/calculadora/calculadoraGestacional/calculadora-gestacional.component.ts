@@ -1,12 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import { detalleCalculo } from '../../../../entities/calculadora/detalleCalculo';
 import Swal from 'sweetalert2';
-import { CalculoService } from '../listadoCalculos/calculo.service';
 import { Calculo } from '../../../../entities/calculadora/calculo';
-import { Observable, throwError } from 'rxjs';
-import { catchError, map, tap } from 'rxjs/operators';
+import { detalleCalculo } from '../../../../entities/calculadora/detalleCalculo';
+import { CalculoService } from '../listadoCalculos/calculo.service';
 
 @Component({
   selector: 'app-calculadora-gestacional',

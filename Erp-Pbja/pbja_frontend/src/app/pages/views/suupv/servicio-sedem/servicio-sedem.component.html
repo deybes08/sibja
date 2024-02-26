@@ -84,7 +84,7 @@
                                     </td>
                                     <td class="text-center">
                                         <a class="btn btn-success btn-sm text-white">{{ item.codigo_paquete_habilitado }}</a>
-                                        <!--a class="btn btn-success btn-sm text-white" (click)="modalEntrega(item, mEntregaPaquete)">{{ item.codigo_paquete_habilitado }}</a-->
+                                        <a class="btn btn-success btn-sm text-white" (click)="modalEntrega(item, mEntregaPaquete)">{{ item.codigo_paquete_habilitado }}</a>
                                     </td>                                    
                                     <td>{{ item.beneficiario_nombres}} {{ item.beneficiario_primer_apellido!=null?item.beneficiario_primer_apellido:''}} {{ item.beneficiario_segundo_apellido!=null?item.beneficiario_segundo_apellido:''}} {{ item.beneficiario_tercer_apellido!=null?item.beneficiario_tercer_apellido:''}} <br> {{ item.beneficiario_documento_identidad }} {{ item.beneficiario_complemento }} - {{ item.beneficiario_expedido }} <br> {{ item.beneficiario_fecha_nacimiento | date:'dd-MM-yyyy'}}</td>                                                                      
                                     <td>{{ item.tipo_paquete }}</td>
