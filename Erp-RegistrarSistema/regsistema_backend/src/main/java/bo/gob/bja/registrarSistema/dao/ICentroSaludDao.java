@@ -127,5 +127,13 @@ public interface ICentroSaludDao extends JpaRepository<CentroSalud, Long> {
             "limit 10;", nativeQuery = true)
         List<CentroSalud> findByIdList(Long id);
         
+        @Query(value = "select cs.*\n"
+        		+ "from nucleo.centro_salud cs\n"
+        		+ "inner join nucleo.asignacion_redsalud_centrosalud acs on acs.id_centro_salud = cs.id_centro_salud\n"
+        		+ "inner join nucleo.red_salud rs on rs.id_red_salud = acs.id_red_salud \n"
+        		+ "where acs.estado and cs.estado and rs.estado \n"
+        		+ "and rs.id_red_salud  = :idRedSalud", nativeQuery = true)
+        List<CentroSalud> findAllHealthCenterAssignedRedHealth(Long idRedSalud);
+        
         
 }

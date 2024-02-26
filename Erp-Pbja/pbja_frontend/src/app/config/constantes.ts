@@ -1,3 +1,5 @@
+import { ParametrosReporte } from "../entities/parametrosReporte";
+
 export var siglaSistema = "app-pbja";
 export var descripcionSistema = "Programa Bono Juana Azurduy";
 
@@ -67,6 +69,134 @@ export const formatdatepicker = function(fecha) {
 
 export const keySedem = 'ewAiAE4ATwBNAEIAUgBFAF8AVQBTAFUAQQBSAEkATwAiADoAIgBBAEQATQBJAE4ASQBTAFQAUgBBAEQATwBSACAAQQBEAE0ASQBOAEkAUwBUAFIAQQBEAE8AUgAgAEEARABNAEkATgBJAFMAVABSAEEARABPAFIAIgAsACIASQBEAFMARQBHAF8AUABFAFIAUwBPAE4AQQBfAEUAWABUACIAOgAxACwAIgBOAE8ATQBCAFIARQBTACIAOgAiAEEARABNAEkATgBJAFMAVABSAEEARABPAFIAIgAsACIAQQBQAF8AUABBAFQARQBSAE4ATwAiADoAIgBBAEQATQBJAE4ASQBTAFQAUgBBAEQATwBSACIALAAiAEEAUABfAE0AQQBUAEUAUgBOAE8AIgA6ACIAQQBEAE0ASQBOAEkAUwBUAFIAQQBEAE8AUgAiACwAIgBOAFIATwBfAEMASQAiADoAIgAxADAAMAAwACIALAAiAEkARABDAF8ARQBYAFAARQBEAEkARABPACIAOgAyADEALAAiAEUAWABQAEUARABJAEQATwAiADoAIgBMAEEAIABQAEEAWgAiACwAIgBVAE4ASQBEAEEARABfAEEAVQBUAE8AUgBJAFoAQQAiADoAIgBHAEUAUgBFAE4AQwBJAEEAIABEAEUAIABTAFUAQgBTAEkARABJAE8AUwAiACwAIgBVAE4ASQBEAEEARABBAFUAVABPAFIASQBaAEEAIgA6AG4AdQBsAGwALAAiAFAARQBSAEYASQBMACIAOgAiAEEARABNAEkATgBfAFMASQBTACIALAAiAEkARABTAEUARwBfAFAARQBSAEYASQBMACIAOgAxACwAIgBMAE8ARwBJAE4AIgA6ACIAQQBEAE0ASQBOACIALAAiAEkARABTAEUARwBfAFUAUwBVAEEAUgBJAE8AXwBTAEkAUwBUAEUATQBBACIAOgAxACwAIgBJAEQARwBFAE4AXwBJAE4AUwBUAEkAVABVAEMASQBPAE4AUwBVAEMAVQBSAFMAQQBMACIAOgAxADEALAAiAFMAVQBDAFUAUgBTAEEATAAiADoAIgBTAE8AUABPAEMAQQBDAEgASQAgAEMARQBOAFQAUgBBAEwAIABMAEEAIABQAEEAWgAiACwAIgBJAEQARwBFAE4AXwBJAE4AUwBUAEkAVABVAEMASQBPAE4AIgA6ADUALAAiAEkATgBTAFQASQBUAFUAQwBJAE8ATgAiADoAIgBHAEUAUgBFAE4AQwBJAEEAIABEAEUAIABTAFUAQgBTAEkARABJAE8AUwAiACwAIgBJAEQARwBFAE4AXwBVAEIASQBDAEEAQwBJAE8ATgAiADoAMgAsACIAVQBCAEkAQwBBAEMASQBPAE4AIgA6ACIATABBACAAUABBAFoAIgAsACIARgBFAEMASABBAF8AQwBSAEUAQQBDAEkATwBOACIAOgAiADAAMAAwADEALQAwADEALQAwADEAVAAwADAAOgAwADAAOgAwADAAIgAsACIAQwBBAE0AQgBJAEEAUgBfAFAAQQBTAFMAVwBPAFIARAAiADoAZgBhAGwAcwBlACwAIgBTAHQAYQB0AGUAIgA6ADAALAAiAFUAbgBpAGQAYQBkAEUAagBlAGMAdQB0AG8AcgBhACIAOgBuAHUAbABsACwAIgBJAG4AcwB0AGkAdAB1AGMAaQBvAG4AIgA6AG4AdQBsAGwALAAiAE0AbwBkAHUAbABvACIAOgBuAHUAbABsACwAIgBTAGkAcwB0AGUAbQBhACIAOgBuAHUAbABsACwAIgBHAGUAcwB0AGkAbwBuACIAOgBuAHUAbABsACwAIgBVAHMAdQBhAHIAaQBvACIAOgBuAHUAbABsACwAIgBVAHIAbAAiADoAbgB1AGwAbAB9AA==';
 
+export const verificadorFiltroReporte = function(parametrosReporte:ParametrosReporte) {
+
+    let nuevoParametroReporte = new ParametrosReporte();
+    nuevoParametroReporte.tipo = parametrosReporte.tipo;
+    nuevoParametroReporte.usuario = parametrosReporte.usuario;
+    nuevoParametroReporte.tipoActivacion = parametrosReporte.tipoActivacion;
+    nuevoParametroReporte.activacion = parametrosReporte.activacion;
+
+    if (parametrosReporte.fechaInicio === undefined || parametrosReporte.fechaInicio === "undefined"){
+        nuevoParametroReporte.fechaInicio = '2015-01-01';
+    }else{
+        nuevoParametroReporte.fechaInicio = parametrosReporte.fechaInicio;
+    }
+
+    if (parametrosReporte.fechaFin === undefined || parametrosReporte.fechaFin === "undefined"){
+        nuevoParametroReporte.fechaFin = (new Date().toISOString().split('T')[0]).toString();
+    }else{
+        nuevoParametroReporte.fechaFin = parametrosReporte.fechaFin;
+    }
+
+    if (parametrosReporte.gestion === undefined || parametrosReporte.gestion === "undefined"){
+        nuevoParametroReporte.gestion = '%';
+    }else{
+        nuevoParametroReporte.gestion = parametrosReporte.gestion;        
+    }
+
+    if (parametrosReporte.mes === undefined || parametrosReporte.mes === "undefined"){
+        nuevoParametroReporte.mes = '%';
+    }else{
+        nuevoParametroReporte.mes = parametrosReporte.mes;        
+    }
+
+    /*if (parametrosReporte.gestion === undefined || parametrosReporte.gestion === "undefined"){
+        nuevoParametroReporte.gestion = '%';
+    }else{
+        nuevoParametroReporte.gestion = parametrosReporte.gestion;
+        nuevoParametroReporte.fechaInicio = (new Date(parseInt(parametrosReporte.gestion), 0, 1).toISOString().split('T')[0]).toString();
+        nuevoParametroReporte.fechaFin = (new Date(parseInt(parametrosReporte.gestion), 11, 31).toISOString().split('T')[0]).toString();
+    } 
+
+    if (parametrosReporte.mes === undefined || parametrosReporte.mes === "undefined"){
+        nuevoParametroReporte.mes = '%';
+    }else{
+        nuevoParametroReporte.mes = parametrosReporte.mes;        
+    }
+
+    if (parametrosReporte.mes !== '%' && parametrosReporte.mes !== undefined  && parametrosReporte.mes !== "undefined" 
+     && parametrosReporte.gestion !== '%' && parametrosReporte.gestion !== undefined && parametrosReporte.gestion !== "undefined"){
+        nuevoParametroReporte.fechaInicio = (new Date(parseInt(parametrosReporte.gestion), dameMes(parametrosReporte.mes), 1).toISOString().split('T')[0]).toString();
+        nuevoParametroReporte.fechaFin = (new Date(parseInt(parametrosReporte.gestion), dameMes(parametrosReporte.mes)+1, 0).toISOString().split('T')[0]).toString();
+    }*/
+
+    if (parametrosReporte.departamento === undefined || parametrosReporte.departamento === "undefined"){
+        nuevoParametroReporte.departamento = '%';
+    }else{
+        nuevoParametroReporte.departamento = parametrosReporte.departamento;
+    }
+
+    if (parametrosReporte.provincia === undefined || parametrosReporte.provincia === "undefined"){
+        nuevoParametroReporte.provincia = '%';
+    }else{
+        nuevoParametroReporte.provincia = parametrosReporte.provincia;
+    }
+
+    if (parametrosReporte.municipio === undefined || parametrosReporte.municipio === "undefined"){
+        nuevoParametroReporte.municipio = '%';
+    }else{
+        nuevoParametroReporte.municipio = parametrosReporte.municipio;
+    }
+
+    if (parametrosReporte.redSalud === undefined || parametrosReporte.redSalud === "undefined"){
+        nuevoParametroReporte.redSalud = '%';
+    }else{
+        nuevoParametroReporte.redSalud = parametrosReporte.redSalud;
+    }
+
+    if (parametrosReporte.centroSalud === undefined || parametrosReporte.centroSalud === "undefined"){
+        nuevoParametroReporte.centroSalud = '%';
+    }else{
+        nuevoParametroReporte.centroSalud = parametrosReporte.centroSalud;
+    }    
+
+    if (parametrosReporte.medico === undefined || parametrosReporte.medico === "undefined"){
+        nuevoParametroReporte.medico = '%';
+    }else{
+        nuevoParametroReporte.medico = parametrosReporte.medico;
+    }    
+
+    if (parametrosReporte.idactivacion === undefined){
+        nuevoParametroReporte.idactivacion = 0;
+    }else{
+        nuevoParametroReporte.idactivacion = parametrosReporte.idactivacion;
+    }
+
+    if (parametrosReporte.obsBeneficiario === undefined || parametrosReporte.obsBeneficiario === "undefined"){
+        nuevoParametroReporte.obsBeneficiario = '%';
+    }else{
+        nuevoParametroReporte.obsBeneficiario = parametrosReporte.obsBeneficiario;
+    }   
+
+    if (parametrosReporte.obsTitular === undefined || parametrosReporte.obsTitular === "undefined"){
+        nuevoParametroReporte.obsTitular = '%';
+    }else{
+        nuevoParametroReporte.obsTitular = parametrosReporte.obsTitular;
+    }   
+
+    return nuevoParametroReporte;
+};
+
+const dameMes = function(mes){
+    let indice = 0;
+    switch (mes) {
+        case 'Enero': indice = 0; break;
+        case 'Febrero': indice = 1; break;
+        case 'Marzo': indice = 2; break;
+        case 'Abril': indice = 3; break;
+        case 'Mayo': indice = 4; break;
+        case 'Junio': indice = 5; break;
+        case 'Julio': indice = 6; break;
+        case 'Agosto': indice = 7; break;
+        case 'Septiembre': indice = 8; break;
+        case 'Octubre': indice = 9; break;
+        case 'Noviembre': indice = 10; break;
+        case 'Diciembre': indice = 11; break;
+    }
+
+    return indice;
+}
 
 export const httpOptionsPDF = {
   responseType: 'arraybuffer' as 'json',
@@ -80,3 +210,19 @@ export const bloquearRetrocesoNavegador = function() {
       history.pushState(null, null, document.URL);
     });
 };
+
+export const gestiones = JSON.stringify([{id:'2016',desc:'2016'},{id:'2017',desc:'2017'},{id:'2018',desc:'2018'},
+{id:'2019',desc:'2019'},{id:'2020',desc:'2020'},{id:'2021',desc:'2021'},{id:'2022',desc:'2022'},{id:'2023',desc:'2023'}]);
+
+export const meses = JSON.stringify([{id:'01',desc:'Enero'},{id:'02',desc:'Febrero'},{id:'03',desc:'Marzo'},
+{id:'04',desc:'Abril'},{id:'05',desc:'Mayo'},{id:'06',desc:'Junio'},{id:'07',desc:'Julio'},{id:'08',desc:'Agosto'},
+{id:'09',desc:'Septiembre'},{id:'10',desc:'Octubre'},{id:'11',desc:'Noviembre'},{id:'12',desc:'Diciembre'}]);
+
+export const nombremes = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+
+export const danio = new Date(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()-1).toISOString().split('T')[0]).getFullYear();
+export const dmes = new Date(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()-1).toISOString().split('T')[0]).getMonth()+1;
+export const ddia = new Date(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()-1).toISOString().split('T')[0]).getDate()+1;
+export const dfechainicio = (new Date(new Date().getFullYear(), 0, 1).toISOString().split('T')[0]).toString();
+export const dfechafin = (new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()-1).toISOString().split('T')[0]).toString();
+export const dfechafinActual = (new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()).toISOString().split('T')[0]).toString();
