@@ -18,4 +18,7 @@ export class Persona {
 
     tipoDocumento: TipoDocumento;
     usuario: Usuario;
+
+
+
 }
