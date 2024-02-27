@@ -77,12 +77,12 @@ export class ServicioSedemComponent implements OnInit {
 
   modalEntrega(item, mEntregaPaquete){
     this.paqueteElegido= {
-      "fechaEntrega":this.formatoFecha(new Date()),
-      "horaEntrega":this.formatoHora(new Date()),
-      "nroDistribucion":1,
+      "fechaEntrega":"2024-02-22",
+      "horaEntrega":"11:27:21",
+      "nroDistribucion":46396,
       "entregadoBrigada":false,
-      "idPaqueteHabilitado":item.codigo_paquete_habilitado,
-      "idPuntoDistribucionSedem":1
+      "idPaqueteHabilitado":1348394,
+      "idPuntoDistribucionSedem":18
     };
     this.ngModal.open(mEntregaPaquete, this.modalOptions);   
   }
