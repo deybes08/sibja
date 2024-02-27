@@ -46,4 +46,11 @@ public class BeneficiarioServiceImpl implements IBeneficiarioService{
     public void delete(Long id) {
         beneficiarioDao.deleteById(id);
     }
+
+    @Override
+    @Transactional
+    public String  findByIdPersona(Long idPersona) {
+        return beneficiarioDao.findByIdPersona(idPersona);
+    }
+
 }

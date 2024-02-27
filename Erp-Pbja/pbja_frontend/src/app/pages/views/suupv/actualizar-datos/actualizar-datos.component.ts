@@ -10,6 +10,7 @@ import { TipoDocumento } from '../../../../entities/tipodocumento';
 import { GeneroService } from '../../services/genero/genero.service';
 import { Genero } from '../../../../entities/genero';
 import { PaisService } from '../../services/pais/pais.service';
+import { set } from 'd3';
 
 @Component({
   selector: 'app-actualizar-datos',
@@ -78,14 +79,13 @@ export class ActualizarDatosComponent implements OnInit {
             "Alerta!!",
             `<b>No se puede editar </b> : no cuenta con registro de SUPPV `,
             "warning"
-          );
-          
+          );          
         }
         else{
              
           this.beneficiarios= response.beneficiario;
-      //  this.beneficiarios= response.beneficiario;
-        console.log('beneficiariodfssdfsd:', this.beneficiarios);
+          this.beneficiarios
+        //  this.beneficiarios= response.beneficiario;
         this.total = response.beneficiario.length;
         this.edadPersona = response.edadCadena;
         this.menorDeEdadMensaje = response.menorDeEdadMensaje;
@@ -117,13 +117,7 @@ export class ActualizarDatosComponent implements OnInit {
     this.tituloModal = "Actualizar datos de la beneficiaria";
     this.beneficiario = item;  
     console.log("item benfeiciar",item);
-    if(this.beneficiario.complemento!=""){
-      this.verElementosComplemento=true;      
-    }
-    else {
-      this.verElementosComplemento=false;
-    }
-
+    this.verElementosComplemento=true;
     if(this.beneficiario.tipoDocumento.idTipoDocumento == 1){
       this.verElementosExpedido= true;
     } 
@@ -137,7 +131,6 @@ export class ActualizarDatosComponent implements OnInit {
   }
   updateBeneficiario(): void {
     this.beneficiarioService.updateBeneficiario(this.beneficiario).subscribe((response) => {
-      console.log("beneficiarioUpdate:", this.beneficiario);
       this.ngModal.dismissAll();
       this.getBeneficiario();
       swal.fire(

@@ -50,7 +50,7 @@ public class GestanteSuppvServiceImpl implements IGestanteSuppvService {
 
 	@Override
 	@Transactional
-	public void updateDataBeneficiaria(String primerNombre,String segundoNombre,String tercerNombre,String primerApellido,String segundoApellido,String tercerApellido, LocalDate fechaNacimiento, String nroDocumento) {
-		gestanteSuppvDao.updateDataBeneficiaria(primerNombre, segundoNombre, tercerNombre, primerApellido, segundoApellido, tercerApellido, fechaNacimiento, nroDocumento);
+	public void updateDataBeneficiaria(String primerNombre,String segundoNombre,String tercerNombre,String primerApellido,String segundoApellido,String tercerApellido, LocalDate fechaNacimiento, String numeroDocumento,Long expedicion,String ci) {
+		gestanteSuppvDao.updateDataBeneficiaria(primerNombre, segundoNombre, tercerNombre, primerApellido, segundoApellido, tercerApellido, fechaNacimiento, numeroDocumento,expedicion,ci);
 	}
 }

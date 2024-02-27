@@ -36,7 +36,8 @@ and ep.entregado_brigada
 and d.id_departamento=$P{idDepartamento}
 and extract(month from ep.fecha_entrega) = $P{mes}
 and extract(year from ep.fecha_entrega) = $P{gestion}
-group by pds.nombre, m.descripcion, a.desde, pds.id_municipio]]>
+group by pds.nombre, m.descripcion, a.desde, pds.id_municipio
+]]>
 	</queryString>
 	<field name="id" class="java.lang.Integer">
 		<property name="com.jaspersoft.studio.field.name" value="id"/>
@@ -348,7 +349,6 @@ group by pds.nombre, m.descripcion, a.desde, pds.id_municipio]]>
 					<font size="6" isBold="true"/>
 					<paragraph firstLineIndent="0" leftIndent="0" rightIndent="2"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$V{sumEntregados}]]></textFieldExpression>
 			</textField>
 			<textField pattern="#,##0">
 				<reportElement mode="Opaque" x="417" y="0" width="75" height="10" forecolor="#030000" backcolor="#63B4F6" uuid="9f0d4565-59c3-45f7-904e-bfb9505f9cee">
@@ -367,7 +367,6 @@ group by pds.nombre, m.descripcion, a.desde, pds.id_municipio]]>
 					<font size="6" isBold="true"/>
 					<paragraph firstLineIndent="0" leftIndent="0" rightIndent="2"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$V{sumM}]]></textFieldExpression>
 			</textField>
 		</band>
 	</summary>

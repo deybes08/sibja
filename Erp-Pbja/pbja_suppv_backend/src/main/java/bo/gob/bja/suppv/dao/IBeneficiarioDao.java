@@ -16,4 +16,15 @@ public interface IBeneficiarioDao extends JpaRepository<Beneficiario, Long> {
             + "where concat(replace(p.nro_documento, '-', ''),  p.complemento) = replace(:nroDocumento, '-', '') \n"
             + "and fecha_nacimiento = :fechaNacimiento", nativeQuery = true)
     List<Beneficiario> findByDocumentoAndFechaNacimiento(String nroDocumento, Date fechaNacimiento);
+     
+    @Query(value = "select case when p.complemento is NULL or p.complemento =''\n" 
+                    + "then p.nro_documento else concat(p.nro_documento,'-', p.complemento) \n" 
+                    + "end as ci\n" 
+                    + "from nucleo.persona p \n" 
+                    + "inner join nucleo_bono.beneficiario b on p.idpersona = b.idpersona \n" 
+                    + "where  p.idpersona = :idPersona", nativeQuery = true)
+    String findByIdPersona(Long idPersona);
+
+
+
 }
