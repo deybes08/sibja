@@ -300,27 +300,31 @@ public class BeneficiarioRestCtrl {
     @PutMapping("/beneficiario/update/{id}")
     public ResponseEntity<?> updateBeneficiaria(@RequestBody Beneficiario beneficiario, @PathVariable Long id)
             throws JsonProcessingException {
-         String ci = beneficiarioService.findByIdPersona(beneficiario.getIdpersona());
-     
+        String ci = beneficiarioService.findByIdPersona(beneficiario.getIdpersona());
         String numeroDocumento = "";
         Long expedicion =0L;
         Beneficiario beneficiarioActual = beneficiarioService.findById(id);
         Beneficiario beneficiarioUpdate = null;
         Map<String, Object> response = new HashMap<>();
         beneficiario.setNombres(beneficiario.getNombres().trim());
-        beneficiario.setPrimerApellido(beneficiario.getPrimerApellido().trim());
-        beneficiario.setSegundoApellido(beneficiario.getSegundoApellido().trim());
+         if(beneficiario.getPrimerApellido()!=null){
+           beneficiario.setPrimerApellido(beneficiario.getPrimerApellido().trim());
+         }
+         if(beneficiario.getSegundoApellido()!=null){
+            beneficiario.setSegundoApellido(beneficiario.getSegundoApellido().trim());
+         }
+         if (beneficiario.getTercerApellido()!=null){ 
+         beneficiario.setTercerApellido(beneficiario.getTercerApellido().trim());
+         }
 
-        beneficiario.setNombres(beneficiario.getNombres().trim());
-        beneficiario.setPrimerApellido(beneficiario.getPrimerApellido().trim());
-        beneficiario.setSegundoApellido(beneficiario.getSegundoApellido().trim());
-        beneficiario.setTercerApellido(beneficiario.getTercerApellido().trim());
 
         if (beneficiarioActual == null) {
             response.put("mensaje",
                     "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
         }
+
 
         beneficiarioActual.setTipoDocumento(beneficiario.getTipoDocumento());
         beneficiarioActual.setExtension(beneficiario.getExtension());
@@ -337,6 +341,8 @@ public class BeneficiarioRestCtrl {
         beneficiarioActual.setPioc(beneficiario.getPioc());
         beneficiarioActual.setNroDocumento(beneficiario.getNroDocumento());
         beneficiarioActual.setComplemento(beneficiario.getComplemento());
+
+ 
 
         PersonaSedemDto personaSedem = new PersonaSedemDto();
         personaSedem.setACasada(beneficiario.getTercerApellido());
@@ -389,6 +395,9 @@ public class BeneficiarioRestCtrl {
         personaSedem.setNombre(beneficiario.getNombres());
         personaSedem.setCelular(beneficiario.getCelular());
            ResponseEntity<ResponseSedemPersonaDTO> respuestaServicioRest;
+      
+
+
         try {
 
            beneficiarioUpdate = beneficiarioService.save(beneficiarioActual);
