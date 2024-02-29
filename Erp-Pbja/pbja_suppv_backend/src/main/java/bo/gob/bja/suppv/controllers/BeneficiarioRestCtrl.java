@@ -324,8 +324,6 @@ public class BeneficiarioRestCtrl {
 
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
         }
-
-
         beneficiarioActual.setTipoDocumento(beneficiario.getTipoDocumento());
         beneficiarioActual.setExtension(beneficiario.getExtension());
         beneficiarioActual.setNombres(beneficiario.getNombres());
@@ -341,8 +339,6 @@ public class BeneficiarioRestCtrl {
         beneficiarioActual.setPioc(beneficiario.getPioc());
         beneficiarioActual.setNroDocumento(beneficiario.getNroDocumento());
         beneficiarioActual.setComplemento(beneficiario.getComplemento());
-
- 
 
         PersonaSedemDto personaSedem = new PersonaSedemDto();
         personaSedem.setACasada(beneficiario.getTercerApellido());
