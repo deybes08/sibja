@@ -78,7 +78,7 @@ from   nucleo_bono.embarazo e
 	inner join nucleo.red_salud rs on rs.id_red_salud = arc.id_red_salud	
 where not ep.fecha_entrega is null and ep.fecha_entrega between    $P{fechaInicio}  and  $P{fechaFin} 
 and ep.estado_registro and ph.estado = 'ENTREGADO'  
-and s.estado_subsidio not in ('ANULADO')
+--and s.estado_subsidio not in ('ANULADO')
 and d.codigo ilike LTRIM($P{departamento})  and rs.codigo ilike LTRIM($P{redSalud})and csl.codigo ilike LTRIM($P{centroSalud})
 group by 
 d.codigo, d.descripcion, m.codigo, m.descripcion, rs.codigo, rs.nombre_red_salud, csl.codigo, csl.nombre_centro_salud,
