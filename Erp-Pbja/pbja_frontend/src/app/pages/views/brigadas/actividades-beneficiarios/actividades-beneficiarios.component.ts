@@ -27,6 +27,8 @@ export class ActividadesBeneficiariosComponent implements OnInit {
   actividadBeneficiariaDTO: ActividadBeneficiariaDTO = new ActividadBeneficiariaDTO();
 
   carga: Boolean = false;
+  cargando:boolean;
+  tipo:string;    
 
   constructor(
     private route: ActivatedRoute,
@@ -148,9 +150,7 @@ export class ActividadesBeneficiariosComponent implements OnInit {
     this.ngModal.dismissAll();
   }
 
-  getCargarReporte(fPdf){
-    this.ngModal.open(fPdf, this.modalOptions);
-  }
+
   
   successAdd() {
     // Get the snackbar DIV

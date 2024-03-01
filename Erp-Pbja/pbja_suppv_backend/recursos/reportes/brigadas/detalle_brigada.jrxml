@@ -344,7 +344,7 @@ order by nro_documento,ph.numero_paquete]]>
 		<band height="10">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField pattern="#,##0">
-				<reportElement mode="Opaque" x="360" y="0" width="40" height="10" forecolor="#030000" backcolor="#63B4F6" uuid="2c3b5c31-5ce0-45f3-b662-b5781cab96ac">
+				<reportElement mode="Opaque" x="400" y="0" width="38" height="10" forecolor="#030000" backcolor="#63B4F6" uuid="2c3b5c31-5ce0-45f3-b662-b5781cab96ac">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="cm"/>
 					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
@@ -363,7 +363,7 @@ order by nro_documento,ph.numero_paquete]]>
 				<textFieldExpression><![CDATA[$V{total}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="3" y="0" width="357" height="10" forecolor="#030000" backcolor="#63B4F6" uuid="df9bd9f9-a179-40e3-8911-38b0c37f68b7">
+				<reportElement positionType="Float" mode="Opaque" x="3" y="0" width="396" height="10" forecolor="#030000" backcolor="#63B4F6" uuid="df9bd9f9-a179-40e3-8911-38b0c37f68b7">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>

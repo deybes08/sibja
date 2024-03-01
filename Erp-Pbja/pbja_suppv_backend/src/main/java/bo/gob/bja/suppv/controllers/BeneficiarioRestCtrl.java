@@ -345,7 +345,7 @@ public class BeneficiarioRestCtrl {
         personaSedem.setAMaterno(beneficiario.getSegundoApellido());
         personaSedem.setAPaterno(beneficiario.getPrimerApellido());
 
-        if (beneficiario.getComplemento() == null) {
+        if (beneficiario.getComplemento() == null || beneficiario.getComplemento() == "" ) {
             personaSedem.setCedula(beneficiario.getNroDocumento());
             numeroDocumento = beneficiario.getNroDocumento();          
         } else {
@@ -466,6 +466,7 @@ public class BeneficiarioRestCtrl {
                 }
             }
         }
+
          gestanteService.updateDataBeneficiaria(primerNombre, segundoNombre, tercerNombre,
             beneficiario.getPrimerApellido(), beneficiario.getSegundoApellido(),
             beneficiario.getTercerApellido(), beneficiario.getFechaNacimiento(), numeroDocumento,expedicion,ci);
@@ -485,11 +486,21 @@ public class BeneficiarioRestCtrl {
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
+          
 
         response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
         response.put("beneficiario", respuestaServicioRest);
-        response.put("nombre", beneficiario.getNombres().concat(" ").concat(beneficiario.getPrimerApellido())
-                .concat(beneficiario.getSegundoApellido()));
+        if(beneficiario.getPrimerApellido()!=null && beneficiario.getSegundoApellido()!=null){
+        response.put("nombre", beneficiario.getNombres().concat(" ").concat(beneficiario.getPrimerApellido()).concat(" ").concat(beneficiario.getSegundoApellido()));
+        }
+        else {
+            if(beneficiario.getPrimerApellido()!=null){
+                response.put("nombre", beneficiario.getNombres().concat(" ").concat(beneficiario.getPrimerApellido()));
+            }
+            else {
+                response.put("nombre", beneficiario.getNombres().concat(" ").concat(beneficiario.getSegundoApellido()));
+            }
+        }
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
 }
