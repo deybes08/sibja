@@ -8,6 +8,7 @@ import { BeneficiarioService } from '../../suupv/beneficiario/beneficiario.servi
 import { ActividadBeneficiariaDTO } from '../../../../entities/brigadas/actividadBeneficiariaDTO';
 import Swal from 'sweetalert2';
 import { catchError } from 'rxjs/operators';
+import { throwError } from 'rxjs';
 
 @Component({
   selector: 'app-actividades-beneficiarios',
@@ -203,9 +204,9 @@ export class ActividadesBeneficiariosComponent implements OnInit {
   }
 
   getReporte(id:number) { 
-    this.actividadService.getReporteActividad(id, this.tipo).pipe(
+    this.actividadService.getReporteActividadBrigada(id, this.tipo).pipe(
       catchError(e => {
-        swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        Swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
         this.cargando = false;
         return throwError(e);
       })
