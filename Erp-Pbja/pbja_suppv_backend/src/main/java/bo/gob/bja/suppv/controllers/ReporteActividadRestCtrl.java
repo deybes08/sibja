@@ -113,4 +113,61 @@ public class ReporteActividadRestCtrl {
             logger.error(e.toString());
         }
     }
+
+    @GetMapping("/reporte/reportesActividadBrigada/{id}/{tipo}")
+    public void reporteActividadBrigada(HttpServletResponse response, @PathVariable Long id, @PathVariable String tipo) throws JRException, IOException, SQLException {
+
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        Usuario usuario = usuarioService.findByUsuario(auth.getName());
+                
+        Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();
+        Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();
+        Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte + "/brigadas_actividad").resolve("actividad.jrxml").toAbsolutePath();
+
+        File file = ResourceUtils.getFile(reporte.toString());
+        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+                
+        Map<String, Object> datos = new HashMap<>();
+        datos.put("dirlogo", dirlogo.toString());
+        datos.put("dirmagua", dirmagua.toString());
+        datos.put("dirlogopie", dirlogopie.toString());
+        datos.put("format", tipo);
+        datos.put("usuario", usuario.getUsuario());
+        datos.put("tipo", tipo);
+        datos.put("id", id);
+        
+        try ( Connection conexion = primaryDataSource.getConnection();) {
+
+            JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
+
+            if (tipo.equals("pdf")) {
+                response.setContentType("application/x-pdf");
+            } else {
+                response.setContentType("application/vnd.ms-excel");
+            }
+
+            response.setHeader("Content-disposition", "inline; filename=actividad." + tipo);
+
+            OutputStream outStream = response.getOutputStream();
+
+            if (tipo.equals("pdf")) {
+                JasperExportManager.exportReportToPdfStream(jasperPrint, outStream);
+            }
+            if (tipo.equals("xlsx")) {
+                JRXlsxExporter exporter = new JRXlsxExporter();
+                exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+                exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+                SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+                configuration.setOnePagePerSheet(true);
+                configuration.setDetectCellType(true);
+                exporter.setConfiguration(configuration);
+                exporter.exportReport();
+            }
+
+        } catch (JRException | SQLException e) {
+            logger.error("Error");
+            logger.error(e.toString());
+        }
+    }
 }

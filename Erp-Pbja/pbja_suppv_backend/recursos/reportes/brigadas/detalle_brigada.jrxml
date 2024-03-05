@@ -6,22 +6,23 @@
 	<property name="com.jaspersoft.studio.unit." value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="DataAdapter2.jrdax"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="DataAdapter.jrdax"/>
 	<parameter name="id" class="java.lang.Long">
 		<defaultValueExpression><![CDATA[$P{id}]]></defaultValueExpression>
 	</parameter>
 	<queryString language="SQL">
-		<![CDATA[select     np.idpersona,np.nro_documento,np.primer_apellido,np.segundo_apellido,np.nombres,np.fecha_nacimiento::text AS fecha_nacimiento,ph.numero_paquete, count(ph.idcontrolsubsidio) as cantidad_paquetes,cs.fecha_control::text as fecha_control
-from subsidio.subsidio s 
-inner join nucleo_bono.embarazo e on s.idinscripcion = e.id_inscripcion 
-inner join nucleo_bono.beneficiario_condicion bc on e.id_beneficiario_condicion = bc.id_beneficiario_condicion 
-inner join nucleo.persona np on bc.idpersona = np.idpersona
-INNER JOIN subsidio.actividad_beneficiaria ab ON np.idpersona =ab.id_persona
+		<![CDATA[select  s.id_subsidio,cs.id_control_subsidio, np.idpersona,np.nro_documento,np.primer_apellido,np.segundo_apellido,np.nombres,np.fecha_nacimiento::text AS fecha_nacimiento,ph.numero_paquete, count(ph.idcontrolsubsidio) as cantidad_paquetes,
+cs.fecha_control::text as fecha_control, case when ph.fecha_vigente >= a.desde  then 'VIGENTE' else 'VENCIDO' end as observacion from subsidio.actividad a 
+inner join subsidio.actividad_beneficiaria ab on a.id_actividad = ab.id_actividad 
+inner join nucleo.persona np on ab.id_persona = np.idpersona 
+inner join nucleo_bono.beneficiario_condicion bc on np.idpersona = bc.idpersona 
+inner join nucleo_bono.embarazo e on bc.id_beneficiario_condicion =e.id_beneficiario_condicion 
+inner join subsidio.subsidio s  on e.id_inscripcion= s.idinscripcion  
 inner join subsidio.control_subsidio cs on s.id_subsidio = cs.idsubsidio 
-inner join subsidio.paquete_habilitado ph on cs.id_control_subsidio = ph.idcontrolsubsidio and ph.estado='ACTIVO' and ph.fecha_vigente >= current_date
-WHERE ab.id_actividad = $P{id} and ab.estado_registro
-group by  np.idpersona,np.nro_documento,np.primer_apellido,np.segundo_apellido,np.nombres,np.fecha_nacimiento,ph.idcontrolsubsidio,ph.numero_paquete,cs.fecha_control,ph.fecha_vigente 
-order by nro_documento,ph.numero_paquete]]>
+inner join subsidio.paquete_habilitado ph on cs.id_control_subsidio = ph.idcontrolsubsidio 
+where a.id_actividad =$P{id} and s.estado_subsidio ='ACTIVO' and s.estado_registro and ph.estado='ACTIVO'  and ph.fecha_vigente >= a.desde
+group  by  np.idpersona,np.nro_documento,np.primer_apellido,np.segundo_apellido,np.nombres,np.fecha_nacimiento,ph.numero_paquete,
+cs.fecha_control,a.desde,ph.fecha_vigente,s.id_subsidio, cs.id_control_subsidio]]>
 	</queryString>
 	<field name="idpersona" class="java.lang.Long">
 		<property name="com.jaspersoft.studio.field.name" value="idpersona"/>
