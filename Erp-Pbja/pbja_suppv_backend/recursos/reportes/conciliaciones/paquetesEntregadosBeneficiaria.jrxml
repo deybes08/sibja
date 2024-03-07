@@ -82,11 +82,6 @@ from   nucleo_bono.embarazo e
 	and a.fecha_creacion >= $P{fechaInicio} and a.fecha_modificacion <= $P{fechaFin} 
 where not ep.fecha_entrega is null and ep.fecha_entrega between $P{fechaInicio} and $P{fechaFin} and ep.estado_registro 
 and d.codigo ilike LTRIM($P{departamento})  and rs.codigo ilike LTRIM($P{redSalud})and csl.codigo ilike LTRIM($P{centroSalud})
-group by 
-d.codigo, d.descripcion, m.codigo, m.descripcion, rs.codigo, rs.nombre_red_salud, csl.codigo, csl.nombre_centro_salud,
-ep.fecha_entrega, pds.codigo, pds.nombre, ph.id_parametrica, cs.primera_habilitacion, ep.entregado_brigada, pe.nombres, 
-pe.primer_apellido, pe.segundo_apellido, pe.tercer_apellido, pe.nro_documento, ph.numero_paquete, pe.fecha_nacimiento,
-pe.idpersona, a.lugar
 order by ep.fecha_entrega,brigada, pe.primer_apellido asc]]>
 	</queryString>
 	<field name="cod_dep" class="java.lang.String">
