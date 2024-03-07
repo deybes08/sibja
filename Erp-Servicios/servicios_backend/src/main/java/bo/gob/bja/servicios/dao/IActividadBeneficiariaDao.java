@@ -54,7 +54,7 @@ public interface IActividadBeneficiariaDao extends JpaRepository<ActividadBenefi
             + "            and s.estado_subsidio in ('ACTIVO','FINALIZADO') \n"
             + "            and a.estado_actividad = 'FINALIZADO' \n"
             + "			and a.id_actividad = :id \n"
-            + "            and cs.fecha_control > TO_DATE(extract(year from current_date) || '-' || TO_CHAR((extract(month from current_date ) - 9), 'fm00') || '-01','YYYY-MM-DD')\n"
+            + "            and cs.fecha_control > cast(current_date - interval '12 month' as date) \n"
             + "            order by p.primer_apellido, p.segundo_apellido, p.nombres, cs.fecha_control desc", nativeQuery = true)
     public List<Object[]> beneficiariasHabilitadasActividades(Long id);
 }
