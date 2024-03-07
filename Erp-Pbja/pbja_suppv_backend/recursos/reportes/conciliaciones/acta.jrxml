@@ -95,7 +95,7 @@
 					<subreportParameterExpression><![CDATA[$P{departamento}]]></subreportParameterExpression>
 				</subreportParameter>
 				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
-				<subreportExpression><![CDATA["maestro.jrxml"]]></subreportExpression>
+				<subreportExpression><![CDATA["recursos/reportes/conciliaciones/maestro.jasper"]]></subreportExpression>
 			</subreport>
 			<textField>
 				<reportElement x="40" y="0" width="470" height="30" uuid="1c8d1819-e89d-4795-9f36-5cc57f5d4859"/>
@@ -136,7 +136,7 @@
 					<subreportParameterExpression><![CDATA[$P{departamento}]]></subreportParameterExpression>
 				</subreportParameter>
 				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
-				<subreportExpression><![CDATA["detalle.jasper"]]></subreportExpression>
+				<subreportExpression><![CDATA["recursos/reportes/conciliaciones/detalle.jasper"]]></subreportExpression>
 			</subreport>
 			<textField>
 				<reportElement x="138" y="2" width="280" height="30" uuid="15af6ade-26ae-4fd2-8cc9-faa000500fca"/>

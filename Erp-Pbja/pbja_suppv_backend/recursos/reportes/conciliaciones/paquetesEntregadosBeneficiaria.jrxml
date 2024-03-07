@@ -58,10 +58,7 @@ rs.nombre_red_salud as red_de_Salud, csl.codigo as cod_CentroSalud, csl.nombre_c
 pds.nombre as punto_Sedem, case when ph.id_parametrica = 24 then 'RURAL' when ph.id_parametrica = 25 then 'URBANO' end as  area,
 case when cs.primera_habilitacion = true then 'NUEVA' when cs.primera_habilitacion = false then 'ANTIGUA' end as  consulta,
 --case when ep.entregado_brigada  = true then 'SI' when ep.entregado_brigada  = false then 'NO' end as  Brigada,
-(select a.lugar from subsidio.actividad a inner join subsidio.actividad_beneficiaria ab on a.id_actividad = ab.id_actividad
-	where ab.id_persona = pe.idpersona and ab.fecha_creacion between $P{fechaInicio} and $P{fechaFin} 
-and a.estado_actividad != 'ANULADO') as  brigada,
-pe.primer_apellido, pe.segundo_apellido, pe.tercer_apellido, pe.nombres,pe.nro_documento, ph.numero_paquete, 
+a.lugar as brigada, pe.primer_apellido, pe.segundo_apellido, pe.tercer_apellido, pe.nombres,pe.nro_documento, ph.numero_paquete, 
 cast(pe.fecha_nacimiento as date) as fecha_nacimiento
 from   nucleo_bono.embarazo e 
     inner join nucleo_bono.beneficiario_condicion bc on e.id_beneficiario_condicion = bc.id_beneficiario_condicion 
@@ -79,15 +76,17 @@ from   nucleo_bono.embarazo e
     inner join nucleo.centro_salud csl on csl.id_centro_salud  = acs.id_centro_salud
     inner join nucleo.asignacion_redsalud_centrosalud arc on arc.id_centro_salud = csl.id_centro_salud and arc.estado
 	inner join nucleo.red_salud rs on rs.id_red_salud = arc.id_red_salud	
-where not ep.fecha_entrega is null and ep.fecha_entrega between    $P{fechaInicio}  and  $P{fechaFin} 
-and ep.estado_registro and ph.estado = 'ENTREGADO'  
---and s.estado_subsidio not in ('ANULADO')
+	left join subsidio.actividad_beneficiaria ab on ab.id_persona = pe.idpersona 
+	left join subsidio.actividad a on a.id_actividad = ab.id_actividad and a.estado_actividad != 'ANULADO' 
+	and ph.fecha_vigente between  a.desde  and  $P{fechaFin} 
+	and a.fecha_creacion >= $P{fechaInicio} and a.fecha_modificacion <= $P{fechaFin} 
+where not ep.fecha_entrega is null and ep.fecha_entrega between $P{fechaInicio} and $P{fechaFin} and ep.estado_registro 
 and d.codigo ilike LTRIM($P{departamento})  and rs.codigo ilike LTRIM($P{redSalud})and csl.codigo ilike LTRIM($P{centroSalud})
 group by 
 d.codigo, d.descripcion, m.codigo, m.descripcion, rs.codigo, rs.nombre_red_salud, csl.codigo, csl.nombre_centro_salud,
 ep.fecha_entrega, pds.codigo, pds.nombre, ph.id_parametrica, cs.primera_habilitacion, ep.entregado_brigada, pe.nombres, 
 pe.primer_apellido, pe.segundo_apellido, pe.tercer_apellido, pe.nro_documento, ph.numero_paquete, pe.fecha_nacimiento,
-pe.idpersona
+pe.idpersona, a.lugar
 order by ep.fecha_entrega,brigada, pe.primer_apellido asc]]>
 	</queryString>
 	<field name="cod_dep" class="java.lang.String">
