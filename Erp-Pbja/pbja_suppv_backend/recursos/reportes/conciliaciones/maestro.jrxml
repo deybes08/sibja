@@ -24,6 +24,7 @@
 	and p.id_parametrica = 25
 	and ep.idpuntodistribucionsedem = pds.id_punto_distribucion_sedem 
 	and ep.entregado_brigada = false
+	and ep.estado_registro 
 ) as urbano,
 (
 	select count(*)  
@@ -35,6 +36,7 @@
 	and p.id_parametrica = 24
 	and ep.idpuntodistribucionsedem = pds.id_punto_distribucion_sedem 
 	and ep.entregado_brigada = false
+	and ep.estado_registro 
 ) as rural,
 (
 	select count(*)  
@@ -45,6 +47,7 @@
 	and extract(year from ep.fecha_entrega) = $P{gestion}
 	and ep.idpuntodistribucionsedem = pds.id_punto_distribucion_sedem 
 	and ep.entregado_brigada 
+	and ep.estado_registro 
 ) as brigada,
 (
 	select count(*)  
@@ -54,6 +57,7 @@
 	where extract(month from ep.fecha_entrega) = $P{mes}
 		and extract(year from ep.fecha_entrega) = $P{gestion}
 	and ep.idpuntodistribucionsedem = pds.id_punto_distribucion_sedem 
+	and ep.estado_registro 
 ) as total_entregados,
 (
 	select count(*)  
@@ -63,6 +67,7 @@
 	where extract(month from ep.fecha_entrega) = $P{mes}
 		and extract(year from ep.fecha_entrega) = $P{gestion}
 	and ep.idpuntodistribucionsedem = pds.id_punto_distribucion_sedem 
+	and ep.estado_registro 
 ) as total_madres
 from subsidio.entrega_paquete ep
 join subsidio.punto_distribucion_sedem pds on ep.idpuntodistribucionsedem = pds.id_punto_distribucion_sedem 
