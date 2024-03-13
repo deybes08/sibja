@@ -1,6 +1,7 @@
 package bo.gob.bja.suppv.services;
-
 import bo.gob.bja.suppv.entities.Subsidio;
+import bo.gob.bja.suppv.entitiesDtos.FormularioDTO;
+
 import java.util.List;
 
 public interface ISubsidioService {
@@ -22,4 +23,9 @@ public interface ISubsidioService {
     public List<Subsidio> findSubsidiosByCorresponsabilidad(Long id);
     
     public void updateNroFormularioSUPPV(String nroFormulario, Long idSubsidio);
+
+    public List<FormularioDTO> findFormularioByIdPersona(Long idPersona);
+
+    
+
 }

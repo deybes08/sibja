@@ -20,4 +20,6 @@ public interface IPuntoDistribucionSedemService {
     public Page<PuntoDistribucionSedem> findByMunicipioIdMunicipio(Long idMunicipio, Pageable pageable);
 
     public PuntoDistribucionSedem findByCodigoPuntoDistribucion(String codigo);
+
+
 }

@@ -5,14 +5,13 @@ import { catchError, map, tap } from 'rxjs/operators';
 import { environment } from '../../../../../environments/environment';
 import swal from 'sweetalert2';
 import { Calculo } from '../../../../entities/calculadora/calculo';
-import { detalleCalculo } from '../../../../entities/calculadora/detalleCalculo';
 @Injectable({
   providedIn: 'root'
 })
 export class CalculoService {
 
   private host = `${environment.host}/api/calculo`;
-
+  private host1 = `${environment.host}/api`;
   constructor(private http: HttpClient) { }
 
   getAllCalculos(page: number, buscar: string): Observable<any> {
@@ -32,12 +31,14 @@ export class CalculoService {
     );
   }
 
-  getDetalleCalculoById(id: number): Observable<detalleCalculo[]> {
-    return this.http.get<detalleCalculo[]>(`${this.host}/detalleCalculo/${id}`);
+   
+  getCalculoGestograma(primerControl:string,fum:string): Observable<any> {
+    return this.http.get<any>(`${this.host1}/cronogramaGestacional/${primerControl}/${fum}`).pipe(
+      catchError(e => {
+        swal.fire('Ocurrio un error al obtener los datos', '<b>'+e.error.message+'<b>', 'error');
+        return throwError(e);
+      })
+    );
   }
-
-  createCalculo(calculo: Calculo): Observable<any> {
-    return this.http.post<any>(`${this.host}`, calculo);
-  }
-  
+ 
 }

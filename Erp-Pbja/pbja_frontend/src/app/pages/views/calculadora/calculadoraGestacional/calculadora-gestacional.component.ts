@@ -5,6 +5,8 @@ import Swal from 'sweetalert2';
 import { Calculo } from '../../../../entities/calculadora/calculo';
 import { detalleCalculo } from '../../../../entities/calculadora/detalleCalculo';
 import { CalculoService } from '../listadoCalculos/calculo.service';
+import { calculadoraDto } from '../../../../entities/Dto/Calculadora';
+import * as moment from 'moment';
 
 @Component({
   selector: 'app-calculadora-gestacional',
@@ -13,7 +15,8 @@ import { CalculoService } from '../listadoCalculos/calculo.service';
 })
 export class CalculadoraGestacionalComponent implements OnInit {
 
-  detalleCalculo:detalleCalculo[]=[];
+  //detalleCalculo:detalleCalculo[]=[];
+  detalleCalculo :calculadoraDto[]=[];
   semanaActual:number=0;
   cantidadPaquetes:number=0;
   modalOptions: NgbModalOptions;
@@ -22,7 +25,9 @@ export class CalculadoraGestacionalComponent implements OnInit {
   fechaUltimaMenstruacion: string;
   primerPaqueteEsperado:number=0;
   ejemplos:any=[];
-  calculo:Calculo=new Calculo();
+  fechaFum : string;
+  primerControl:string;
+// calculo:Calculo=new Calculo();
   carga:boolean=false;
 
   constructor(
@@ -62,19 +67,21 @@ export class CalculadoraGestacionalComponent implements OnInit {
   }
 
   generarCronograma() {
-    this.calculo.fum=this.fechaUltimaMenstruacion;
-    this.calculo.primerControl=this.fechaControl;
-    this.calculo.primerPaqueteEsperado=this.primerPaqueteEsperado;
+
+    this.fechaFum=this.fechaUltimaMenstruacion;
+    this.primerControl=this.fechaControl;
     this.carga=true;
-   
-    this.calculoservice.createCalculo(this.calculo).subscribe((response) => {
+    this.calculoservice.getCalculoGestograma(this.primerControl,this.fechaFum,).subscribe((response) => {
       if(response.codigo==1){
-        this.detalleCalculo = response.detalleCalculo;
-        this.semanaActual = response.calculo.semanaActual;
-        this.cantidadPaquetes = response.calculo.cantidadPaquetes;
-        this.limpiarParametros();
-        this.carga=false;         
+          this.detalleCalculo = response.cronogramaGestacional;
+          this.limpiarParametros();
+          this.carga=false;         
       }
+      
+     else{
+      this.carga=false;  
+      Swal.fire('Atención!', response.mensaje, 'warning');
+     }
     },(err) => {
       this.carga=false;  
       Swal.fire('Atención!', err.error.mensaje, 'warning');
