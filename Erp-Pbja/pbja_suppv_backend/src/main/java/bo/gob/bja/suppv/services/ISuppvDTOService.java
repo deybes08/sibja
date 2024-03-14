@@ -27,4 +27,6 @@ public interface ISuppvDTOService {
     public List<FormularioSuppvDTO> getAllFormSuppvActivation(LocalDate starDate, LocalDate endDate, Long idMother); 
 	
     public List<DetalleFormularioSuppvDTO> getAllDetailFormSuppvActivation(LocalDate starDate, LocalDate endDate, Long idMother); 
+	
+  
 }

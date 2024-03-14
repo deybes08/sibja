@@ -8,13 +8,15 @@ import org.springframework.data.jpa.repository.Query;
 
 import bo.gob.bja.suppv.entities.Beneficiario;
 
+
 public interface IBeneficiarioDao extends JpaRepository<Beneficiario, Long> {
 
-    @Query(value = "select * \n"
-            + "from nucleo.persona p \n"
-            + "inner join nucleo_bono.beneficiario b on p.idpersona = b.idpersona \n"
-            + "where concat(replace(p.nro_documento, '-', ''),  p.complemento) = replace(:nroDocumento, '-', '') \n"
-            + "and fecha_nacimiento = :fechaNacimiento", nativeQuery = true)
+    @Query(value = "select *\r\n" + //
+                    "from nucleo.persona np \r\n" + //
+                    "inner join nucleo_bono.beneficiario b on np.idpersona = b.idpersona \r\n" + //
+                    "where concat(replace(np.nro_documento, '-', ''),  np.complemento) = replace(:nroDocumento, '-', '') \r\n" + //
+                    "and fecha_nacimiento = :fechaNacimiento\r\n" + //
+                    "           ", nativeQuery = true)
     List<Beneficiario> findByDocumentoAndFechaNacimiento(String nroDocumento, Date fechaNacimiento);
      
     @Query(value = "select case when p.complemento is NULL or p.complemento =''\n" 
@@ -24,6 +26,12 @@ public interface IBeneficiarioDao extends JpaRepository<Beneficiario, Long> {
                     + "inner join nucleo_bono.beneficiario b on p.idpersona = b.idpersona \n" 
                     + "where  p.idpersona = :idPersona", nativeQuery = true)
     String findByIdPersona(Long idPersona);
+
+
+
+
+
+
 
 
 

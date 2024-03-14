@@ -18,4 +18,5 @@ public interface IBeneficiarioService {
     public List<Beneficiario> findAll();
 
     public String findByIdPersona(Long idPersona);
+
 }

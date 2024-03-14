@@ -16,6 +16,7 @@ public class BeneficiarioServiceImpl implements IBeneficiarioService{
     
     @Autowired
     private IBeneficiarioDao beneficiarioDao;
+
     
     @Override
     @Transactional(readOnly = true)
@@ -52,5 +53,7 @@ public class BeneficiarioServiceImpl implements IBeneficiarioService{
     public String  findByIdPersona(Long idPersona) {
         return beneficiarioDao.findByIdPersona(idPersona);
     }
+
+  
 
 }

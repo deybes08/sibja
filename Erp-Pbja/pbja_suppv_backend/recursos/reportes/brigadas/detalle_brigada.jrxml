@@ -77,7 +77,7 @@ cs.fecha_control,a.desde,ph.fecha_vigente,s.id_subsidio, cs.id_control_subsidio]
 	<columnHeader>
 		<band height="25" splitType="Stretch">
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="290" y="-1" width="70" height="26" forecolor="#000000" backcolor="#BBDEFB" uuid="19e9e87a-f016-4819-8f94-27b1c22eaefd">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="287" y="-1" width="70" height="26" forecolor="#000000" backcolor="#BBDEFB" uuid="19e9e87a-f016-4819-8f94-27b1c22eaefd">
 					<property name="com.jaspersoft.studio.unit.y" value="cm"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -95,7 +95,7 @@ cs.fecha_control,a.desde,ph.fecha_vigente,s.id_subsidio, cs.id_control_subsidio]
 				<text><![CDATA[FECHA NAC.]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="3" y="-1" width="20" height="26" forecolor="#000000" backcolor="#BBDEFB" uuid="a61c7475-37a3-49b7-92da-b25110ba6355">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="20" y="-1" width="33" height="26" forecolor="#000000" backcolor="#BBDEFB" uuid="a61c7475-37a3-49b7-92da-b25110ba6355">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -112,7 +112,7 @@ cs.fecha_control,a.desde,ph.fecha_vigente,s.id_subsidio, cs.id_control_subsidio]
 				<text><![CDATA[Nro]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="23" y="-1" width="107" height="26" forecolor="#000000" backcolor="#BBDEFB" uuid="07c33ff0-f2ee-4ce7-972e-d5db74f797ec">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="53" y="-1" width="40" height="26" forecolor="#000000" backcolor="#BBDEFB" uuid="07c33ff0-f2ee-4ce7-972e-d5db74f797ec">
 					<property name="com.jaspersoft.studio.unit.y" value="cm"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -127,10 +127,10 @@ cs.fecha_control,a.desde,ph.fecha_vigente,s.id_subsidio, cs.id_control_subsidio]
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="6" isBold="true"/>
 				</textElement>
-				<text><![CDATA[NRO. DOCUMENTO]]></text>
+				<text><![CDATA[NRO.      DOCUMENTO]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="110" y="-1" width="180" height="26" forecolor="#000000" backcolor="#BBDEFB" uuid="fe57b50a-f042-4c61-8629-9edd98ff8265">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="93" y="-1" width="194" height="26" forecolor="#000000" backcolor="#BBDEFB" uuid="fe57b50a-f042-4c61-8629-9edd98ff8265">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -147,7 +147,7 @@ cs.fecha_control,a.desde,ph.fecha_vigente,s.id_subsidio, cs.id_control_subsidio]
 				<text><![CDATA[BENEFICIARIA]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="360" y="-1" width="40" height="26" forecolor="#000000" backcolor="#BBDEFB" uuid="1a9d402b-dfd0-4872-86b7-d31ea60bb8e9">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="357" y="-1" width="40" height="26" forecolor="#000000" backcolor="#BBDEFB" uuid="1a9d402b-dfd0-4872-86b7-d31ea60bb8e9">
 					<property name="com.jaspersoft.studio.unit.y" value="cm"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -165,25 +165,7 @@ cs.fecha_control,a.desde,ph.fecha_vigente,s.id_subsidio, cs.id_control_subsidio]
 				<text><![CDATA[NRO.  PAQUETE]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="400" y="-1" width="38" height="26" forecolor="#000000" backcolor="#BBDEFB" uuid="2be36b76-b0f4-4796-b061-7e434e3c5ffc">
-					<property name="com.jaspersoft.studio.unit.y" value="cm"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<box>
-					<pen lineWidth="1.0"/>
-					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="6" isBold="true"/>
-				</textElement>
-				<text><![CDATA[CANTIDAD PAQUETE]]></text>
-			</staticText>
-			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="438" y="-1" width="58" height="26" forecolor="#000000" backcolor="#BBDEFB" uuid="be92602c-92fb-4bea-8b32-49f7a41e14dc">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="397" y="-1" width="76" height="26" forecolor="#000000" backcolor="#BBDEFB" uuid="be92602c-92fb-4bea-8b32-49f7a41e14dc">
 					<property name="com.jaspersoft.studio.unit.y" value="cm"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -208,7 +190,7 @@ cs.fecha_control,a.desde,ph.fecha_vigente,s.id_subsidio, cs.id_control_subsidio]
 			<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField textAdjust="StretchHeight">
-				<reportElement stretchType="ElementGroupHeight" x="3" y="0" width="20" height="12" uuid="7fbf96ef-1a34-4294-8793-936ac25d651b">
+				<reportElement stretchType="ElementGroupHeight" x="20" y="0" width="33" height="12" uuid="7fbf96ef-1a34-4294-8793-936ac25d651b">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -225,7 +207,7 @@ cs.fecha_control,a.desde,ph.fecha_vigente,s.id_subsidio, cs.id_control_subsidio]
 				<textFieldExpression><![CDATA[$V{contador}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,###">
-				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="290" y="0" width="70" height="12" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="76952078-5971-4237-b872-00daec52cab1">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="287" y="0" width="70" height="12" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="76952078-5971-4237-b872-00daec52cab1">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.spacingBefore" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.firstLineIndent" value="px"/>
@@ -245,7 +227,7 @@ cs.fecha_control,a.desde,ph.fecha_vigente,s.id_subsidio, cs.id_control_subsidio]
 				<textFieldExpression><![CDATA[$F{fecha_nacimiento}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,##0">
-				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="110" y="0" width="180" height="12" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="2c7d19b8-a36c-413f-988a-19582718c0b0">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="93" y="0" width="194" height="12" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="2c7d19b8-a36c-413f-988a-19582718c0b0">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
@@ -261,29 +243,10 @@ cs.fecha_control,a.desde,ph.fecha_vigente,s.id_subsidio, cs.id_control_subsidio]
 					<font size="6" isBold="false"/>
 					<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{nombres} +" "+ $F{primer_apellido} +" "+ $F{segundo_apellido}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{nombres}+$F{primer_apellido}+" "+$F{segundo_apellido}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,###">
-				<reportElement positionType="FixRelativeToBottom" stretchType="ElementGroupHeight" mode="Transparent" x="400" y="0" width="38" height="12" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="e62e4eb7-db43-420f-99f2-dac63df022c5">
-					<property name="com.jaspersoft.studio.unit.spacingBefore" value="pixel"/>
-					<property name="com.jaspersoft.studio.unit.firstLineIndent" value="px"/>
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-				</reportElement>
-				<box rightPadding="0">
-					<pen lineWidth="1.0"/>
-					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="6" isBold="false"/>
-					<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{cantidad_paquetes}]]></textFieldExpression>
-			</textField>
-			<textField textAdjust="StretchHeight" pattern="#,###">
-				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="360" y="0" width="40" height="12" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="d8a2cf36-d827-4453-a541-90bb72554198">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="357" y="0" width="40" height="12" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="d8a2cf36-d827-4453-a541-90bb72554198">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.spacingBefore" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.firstLineIndent" value="px"/>
@@ -302,7 +265,7 @@ cs.fecha_control,a.desde,ph.fecha_vigente,s.id_subsidio, cs.id_control_subsidio]
 				<textFieldExpression><![CDATA[$F{numero_paquete}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,###">
-				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="438" y="0" width="58" height="12" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="a56b0127-6bc2-4e84-9464-386c14b04a0d">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="397" y="0" width="76" height="12" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="a56b0127-6bc2-4e84-9464-386c14b04a0d">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.spacingBefore" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.firstLineIndent" value="px"/>
@@ -321,7 +284,7 @@ cs.fecha_control,a.desde,ph.fecha_vigente,s.id_subsidio, cs.id_control_subsidio]
 				<textFieldExpression><![CDATA[$F{fecha_control}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,##0">
-				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="23" y="0" width="87" height="12" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="c617b7ff-5171-462c-8639-a9925c053ab9">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="53" y="0" width="40" height="12" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="c617b7ff-5171-462c-8639-a9925c053ab9">
 					<property name="com.jaspersoft.studio.unit.spacingBefore" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.firstLineIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
@@ -333,7 +296,7 @@ cs.fecha_control,a.desde,ph.fecha_vigente,s.id_subsidio, cs.id_control_subsidio]
 					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
+				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="6" isBold="false"/>
 					<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
 				</textElement>
@@ -345,7 +308,7 @@ cs.fecha_control,a.desde,ph.fecha_vigente,s.id_subsidio, cs.id_control_subsidio]
 		<band height="10">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField pattern="#,##0">
-				<reportElement mode="Opaque" x="400" y="0" width="38" height="10" forecolor="#030000" backcolor="#63B4F6" uuid="2c3b5c31-5ce0-45f3-b662-b5781cab96ac">
+				<reportElement mode="Opaque" x="397" y="0" width="76" height="10" forecolor="#030000" backcolor="#63B4F6" uuid="2c3b5c31-5ce0-45f3-b662-b5781cab96ac">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="cm"/>
 					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
@@ -364,7 +327,7 @@ cs.fecha_control,a.desde,ph.fecha_vigente,s.id_subsidio, cs.id_control_subsidio]
 				<textFieldExpression><![CDATA[$V{total}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="3" y="0" width="396" height="10" forecolor="#030000" backcolor="#63B4F6" uuid="df9bd9f9-a179-40e3-8911-38b0c37f68b7">
+				<reportElement positionType="Float" mode="Opaque" x="20" y="0" width="377" height="10" forecolor="#030000" backcolor="#63B4F6" uuid="df9bd9f9-a179-40e3-8911-38b0c37f68b7">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -380,7 +343,7 @@ cs.fecha_control,a.desde,ph.fecha_vigente,s.id_subsidio, cs.id_control_subsidio]
 					<font size="6" isBold="true"/>
 					<paragraph rightIndent="2"/>
 				</textElement>
-				<text><![CDATA[TOTAL:   ]]></text>
+				<text><![CDATA[TOTAL PAQUETES:   ]]></text>
 			</staticText>
 		</band>
 	</summary>

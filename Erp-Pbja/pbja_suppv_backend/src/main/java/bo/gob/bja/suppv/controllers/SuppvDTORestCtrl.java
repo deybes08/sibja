@@ -21,6 +21,7 @@ import bo.gob.bja.suppv.configuration.Functions;
 import bo.gob.bja.suppv.entities.Subsidio;
 import bo.gob.bja.suppv.entitiesDtos.BeneficiarioSuppvDTO;
 import bo.gob.bja.suppv.entitiesDtos.DetalleFormularioSuppvDTO;
+
 import bo.gob.bja.suppv.entitiesDtos.FormularioSuppvDTO;
 import bo.gob.bja.suppv.entitiesDtos.GestionSuppvDTO;
 import bo.gob.bja.suppv.services.ISubsidioService;
@@ -234,4 +235,6 @@ public class SuppvDTORestCtrl {
 	        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
 	    }  	
 
-}
+	
+
+	}

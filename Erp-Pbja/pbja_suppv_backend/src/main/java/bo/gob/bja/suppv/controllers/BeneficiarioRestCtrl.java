@@ -125,12 +125,9 @@ public class BeneficiarioRestCtrl {
 
     @PostMapping("/beneficiario")
     public ResponseEntity<?> create(@RequestBody Beneficiario beneficiario) {
-
         Beneficiario beneficiarioNew = null;
         List<Beneficiario> beneficiarioActual = null;
-
         Map<String, Object> response = new HashMap<>();
-
         try {
             beneficiarioActual = beneficiarioService.findByDocumentoAndFechaNacimiento(
                     beneficiario.getNroDocumento().concat(beneficiario.getComplemento()),
@@ -171,7 +168,6 @@ public class BeneficiarioRestCtrl {
                     "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
         }
-
         try {
             beneficiarioActual.setDefuncion(beneficiario.getDefuncion());
             beneficiarioActual.setTipoMigrado(beneficiario.getTipoMigrado());
@@ -392,10 +388,7 @@ public class BeneficiarioRestCtrl {
         personaSedem.setCelular(beneficiario.getCelular());
            ResponseEntity<ResponseSedemPersonaDTO> respuestaServicioRest;
       
-
-
         try {
-
            beneficiarioUpdate = beneficiarioService.save(beneficiarioActual);
                     
             String primerNombre = "";
@@ -485,8 +478,7 @@ public class BeneficiarioRestCtrl {
             response.put("mensaje", "Error al actualizar en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
-        }
-          
+        }         
 
         response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
         response.put("beneficiario", respuestaServicioRest);
@@ -502,5 +494,6 @@ public class BeneficiarioRestCtrl {
             }
         }
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
-    }
+    }       
+
 }
