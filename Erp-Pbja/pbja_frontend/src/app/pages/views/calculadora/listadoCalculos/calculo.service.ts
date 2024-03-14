@@ -33,7 +33,7 @@ export class CalculoService {
 
    
   getCalculoGestograma(primerControl:string,fum:string): Observable<any> {
-    return this.http.get<any>(`${this.host1}/cronogramaGestacional/${primerControl}/${fum}`).pipe(
+    return this.http.get<any>(`${this.host1}/cronogramaGestacional/calculadora/${primerControl}/${fum}`).pipe(
       catchError(e => {
         swal.fire('Ocurrio un error al obtener los datos', '<b>'+e.error.message+'<b>', 'error');
         return throwError(e);

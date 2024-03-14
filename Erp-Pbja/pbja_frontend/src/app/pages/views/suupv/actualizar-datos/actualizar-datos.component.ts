@@ -96,11 +96,10 @@ export class ActualizarDatosComponent implements OnInit {
              
           this.beneficiarios= response.beneficiario;
           this.beneficiarios
-        //  this.beneficiarios= response.beneficiario;
-        this.total = response.beneficiario.length;
-        this.edadPersona = response.edadCadena;
-        this.menorDeEdadMensaje = response.menorDeEdadMensaje;
-        this.origen = response.origen;
+          this.total = response.beneficiario.length;
+          this.edadPersona = response.edadCadena;
+          this.menorDeEdadMensaje = response.menorDeEdadMensaje;
+          this.origen = response.origen;
         }
         if(response.repetido=='si'){
           swal.fire(

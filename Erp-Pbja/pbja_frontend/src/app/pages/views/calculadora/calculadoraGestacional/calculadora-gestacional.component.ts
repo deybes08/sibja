@@ -76,19 +76,23 @@ export class CalculadoraGestacionalComponent implements OnInit {
           this.detalleCalculo = response.cronogramaGestacional;
           this.limpiarParametros();
           this.carga=false;         
-      }
-      
-     else{
+      }  
+      else{
       this.carga=false;  
       Swal.fire('Atención!', response.mensaje, 'warning');
+     }
+    console.log("el cronograma es ",response.cronogramaGestacional);
+    this.cantidadPaquetes = 4;
+    for (let i = 0; i < response.cronogramaGestacional.length; i++) {
+    if(response.cronogramaGestacional[i].fechaControl != null){
+         this.cantidadPaquetes   = this.cantidadPaquetes-i;
+        }
      }
     },(err) => {
       this.carga=false;  
       Swal.fire('Atención!', err.error.mensaje, 'warning');
-    });
-    
+    });    
   }
-
   limpiarParametros(){
     this.fechaControl='';
     this.fechaUltimaMenstruacion='';
