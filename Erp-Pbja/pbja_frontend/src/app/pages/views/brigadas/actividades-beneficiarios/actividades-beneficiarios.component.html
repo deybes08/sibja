@@ -28,11 +28,11 @@
                                 </div>
                                 <div class="mb-2">
                                     <a class="btn btn-sm btn-default mr-1" [routerLink]="[urlVolver]"><i class="fa fa-arrow-left"></i> Volver</a>
-                                    <a class="btn btn-info btn-sm text-white mr-1" (click)="getCargarReporte(fPdf)"><i class="fa fa-search"></i> Ver más...</a> 
+                                    <a class="btn btn-info btn-sm text-white mr-1" (click)="getCargarReporte(fPdf,actividad,'pdf')"><i class="fa fa-search"></i> Ver más...</a> 
                                     <a class="btn btn-success btn-sm text-white" (click)="finishActivity(actividad)" *ngIf="actividad.estadoActividad== 'PENDIENTE' && beneficiariosAgregados.length>0"><i class="fa fa-check"></i> FINALIZAR</a> 
                                 </div>                                 
                             </div>
-                        </div>                
+                        </div>                  
                     </div>
                 </div>
             </div>           
@@ -153,7 +153,11 @@
         <h4 class="modal-title text-white">Reporte Actividad</h4>
     </div>
     <div class="modal-body">
-        PDF
+        <div class="alert alert-info" *ngIf="cargando">
+            <span class="spinner align-bottom"></span> <br>
+            <p class="text text-center text-blue"><b>CARGANDO INFORMACION ...</b></p>  
+        </div>  
+        <div id="pdfvizualizador"></div>  
     </div>
     <div class="modal-footer">
         <button 
@@ -165,6 +169,7 @@
     </div>
 </ng-template>
 <!-- Fin reporte actividad -->
+
 
 <!-- Modal reporte actividad -->
 <ng-template #modalFinalizar let-c="close" let-d="dismiss">

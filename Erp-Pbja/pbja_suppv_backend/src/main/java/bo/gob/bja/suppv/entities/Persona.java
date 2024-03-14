@@ -56,7 +56,7 @@ public class Persona implements Serializable {
     private LocalDate fechaNacimiento;
     @Column(name = "tipo_sangre", nullable = true, length = 10)
     private String tipoSangre;
-    @Column(nullable = false, length = 4)
+    @Column(nullable = true, length = 4)
     private String extension;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})

@@ -29,5 +29,11 @@ public interface IRedSaludDao extends JpaRepository<RedSalud, Long> {
                         + "                and asignacion_redsalud_centrosalud.id_centro_salud = :idCentroSalud) \n"
                         + "and id_departamento = :idDepartamento", nativeQuery = true)
         List<RedSalud> findNoAsignados(Long idDepartamento, Long idCentroSalud);
+        
+        @Query(value = "select rs.* \n"
+        		+ "from nucleo.red_salud rs\n"
+        		+ "where rs.id_departamento = :idDepartamento and estado \n"
+        		+ "order by id_red_salud  asc", nativeQuery = true)	
+        List<RedSalud> findAllHealthRedAssignedDepartamento(Long idDepartamento);
 
 }

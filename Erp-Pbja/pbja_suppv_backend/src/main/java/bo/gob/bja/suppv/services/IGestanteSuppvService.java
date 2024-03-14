@@ -18,5 +18,5 @@ public interface IGestanteSuppvService {
 
     public List<GestanteSuppv> buscaGestanteSuppv(String documento, Date nacimiento);
 
-    public void updateDataBeneficiaria(String primerNombre,String segundoNombre,String tercerNombre,String primerApellido,String segundoApellido,String tercerApellido, LocalDate fechaNacimiento, String nroDocumento);
+    public void updateDataBeneficiaria(String primerNombre,String segundoNombre,String tercerNombre,String primerApellido,String segundoApellido,String tercerApellido, LocalDate fechaNacimiento, String numeroDocumento,Long expedicion,String ci);
 }

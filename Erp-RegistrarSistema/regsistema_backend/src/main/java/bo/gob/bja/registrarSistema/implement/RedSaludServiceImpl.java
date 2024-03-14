@@ -52,4 +52,11 @@ public class RedSaludServiceImpl implements IRedSaludService{
     public List<RedSalud> findNoAsignados(Long idDepartamento, Long idCentroSalud) {
         return redSaludDao.findNoAsignados(idDepartamento, idCentroSalud);
     }
+
+	@Override
+	public List<RedSalud> findAllHealthRedAssignedDepartamento(Long idDepartamento) {
+		return redSaludDao.findAllHealthRedAssignedDepartamento(idDepartamento);
+	}
+    
+
 }

@@ -16,6 +16,7 @@ public class BeneficiarioServiceImpl implements IBeneficiarioService{
     
     @Autowired
     private IBeneficiarioDao beneficiarioDao;
+
     
     @Override
     @Transactional(readOnly = true)
@@ -46,4 +47,13 @@ public class BeneficiarioServiceImpl implements IBeneficiarioService{
     public void delete(Long id) {
         beneficiarioDao.deleteById(id);
     }
+
+    @Override
+    @Transactional
+    public String  findByIdPersona(Long idPersona) {
+        return beneficiarioDao.findByIdPersona(idPersona);
+    }
+
+  
+
 }

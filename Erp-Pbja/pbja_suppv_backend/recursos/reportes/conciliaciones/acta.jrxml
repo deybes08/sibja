@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.20.5.final using JasperReports Library version 6.20.5-3efcf2e67f959db3888d79f73dde2dbd7acb4f8e  -->
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Seguimiento Paquetes Habilitados" pageWidth="612" pageHeight="792" columnWidth="556" leftMargin="28" rightMargin="28" topMargin="28" bottomMargin="28" uuid="96c6c665-4bf6-447a-8308-e0ceedd853bc">
 	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="bja"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="SERVER_DESARRROLLO_PG"/>
 	<property name="com.jaspersoft.studio.report.description" value=""/>
 	<property name="com.jaspersoft.studio.unit." value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
@@ -74,9 +74,9 @@
 		</band>
 	</pageHeader>
 	<detail>
-		<band height="100">
+		<band height="142">
 			<subreport>
-				<reportElement x="28" y="9" width="500" height="91" uuid="90c4f1a2-ef05-4984-bbe5-3db811cdc93d">
+				<reportElement x="21" y="89" width="523" height="53" uuid="90c4f1a2-ef05-4984-bbe5-3db811cdc93d">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<subreportParameter name="mes_literal">
@@ -97,12 +97,28 @@
 				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
 				<subreportExpression><![CDATA["recursos/reportes/conciliaciones/maestro.jasper"]]></subreportExpression>
 			</subreport>
+			<textField>
+				<reportElement x="40" y="0" width="470" height="30" uuid="1c8d1819-e89d-4795-9f36-5cc57f5d4859"/>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["ACTA DE CONCILIACIÓN DE PAQUETES ENTREGADOS DEL SUBSIDIO UNIVERSAL PRENATAL POR LA VIDA EN EL DEPARTAMENTO DE "+$P{departamento}+" CORRESPONDIENTE AL MES DE "+$P{mes_literal}+" DE " +$P{gestion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="68" y="33" width="420" height="53" uuid="84217893-f5e4-4b2a-9b3a-4715cc2d3b52"/>
+				<textElement textAlignment="Justified">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA["En la ciudad de ..................................... en fecha "+ DAY(new java.util.Date()) +" de "+DATEFORMAT(new java.util.Date(),"MMMM")+" del "+ YEAR(new java.util.Date())  +" a Hrs. "+ HOUR(new java.util.Date())+":"+ MINUTE(new java.util.Date()) +" nos reunimos el lider de agencia o encargado de agencia o coordinaro(a) de subsidios del SEDEM y el(a) Coordinador(a) Departamental del Programa Bono Juana Azurduy para realizar la revision y conciliacion de la Cantidad de Paquetes Subsidio Universal Prenatal po la Vida entregados en las Agencias de Distribucion y Briegadas Móviles que se detallan a continuacion:"
+]]></textFieldExpression>
+			</textField>
 		</band>
-		<band height="207">
+		<band height="88">
 			<subreport>
-				<reportElement x="30" y="2" width="500" height="200" uuid="f1ee3d98-20e1-460c-bd35-febf6fff26fc">
+				<reportElement x="21" y="35" width="523" height="53" uuid="f1ee3d98-20e1-460c-bd35-febf6fff26fc">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<subreportParameter name="mes_literal">
 					<subreportParameterExpression><![CDATA[$P{mes_literal}]]></subreportParameterExpression>
@@ -122,6 +138,13 @@
 				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
 				<subreportExpression><![CDATA["recursos/reportes/conciliaciones/detalle.jasper"]]></subreportExpression>
 			</subreport>
+			<textField>
+				<reportElement x="138" y="2" width="280" height="30" uuid="15af6ade-26ae-4fd2-8cc9-faa000500fca"/>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["CUADRO CONSOLIDADO \n BRIGADAS MÓVILES - " + $P{departamento}]]></textFieldExpression>
+			</textField>
 		</band>
 	</detail>
 	<pageFooter>
@@ -138,4 +161,40 @@
 			</line>
 		</band>
 	</pageFooter>
+	<summary>
+		<band height="226">
+			<staticText>
+				<reportElement x="60" y="197" width="170" height="20" uuid="0da9b128-fc0b-46f2-84b0-af5263aacee9"/>
+				<textElement textAlignment="Center">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[RESPONSABLE DE LA DISTRIBUIDORA O RESPONSABLE DE LA AGENCIA DEL SEDEM]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="21" y="12" width="489" height="9" uuid="aa7732fa-54cc-4e62-8e8d-7ed3e39fa96c">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[Dando conformidad a lo precedente, firmamos al pie de la misma.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="351" y="197" width="150" height="20" uuid="2d03d516-b620-4842-b781-babc406e7745"/>
+				<textElement textAlignment="Center">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[COORDINADOR(A) DEPARTAMENTAL DEL PROGRAMA BONO JUANA AZURDUR]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="21" y="0" width="489" height="9" uuid="145b099f-362c-4c6f-9448-684d1d386c33">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[FUENTE: Reporte generado del Sistema Informático Bono Juana Azurduy (SIBJA)]]></text>
+			</staticText>
+		</band>
+	</summary>
 </jasperReport>

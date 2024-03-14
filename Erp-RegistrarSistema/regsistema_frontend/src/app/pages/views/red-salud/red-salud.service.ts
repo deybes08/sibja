@@ -70,7 +70,7 @@ export class RedSaludService {
   // getAllRedesSaludActivosByDepartamento(departamento: Departamento): Observable<RedSalud[]> {
   //   return this.http.get<RedSalud[]>(`${this.host}/activos/${departamento.idDepartamento}`);
   // }
-
+z
   getAllRedesSaludNoAsignados(departamento: Departamento, centroSalud: CentroSalud): Observable<RedSalud[]> {
     return this.http.get<RedSalud[]>(`${this.host}/noAsignados/${departamento.idDepartamento}/${centroSalud.idCentroSalud}`);
   }

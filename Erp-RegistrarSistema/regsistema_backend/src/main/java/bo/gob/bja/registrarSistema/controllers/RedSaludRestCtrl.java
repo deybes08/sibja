@@ -130,6 +130,10 @@ public class RedSaludRestCtrl {
 
         response.put("mensaje", "Se ha eliminado correctamente en la Base de Datos");
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
-        
+    }
+    
+    @GetMapping("/redSalud/healthRedAssignedDepartamento/{idDepartamento}")
+    public List<RedSalud> findAllHealthRedAssignedDepartamento(@PathVariable Long idDepartamento){
+        return redSaludService.findAllHealthRedAssignedDepartamento(idDepartamento);
     }
 }

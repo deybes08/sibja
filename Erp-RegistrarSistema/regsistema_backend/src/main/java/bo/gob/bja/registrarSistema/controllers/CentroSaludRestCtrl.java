@@ -216,7 +216,7 @@ public class CentroSaludRestCtrl {
     }
     
     @GetMapping("/centroSalud/healthCenterAssignedDepartment/{idDepartment}")
-    public List<CentroSalud> findByPersonas(@PathVariable Long idDepartment) {
+    public List<CentroSalud> healthCenterAssignedDepartment(@PathVariable Long idDepartment) {
         return centroSaludService.findAllHealthCenterAssignedDepartment(idDepartment);
     }   
         
@@ -229,5 +229,10 @@ public class CentroSaludRestCtrl {
     public List<CentroSalud> findById(@PathVariable Long id) {
         return centroSaludService.findByIdList(id);
     }
+    
+    @GetMapping("/centroSalud/healthCenterAssignedRedHealth/{idRedSalud}")
+    public List<CentroSalud> healthCenterAssignedRedHealth(@PathVariable Long idRedSalud) {
+        return centroSaludService.findAllHealthCenterAssignedRedHealth(idRedSalud);
+    }   
     
 }

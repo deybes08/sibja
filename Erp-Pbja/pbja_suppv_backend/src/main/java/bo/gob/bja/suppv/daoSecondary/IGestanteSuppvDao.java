@@ -166,17 +166,27 @@ public interface IGestanteSuppvDao extends JpaRepository<GestanteSuppv, Long> {
     @Query(value = "exec BJACENTRAL.dbo.paDev_Nueva_BeneficiariaSuppv :documento, :nacimiento", nativeQuery = true)
     List<GestanteSuppv> buscaGestanteSuppv(String documento, Date nacimiento);
 
+
+
+
+
+
+
     @Modifying
     @Transactional
     @Query(value = "update BJACENTRAL.dbo.Madres set PrimerNombre = :primerNombre, SegundoNombre = :segundoNombre, TercerNombre = :tercerNombre,\n"
     		+ "PrimerApellido = :primerApellido, SegundoApellido = :segundoApellido, TercerApellido = :tercerApellido,\n"
     		+ "NombreCompleto = CONCAT(:primerNombre,' ',:segundoNombre,' ',:tercerNombre,' ',:primerApellido,' ',:segundoApellido,' ',:tercerApellido), \n"
-    		+ "DocumentoIdentidad = :nroDocumento, FechaNacimiento = :fechaNacimiento\n"
-    		+ "where DocumentoIdentidad = :nroDocumento ;\n"
+    		+ "DocumentoIdentidad = :numeroDocumento, FechaNacimiento = :fechaNacimiento,IdLugarExpedido=:expedicion\n"
+    		+ "where DocumentoIdentidad = :ci ;\n"
     		+ "update BJACENTRAL.dbo.Tutores set PrimerNombre = :primerNombre, SegundoNombre = :segundoNombre, TercerNombre = :tercerNombre,\n"
     		+ "PrimerApellido = :primerApellido, SegundoApellido = :segundoApellido, TercerApellido = :tercerApellido,\n"
     		+ "NombreCompleto = CONCAT(:primerNombre,' ',:segundoNombre,' ',:tercerNombre,' ',:primerApellido,' ',:segundoApellido,' ',:tercerApellido), \n"
-    		+ "DocumentoIdentidad = :nroDocumento, FechaNacimiento = :fechaNacimiento\n"
-    		+ "where DocumentoIdentidad = :nroDocumento ;", nativeQuery = true)
-    void updateDataBeneficiaria(String primerNombre,String segundoNombre,String tercerNombre,String primerApellido,String segundoApellido,String tercerApellido, LocalDate fechaNacimiento, String nroDocumento);
+    		+ "DocumentoIdentidad = :numeroDocumento, FechaNacimiento = :fechaNacimiento, IdLugarExpedido = :expedicion \n"
+    		+ "where DocumentoIdentidad = :ci ;", nativeQuery = true)
+    void updateDataBeneficiaria(String primerNombre,String segundoNombre,String tercerNombre,String primerApellido,String segundoApellido,String tercerApellido, LocalDate fechaNacimiento, String numeroDocumento,Long expedicion,String ci);
+
+
+
+
 }

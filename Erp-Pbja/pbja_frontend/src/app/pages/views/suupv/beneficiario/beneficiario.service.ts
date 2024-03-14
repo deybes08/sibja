@@ -7,6 +7,7 @@ import swal from 'sweetalert2';
 import { formatdatepicker } from '../../../../config/constantes';
 import { Beneficiario } from '../../../../entities/bja/beneficiario';
 import { Persona } from '../../../../entities/persona';
+import { FormularioDto } from '../../../../entities/suppv/Dto/DatosFormulariosSuppv';
 @Injectable({
   providedIn: 'root'
 })
@@ -44,7 +45,7 @@ export class BeneficiarioService {
   }
 
   updateBeneficiario(beneficiario: Beneficiario): Observable<any> {
-    console.log("idjj",beneficiario.idpersona);
+    console.log("idjj",beneficiario);
     return this.http.put<any>(`${this.host}/update/${beneficiario.idpersona}`, beneficiario).pipe(
       catchError(e => {
         console.log(e.error.mensaje);
@@ -53,6 +54,9 @@ export class BeneficiarioService {
       })
     );
   }
+
+
+
 
   deleteBeneficiario(beneficiario: Beneficiario): Observable<any> {
     return this.http.delete<any>(`${this.host}/${beneficiario.idpersona}`).pipe(
@@ -118,5 +122,24 @@ export class BeneficiarioService {
   findBeneficiarioDisponible(nroDocumento: string): Observable<Persona[]> {
     return this.http.get<Persona[]>(`${this.host}/obtenerBeneficiariosDisponibles/${nroDocumento}`);
   }
-  
-}
+
+  findBeneficiarioFormulario(idpersona: number): Observable<any[]> {
+    return this.http.get<any[]>(`${this.host2}/subsidio/FormulariosSuppv/${idpersona}`).pipe(catchError(e => {
+      swal.fire('Ocurrio un error al obtener los datos', '<b>'+e.error.message+'<b>', 'error');
+      return throwError(e);
+    })
+  );
+  }
+
+  updateFormulario(formularios: FormularioDto[]): Observable<any> {
+    return this.http.put<any>(`${this.host2}/subsidio/actualizarFormulario/${formularios['idSuppv']}`, formularios).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Editar', e.error.error, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+}  
+
