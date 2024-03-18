@@ -400,6 +400,20 @@ export class ValidacionFormularioSubsidioComponent implements OnInit {
 
             this.agregarCronogramaPaquete(cronogramaPaquete, paquete, paq);
             i = this.dtipoEdadGestacionals.length;
+          }else{
+
+            console.log('no esta en cronograma','el cronograma no se encuentra')
+            cronogramaPaquete = response.cronogramaGestacional.find(data => data.nroPaquete == paq)
+
+            this.dcronogramas = response.cronogramaGestacional;
+            console.log('no esta en cronograma','el cronograma no se encuentra')
+
+            const idCentroSalud = (this.dcentroSaluds.find(data => data.codigo == formulario.codigoCentroSalud)).idCentroSalud;
+            paquete = {nroPaq:paq, fechaControl:fechaControl, idCentroSalud: idCentroSalud,establecimiento:formulario.centroSalud, medico:formulario.medico, tipoCalculo:this.dtipoEdadGestacionals[i].nombreTipo};
+
+            this.agregarCronogramaPaquete(cronogramaPaquete, paquete, paq);
+            i = this.dtipoEdadGestacionals.length;
+
           }
 
         }else{
