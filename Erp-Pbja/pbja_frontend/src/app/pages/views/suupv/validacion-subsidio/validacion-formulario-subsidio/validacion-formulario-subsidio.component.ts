@@ -393,23 +393,28 @@ export class ValidacionFormularioSubsidioComponent implements OnInit {
           cronogramaPaquete = response.cronogramaGestacional.find(data => data.nroPaquete == paq && data.fechaControl == fechaControl)
 
           if(cronogramaPaquete != null){
+            console.info('cronograma Paquete con cronograma',cronogramaPaquete)
             this.dcronogramas = response.cronogramaGestacional;
+            console.info('respuesta cronograma gestacional con cronograma',this.dcronogramas)
 
             const idCentroSalud = (this.dcentroSaluds.find(data => data.codigo == formulario.codigoCentroSalud)).idCentroSalud;
             paquete = {nroPaq:paq, fechaControl:fechaControl, idCentroSalud: idCentroSalud,establecimiento:formulario.centroSalud, medico:formulario.medico, tipoCalculo:this.dtipoEdadGestacionals[i].nombreTipo};
 
             this.agregarCronogramaPaquete(cronogramaPaquete, paquete, paq);
             i = this.dtipoEdadGestacionals.length;
+
           }else{
 
             console.log('no esta en cronograma','el cronograma no se encuentra')
             cronogramaPaquete = response.cronogramaGestacional.find(data => data.nroPaquete == paq)
+            console.info('cronograma Paquete sin cronograma',cronogramaPaquete)
 
             this.dcronogramas = response.cronogramaGestacional;
+            console.info('respuesta cronograma gestacional sin cronograma',this.dcronogramas)
             console.log('no esta en cronograma','el cronograma no se encuentra')
 
             const idCentroSalud = (this.dcentroSaluds.find(data => data.codigo == formulario.codigoCentroSalud)).idCentroSalud;
-            paquete = {nroPaq:paq, fechaControl:fechaControl, idCentroSalud: idCentroSalud,establecimiento:formulario.centroSalud, medico:formulario.medico, tipoCalculo:this.dtipoEdadGestacionals[i].nombreTipo};
+            paquete = {nroPaq:paq, fechaControl:fechaControl, idCentroSalud: idCentroSalud,establecimiento:formulario.centroSalud, medico:formulario.medico, tipoCalculo:'WARA'};
 
             this.agregarCronogramaPaquete(cronogramaPaquete, paquete, paq);
             i = this.dtipoEdadGestacionals.length;
