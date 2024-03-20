@@ -13,7 +13,6 @@ import { PaisService } from '../../services/pais/pais.service';
 import { set } from 'd3';
 import { FormularioSuppvDTO } from '../../../../entities/suppv/formularioSuppvDTO';
 import { FormularioDto } from '../../../../entities/suppv/Dto/DatosFormulariosSuppv';
-import { Console } from 'console';
 
 @Component({
   selector: 'app-actualizar-datos',

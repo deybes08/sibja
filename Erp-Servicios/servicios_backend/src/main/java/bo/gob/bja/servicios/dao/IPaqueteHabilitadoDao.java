@@ -115,7 +115,7 @@ public interface IPaqueteHabilitadoDao extends JpaRepository<PaqueteHabilitado, 
     		+ "and s.numero_formulario_suppv != '' \n"
     		+ "and s.estado_registro = true \n"
     		+ "and ab.estado_registro = true \n"
-    		+ "and current_date between a.desde and a.hasta \n"
+    		+ "--and current_date between a.desde and a.hasta \n"
     		+ "and s.estado_subsidio in ('ACTIVO','FINALIZADO')\n"
     		+ "--and cs.fecha_control > cast(current_date - interval '12 month' as date)\n"
 			+ "and ph.fecha_vigente >= a.desde \n"
