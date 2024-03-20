@@ -403,8 +403,16 @@ export class ValidacionFormularioSubsidioComponent implements OnInit {
 
             this.agregarCronogramaPaquete(cronogramaPaquete, paquete, paq);
             i = this.dtipoEdadGestacionals.length;
+          }
+          console.log('cronograma paquete estado',cronogramaPaquete)
 
-          }else{
+        }else{
+          if(i == (this.dtipoEdadGestacionals.length - 1)){
+            //swal.fire('Alerta!', response.mensaje, 'warning');
+            console.info('La fecha de control no pertenece al Cronograma:', fechaControl + '-' + this.dtipoEdadGestacionals[i].nombreTipo);
+          }
+
+          /* else{
             ///corregir esta lalamda ya que si ya fue marcado en anterior no deberia entrar por aca para no ocacionar doble marcado o mover a otro nivel mas talvez moviendo despues de respuesta a 1 y verificando que no este el paquet 
             if(verificador === 0){
               cronogramaPaquete = response.cronogramaGestacional.find(data => data.nroPaquete == paq)
@@ -431,12 +439,7 @@ export class ValidacionFormularioSubsidioComponent implements OnInit {
               verificador = 1;
             }
           }
-
-        }else{
-          if(i == (this.dtipoEdadGestacionals.length - 1)){
-            //swal.fire('Alerta!', response.mensaje, 'warning');
-            console.info('La fecha de control no pertenece al Cronograma:', fechaControl + '-' + this.dtipoEdadGestacionals[i].nombreTipo);
-          }
+           */
         }
       });
     }
