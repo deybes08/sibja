@@ -386,61 +386,64 @@ export class ValidacionFormularioSubsidioComponent implements OnInit {
     this.addDatosMigracion(formulario,paq);
 
     let paquete = {};
+    let cronogramaPaquete = null;
     let verificador = 0;
     for (let i = 0; i < this.dtipoEdadGestacionals.length; i++) {
-      var cronogramaPaquete = null;
+
       this.cronogramaGestacionalService.getCronogramaxTipo(fechaControl, formulario.fum, this.dtipoEdadGestacionals[i].nombreTipo).subscribe((response) => {
         if(response.codigo == 1){
           cronogramaPaquete = response.cronogramaGestacional.find(data => data.nroPaquete == paq && data.fechaControl == fechaControl)
-
           if(cronogramaPaquete != null){
-            console.info('cronograma Paquete con cronograma',cronogramaPaquete)
             this.dcronogramas = response.cronogramaGestacional;
-            console.info('respuesta cronograma gestacional con cronograma',this.dcronogramas)
-
             const idCentroSalud = (this.dcentroSaluds.find(data => data.codigo == formulario.codigoCentroSalud)).idCentroSalud;
             paquete = {nroPaq:paq, fechaControl:fechaControl, idCentroSalud: idCentroSalud,establecimiento:formulario.centroSalud, medico:formulario.medico, tipoCalculo:this.dtipoEdadGestacionals[i].nombreTipo};
 
-            this.agregarCronogramaPaquete(cronogramaPaquete, paquete, paq);
             i = this.dtipoEdadGestacionals.length;
-          }
-          console.log('cronograma paquete estado',cronogramaPaquete)
-
-        }else{
-          if(i == (this.dtipoEdadGestacionals.length - 1)){
-            //swal.fire('Alerta!', response.mensaje, 'warning');
-            console.info('La fecha de control no pertenece al Cronograma:', fechaControl + '-' + this.dtipoEdadGestacionals[i].nombreTipo);
-          }
-
-          /* else{
-            ///corregir esta lalamda ya que si ya fue marcado en anterior no deberia entrar por aca para no ocacionar doble marcado o mover a otro nivel mas talvez moviendo despues de respuesta a 1 y verificando que no este el paquet 
-            if(verificador === 0){
-              cronogramaPaquete = response.cronogramaGestacional.find(data => data.nroPaquete == paq)
-              cronogramaPaquete.fechaControl = fechaControl;  
-               
-              console.info('respuesta cronograma gestacional sin cronograma',response.cronogramaGestacional)
-              for (let p = 0; p < response.cronogramaGestacional.length; p++) {
-                if(paq === response.cronogramaGestacional[p].nroPaquete){
-                  response.cronogramaGestacional[p].fechaControl = fechaControl;
-                }else{
-                  response.cronogramaGestacional[p].fechaControl = null;
-                }
+            verificador = 1;
+            this.agregarCronogramaPaquete(cronogramaPaquete, paquete, paq);            
+          }else{
+            if(cronogramaPaquete == null || cronogramaPaquete == undefined){
+              //swal.fire('Alerta!', response.mensaje, 'warning');
+              console.info('La fecha de control no pertenece al nro de paquete seleccionado dentro del Cronograma:', fechaControl);
+              if(verificador==0){
+                this.agregarCrononogramaPaqueteWARA(cronogramaPaquete,formulario, fechaControl, paq);
+                verificador = 1;
               }
-
-              this.dcronogramas = response.cronogramaGestacional; 
-
-              console.info('respuesta cronograma gestacional sin cronograma corregido',this.dcronogramas)
-
-              const idCentroSalud = (this.dcentroSaluds.find(data => data.codigo == formulario.codigoCentroSalud)).idCentroSalud;
-              paquete = {nroPaq:paq, fechaControl:fechaControl, idCentroSalud: idCentroSalud,establecimiento:formulario.centroSalud, medico:formulario.medico, tipoCalculo:'WARA'};
-  
-              this.agregarCronogramaPaquete(cronogramaPaquete, paquete, paq);
-              i = this.dtipoEdadGestacionals.length;
+            }   
+          }   
+        }else{
+          if(cronogramaPaquete == null){
+            //swal.fire('Alerta!', response.mensaje, 'warning');
+            console.info('La fecha de control no pertenece a ningun Cronograma registrado:', fechaControl);
+            if(verificador==0){
+              this.agregarCrononogramaPaqueteWARA(cronogramaPaquete,formulario, fechaControl, paq);
               verificador = 1;
             }
-          }
-           */
+          }          
         }
+      });
+    }
+
+  }
+
+  agregarCrononogramaPaqueteWARA(cronogramaPaquete,formulario, fechaControl, paq){
+    let paquete = {};
+    if(cronogramaPaquete == null){
+      this.cronogramaGestacionalService.getCronogramaxTipo(fechaControl, formulario.fum, 'SEMANAL-OFICIAL').subscribe((response) => {
+       cronogramaPaquete = response.cronogramaGestacional.find(data => data.nroPaquete == paq)
+       cronogramaPaquete.fechaControl = fechaControl;                 
+       for (let p = 0; p < response.cronogramaGestacional.length; p++) {
+         if(paq === response.cronogramaGestacional[p].nroPaquete){
+           response.cronogramaGestacional[p].fechaControl = fechaControl;
+         }else{
+           response.cronogramaGestacional[p].fechaControl = null;
+         }
+       }
+       this.dcronogramas = response.cronogramaGestacional; 
+       const idCentroSalud = (this.dcentroSaluds.find(data => data.codigo == formulario.codigoCentroSalud)).idCentroSalud;
+       paquete = {nroPaq:paq, fechaControl:fechaControl, idCentroSalud: idCentroSalud,establecimiento:formulario.centroSalud, medico:formulario.medico, tipoCalculo:'WARA'};
+
+       this.agregarCronogramaPaquete(cronogramaPaquete, paquete, paq);
       });
     }
   }
@@ -485,29 +488,16 @@ export class ValidacionFormularioSubsidioComponent implements OnInit {
   }
 
   updatePaquetesWara(paquetes,idparametrica){
-    console.log('paquetes a cambiar',paquetes)
-
     let dias ;
-
-    if(idparametrica == 24){
-      dias=90;
-    }else{
-      dias=45;
-    }
-console.log('dias',dias);
+    if(idparametrica == 24){dias=90;}else{dias=45;}
     for (let a = 0; a < paquetes.length; a++) {
-
       for (let b = 0; b < this.cronograma.length; b++) {
-
         if(paquetes[a].nroPaq == this.cronograma[b].nroPaquete && paquetes[a].tipoCalculo == 'WARA'){
-
           this.cronograma[b].desde = this.cronograma[b].fechaControl;
           this.cronograma[b].hasta = fecha(sumarDias(this.cronograma[b].fechaControl,dias));
         }
       }
-
     }
-    console.info('cronogramas actualizados wara',this.cronograma);
   }
 
   guardarFormulario(){
@@ -554,12 +544,9 @@ console.log('dias',dias);
             }
           }
           this.cronograma = this.cronograma.concat(dCronogramaFiltrado);
-          console.log('cronograma final',this.cronograma)
-          //this.registrarEmbarazo()
-          console.info('diferente de 4')
+          this.registrarEmbarazo()
         }else{
-          //this.registrarEmbarazo()
-          console.info('igual 4')
+          this.registrarEmbarazo()
         }
       }
     });
@@ -580,7 +567,6 @@ console.log('dias',dias);
     })
 
     this.dpaquete = this.dFormularioNuevoSuppv.paquetes.find(data => data.nroPaq <= 4);
-
     this.embarazo.fechaControl = this.dpaquete.fechaControl;
     this.embarazo.idPersona = this.beneficiario.idpersona;
 
