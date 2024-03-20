@@ -101,36 +101,10 @@ export const verificadorFiltroReporte = function(parametrosReporte:ParametrosRep
         nuevoParametroReporte.mes = parametrosReporte.mes;        
     }
 
-    /*if (parametrosReporte.gestion === undefined || parametrosReporte.gestion === "undefined"){
-        nuevoParametroReporte.gestion = '%';
-    }else{
-        nuevoParametroReporte.gestion = parametrosReporte.gestion;
-        nuevoParametroReporte.fechaInicio = (new Date(parseInt(parametrosReporte.gestion), 0, 1).toISOString().split('T')[0]).toString();
-        nuevoParametroReporte.fechaFin = (new Date(parseInt(parametrosReporte.gestion), 11, 31).toISOString().split('T')[0]).toString();
-    } 
-
-    if (parametrosReporte.mes === undefined || parametrosReporte.mes === "undefined"){
-        nuevoParametroReporte.mes = '%';
-    }else{
-        nuevoParametroReporte.mes = parametrosReporte.mes;        
-    }
-
-    if (parametrosReporte.mes !== '%' && parametrosReporte.mes !== undefined  && parametrosReporte.mes !== "undefined" 
-     && parametrosReporte.gestion !== '%' && parametrosReporte.gestion !== undefined && parametrosReporte.gestion !== "undefined"){
-        nuevoParametroReporte.fechaInicio = (new Date(parseInt(parametrosReporte.gestion), dameMes(parametrosReporte.mes), 1).toISOString().split('T')[0]).toString();
-        nuevoParametroReporte.fechaFin = (new Date(parseInt(parametrosReporte.gestion), dameMes(parametrosReporte.mes)+1, 0).toISOString().split('T')[0]).toString();
-    }*/
-
     if (parametrosReporte.departamento === undefined || parametrosReporte.departamento === "undefined"){
         nuevoParametroReporte.departamento = '%';
     }else{
         nuevoParametroReporte.departamento = parametrosReporte.departamento;
-    }
-
-    if (parametrosReporte.provincia === undefined || parametrosReporte.provincia === "undefined"){
-        nuevoParametroReporte.provincia = '%';
-    }else{
-        nuevoParametroReporte.provincia = parametrosReporte.provincia;
     }
 
     if (parametrosReporte.municipio === undefined || parametrosReporte.municipio === "undefined"){
@@ -150,30 +124,6 @@ export const verificadorFiltroReporte = function(parametrosReporte:ParametrosRep
     }else{
         nuevoParametroReporte.centroSalud = parametrosReporte.centroSalud;
     }    
-
-    if (parametrosReporte.medico === undefined || parametrosReporte.medico === "undefined"){
-        nuevoParametroReporte.medico = '%';
-    }else{
-        nuevoParametroReporte.medico = parametrosReporte.medico;
-    }    
-
-    if (parametrosReporte.idactivacion === undefined){
-        nuevoParametroReporte.idactivacion = 0;
-    }else{
-        nuevoParametroReporte.idactivacion = parametrosReporte.idactivacion;
-    }
-
-    if (parametrosReporte.obsBeneficiario === undefined || parametrosReporte.obsBeneficiario === "undefined"){
-        nuevoParametroReporte.obsBeneficiario = '%';
-    }else{
-        nuevoParametroReporte.obsBeneficiario = parametrosReporte.obsBeneficiario;
-    }   
-
-    if (parametrosReporte.obsTitular === undefined || parametrosReporte.obsTitular === "undefined"){
-        nuevoParametroReporte.obsTitular = '%';
-    }else{
-        nuevoParametroReporte.obsTitular = parametrosReporte.obsTitular;
-    }   
 
     return nuevoParametroReporte;
 };
@@ -226,3 +176,10 @@ export const ddia = new Date(new Date(new Date().getFullYear(), new Date().getMo
 export const dfechainicio = (new Date(new Date().getFullYear(), 0, 1).toISOString().split('T')[0]).toString();
 export const dfechafin = (new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()-1).toISOString().split('T')[0]).toString();
 export const dfechafinActual = (new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()).toISOString().split('T')[0]).toString();
+
+export const sumarDias = function(fechaMod, dias) {    
+    fechaMod = new Date(fechaMod);
+    console.log(fechaMod);
+    fechaMod.setDate(fechaMod.getDate() + dias);
+    return fechaMod;
+};
