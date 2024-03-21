@@ -389,7 +389,6 @@ export class ValidacionFormularioSubsidioComponent implements OnInit {
     let cronogramaPaquete = null;
     let verificador = 0;
     for (let i = 0; i < this.dtipoEdadGestacionals.length; i++) {
-      console.log('intervalo inicio',i)
       this.cronogramaGestacionalService.getCronogramaxTipo(fechaControl, formulario.fum, this.dtipoEdadGestacionals[i].nombreTipo).subscribe((response) => {
         if(response.codigo == 1){
           cronogramaPaquete = response.cronogramaGestacional.find(data => data.nroPaquete == paq && data.fechaControl == fechaControl)
@@ -399,35 +398,27 @@ export class ValidacionFormularioSubsidioComponent implements OnInit {
             paquete = {nroPaq:paq, fechaControl:fechaControl, idCentroSalud: idCentroSalud,establecimiento:formulario.centroSalud, medico:formulario.medico, tipoCalculo:this.dtipoEdadGestacionals[i].nombreTipo};
 
             i = this.dtipoEdadGestacionals.length;
-            console.log('modificado de interval cronograma',i)
             verificador = 1;
             this.agregarCronogramaPaquete(cronogramaPaquete, paquete, paq);            
-          }  
+          }
         }else{
           if(cronogramaPaquete == null && verificador==0){
-            //swal.fire('Alerta!', response.mensaje, 'warning');
             console.info('La fecha de control no pertenece a ningun Cronograma registrado:', fechaControl);
             i = this.dtipoEdadGestacionals.length;
-            console.log('modificado de interval no cronograma',i)
-            if(verificador==0){
-              this.agregarCrononogramaPaqueteWARA(cronogramaPaquete,formulario, fechaControl, paq);
-              verificador = 1;
-            }
-            return;
+            this.agregarCrononogramaPaqueteWARA(cronogramaPaquete,formulario, fechaControl, paq);
+            verificador = 1;
           }          
         }
-
-        console.log('intervalo',i)
-        if(i == this.dtipoEdadGestacionals.length && cronogramaPaquete == null && verificador==0){
-          console.info('cronogramaPaquete fuera for:', cronogramaPaquete);
-          console.info('Verificador fuera for:', verificador);
+        if(i == (this.dtipoEdadGestacionals.length-1) && cronogramaPaquete == undefined && verificador==0){
+          console.info('La fecha de control no pertenece al nro de paquete seleccionado dentro del Cronograma:', fechaControl);
+          if(this.dFormularioNuevoSuppv.paquetes.find(data => data.nroPaquete == paq && data.fechaControl == fechaControl) === undefined){
+              i = this.dtipoEdadGestacionals.length;
+              this.agregarCrononogramaPaqueteWARA(cronogramaPaquete,formulario, fechaControl, paq);
+              verificador = 1;
+          }
         }
       });
     }
-
-
-
-
   }
 
   agregarCrononogramaPaqueteWARA(cronogramaPaquete,formulario, fechaControl, paq){
