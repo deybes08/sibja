@@ -171,7 +171,6 @@ export class ValidacionSubsidioComponent implements OnInit {
     this.dBeneficiarioSuppvDTO.establecimiento = formulario.centroSalud;
     //this.dBeneficiarioSuppvDTO.establecimiento = this.dcentroSalud.nombreCentroSalud;
     //this.dBeneficiarioSuppvDTO.idestablecimiento = this.dcentroSalud.idCentroSalud;
-    console.log(this.dBeneficiarioSuppvDTO)
 
     this.router.navigate(['validacionFormularioSubsidio'], {
       state:{
