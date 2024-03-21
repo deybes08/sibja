@@ -402,7 +402,7 @@ export class ValidacionFormularioSubsidioComponent implements OnInit {
             verificador = 1;
             this.agregarCronogramaPaquete(cronogramaPaquete, paquete, paq);            
           }else{
-            if(cronogramaPaquete == null || cronogramaPaquete == undefined){
+            if(cronogramaPaquete == undefined){
               //swal.fire('Alerta!', response.mensaje, 'warning');
               console.info('La fecha de control no pertenece al nro de paquete seleccionado dentro del Cronograma:', fechaControl);
               if(verificador==0){
