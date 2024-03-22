@@ -1,6 +1,6 @@
-export class GestionSuppv {
+export class GestionSuppvDTO {
 
-  id:string;
-  descripcion : string;
+  nroformulario: number;
+  gestion : string;
 
 }

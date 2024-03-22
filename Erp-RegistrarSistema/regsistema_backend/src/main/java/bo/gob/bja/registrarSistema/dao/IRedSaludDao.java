@@ -35,5 +35,14 @@ public interface IRedSaludDao extends JpaRepository<RedSalud, Long> {
         		+ "where rs.id_departamento = :idDepartamento and estado \n"
         		+ "order by id_red_salud  asc", nativeQuery = true)	
         List<RedSalud> findAllHealthRedAssignedDepartamento(Long idDepartamento);
+        
+        @Query(value = "select rs.* \n"
+        		+ "from nucleo.red_salud rs \n"
+        		+ "inner join nucleo.asignacion_redsalud_municipio arm on arm.id_red_salud = rs.id_red_salud \n"
+        		+ "inner join nucleo.municipio m on m.id_municipio = arm.id_municipio \n"
+        		+ "where m.codigo in (:codeMunicipality) and rs.estado and arm.estado and m.estado\n"
+        		+ "group by rs.id_red_salud \n"
+        		+ "order by rs.id_red_salud asc", nativeQuery = true)	
+        List<RedSalud> findAllHealthNetworkAssignedByCodeMunicipality(List<String> codeMunicipality);
 
 }

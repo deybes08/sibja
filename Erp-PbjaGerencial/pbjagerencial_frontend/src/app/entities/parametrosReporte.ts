@@ -18,4 +18,10 @@ export class ParametrosReporte {
     tipoActivacion: string;
     activacion: string;
 
+    dyear: string[];
+    dmonth: string[];
+    ddepartament: string[];
+    dmunicipality: string[];
+    dhealthNetwork: string[];
+    dhealthCenter: string[];
 }

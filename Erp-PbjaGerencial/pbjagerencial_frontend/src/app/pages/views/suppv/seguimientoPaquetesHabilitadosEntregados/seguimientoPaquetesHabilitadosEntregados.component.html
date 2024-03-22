@@ -4,98 +4,24 @@
       <div class="row p-b-5">
 
         <div class="col-md-3"> 
-          <div class="input-group">
-            <label class="col-form-label text-right p-r-5">Gestion : </label>
-            <select class="form-control" [(ngModel)]="dparametrosReporte.gestion" name="gestion">
-              <option value="undefined" selected>Todos</option>
-              <option *ngFor="let dato of dgestions" [ngValue]="dato">{{dato.descripcion}}</option>
-            </select>
+          <div class="form-group">
+            <label class="col-form-label font-weight-bold text-right p-r-5">Gestion : </label>
+            <ng-multiselect-dropdown [placeholder]="'Selecione Gestion'" [settings]="dropdownSettingsYear" [data]="dyears"
+            [(ngModel)]="dparametrosReporte.gestion" (onSelect)="onItemSelect($event)" (onSelectAll)="onSelectAll($event)" name="year">
+            </ng-multiselect-dropdown>
           </div>
         </div>
 
         <div class="col-md-3"> 
-          <div class="input-group">
-            <label class="col-form-label text-right p-r-5">Mes : </label>
-            <select class="form-control" [(ngModel)]="dparametrosReporte.mes" name="mes">
-              <option value="undefined" selected>Todos</option>
-              <option *ngFor="let dato of dmeses" [value]="dato.desc">{{dato.desc}}</option>
-            </select>
+          <div class="form-group">
+            <label class="col-form-label font-weight-bold text-right p-r-5">Mes : </label>
+            <ng-multiselect-dropdown [placeholder]="'Selecione Mes'" [settings]="dropdownSettingsMonth" [data]="dmonths"
+            [(ngModel)]="dparametrosReporte.mes" (onSelect)="onItemSelect($event)" (onSelectAll)="onSelectAll($event)" name="month">
+            </ng-multiselect-dropdown>
           </div>
-        </div>
-
+        </div>       
         
-        
-        <div class="col-md-5">
-
-          <select name="select-boxes" multiple="multiple">
-            <option value="1" selected="selected">Select2</option>
-            <option value="2" selected="selected">Chosen</option>
-            <option value="4" selected="selected">selectize.js</option>
-            <option value="6" selected="selected">typeahead.js</option>
-          </select>
-
-          <select class="multiple-select2 form-control" multiple="multiple">
-            <optgroup label="Alaskan/Hawaiian Time Zone">
-              <option value="AK">Alaska</option>
-              <option value="HI">Hawaii</option>
-            </optgroup>
-            <optgroup label="Pacific Time Zone">
-              <option value="CA">California</option>
-              <option value="NV">Nevada</option>
-              <option value="OR">Oregon</option>
-              <option value="WA">Washington</option>
-            </optgroup>
-            <optgroup label="Mountain Time Zone">
-              <option value="AZ">Arizona</option>
-              <option value="CO">Colorado</option>
-              <option value="ID">Idaho</option>
-              <option value="MT">Montana</option>
-              <option value="NE">Nebraska</option>
-              <option value="NM">New Mexico</option>
-              <option value="ND">North Dakota</option>
-              <option value="UT">Utah</option>
-              <option value="WY">Wyoming</option>
-            </optgroup>
-            <optgroup label="Central Time Zone">
-              <option value="AL">Alabama</option>
-              <option value="AR">Arkansas</option>
-              <option value="IL">Illinois</option>
-              <option value="IA">Iowa</option>
-              <option value="KS">Kansas</option>
-              <option value="KY">Kentucky</option>
-              <option value="LA">Louisiana</option>
-              <option value="MN">Minnesota</option>
-              <option value="MS">Mississippi</option>
-              <option value="MO">Missouri</option>
-              <option value="OK">Oklahoma</option>
-              <option value="SD">South Dakota</option>
-              <option value="TX">Texas</option>
-              <option value="TN">Tennessee</option>
-              <option value="WI">Wisconsin</option>
-            </optgroup>
-            <optgroup label="Eastern Time Zone">
-              <option value="CT">Connecticut</option>
-              <option value="DE">Delaware</option>
-              <option value="FL">Florida</option>
-              <option value="GA">Georgia</option>
-              <option value="IN">Indiana</option>
-              <option value="ME">Maine</option>
-              <option value="MD">Maryland</option>
-              <option value="MA">Massachusetts</option>
-              <option value="MI">Michigan</option>
-              <option value="NH">New Hampshire</option>
-              <option value="NJ">New Jersey</option>
-              <option value="NY">New York</option>
-              <option value="NC">North Carolina</option>
-              <option value="OH">Ohio</option>
-              <option value="PA">Pennsylvania</option>
-              <option value="RI">Rhode Island</option>
-              <option value="SC">South Carolina</option>
-              <option value="VT">Vermont</option>
-              <option value="VA">Virginia</option>
-              <option value="WV">West Virginia</option>
-            </optgroup>
-          </select>
+        <div class="col-md-3">
 
         </div>
                   
@@ -109,35 +35,66 @@
       <div class="row p-b-5">    
 
         <div class="col-md-3"> 
-          <div class="input-group">
-            <label class="col-form-label text-right p-r-5">Departamento : </label>
-            <select class="form-control" [(ngModel)]="ddepartamento" name="departamento" 
-            (ngModelChange)="getAllRedSaluds(ddepartamento); dparametrosReporte.departamento = ddepartamento.codigo">
-              <option value="undefined" selected>Todos</option>
-              <option *ngFor="let dato of ddepartamentos" [ngValue]="dato">{{dato.descripcion}}</option>
-            </select>
+          <div class="form-group">
+            <label class="col-form-label font-weight-bold text-right p-r-5">Departamento : </label>
+            <ng-multiselect-dropdown [placeholder]="'Selecione Departamento'" [settings]="dropdownSettingsDepartment" [data]="ddepartments"
+            [(ngModel)]="dparametrosReporte.ddepartament" (onSelect)="onItemSelect($event)" (onSelectAll)="onSelectAll($event)" name="department"
+            (ngModelChange)="getAllMunicipalitys(dparametrosReporte.ddepartament);">
+            </ng-multiselect-dropdown>
           </div>
         </div>
 
         <div class="col-md-3"> 
-          <div class="input-group">
-            <label class="col-form-label text-right p-r-5">Red de Salud : </label>
-            <select class="form-control" [(ngModel)]="dredSalud" name="redSalud" 
-            (ngModelChange)="getAllCentroSaluds(dredSalud); dparametrosReporte.redSalud = dredSalud.codigo">
-              <option value="undefined" selected>Todos</option>
-              <option *ngFor="let dato of dredSaluds" [ngValue]="dato">{{dato.nombreRedSalud}}</option>
-            </select>
+          <div class="form-group">
+            <label class="col-form-label font-weight-bold text-right p-r-5">Municipio : </label>
+            <ng-multiselect-dropdown [placeholder]="'Selecione Municipio'" [settings]="dropdownSettingsDepartment" [data]="dmunicipalitys"
+            [(ngModel)]="dparametrosReporte.dmunicipality" (onSelect)="onItemSelect($event)" (onSelectAll)="onSelectAll($event)" name="municipality"
+            (ngModelChange)="getAllHealthNetworks(dparametrosReporte.dmunicipality);">
+            </ng-multiselect-dropdown>
           </div>
         </div>
 
+        <div class="col-md-3"> 
+          <div class="form-group">
+            <label class="col-form-label font-weight-bold text-right p-r-5">Red de Salud : </label>
+            <ng-multiselect-dropdown [placeholder]="'Selecione Red de Salud'" [settings]="dropdownSettingsDepartment" [data]="dhealthNetworks"
+            [(ngModel)]="dparametrosReporte.dhealthNetwork" (onSelect)="onItemSelect($event)" (onSelectAll)="onSelectAll($event)" name="healthNetwork"
+            (ngModelChange)="getAllHealthCenters(dparametrosReporte.dhealthNetwork);">
+            </ng-multiselect-dropdown>
+          </div>
+        </div>
+
+        <div class="col-md-3"> 
+          <div class="form-group">
+            <label class="col-form-label font-weight-bold text-right p-r-5">Sector de Salud : </label>
+            <ng-multiselect-dropdown [placeholder]="'Selecione Sector de Salud'" [settings]="dropdownSettingsDepartment" [data]="dhealthSectors"
+            [(ngModel)]="dparametrosReporte.dhealthCenter" (onSelect)="onItemSelect($event)" (onSelectAll)="onSelectAll($event)" name="healthSector"
+            (ngModelChange)="getAllHealthNetworks(dparametrosReporte.dhealthCenter);">
+            </ng-multiselect-dropdown>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="row p-b-5">    
+
+        <div class="col-md-3 "> 
+          <div class="form-group">
+            <label class="col-form-label font-weight-bold text-right p-r-5">Nivel de Salud : </label>
+            <ng-multiselect-dropdown [placeholder]="'Selecione Nivel'" [settings]="dropdownSettingsDepartment" [data]="dhealthCenters"
+            [(ngModel)]="dparametrosReporte.dhealthCenter" (onSelect)="onItemSelect($event)" (onSelectAll)="onSelectAll($event)" name="healthCenter"
+            >
+            </ng-multiselect-dropdown>
+          </div>
+        </div> 
+
         <div class="col-md-5 "> 
-          <div class="input-group">
-            <label class="col-form-label text-right p-r-5">Centro de Salud : </label>
-            <select class="form-control" [(ngModel)]="dcentroSalud" name="centroSalud" 
-            (ngModelChange)="dparametrosReporte.centroSalud = dcentroSalud.codigo">
-              <option value="undefined" selected>Todos</option>
-              <option *ngFor="let dato of dcentroSaluds" [ngValue]="dato">{{dato.nombreCentroSalud}}</option>
-            </select>
+          <div class="form-group">
+            <label class="col-form-label font-weight-bold text-right p-r-5">Centro de Salud : </label>
+            <ng-multiselect-dropdown [placeholder]="'Selecione Centro de Salud'" [settings]="dropdownSettingsDepartment" [data]="dcentroSaluds"
+            [(ngModel)]="dparametrosReporte.dhealthCenter" (onSelect)="onItemSelect($event)" (onSelectAll)="onSelectAll($event)" name="centroSalud"
+            >
+            </ng-multiselect-dropdown>
           </div>
         </div> 
 

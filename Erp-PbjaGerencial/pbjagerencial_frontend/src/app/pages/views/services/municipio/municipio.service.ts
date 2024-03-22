@@ -37,5 +37,9 @@ export class MunicipioService {
     );
   }
 
+  getAllMunicipalityAssignedByCodeDepartamento(codeDepartment: string[]): Observable<MunicipioSibja[]> {
+    return this.http.get<MunicipioSibja[]>(`${this.hostMunicipioSibja}/healthRedAssignedDepartamento/${codeDepartment}`);
+  }
+
 
 }

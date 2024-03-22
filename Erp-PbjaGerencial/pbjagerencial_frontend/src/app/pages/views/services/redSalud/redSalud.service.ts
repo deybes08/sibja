@@ -23,4 +23,8 @@ constructor(private http: HttpClient) { }
   getAllHealthRedAssignedDepartamento(departamento: DepartamentoSibja): Observable<RedSaludSibja[]> {
     return this.http.get<RedSaludSibja[]>(`${this.hostRedSaludSibja}/healthRedAssignedDepartamento/${departamento.idDepartamento}`);
   }
+
+  getAllHealthNetworkAssignedByCodeMunicipality(codeMunicipality: string[]): Observable<RedSaludSibja[]> {
+    return this.http.get<RedSaludSibja[]>(`${this.hostRedSaludSibja}/healthNetworkAssignedByCodeMunicipality/${codeMunicipality}`);
+  }
 }

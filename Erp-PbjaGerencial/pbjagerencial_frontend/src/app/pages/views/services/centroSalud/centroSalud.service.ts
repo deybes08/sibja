@@ -33,4 +33,8 @@ export class CentroSaludService {
     return this.http.get<CentroSaludSibja[]>(`${this.hostCentroSaludSibja}/healthCenterAssignedRedHealth/${redSalud.idRedSalud}`);
   }
 
+  getAllHealthCenterAssignedByCodeHealthNetwork(codeHealthNetwork: string[]): Observable<CentroSaludSibja[]> {
+    return this.http.get<CentroSaludSibja[]>(`${this.hostCentroSaludSibja}/healthCenterAssignedByCodeHealthNetwork/${codeHealthNetwork}`);
+  }
+
 }

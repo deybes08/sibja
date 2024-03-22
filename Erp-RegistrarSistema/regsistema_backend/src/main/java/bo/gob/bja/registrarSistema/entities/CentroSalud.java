@@ -37,6 +37,12 @@ public class CentroSalud implements Serializable{
     private String latitud;
     @Column(length = 20, nullable = true)
     private String longitud; 
+    private String ambito;
+    private String tipo;
+    private String institucion;
+    private String subsector;
+    private String nivel;
+    
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)

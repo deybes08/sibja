@@ -37,4 +37,6 @@ public interface IMunicipioService {
     public List<Municipio> findMunicipiosByDepartamento(Long idDepartamento);
 
     public List<Municipio> findAllMunicipiosActivos();
+    
+    public List<Municipio> findAllMunicipalityAssignedByCodeDepartamento(List<String> codeDepartment);
 }

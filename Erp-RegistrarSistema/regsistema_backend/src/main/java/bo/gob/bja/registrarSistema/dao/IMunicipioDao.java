@@ -99,4 +99,12 @@ public interface IMunicipioDao extends JpaRepository<Municipio, Long> {
                         + "	m.estado \n"
                         + "	and p.estado", nativeQuery = true)
         List<Municipio> findAllMunicipiosActivos();
+        
+        @Query(value = "select m.* \n"
+                + "from nucleo.municipio m \n"
+                + "inner join nucleo.provincia p on p.id_provincia = m.id_provincia \n"
+                + "inner join nucleo.departamento d on d.id_departamento = p.id_departamento \n"
+                + "where d.codigo in (:codeDepartment) and m.estado and p.estado and d.estado  \n"
+                + "order by m.id_municipio asc", nativeQuery = true)
+        List<Municipio> findAllMunicipalityAssignedByCodeDepartamento(List<String> codeDepartment);
 }
