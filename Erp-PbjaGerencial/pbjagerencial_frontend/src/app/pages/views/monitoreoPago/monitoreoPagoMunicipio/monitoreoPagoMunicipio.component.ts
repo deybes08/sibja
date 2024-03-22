@@ -12,6 +12,7 @@ import { MunicipioService } from '../../services/municipio/municipio.service';
 import { ProvinciaService } from '../../services/provincia/provincia.service';
 import { UsuarioService } from '../../usuario/usuario.service';
 import { MonitoreoPagoService } from '../monitoreoPago.service';
+import { DepartamentoService } from '../../services/departamento/departamento.service';
 
 @Component({
   selector: 'app-monitoreoPagoMunicipio',
@@ -44,7 +45,7 @@ export class MonitoreoPagoMunicipioComponent implements OnInit {
   
   constructor(private monitoreoPagoService: MonitoreoPagoService, private loginService : LoginService,
      private provinciaService: ProvinciaService, private municipioService: MunicipioService, private calendar: NgbCalendar,
-      private ngModal:NgbModal,private usuarioService: UsuarioService) {
+     private departamentoService: DepartamentoService, private ngModal:NgbModal,private usuarioService: UsuarioService) {
       this.modalOptions = {
         backdrop: 'static',
         size:'xl',
@@ -64,7 +65,7 @@ export class MonitoreoPagoMunicipioComponent implements OnInit {
   }
 
   getDepartamentosUsuario(dusuario) { 
-    this.usuarioService.getAllDepartamentosUsuario(dusuario.idusuario)
+    this.departamentoService.getAllDepartamentosUsuario(dusuario.idusuario)
     .subscribe((response) => {
       this.ddepartamentos = response.departamentos;
     });

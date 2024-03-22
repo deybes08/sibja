@@ -14,6 +14,7 @@ import { MedicoService } from '../../services/medico/medico.service';
 import { RedSaludService } from '../../services/redSalud/redSalud.service';
 import { UsuarioService } from '../../usuario/usuario.service';
 import { MonitoreoPagoService } from '../monitoreoPago.service';
+import { DepartamentoService } from '../../services/departamento/departamento.service';
 
 @Component({
   selector: 'app-monitoreoPagoMedico',
@@ -48,7 +49,7 @@ export class MonitoreoPagoMedicoComponent implements OnInit {
   
   constructor(private monitoreoPagoService: MonitoreoPagoService, private loginService : LoginService,
     private redSaludService: RedSaludService, private centroSaludService: CentroSaludService, private medicoService: MedicoService, private calendar: NgbCalendar,
-     ngModal:NgbModal,private usuarioService: UsuarioService) {
+    private departamentoService: DepartamentoService, ngModal:NgbModal,private usuarioService: UsuarioService) {
       this.modalOptions = {
         backdrop: 'static',
         size:'xl',
@@ -68,7 +69,7 @@ export class MonitoreoPagoMedicoComponent implements OnInit {
   }
 
   getDepartamentosUsuario(dusuario) { 
-    this.usuarioService.getAllDepartamentosUsuario(dusuario.idusuario)
+    this.departamentoService.getAllDepartamentosUsuario(dusuario.idusuario)
     .subscribe((response) => {
       this.ddepartamentos = response.departamentos;
     });

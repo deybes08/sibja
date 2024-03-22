@@ -94,7 +94,7 @@ export class TableroControlComponent implements OnInit {
   ddepartamentoUsuario;
 
   constructor(private loginService: LoginService,private router: Router,private tableroControlService: TableroControlService, private sanitizer:DomSanitizer,
-    private presupuestoActivacionService: PresupuestoActivacionService,private usuarioService: UsuarioService) { 
+    private departamentoService: DepartamentoService, private presupuestoActivacionService: PresupuestoActivacionService,private usuarioService: UsuarioService) { 
   }
 
   ngOnInit() {
@@ -118,7 +118,7 @@ export class TableroControlComponent implements OnInit {
   }
 
   getDepartamentosUsuario(dusuario) {
-    this.usuarioService.getAllDepartamentosUsuario(dusuario.idusuario)
+    this.departamentoService.getAllDepartamentosUsuario(dusuario.idusuario)
     .subscribe((response) => {
       this.ddepartamentos = response.departamentos;
       this.ddepartamentoUsuario = response.departamento;
