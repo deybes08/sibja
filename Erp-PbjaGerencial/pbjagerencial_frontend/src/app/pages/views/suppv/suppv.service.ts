@@ -35,7 +35,16 @@ export class SuppvService {
       })
     );
   }
-
+  
+  getSeguimientoPaquetesHabilitadosEntregados(parametrosReporte:ParametrosReporte): Observable<any> {
+    return this.http.post<any>(`${this.host}/seguimientoPaquetesHabilitadosEntregados`,parametrosReporte,httpOptionsPDF).pipe(
+      catchError(e=>{
+        console.log(e.error.mensaje);
+        Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
+        return throwError(e);
+      })
+    );
+  }
   /*Excel bruto*/
 
   getNuevosPaquetesHabilitadosSuppvExcel(parametrosReporte:ParametrosReporte): Observable<any> {
@@ -49,6 +58,16 @@ export class SuppvService {
   }
 
   getSeguimientoPaquetesHabilitadosSuppvExcel(parametrosReporte:ParametrosReporte): Observable<any> {
+    return this.http.post<any>(`${this.host}/seguimientoPaquetesHabilitadosExcel`,parametrosReporte,httpOptionsPDF).pipe(
+      catchError(e=>{
+        console.log(e.error.mensaje);
+        Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  getSeguimientoPaquetesHabilitadosEntregadosExcel(parametrosReporte:ParametrosReporte): Observable<any> {
     return this.http.post<any>(`${this.host}/seguimientoPaquetesHabilitadosExcel`,parametrosReporte,httpOptionsPDF).pipe(
       catchError(e=>{
         console.log(e.error.mensaje);

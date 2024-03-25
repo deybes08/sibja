@@ -23,5 +23,7 @@ export class ParametrosReporte {
     ddepartament: string[];
     dmunicipality: string[];
     dhealthNetwork: string[];
+    dhealthSector: string[];
+    dhealthLevel: string[];
     dhealthCenter: string[];
 }

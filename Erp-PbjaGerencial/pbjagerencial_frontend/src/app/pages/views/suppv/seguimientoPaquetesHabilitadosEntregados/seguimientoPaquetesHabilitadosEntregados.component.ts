@@ -41,21 +41,24 @@ export class SeguimientoPaquetesHabilitadosEntregadosComponent implements OnInit
   dropdownSettingsDepartment:IDropdownSettings = {};
   dropdownSettingsMunicipality:IDropdownSettings = {};
   dropdownSettingsHealthNetwork:IDropdownSettings = {};
+  dropdownSettingsHealthSector:IDropdownSettings = {};
+  dropdownSettingsHealthLevel:IDropdownSettings = {};
   dropdownSettingsHealthCenter:IDropdownSettings = {};
 
   dparametrosReporte: ParametrosReporte = new ParametrosReporte(); 
-  deshabilitar: Boolean = false;
+  mostrar: Boolean = false;
   carga: boolean = false;
 
   /*Usuario*/
   dusuario: Usuario = new Usuario();
 
   dyears: GestionSuppvDTO[];
-  dmonths = [];
-
+  dmonths: string[];
   ddepartments: Departamento[];
   dmunicipalitys: Municipio[];
   dhealthNetworks: RedSalud[];
+  dhealthSectors: string[];
+  dhealthLevels: string[];
   dhealthCenters: CentroSalud[];
   
   constructor(private suppvService: SuppvService, private loginService : LoginService, private suppvDTOService : SuppvDTOService, private departamentoService : DepartamentoService,
@@ -73,11 +76,20 @@ export class SeguimientoPaquetesHabilitadosEntregadosComponent implements OnInit
       this.dropdownSettings = {
         singleSelection: false,
         selectAllText: 'Seleccionar Todo',
-        unSelectAllText: 'DesSeleccionar Todo',
+        unSelectAllText: 'DeSeleccionar Todo',
         searchPlaceholderText: 'Buscar',
         itemsShowLimit: 3,
         allowSearchFilter: true
       };
+
+      this.dropdownSettingsYear = {...this.dropdownSettings, idField:'gestion', textField:'gestion'};  
+      this.dropdownSettingsMonth = {...this.dropdownSettings, idField:'id', textField:'desc'};  
+      this.dropdownSettingsDepartment = {...this.dropdownSettings, idField:'codigo', textField:'descripcion'};      
+      this.dropdownSettingsMunicipality = {...this.dropdownSettings, idField:'codigo', textField:'descripcion'};    
+      this.dropdownSettingsHealthNetwork = {...this.dropdownSettings, idField:'codigo', textField:'nombreRedSalud'};  
+      this.dropdownSettingsHealthSector = {...this.dropdownSettings, idField:'subsector', textField:'subsector'};  
+      this.dropdownSettingsHealthLevel = {...this.dropdownSettings, idField:'nivel', textField:'nivel'};  
+      this.dropdownSettingsHealthCenter = {...this.dropdownSettings, idField:'codigo', textField:'nombreCentroSalud'};  
     }
 
   ngOnInit() {  
@@ -89,71 +101,90 @@ export class SeguimientoPaquetesHabilitadosEntregadosComponent implements OnInit
   }
 
   getAllYearsSuppv() { 
-    this.dropdownSettingsYear = {...this.dropdownSettings, idField:'gestion', textField:'gestion'};    
     this.suppvDTOService.getAllYearsSuppv().subscribe((response) => {
       this.dyears = response;
-      this.dropdownSettingsMonth = {...this.dropdownSettings, idField:'id', textField:'desc'};  
       this.dmonths = JSON.parse(meses);
     });
   }
 
+  selectYear(dyear) {
+    if(dyear && Array.isArray(dyear)){
+      this.dparametrosReporte.dyear = dyear.map(data => data.gestion);
+    }
+  }
+  
+  selectMonth(dmonth) {
+    if(dmonth && Array.isArray(dmonth)){
+      this.dparametrosReporte.dmonth = dmonth.map(data => data.id);
+    }
+  }
+
+  showDetails(){
+    this.dmunicipalitys = new Array();
+    this.dhealthNetworks = [];
+    this.dhealthSectors = [];
+    this.dhealthLevels = [];
+    this.dhealthCenters = [];
+    
+    if(this.mostrar == false){
+      this.mostrar = true;
+    }else{
+      this.mostrar = false;
+    }
+  }
+
   getDepartamentosUsuario(dusuario) { 
-    this.dropdownSettingsDepartment = {...this.dropdownSettings, idField:'idDepartamento', textField:'descripcion'};    
     this.departamentoService.getAllDepartamentosUsuario(dusuario.idusuario).subscribe((response) => {
       this.ddepartments = response.departamentos;
     });
   }
 
-  onItemSelect(item: any) {
-    console.log(item);
-    console.log(this.dparametrosReporte.ddepartament);
-  }
-  onSelectAll(items: any) {
-    console.log(items);
-    console.log(this.dparametrosReporte.ddepartament);
-  }
-
   getAllMunicipalitys(ddepartament) {
-    console.log('departamento',ddepartament)
-    this.dparametrosReporte.municipio = "undefined";
-    this.dparametrosReporte.redSalud = "undefined";
-    let a: string[] = []
-    a.push("01")
-    a.push("02")
-    console.log('a',a)
-    if(ddepartament === undefined || ddepartament === "undefined"){
-      this.dhealthNetworks = [];
-      this.dhealthCenters = [];
-    }else{
-      this.municipioService.getAllMunicipalityAssignedByCodeDepartamento(a).subscribe((response) => {
+    this.dparametrosReporte.dhealthNetwork = [];
+    if(ddepartament && Array.isArray(ddepartament)){
+      this.dparametrosReporte.ddepartament = ddepartament.map(data => data.codigo);
+      this.municipioService.getAllMunicipalityAssignedByCodeDepartamento(this.dparametrosReporte.ddepartament).subscribe((response) => {
         this.dmunicipalitys = response;
       });
     }
   }
 
   getAllHealthNetworks(dmunicipality) {
-    this.dparametrosReporte.redSalud = "undefined";
-    this.dparametrosReporte.centroSalud = "undefined";
-
-    if(dmunicipality === undefined || dmunicipality === "undefined"){
-      this.dhealthNetworks = [];
-      this.dhealthCenters = [];
-    }else{
-      this.redSaludService.getAllHealthNetworkAssignedByCodeMunicipality(dmunicipality).subscribe((response) => {
+    this.dparametrosReporte.dhealthCenter = [];
+    if(dmunicipality && Array.isArray(dmunicipality)){
+      this.dparametrosReporte.dmunicipality = dmunicipality.map(data => data.codigo);
+      this.redSaludService.getAllHealthNetworkAssignedByCodeMunicipality(this.dparametrosReporte.dmunicipality).subscribe((response) => {
         this.dhealthNetworks = response;
       });
     }
   }
 
   getAllHealthCenters(dhealthNetwork) {
-    this.dparametrosReporte.centroSalud = "undefined";
-    if(dhealthNetwork === undefined || dhealthNetwork === "undefined"){
-      this.dhealthCenters = [];
-    }else{
-      this.centroSaludService.getAllHealthCenterAssignedByCodeHealthNetwork(dhealthNetwork)
-      .subscribe((response) => {
-        this.dhealthCenters = response;
+    if(dhealthNetwork && Array.isArray(dhealthNetwork)){
+      this.dparametrosReporte.dhealthNetwork = dhealthNetwork.map(data => data.codigo);
+      this.centroSaludService.getAllHealthCenterAssignedByCodeHealthNetwork(this.dparametrosReporte.dhealthNetwork).subscribe((response) => {
+        this.dhealthCenters = response;        
+        this.dhealthSectors = this.dhealthCenters.map(data => data.subsector);
+        this.dhealthLevels = this.dhealthCenters.map(data => data.nivel);
       });
+    }
+  }
+  
+  selectHealthSector(dhealthSector) {
+    if(dhealthSector && Array.isArray(dhealthSector)){
+      this.dparametrosReporte.dhealthSector = dhealthSector.map(data => data.sector);
+    }
+  }
+  
+  selectHealthLevel(dhealthLevel) {
+    if(dhealthLevel && Array.isArray(dhealthLevel)){
+      this.dparametrosReporte.dhealthLevel = dhealthLevel.map(data => data.nivel);
+    }
+  }
+
+  selectHealthCenters(healthCenter) {
+    if(healthCenter && Array.isArray(healthCenter)){
+      this.dparametrosReporte.dhealthCenter = healthCenter.map(data => data.codigo);
     }
   }
 
@@ -161,11 +192,12 @@ export class SeguimientoPaquetesHabilitadosEntregadosComponent implements OnInit
     this.dparametrosReporte.tipo = tipo;
     this.dparametrosReporte.usuario = this.loginService.usuario.usuario;
     this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);
+    console.log("parametros cargados", this.dparametrosReporte)
     this.carga = true;
     if(tipo === 'pdf'){
       this.deletehijo();
     }
-    this.getSeguimientoPaquetesHabilitadosSuppv();
+    this.getSeguimientoPaquetesHabilitadosEntregados();
   }
 
   deletehijo(){
@@ -175,8 +207,8 @@ export class SeguimientoPaquetesHabilitadosEntregadosComponent implements OnInit
     }
   }
 
-  getSeguimientoPaquetesHabilitadosSuppv(){
-    this.suppvService.getSeguimientoPaquetesHabilitadosSuppv(this.dparametrosReporte).subscribe( data=> {
+  getSeguimientoPaquetesHabilitadosEntregados(){
+    this.suppvService.getSeguimientoPaquetesHabilitadosEntregados(this.dparametrosReporte).subscribe( data=> {
       const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });
       this.reporteURL = window.URL.createObjectURL(file);
       this.carga = false;
@@ -189,11 +221,11 @@ export class SeguimientoPaquetesHabilitadosEntregadosComponent implements OnInit
     this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);
     this.carga = true;
     //this.deletehijo();
-    this.getSeguimientoPaquetesHabilitadosSuppvExcel();
+    this.getSeguimientoPaquetesHabilitadosEntregadosExcel();
   }
 
-  getSeguimientoPaquetesHabilitadosSuppvExcel(){
-    this.suppvService.getSeguimientoPaquetesHabilitadosSuppvExcel(this.dparametrosReporte).subscribe( data=> {
+  getSeguimientoPaquetesHabilitadosEntregadosExcel(){
+    this.suppvService.getSeguimientoPaquetesHabilitadosEntregadosExcel(this.dparametrosReporte).subscribe( data=> {
       const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });
       this.reporteURL = window.URL.createObjectURL(file);
       this.carga = false;

@@ -229,8 +229,8 @@ public class MunicipioRestCtrl {
         return municipioService.findMunicipiosPorDepartamento(id);
     }
     
-    @GetMapping("/municipio/municipalityAssignedByCodeDepartamento/{codeDepartment}")
-    public List<Municipio> findAllMunicipalityAssignedByCodeDepartamento(@PathVariable List<String> codeDepartment){
+    @PostMapping("/municipio/municipalityAssignedByCodeDepartamento")
+    public List<Municipio> findAllMunicipalityAssignedByCodeDepartamento(@RequestBody List<String> codeDepartment){
         return municipioService.findAllMunicipalityAssignedByCodeDepartamento(codeDepartment);
     }    
     

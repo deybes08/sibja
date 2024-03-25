@@ -38,8 +38,13 @@ export class MunicipioService {
   }
 
   getAllMunicipalityAssignedByCodeDepartamento(codeDepartment: string[]): Observable<MunicipioSibja[]> {
-    return this.http.get<MunicipioSibja[]>(`${this.hostMunicipioSibja}/healthRedAssignedDepartamento/${codeDepartment}`);
+    return this.http.post<MunicipioSibja[]>(`${this.hostMunicipioSibja}/municipalityAssignedByCodeDepartamento`,codeDepartment).pipe(
+      catchError(e=>{
+        console.log(e.error.mensaje);
+        Swal.fire('Error al Obtener Datos de la Base de datos',e.error.mensaje,'error');
+        return throwError(e);
+      })
+    );
   }
-
 
 }
