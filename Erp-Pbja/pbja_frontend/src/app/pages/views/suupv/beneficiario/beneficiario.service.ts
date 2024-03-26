@@ -45,10 +45,6 @@ export class BeneficiarioService {
   }
 
   updateBeneficiario(beneficiario: Beneficiario): Observable<any> {
-<<<<<<< HEAD
-=======
-    console.log("idjj",beneficiario);
->>>>>>> 749845aa460ff13bf7f4cd1d31c25de60810e90c
     return this.http.put<any>(`${this.host}/update/${beneficiario.idpersona}`, beneficiario).pipe(
       catchError(e => {
         console.log(e.error.mensaje);
