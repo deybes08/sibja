@@ -103,6 +103,7 @@ import { PerfilusuarioComponent } from './pages/views/usuario/perfilusuario.comp
 import { UsuarioComponent } from './pages/views/usuario/usuario.component';
 import { PaqueteBeneficiariaComponent } from './pages/views/suupv/paqueteBeneficiaria/paqueteBeneficiaria.component';
 import { ActualizarDatosComponent } from './pages/views/suupv/actualizar-datos/actualizar-datos.component';
+import { SintesisComponent } from './pages/views/sintesis/sintesis.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -164,7 +165,8 @@ import { ActualizarDatosComponent } from './pages/views/suupv/actualizar-datos/a
     ValidacionSubsidioComponent,
     ValidacionFormularioSubsidioComponent,
     PaqueteBeneficiariaComponent,
-    ActualizarDatosComponent
+    ActualizarDatosComponent,
+    SintesisComponent
   ],
   imports: [
     AppRoutingModule,

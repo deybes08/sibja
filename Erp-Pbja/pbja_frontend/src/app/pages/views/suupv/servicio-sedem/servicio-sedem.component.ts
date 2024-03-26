@@ -77,7 +77,7 @@ export class ServicioSedemComponent implements OnInit {
 
   modalEntrega(item, mEntregaPaquete){
     this.paqueteElegido= {
-      "fechaEntrega":"2024-02-22",
+      "fechaEntrega":"2024-02-06",
       "horaEntrega":"11:27:21",
       "nroDistribucion":46396,
       "entregadoBrigada":false,

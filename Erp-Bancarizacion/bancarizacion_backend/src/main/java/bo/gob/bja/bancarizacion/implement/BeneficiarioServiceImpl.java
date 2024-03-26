@@ -74,4 +74,9 @@ public class BeneficiarioServiceImpl  implements IBeneficiarioService{
         g.dispose();
         return imagenRedimensionada;
 	}
+
+    @Override
+    public Beneficiario findBeneficiaria(String nroDocumento) {
+        return beneficiarioDao.findBeneficiaria(nroDocumento);
+    }
 }

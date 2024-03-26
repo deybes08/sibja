@@ -26,4 +26,5 @@ public interface IBeneficiarioService {
     
     public BufferedImage redimension(BufferedImage imagen, int width, int height);
 
+	public Beneficiario findBeneficiaria(String nroDocumento); 
 }

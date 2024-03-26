@@ -23,4 +23,10 @@ public interface IPersonaService {
 	public Persona findByPersonaBja(String busqueda);
 	
     public Page<Persona> findAllPersonasBja(Pageable pageable, String busqueda);
+
+	public Persona findByPersonaBancarizacion(String busqueda);
+
+	public void updateMadre(String nroDocumento);
+
+	void updateTutor(String nroDocumento);
 }

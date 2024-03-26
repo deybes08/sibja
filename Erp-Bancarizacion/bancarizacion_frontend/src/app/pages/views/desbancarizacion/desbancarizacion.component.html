@@ -1,0 +1,139 @@
+<panel title="{{tituloPanel}}" >
+    <div class="panel-body">
+        <div class="row">
+            <div class="row col-md-4">
+                <div class="col-md-12">
+                    <div class="col-md-12 mb-2">
+                        <b>Búsqueda Lista de Beneficiaria</b>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="input-group">
+                        <input
+                        type="text"
+                        [(ngModel)]="nroDocumento"
+                        name="nroDocumento"
+                        class="form-control"
+                        placeholder="Ej.: 8643549"
+                        >
+                        <span class="input-group-append">
+                            <button
+                            class="btn btn-info"
+                            type="button"
+                            (click)="getSearchPersonaBja()"
+                            [disabled]="!nroDocumento">
+                                <i class="fa fa-search"> Buscar</i>
+                            </button>
+                        </span>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="alert m-t-10 text-center mt-3" *ngIf="!cargando">
+                        <span class="text-primary">
+                            <i class="fa-pulse fa-spinner fas fa-2x"></i>
+                            <b class="ml-2">Buscando. . .</b>
+                        </span>
+                    </div>
+                    <div class="alert alert-info mt-3" *ngIf="mostrarMensaje">
+                        <p class="text text-center"><b>{{mensajeBusqueda}}</b></p>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <table class="table table-hover mt-3" *ngIf="mostrarTabla">
+                        <thead class="table-secondary">
+                            <tr>
+                                <th>Beneficiaria</th>
+                                <th>Tipo</th>
+                                <th>Opciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="font-weight-bold text-blue">
+                                        {{ persona.nombreCompleto }}
+                                    </div>
+                                    <div class="mb-2px text-gray-500">
+                                        <span class="text-aqua">Nro. Documento:</span>
+                                        {{ persona.documentoIdentidad }}
+                                    </div>
+                                    <div class="mb-2px text-gray-500">
+                                        <span class="text-aqua">Fecha nacimiento:</span>
+                                        {{  persona.fechaNacimiento }}
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge badge-green" *ngIf="persona.tipo=='MADRE'">{{persona.tipo}}</span>
+                                    <span class="badge badge-yellow" *ngIf="persona.tipo=='TUTOR'">{{persona.tipo}}</span>
+                                    <br>
+                                    <span class="badge badge-danger" *ngIf="persona.abonoCuenta=='NO'">NO BANCARIZADA</span>
+                                    <span class="badge badge-success" *ngIf="persona.abonoCuenta=='SI'">BANCARIZADA</span>
+                                </td>
+                                <td>
+                                    <button
+                                    href="javascript:void(0)" class="btn btn-sm btn-red mr-1"
+                                    title="EDITAR CURSO"
+                                    (click)="abrirModal(mDesbancarizar)"
+                                    [disabled]="persona.abonoCuenta=='NO'">
+                                        <i class="fa fa-thumbs-down"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</panel> 
+
+<!-- Modal Datos Beneficiaria -->
+<ng-template #mDesbancarizar let-c="close" let-d="dismiss" >
+    <div class="modal-header bg-dark text-white">
+        <h4 class="modal-title">{{ tituloModal }}</h4>
+    </div>
+    <div class="modal-body">
+        <form #myForm="ngForm">
+            <div class="row">
+                <div class="col-md-12 mb-3">
+                    <label class="font-weight-bold">
+                        <span class="text-danger">*</span>
+                        Hoja de Ruta:
+                    </label>
+                    <input
+                    type="text"
+                    [(ngModel)]="data.observacion"
+                    name="observacion"
+                    class="form-control"
+                    placeholder="Ej.: BJA-1515-BJA"
+                    #observacion="ngModel"
+                    [ngClass]="{'is-invalid': observacion?.errors && (observacion?.touched || observacion?.dirty), 'is-valid':observacion?.valid}"
+                    (ngModelChange)="observacion.observacion = $event.toUpperCase()"
+                    required>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="observacion?.errors?.required">Campo requerido</strong>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="modal-footer">
+        <button
+        *ngIf="!verSubsidio"
+        class="btn btn-warning"
+        (click)="update()"
+        [hidden]="nuevo"
+        [disabled]="myForm.invalid">
+        <i class="fas fa-save"></i>
+            Guardar Cambios
+        </button>
+
+        <button
+            class="btn btn-danger"
+            (click)="close()">
+            <i class="fas fa-times"></i>
+            Cerrar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin Datos Benecificiaria -->

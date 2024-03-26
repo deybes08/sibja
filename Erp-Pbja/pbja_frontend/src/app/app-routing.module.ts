@@ -53,6 +53,7 @@ import { ActivacionValidacionComponent } from './pages/views/suupv/activacion-va
 import { ValidacionFormularioComponent } from './pages/views/suupv/activacion-validacion/validacion-formulario/validacion-formulario.component';
 import { ActualizarDatosComponent } from './pages/views/suupv/actualizar-datos/actualizar-datos.component';
 import { PaqueteBeneficiariaComponent } from './pages/views/suupv/paqueteBeneficiaria/paqueteBeneficiaria.component';
+import { SintesisComponent } from './pages/views/sintesis/sintesis.component';
 
 
 
@@ -105,6 +106,9 @@ const routes: Routes = [
 //validacion
  // { path: 'validacion', component: ValidacionComponent, canActivate: [AuthGuard], data: { title: 'Validacion' } },
  // { path: 'correcionFormulario', component: CorrecionFormularioComponent, canActivate: [AuthGuard], data: { title: 'Correccion de Formulario' } },
+  
+  //Generar archivos sintesis
+  { path: 'sintesis', component: SintesisComponent, canActivate: [AuthGuard], data: { title: 'Sintesis' } },
   
   //brigadas
   { path: 'actividades', component: ActividadesComponent, canActivate: [AuthGuard], data: { title: 'Actividades' } },
