@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="cobertura_entregado" pageWidth="170" pageHeight="792" columnWidth="170" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="b67ce2c1-eb6c-4611-b8f3-7e68ac0febc6">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="coberturas\DataAdapter.jrdax"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<parameter name="brigada" class="java.util.List" nestedType="java.lang.String"/>
+	<parameter name="departamento" class="java.util.List" nestedType="java.lang.String"/>
+	<parameter name="establecimiento_salud" class="java.util.List" nestedType="java.lang.String"/>
+	<parameter name="estado" class="java.util.List" nestedType="java.lang.String"/>
+	<parameter name="gestion" class="java.lang.Integer"/>
+	<parameter name="mes" class="java.lang.Integer"/>
+	<parameter name="municipio" class="java.util.List" nestedType="java.lang.String"/>
+	<parameter name="nivel" class="java.util.List" nestedType="java.lang.String"/>
+	<parameter name="red" class="java.util.List" nestedType="java.lang.String"/>
+	<parameter name="sector" class="java.util.List" nestedType="java.lang.String"/>
+	<queryString>
+		<![CDATA[select 
+       SUM(cantidad_paquetes)as paquetes_entregados,estado
+		FROM subsidio.v_cobertura vc
+		WHERE 
+	 vc.gestion = $P{gestion}
+	 AND vc.mes = $P{mes}
+	 AND $X{IN,vc.codigo_departamento,departamento} 
+	 AND $X{IN,vc.codigo_municipio,municipio} 
+	 AND $X{IN,vc.codigo_red,red} 
+	 AND $X{IN,vc.nivel,nivel} 
+	 AND $X{IN,vc.sector,sector} 
+	 AND $X{IN,vc.codigo_centro_salud,establecimiento_salud} 
+	 AND $X{IN,vc.estado,estado} 
+	 AND $X{IN,vc.entregado_brigada,brigada}
+	 and estado ='ENTREGADO'
+	 group by gestion,mes,estado	 
+	 union	 
+	 SELECT  SUM(cantidad_paquetes) as activos,estado
+		FROM subsidio.v_cobertura vc
+		WHERE 
+	 vc.gestion =  $P{gestion}
+	 AND vc.mes = $P{mes}
+	 AND $X{IN,vc.codigo_departamento,departamento} 
+	 AND $X{IN,vc.codigo_municipio,municipio} 
+	 AND $X{IN,vc.codigo_red,red} 
+	 AND $X{IN,vc.nivel,nivel} 
+	 AND $X{IN,vc.sector,sector} 
+	 AND $X{IN,vc.codigo_centro_salud,establecimiento_salud} 
+	 AND $X{IN,vc.estado,estado} 
+	 AND $X{IN,vc.entregado_brigada,brigada}
+	 and estado ='ACTIVO'
+	 group by gestion,mes,estado]]>
+	</queryString>
+	<field name="paquetes_entregados" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="paquetes_entregados"/>
+		<property name="com.jaspersoft.studio.field.label" value="paquetes_entregados"/>
+	</field>
+	<field name="estado" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="estado"/>
+		<property name="com.jaspersoft.studio.field.label" value="estado"/>
+	</field>
+	<columnHeader>
+		<band height="21" splitType="Stretch">
+			<staticText>
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="0" y="0" width="160" height="21" forecolor="#000000" backcolor="#BBDEFB" uuid="06fc80b2-6347-420c-b474-fd237adb9206">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="cm"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[TOTAL PAQUETES ]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="21" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="80" height="20" uuid="4081d4a6-f028-47e0-9b07-996ced5256af"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{estado}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="80" y="0" width="80" height="20" uuid="450b7e0e-54d3-428d-a8d7-7176e334f39e"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{paquetes_entregados}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

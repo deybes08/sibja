@@ -160,7 +160,7 @@ public class SuppvRestCtrl {
     	
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
         Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
-        Path reporte = Paths.get(rutareporte+"/suppv").resolve("pruebaArrays.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte+"/suppv/coberturas").resolve("cobertura.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
