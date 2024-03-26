@@ -3,9 +3,8 @@ package bo.gob.bja.servicios.entitiesDtos;
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalTime;
-
 import javax.persistence.Column;
-
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 @Data
@@ -18,9 +17,9 @@ public class EntregaPaqueteDTO implements Serializable {
     @Column(name = "fecha_entrega")
     private LocalDate fechaEntrega;
 
-    //@Schema(name = "Hora de entrega, String con formato hh:mm", example = "10:02", required = true)
-    @Column(name = "hora_entrega")
-    private LocalTime horaEntrega;
+    //@Schema(name = "Hora de entrega, String con formato hh:mm:ss", example = "10:02:05", required = true)
+    @Schema(type = "String", pattern = "HH:mm:SS")
+    LocalTime horaEntrega;
 
     //@Schema(name = "Número de distribución (ID manejado por SEDEM) Integer", example = "1", required = true)
     @Column(name = "nro_distribucion")
@@ -36,3 +35,4 @@ public class EntregaPaqueteDTO implements Serializable {
     //@Schema(name = "id Punto Distribucion Sedem, Integer ID único del punto sedem donde se entregó el paquete", example = "1", required = true)
     private Long idPuntoDistribucionSedem;
 }
+

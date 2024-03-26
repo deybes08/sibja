@@ -16,4 +16,7 @@ public interface IBeneficiarioService {
     public void delete(Long id);
 
     public List<Beneficiario> findAll();
+
+    public String findByIdPersona(Long idPersona);
+
 }

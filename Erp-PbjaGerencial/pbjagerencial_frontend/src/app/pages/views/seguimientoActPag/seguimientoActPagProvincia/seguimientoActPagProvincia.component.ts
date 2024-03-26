@@ -10,6 +10,7 @@ import { CustomDatepickerI18nService, I18n } from '../../services/datepicker-i18
 import { ProvinciaService } from '../../services/provincia/provincia.service';
 import { UsuarioService } from '../../usuario/usuario.service';
 import { SeguimientoActPagService } from '../seguimientoActPag.service';
+import { DepartamentoService } from '../../services/departamento/departamento.service';
 
 
 @Component({
@@ -41,7 +42,7 @@ export class SeguimientoActPagProvinciaComponent implements OnInit {
   
   constructor(private seguimientoActPagService: SeguimientoActPagService, private loginService : LoginService,
     private provinciaService: ProvinciaService, private calendar: NgbCalendar,
-    private ngModal:NgbModal,private usuarioService: UsuarioService) {
+    private departamentoService: DepartamentoService, private ngModal:NgbModal,private usuarioService: UsuarioService) {
       this.modalOptions = {
         backdrop: 'static',
         size:'xl',
@@ -61,7 +62,7 @@ export class SeguimientoActPagProvinciaComponent implements OnInit {
   }
 
   getDepartamentosUsuario(dusuario) { 
-    this.usuarioService.getAllDepartamentosUsuario(dusuario.idusuario)
+    this.departamentoService.getAllDepartamentosUsuario(dusuario.idusuario)
     .subscribe((response) => {
       this.ddepartamentos = response.departamentos;
     });

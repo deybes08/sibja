@@ -101,6 +101,16 @@ public class CentroSaludServiceImpl implements ICentroSaludService {
     public List<CentroSalud> findByIdList(Long id) {
         return centroSaludDao.findByIdList(id);
     }
+
+	@Override
+	public List<CentroSalud> findAllHealthCenterAssignedRedHealth(Long idRedSalud) {
+		return centroSaludDao.findAllHealthCenterAssignedRedHealth(idRedSalud);
+	}
+
+	@Override
+	public List<CentroSalud> findAllHealthCenterAssignedByCodeHealthNetwork(List<String> codeHealthNetwork) {
+		return centroSaludDao.findAllHealthCenterAssignedByCodeHealthNetwork(codeHealthNetwork);
+	}
     
     
 }

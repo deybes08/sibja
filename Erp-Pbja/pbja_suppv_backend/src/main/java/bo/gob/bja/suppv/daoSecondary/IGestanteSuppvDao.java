@@ -221,5 +221,23 @@ public interface IGestanteSuppvDao extends JpaRepository<GestanteSuppv, Long> {
                         + "    DocumentoIdentidad = :nroDocumento ;", nativeQuery = true)
         void updateDataBeneficiariaBJA(String primerNombre, String segundoNombre, String tercerNombre,
                         String primerApellido, String segundoApellido, String tercerApellido, LocalDate fechaNacimiento,
-                        String nroDocumento, Long tipoDocumentoIdentidad, Long idLugarExpedido, String sexo, String celular);
+                        String nroDocumento, Long tipoDocumentoIdentidad, Long idLugarExpedido, String sexo,
+                        String celular);
+
+        @Modifying
+        @Transactional
+        @Query(value = "update BJACENTRAL.dbo.Madres set PrimerNombre = :primerNombre, SegundoNombre = :segundoNombre, TercerNombre = :tercerNombre,\n"
+                        + "PrimerApellido = :primerApellido, SegundoApellido = :segundoApellido, TercerApellido = :tercerApellido,\n"
+                        + "NombreCompleto = CONCAT(:primerNombre,' ',:segundoNombre,' ',:tercerNombre,' ',:primerApellido,' ',:segundoApellido,' ',:tercerApellido), \n"
+                        + "DocumentoIdentidad = :numeroDocumento, FechaNacimiento = :fechaNacimiento,IdLugarExpedido=:expedicion\n"
+                        + "where DocumentoIdentidad = :ci ;\n"
+                        + "update BJACENTRAL.dbo.Tutores set PrimerNombre = :primerNombre, SegundoNombre = :segundoNombre, TercerNombre = :tercerNombre,\n"
+                        + "PrimerApellido = :primerApellido, SegundoApellido = :segundoApellido, TercerApellido = :tercerApellido,\n"
+                        + "NombreCompleto = CONCAT(:primerNombre,' ',:segundoNombre,' ',:tercerNombre,' ',:primerApellido,' ',:segundoApellido,' ',:tercerApellido), \n"
+                        + "DocumentoIdentidad = :numeroDocumento, FechaNacimiento = :fechaNacimiento, IdLugarExpedido = :expedicion \n"
+                        + "where DocumentoIdentidad = :ci ;", nativeQuery = true)
+        void updateDataBeneficiaria(String primerNombre, String segundoNombre, String tercerNombre,
+                        String primerApellido, String segundoApellido, String tercerApellido, LocalDate fechaNacimiento,
+                        String numeroDocumento, Long expedicion, String ci);
+
 }

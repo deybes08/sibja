@@ -7,7 +7,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.transaction.annotation.Transactional;
-
 import bo.gob.bja.suppv.entitiesSecondary.Suppv;
 
 public interface ISuppvDTODao extends JpaRepository<Suppv, Integer>{
@@ -449,4 +448,11 @@ public interface ISuppvDTODao extends JpaRepository<Suppv, Integer>{
     		+ "	inner join BJACENTRAL.dbo.Departamentos d on d.Id = p.IdDepartamento   and d.EstadoRegistro != 2\n"
     		+ "	inner join BJACENTRAL.dbo.Users u on u.UserName = sub.UsuarioRegistro   and u.Status != 2 "  ,nativeQuery = true)
     List<Object[]> getAllDetailFormSuppvActivation(LocalDate starDate, LocalDate endDate, Long idMother); 
+
+
+
+
+
+
+
 }

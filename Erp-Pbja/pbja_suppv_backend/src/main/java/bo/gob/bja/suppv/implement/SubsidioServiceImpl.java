@@ -2,7 +2,10 @@ package bo.gob.bja.suppv.implement;
 
 import bo.gob.bja.suppv.dao.ISubsidioDao;
 import bo.gob.bja.suppv.entities.Subsidio;
+import bo.gob.bja.suppv.entitiesDtos.FormularioDTO;
 import bo.gob.bja.suppv.services.ISubsidioService;
+
+import java.util.ArrayList;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -63,4 +66,22 @@ public class SubsidioServiceImpl implements ISubsidioService {
 		subsidioDao.updateNroFormularioSUPPV(nroFormulario, idSubsidio);
 	}
 
+    @Override
+    public List<FormularioDTO> findFormularioByIdPersona(Long idPersona) {
+   
+    List<Object[]> listformularioDTO = subsidioDao.findFormularioByIdPersona(idPersona);
+        List<FormularioDTO> formularioDTO = new ArrayList<FormularioDTO>(); 
+        for( Object[] formulario : listformularioDTO ) {	
+          FormularioDTO formularios = new FormularioDTO();
+           
+          formularios.setIdSuppv(Long.parseLong(formulario[0].toString()));
+          formularios.setIdPersona(Long.parseLong(formulario[1].toString()));
+          formularios.setNroDocumento(formulario[2].toString());
+          formularios.setNumeroEmbarazo(Integer.parseInt(formulario[3].toString()));
+          formularios.setNumeroFormularioSuppv(formulario[4].toString());
+          formularioDTO.add(formularios);   					
+      }	
+          return formularioDTO;	
+    }
+  
 }

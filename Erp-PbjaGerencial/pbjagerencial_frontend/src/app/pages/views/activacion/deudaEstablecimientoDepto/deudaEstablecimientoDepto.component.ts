@@ -12,6 +12,7 @@ import { ProvinciaService } from '../../services/provincia/provincia.service';
 import { UsuarioService } from '../../usuario/usuario.service';
 import { ActivacionService } from '../activacion.service';
 import { GestionActivacionDTO } from './../../../../entities/gestionActivacionDTO';
+import { DepartamentoService } from '../../services/departamento/departamento.service';
 @Component({
   selector: 'app-deudaEstablecimientoDepto',
   templateUrl: './deudaEstablecimientoDepto.component.html'
@@ -44,7 +45,7 @@ export class DeudaEstablecimientoDeptoComponent implements OnInit {
   dgestion: string;
 
   constructor(private activacionService: ActivacionService, private loginService : LoginService,private usuarioService: UsuarioService,
-    private provinciaService: ProvinciaService, private municipioService: MunicipioService) {
+    private departamentoService: DepartamentoService, private provinciaService: ProvinciaService, private municipioService: MunicipioService) {
     }
 
     ngOnInit() {   
@@ -82,7 +83,7 @@ export class DeudaEstablecimientoDeptoComponent implements OnInit {
     }
   
     getDepartamentosUsuario(dusuario) { 
-      this.usuarioService.getAllDepartamentosUsuario(dusuario.idusuario)
+      this.departamentoService.getAllDepartamentosUsuario(dusuario.idusuario)
       .subscribe((response) => {
         this.ddepartamentos = response.departamentos;
       });

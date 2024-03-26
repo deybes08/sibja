@@ -94,4 +94,9 @@ public class MunicipioServiceImpl implements IMunicipioService{
         return municipioDao.findAllMunicipiosActivos();
     }
 
+	@Override
+	public List<Municipio> findAllMunicipalityAssignedByCodeDepartamento(List<String> codeDepartment) {
+		return municipioDao.findAllMunicipalityAssignedByCodeDepartamento(codeDepartment);
+	}
+
 }

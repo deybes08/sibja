@@ -21,4 +21,8 @@ public interface IRedSaludService {
             Pageable pageable);
 
     public List<RedSalud> findNoAsignados(Long idDepartamento, Long idCentroSalud);
+    
+    public List<RedSalud> findAllHealthRedAssignedDepartamento(Long idDepartamento);
+    
+    public List<RedSalud> findAllHealthNetworkAssignedByCodeMunicipality(List<String> codeMunicipality);
 }

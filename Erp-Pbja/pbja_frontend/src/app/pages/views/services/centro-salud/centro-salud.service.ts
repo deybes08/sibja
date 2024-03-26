@@ -4,6 +4,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../../../environments/environment';
 import { CentroSalud } from '../../../../entities/centroSalud';
+import { RedSalud } from '../../../../entities/red-salud';
 
 @Injectable({
   providedIn: 'root'
@@ -46,4 +47,9 @@ export class CentroSaludService {
   findByIdList(id:number): Observable<CentroSalud[]> {
     return this.http.get<CentroSalud[]>(`${this.host}/findById/${id}`);
   }
+
+  getAllHealthCenterAssignedRedHealth(redSalud: RedSalud): Observable<CentroSalud[]> {
+    return this.http.get<CentroSalud[]>(`${this.host}/healthCenterAssignedRedHealth/${redSalud.idRedSalud}`);
+  }
+
 }

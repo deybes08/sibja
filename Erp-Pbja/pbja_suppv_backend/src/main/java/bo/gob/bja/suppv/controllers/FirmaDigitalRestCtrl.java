@@ -19,10 +19,10 @@ import java.util.Map;
 import javax.net.ssl.SSLContext;
 import javax.servlet.http.HttpServletResponse;
 
-import org.apache.http.conn.ssl.SSLConnectionSocketFactory;
+/*import org.apache.http.conn.ssl.SSLConnectionSocketFactory;
 import org.apache.http.conn.ssl.TrustStrategy;
 import org.apache.http.impl.client.CloseableHttpClient;
-import org.apache.http.impl.client.HttpClients;
+import org.apache.http.impl.client.HttpClients;*/
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpEntity;
@@ -63,7 +63,7 @@ public class FirmaDigitalRestCtrl {
 
     @Autowired
     private IPaqueteHabilitadoService paquetehabilitadoService;
-
+/*
     @PostMapping("/firmaDigital")
     public ResponseEntity<?> firmaDigital(@RequestBody PaqueteHabilitadoDTO paqueteHabilitadoDTO) throws NoSuchAlgorithmException, KeyStoreException, KeyManagementException, IOException {
 
@@ -188,7 +188,7 @@ public class FirmaDigitalRestCtrl {
         }
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
-
+*/
     @GetMapping("/firmaDigital/obtenerPDF/{id}")
     public ResponseEntity<?> obtenerPDF(HttpServletResponse res, @PathVariable Long id) throws FileNotFoundException, IOException {
         Map<String, Object> response = new HashMap<>();
@@ -208,7 +208,7 @@ public class FirmaDigitalRestCtrl {
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
-    public RestTemplate restTemplateNoSSL() throws NoSuchAlgorithmException, KeyStoreException, KeyManagementException {
+   /* public RestTemplate restTemplateNoSSL() throws NoSuchAlgorithmException, KeyStoreException, KeyManagementException {
         TrustStrategy acceptingTrustStrategy = (X509Certificate[] chain, String authType) -> true;
 
         SSLContext sslContext = org.apache.http.ssl.SSLContexts.custom()
@@ -225,6 +225,6 @@ public class FirmaDigitalRestCtrl {
         requestFactory.setHttpClient(httpClient);
         RestTemplate restTemplate = new RestTemplate(requestFactory);
         return restTemplate;
-    }
+    }*/
 
 }

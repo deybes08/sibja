@@ -20,17 +20,21 @@ public interface IPersonaDao extends IPersonaBaseDao<Persona> {
                         + "where p.idpersona = :id limit 1", nativeQuery = true)
         Persona findPersona(Long id);
 
-        @Query(value = "select p.*,0 as clazz_ \n"
-                        + "    from nucleo.persona p join nucleo_bono.beneficiario b using(idpersona) \n"
-                        + "    join nucleo_bono.beneficiario_condicion bc using(idpersona) \n"
-                        + "    join nucleo_bono.embarazo e using(id_beneficiario_condicion) \n"
-                        + "    join subsidio.subsidio s on e.id_inscripcion = s.idinscripcion \n"
-                        + "    join subsidio.control_subsidio cs on cs.idsubsidio = s.id_subsidio \n"
-                        + "    join subsidio.paquete_habilitado ph on ph.idcontrolsubsidio =cs.id_control_subsidio \n"
-                        + "    where p.nro_documento = :nroDocumento \n"
-                        + "    and type_class ='BENEFICIARIO' and ph.estado  = 'ACTIVO' \n"
-                        + "    and p.idpersona not in (select ab.id_persona from subsidio.actividad_beneficiaria ab \n"
-                        + "     inner join subsidio.actividad a on a.id_actividad = ab.id_actividad where ab.estado_registro and a.estado_actividad != 'ANULADO' and a.hasta >= current_date) \n"
-                        + "    limit 1", nativeQuery = true)
+        @Query(value = "select p.*,0 as clazz_\n" + 
+                                "from nucleo.persona p\n" + 
+                                "join nucleo_bono.beneficiario b using(idpersona)\n" + 
+                                "join nucleo_bono.beneficiario_condicion bc using(idpersona)\n" + 
+                                "join nucleo_bono.embarazo e using(id_beneficiario_condicion)\n" + 
+                                "join subsidio.subsidio s on e.id_inscripcion = s.idinscripcion\n" + 
+                                "join subsidio.control_subsidio cs on cs.idsubsidio = s.id_subsidio\n" + 
+                                "join subsidio.paquete_habilitado ph on ph.idcontrolsubsidio = cs.id_control_subsidio\n" + 
+                                "where p.nro_documento = :nroDocumento and type_class = 'BENEFICIARIO'\n" + 
+                                "and ph.estado = 'ACTIVO'and s.estado_subsidio in('ACTIVO','GRADUADO','FINALIZADO','EGRESO')\n" + 
+                                "and s.estado_registro and ph.estado = 'ACTIVO'and p.idpersona not in (\n" + 
+                                "select ab.id_persona from subsidio.actividad_beneficiaria ab\n" + 
+                                "inner join subsidio.actividad a on\n" + 
+                                "a.id_actividad = ab.id_actividad\n" + 
+                                "where ab.estado_registro and a.estado_actividad != 'ANULADO'and a.hasta >= current_date)\n" + 
+                                "limit 1", nativeQuery = true)
         List<Persona> findBeneficiarioDisponible(String nroDocumento);
 }

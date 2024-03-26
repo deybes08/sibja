@@ -80,6 +80,8 @@ import { DetalleActivacionBeneficiarioComponent } from './pages/views/activacion
 import { NuevosPaquetesHabilitadosComponent } from './pages/views/suppv/nuevos-paquetes-habilitados/nuevos-paquetes-habilitados.component';
 import { ObservacionAtendidaActResumenComponent } from './pages/views/activacion/observacionAtendidaActResumen/observacionAtendidaActResumen.component';
 import { SeguimientoPaquetesHabilitadosComponent } from './pages/views/suppv/seguimiento-paquetes-habilitados/seguimiento-paquetes-habilitados.component';
+import { SeguimientoPaquetesHabilitadosEntregadosComponent } from './pages/views/suppv/seguimientoPaquetesHabilitadosEntregados/seguimientoPaquetesHabilitadosEntregados.component';
+import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
 
 @NgModule({
   declarations: [
@@ -122,6 +124,7 @@ import { SeguimientoPaquetesHabilitadosComponent } from './pages/views/suppv/seg
     NuevosPaquetesHabilitadosComponent,
     ObservacionAtendidaActResumenComponent,
     SeguimientoPaquetesHabilitadosComponent,
+    SeguimientoPaquetesHabilitadosEntregadosComponent
 
   ],
   imports: [
@@ -143,7 +146,9 @@ import { SeguimientoPaquetesHabilitadosComponent } from './pages/views/suppv/seg
     //chars 
     NvD3Module,
     //nzselect
-    NzSelectModule
+    NzSelectModule,
+    //ngMultiselect
+    NgMultiSelectDropDownModule.forRoot()
   ],
   providers: [
     Title, 

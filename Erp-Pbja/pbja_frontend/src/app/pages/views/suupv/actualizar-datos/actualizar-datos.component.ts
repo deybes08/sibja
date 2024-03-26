@@ -10,6 +10,9 @@ import { TipoDocumento } from '../../../../entities/tipodocumento';
 import { GeneroService } from '../../services/genero/genero.service';
 import { Genero } from '../../../../entities/genero';
 import { PaisService } from '../../services/pais/pais.service';
+import { set } from 'd3';
+import { FormularioSuppvDTO } from '../../../../entities/suppv/formularioSuppvDTO';
+import { FormularioDto } from '../../../../entities/suppv/Dto/DatosFormulariosSuppv';
 
 @Component({
   selector: 'app-actualizar-datos',
@@ -24,6 +27,7 @@ import { PaisService } from '../../services/pais/pais.service';
 export class ActualizarDatosComponent implements OnInit {
 
   beneficiarios: Beneficiario[];
+  
   beneficiario: Beneficiario = new Beneficiario();
   buscarBeneficiario: BuscarBeneficiario = new BuscarBeneficiario();
   tipoDocumentos: TipoDocumento[];
@@ -43,6 +47,10 @@ export class ActualizarDatosComponent implements OnInit {
   tituloPanel: string = 'Actualizar datos de la beneficiaria';
   pais: Pais;
   modalOptions: NgbModalOptions;
+  modalOptions1: NgbModalOptions;
+  formularios: FormularioDto[];
+  formulario:FormularioDto = new FormularioDto();
+
 
   constructor(
     private ngModal: NgbModal,
@@ -57,6 +65,12 @@ export class ActualizarDatosComponent implements OnInit {
       keyboard: false,
       size: "xl",
     };
+
+    this.modalOptions1= {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
+      keyboard: false
+    };
   }
 
   ngOnInit() {
@@ -70,26 +84,21 @@ export class ActualizarDatosComponent implements OnInit {
       this.beneficiarioService.getGestanteV3(this.buscarBeneficiario)
       .subscribe((response) => {   
         this.carga = false; 
-        //console.log('beneficiario:', this.beneficiarios);
-        //console.log('beneficiario:', this.beneficiarios[0].idpersona);
         if(response.beneficiario[0].idpersona == null){
-         // this.beneficiarios=[];
           swal.fire(
             "Alerta!!",
             `<b>No se puede editar </b> : no cuenta con registro de SUPPV `,
             "warning"
-          );
-          
+          );          
         }
         else{
              
           this.beneficiarios= response.beneficiario;
-      //  this.beneficiarios= response.beneficiario;
-        console.log('beneficiariodfssdfsd:', this.beneficiarios);
-        this.total = response.beneficiario.length;
-        this.edadPersona = response.edadCadena;
-        this.menorDeEdadMensaje = response.menorDeEdadMensaje;
-        this.origen = response.origen;
+          this.beneficiarios
+          this.total = response.beneficiario.length;
+          this.edadPersona = response.edadCadena;
+          this.menorDeEdadMensaje = response.menorDeEdadMensaje;
+          this.origen = response.origen;
         }
         if(response.repetido=='si'){
           swal.fire(
@@ -116,33 +125,54 @@ export class ActualizarDatosComponent implements OnInit {
     this.getAllPais();
     this.tituloModal = "Actualizar datos de la beneficiaria";
     this.beneficiario = item;  
-    console.log("item benfeiciar",item);
-    if(this.beneficiario.complemento!=""){
-      this.verElementosComplemento=true;      
-    }
-    else {
-      this.verElementosComplemento=false;
-    }
-
+    this.verElementosComplemento=true;
     if(this.beneficiario.tipoDocumento.idTipoDocumento == 1){
       this.verElementosExpedido= true;
     } 
     else {
     this.verElementosExpedido = false;
     }
-
-  //  this.beneficiario.complemento = '';
-   // this.beneficiario.extension = '';
     this.ngModal.open(verificar, this.modalOptions);   
   }
   updateBeneficiario(): void {
     this.beneficiarioService.updateBeneficiario(this.beneficiario).subscribe((response) => {
-      console.log("beneficiarioUpdate:", this.beneficiario);
       this.ngModal.dismissAll();
       this.getBeneficiario();
       swal.fire(
         "Nuevo Registro",
         `<b>${response.nombre} </b> : ${response.mensaje} </br> <b> Sedem: </b>  ${response.beneficiario.body.message}`,
+        "success"
+      );
+    });
+  }
+
+  verificarNroFormulario(item, verificarFormulario) { 
+    this.tituloModal = "Datos del Formulario ";
+    this.beneficiario = item;
+    this.beneficiarioService.findBeneficiarioFormulario(this.beneficiario.idpersona)
+    .subscribe((response) => {    
+      this.carga = false; 
+       if(response['formulario'][0].idSuppv == null){  
+       swal.fire(
+          "Alerta!!",
+          `<b>No se puede editar </b> : no cuenta con registro de numero de formulario `,
+          "warning"
+        );          
+      }
+      else{
+           this.formularios = response['formulario'][0];           
+           this.ngModal.open(verificarFormulario, this.modalOptions1);   
+      }
+    }); 
+  }
+
+  actualizarFormulario(): void {
+    this.beneficiarioService.updateFormulario(this.formularios).subscribe((response) => {    
+      this.ngModal.dismissAll();
+      this.getBeneficiario();
+      swal.fire(
+        "El Numero de Formulario Actualizado es :",
+        `<b>${response.causa.numeroFormularioSuppv} </b></br>`,
         "success"
       );
     });
@@ -174,7 +204,6 @@ export class ActualizarDatosComponent implements OnInit {
       descripcionPais: "BOLIVIA",
       estado: true
     };
-
     if(tipoDocumento.idTipoDocumento == 3){
       this.verElementosExtranjero=true;      
       this.beneficiario.pais = null;
@@ -184,11 +213,9 @@ export class ActualizarDatosComponent implements OnInit {
       this.beneficiario.pais = pais;
       this.pais = pais;
     }
-
     if(tipoDocumento.idTipoDocumento == 1) {
       this.verElementosComplemento = true;
       this.verElementosExpedido = true;
-
       console.log(this.beneficiario.extension)
     } else if(tipoDocumento.idTipoDocumento == 5 || tipoDocumento.idTipoDocumento == 4){
       this.verElementosComplemento = true;
@@ -201,19 +228,16 @@ export class ActualizarDatosComponent implements OnInit {
       this.beneficiario.extension = '';
     }
   }
-
   compararTipoDocumento(o1: TipoDocumento, o2: TipoDocumento): boolean {
     return o1 === null || o2 === null || o1 === undefined || o2 === undefined
       ? false
       : o1.idTipoDocumento === o2.idTipoDocumento;
   }
-
   compararGenero(o1: Genero, o2: Genero): boolean {
     return o1 === null || o2 === null || o1 === undefined || o2 === undefined
       ? false
       : o1.idParametrica === o2.idParametrica;
   }
-
   compararPais(o1: Pais, o2: Pais): boolean {
     return o1 === null || o2 === null || o1 === undefined || o2 === undefined
       ? false

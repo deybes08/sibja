@@ -362,7 +362,7 @@ public class CronogramaGestacionalRestCtrl {
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
     }  
     
-    @GetMapping("/cronogramaGestacional/calculadora/{fechaControl}/{fechaUltimaMenstruacion}")
+    @GetMapping("/cronogramaGestacional/calculadora/{fechaControl}/{fechaUltimaMenstruacion}")   /// aqui 
     public ResponseEntity<?> showCronogramaCalculadora(@PathVariable String fechaControl,
                                             @PathVariable String fechaUltimaMenstruacion) {
                         

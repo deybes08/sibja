@@ -9,4 +9,6 @@ public interface IAsignacionCentroSaludService {
     public AsignacionCentroSalud findAsignacionCentroSalud(Long idPersona, Long idCentroSalud);
     
     public AsignacionCentroSalud findAsignacionIdCentroSalud( Long idCentroSalud);    
+    
+    public AsignacionCentroSalud findAsignacionIdCentroSaludValidacion( Long idCentroSalud);    
 }

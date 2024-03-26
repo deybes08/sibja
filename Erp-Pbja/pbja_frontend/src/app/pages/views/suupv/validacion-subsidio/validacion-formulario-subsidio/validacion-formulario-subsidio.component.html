@@ -123,6 +123,7 @@
           <div class="input-group">
             <label class="col-form-label text-right p-5"><span class="text-danger">*</span> Tipo Area : </label>
             <select class="form-control" [(ngModel)]="dFormularioNuevoSuppv.idParametrica" name="idParametrica" #idParametrica="ngModel"
+            (ngModelChange)="(updatePaquetesWara(dFormularioNuevoSuppv.paquetes,dFormularioNuevoSuppv.idParametrica))"
             [ngClass]="{'is-invalid animated shake': idParametrica?.errors && (idParametrica.touched || idParametrica.dirty) && formulario.submitted, 
                         'is-valid': idParametrica?.valid && idParametrica.touched || idParametrica.valid && formulario.submitted}" required>
 

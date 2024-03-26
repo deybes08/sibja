@@ -74,22 +74,22 @@ export class ListadoCalculosComponent implements OnInit {
     this.listarCalculos();
   }
 
-  revisarCalculo(mVerCalculo, item){
+ /* revisarCalculo(mVerCalculo, item){
     this.calculoElegido= item;
     this.ngModal.open(mVerCalculo, this.modalOptions);
     this.listarResultados();
-  }
+  }*/
 
   close() {
     this.ngModal.dismissAll();
   }
 
-  listarResultados(){
+ /* listarResultados(){
     this.carga=true;
     this.calculoService.getDetalleCalculoById(this.calculoElegido.idCalculo).subscribe((response) => {
       this.detalleCalculo = response;
       this.carga=false;
     });
-  }
+  }*/
 
 }
