@@ -19,11 +19,25 @@
             [(ngModel)]="month" name="month" (ngModelChange)="selectMonth(month);">
             </ng-multiselect-dropdown>
           </div>
-        </div>       
+        </div>  
         
-        <div class="col-md-5">
+        <div class="col-md-2 p-l-5 p-r-5"> 
+          <div class="form-group">
+            <label class="col-form-label font-weight-bold text-right p-r-5">Brigada : </label>
+            <ng-multiselect-dropdown [placeholder]="'Selecione Brigada'" [settings]="dropdownSettingsBrigade" [data]="dbrigades"
+            [(ngModel)]="brigade" name="brigade" (ngModelChange)="selectBrigades(brigade);">
+            </ng-multiselect-dropdown>
+          </div>
+        </div> 
 
-        </div>
+        <div class="col-md-3 p-l-5 p-r-5"> 
+          <div class="form-group">
+            <label class="col-form-label font-weight-bold text-right p-r-5">Estado Paquete : </label>
+            <ng-multiselect-dropdown [placeholder]="'Selecione Estado Paquete'" [settings]="dropdownSettingsPackageStatus" [data]="packageStatuss"
+            [(ngModel)]="packageStatus" name="packageStatus" (ngModelChange)="selectPackageStatus(packageStatus);">
+            </ng-multiselect-dropdown>
+          </div>
+        </div>         
                   
         <div class="col-md-3 text-right">
           <button class="btn btn-danger m-l-5" type="button" (click)="getCargarReporte('pdf')" title="Generar Pdf"><i class="fa fa-file-pdf"></i> Pdf </button>   
@@ -34,8 +48,8 @@
 
       <div class="row-fluid p-b-5">
         <span class="p-l-5">
-          <p *ngIf="!mostrar" (click)="showDetails()" class="m-b-0 label label-info f-s-13"> <i class="fa-plus-circle"></i> Mostrar Mas Detalles </p>
-          <p *ngIf="mostrar" (click)="showDetails()" class="m-b-0 label label-warning f-s-13"> <i class="fa-minus-circle"></i> Ocultar Detalles </p>
+          <p *ngIf="!mostrar" (click)="showDetails()" class="m-b-0 label label-info f-s-13"> <i class="fas fa-plus-circle"></i> Mostrar Mas Detalles </p>
+          <p *ngIf="mostrar" (click)="showDetails()" class="m-b-0 label label-warning f-s-13"> <i class="fas fa-minus-circle"></i> Ocultar Detalles </p>
         </span>  
       </div>
 
@@ -90,7 +104,7 @@
           </div>
         </div> 
 
-        <div class="col-md-5 p-l-5 p-r-5"> 
+        <div class="col-md-4 p-l-5 p-r-5"> 
           <div class="form-group">
             <label class="col-form-label font-weight-bold text-right p-r-5">Centro de Salud : </label>
             <ng-multiselect-dropdown [placeholder]="'Selecione Centro de Salud'" [settings]="dropdownSettingsHealthCenter" [data]="dhealthCenters"

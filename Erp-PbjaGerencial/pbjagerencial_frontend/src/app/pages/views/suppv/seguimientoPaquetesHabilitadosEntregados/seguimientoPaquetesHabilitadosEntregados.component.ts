@@ -1,7 +1,7 @@
 import { SuppvDTOService } from './../../services/suppv/suppvDTO.service';
 import { Component, OnInit } from '@angular/core';
 import { NgbDateStruct, NgbModal, NgbModalOptions, NgbCalendar, NgbDate, NgbDatepickerI18n } from '@ng-bootstrap/ng-bootstrap';
-import { danio, ddia, dfechafin, dfechainicio, dmes, formatdatepicker,meses,verificadorFiltroReporte } from '../../../../config/constantes';
+import { danio, ddia, dfechafin, dfechainicio, dmes, formatdatepicker,meses,quitarAcentos,verificadorFiltroReporte, brigade, packageStatus } from '../../../../config/constantes';
 import { ParametrosReporte } from '../../../../entities/parametrosReporte';
 import { LoginService } from '../../login/login.service';
 import { CustomDatepickerI18nService, I18n } from '../../services/datepicker-i18n.module';
@@ -38,6 +38,8 @@ export class SeguimientoPaquetesHabilitadosEntregadosComponent implements OnInit
   dropdownSettings:IDropdownSettings = {};
   dropdownSettingsYear:IDropdownSettings = {};
   dropdownSettingsMonth:IDropdownSettings = {};
+  dropdownSettingsBrigade:IDropdownSettings = {};
+  dropdownSettingsPackageStatus:IDropdownSettings = {};
   dropdownSettingsDepartment:IDropdownSettings = {};
   dropdownSettingsMunicipality:IDropdownSettings = {};
   dropdownSettingsHealthNetwork:IDropdownSettings = {};
@@ -54,6 +56,8 @@ export class SeguimientoPaquetesHabilitadosEntregadosComponent implements OnInit
 
   dyears: GestionSuppvDTO[];
   dmonths: string[];
+  dbrigades: string[];
+  packageStatuss: string[];
   ddepartments: Departamento[];
   dmunicipalitys: Municipio[];
   dhealthNetworks: RedSalud[];
@@ -84,6 +88,8 @@ export class SeguimientoPaquetesHabilitadosEntregadosComponent implements OnInit
 
       this.dropdownSettingsYear = {...this.dropdownSettings, idField:'gestion', textField:'gestion'};  
       this.dropdownSettingsMonth = {...this.dropdownSettings, idField:'id', textField:'desc'};  
+      this.dropdownSettingsBrigade = {...this.dropdownSettings, idField:'id', textField:'desc'};  
+      this.dropdownSettingsPackageStatus = {...this.dropdownSettings, idField:'id', textField:'desc'};  
       this.dropdownSettingsDepartment = {...this.dropdownSettings, idField:'codigo', textField:'descripcion'};      
       this.dropdownSettingsMunicipality = {...this.dropdownSettings, idField:'codigo', textField:'descripcion'};    
       this.dropdownSettingsHealthNetwork = {...this.dropdownSettings, idField:'codigo', textField:'nombreRedSalud'};  
@@ -104,6 +110,8 @@ export class SeguimientoPaquetesHabilitadosEntregadosComponent implements OnInit
     this.suppvDTOService.getAllYearsSuppv().subscribe((response) => {
       this.dyears = response;
       this.dmonths = JSON.parse(meses);
+      this.dbrigades = JSON.parse(brigade);
+      this.packageStatuss = JSON.parse(packageStatus);
     });
   }
 
@@ -119,8 +127,20 @@ export class SeguimientoPaquetesHabilitadosEntregadosComponent implements OnInit
     }
   }
 
+  selectBrigades(dbrigade) {
+    if(dbrigade && Array.isArray(dbrigade)){
+      this.dparametrosReporte.dbrigade = dbrigade.map(data => data.id);
+    }
+  }
+
+  selectPackageStatus(dpackageStatus) {
+    if(dpackageStatus && Array.isArray(dpackageStatus)){
+      this.dparametrosReporte.dpackageStatus = dpackageStatus.map(data => data.id);
+    }
+  }
+
   showDetails(){
-    this.dmunicipalitys = new Array();
+    this.dmunicipalitys = [];
     this.dhealthNetworks = [];
     this.dhealthSectors = [];
     this.dhealthLevels = [];
@@ -164,21 +184,24 @@ export class SeguimientoPaquetesHabilitadosEntregadosComponent implements OnInit
       this.dparametrosReporte.dhealthNetwork = dhealthNetwork.map(data => data.codigo);
       this.centroSaludService.getAllHealthCenterAssignedByCodeHealthNetwork(this.dparametrosReporte.dhealthNetwork).subscribe((response) => {
         this.dhealthCenters = response;        
-        this.dhealthSectors = this.dhealthCenters.map(data => data.subsector);
-        this.dhealthLevels = this.dhealthCenters.map(data => data.nivel);
+        this.dhealthSectors = this.dhealthCenters.map(data => quitarAcentos(data.subsector));
+        this.dhealthSectors = this.dhealthSectors.filter((elemento, index, arr) => arr.indexOf(elemento) === index);
+
+        this.dhealthLevels = this.dhealthCenters.map(data => quitarAcentos(data.nivel));
+        this.dhealthLevels = this.dhealthLevels.filter((elemento, index, arr) => arr.indexOf(elemento) === index);
       });
     }
   }
   
   selectHealthSector(dhealthSector) {
     if(dhealthSector && Array.isArray(dhealthSector)){
-      this.dparametrosReporte.dhealthSector = dhealthSector.map(data => data.sector);
+      this.dparametrosReporte.dhealthSector = dhealthSector;
     }
   }
   
   selectHealthLevel(dhealthLevel) {
     if(dhealthLevel && Array.isArray(dhealthLevel)){
-      this.dparametrosReporte.dhealthLevel = dhealthLevel.map(data => data.nivel);
+      this.dparametrosReporte.dhealthLevel = dhealthLevel;
     }
   }
 

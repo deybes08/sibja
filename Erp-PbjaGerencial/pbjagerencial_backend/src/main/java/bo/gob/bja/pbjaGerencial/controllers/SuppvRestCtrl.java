@@ -156,11 +156,11 @@ public class SuppvRestCtrl {
         
     	System.out.println("recibiendo datos");
     	System.out.println(parametrosReporte.getDyear());
-    	System.out.println(parametrosReporte.getDhealthCenter());
+    	System.out.println(parametrosReporte.getDdepartament());
     	
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
         Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
-        Path reporte = Paths.get(rutareporte+"/suppv").resolve("SeguimientoPaquetesHabilitadosEntregadosSuppv.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte+"/suppv").resolve("pruebaArrays.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
@@ -170,8 +170,7 @@ public class SuppvRestCtrl {
         datos.put("dirlogopie", dirlogopie.toString());
         datos.put("format", parametrosReporte.getTipo());        
         datos.put("usuario", parametrosReporte.getUsuario());
-        datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
-        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin())); 
+        datos.put("miArray", parametrosReporte.getDdepartament());
 
         try (Connection conexion = primaryDataSource.getConnection();){
         	
