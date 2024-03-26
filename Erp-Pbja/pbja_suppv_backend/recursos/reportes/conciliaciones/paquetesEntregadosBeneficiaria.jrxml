@@ -569,7 +569,7 @@ order by ep.fecha_entrega,brigada, pe.primer_apellido asc]]>
 					<font size="6" isBold="false"/>
 					<paragraph firstLineIndent="0" leftIndent="0" rightIndent="2"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{brigada} == null ? "" : $F{brigada} ]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{brigada} == null ? "" : $F{brigada}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="yyyy/MM/dd">
 				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="18" y="0" width="40" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="3e440f88-4140-4ddd-a40c-1645ae6d82ba">
