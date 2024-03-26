@@ -45,7 +45,7 @@
                     </div>
                     
                     <div class="card-body"> 
-                        <div class="input-group mb-1" *ngIf="actividad.estadoActividad== 'PENDIENTE'">
+                        <div class="input-group mb-1">
                             <input 
                             [(ngModel)]="valorBusqueda"  
                             type="text" 
@@ -124,8 +124,7 @@
                                     <td>   
                                         <a 
                                         class="btn btn-sm btn-danger text-white" 
-                                        (click)="confirmarQuitarBeneficiario(confirmarQuitar,item)" 
-                                        *ngIf="actividad.estadoActividad== 'PENDIENTE'">
+                                        (click)="confirmarQuitarBeneficiario(confirmarQuitar,item)">
                                             <i class="fa fa-times"></i>
                                         </a>                   
                                     </td>

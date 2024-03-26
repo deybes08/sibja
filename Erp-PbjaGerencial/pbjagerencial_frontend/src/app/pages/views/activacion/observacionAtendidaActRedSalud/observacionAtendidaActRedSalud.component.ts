@@ -12,6 +12,7 @@ import { RedSaludService } from '../../services/redSalud/redSalud.service';
 import { UsuarioService } from '../../usuario/usuario.service';
 import { ActivacionService } from '../activacion.service';
 import { GestionActivacionDTO } from '../../../../entities/gestionActivacionDTO';
+import { DepartamentoService } from '../../services/departamento/departamento.service';
 
 @Component({
   selector: 'app-observacionAtendidaActRedSalud',
@@ -50,7 +51,7 @@ export class ObservacionAtendidaActRedSaludComponent implements OnInit {
   dgestion: string;
 
   constructor(private activacionService: ActivacionService, private loginService : LoginService,private usuarioService: UsuarioService,
-    private redSaludService: RedSaludService, private centroSaludService: CentroSaludService) {
+    private departamentoService: DepartamentoService, private redSaludService: RedSaludService, private centroSaludService: CentroSaludService) {
 
     }
 
@@ -89,7 +90,7 @@ export class ObservacionAtendidaActRedSaludComponent implements OnInit {
   }
 
   getDepartamentosUsuario(dusuario) { 
-    this.usuarioService.getAllDepartamentosUsuario(dusuario.idusuario)
+    this.departamentoService.getAllDepartamentosUsuario(dusuario.idusuario)
     .subscribe((response) => {
       this.ddepartamentos = response.departamentos;
     });

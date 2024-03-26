@@ -10,6 +10,7 @@ import { CustomDatepickerI18nService, I18n } from '../../services/datepicker-i18
 import { RedSaludService } from '../../services/redSalud/redSalud.service';
 import { UsuarioService } from '../../usuario/usuario.service';
 import { MonitoreoPagoService } from '../monitoreoPago.service';
+import { DepartamentoService } from '../../services/departamento/departamento.service';
 
 @Component({
   selector: 'app-monitoreoPagoRedSalud',
@@ -40,7 +41,7 @@ export class MonitoreoPagoRedSaludComponent implements OnInit {
   
   constructor(private monitoreoPagoService: MonitoreoPagoService, private loginService : LoginService,
     private redSaludService: RedSaludService, private calendar: NgbCalendar, private ngModal:NgbModal,
-    private usuarioService: UsuarioService) {
+    private departamentoService: DepartamentoService, private usuarioService: UsuarioService) {
       this.modalOptions = {
         backdrop: 'static',
         size:'xl',
@@ -60,7 +61,7 @@ export class MonitoreoPagoRedSaludComponent implements OnInit {
   }
 
   getDepartamentosUsuario(dusuario) { 
-    this.usuarioService.getAllDepartamentosUsuario(dusuario.idusuario)
+    this.departamentoService.getAllDepartamentosUsuario(dusuario.idusuario)
     .subscribe((response) => {
       this.ddepartamentos = response.departamentos;
     });

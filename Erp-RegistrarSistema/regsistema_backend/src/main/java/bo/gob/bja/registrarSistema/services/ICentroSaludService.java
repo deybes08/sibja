@@ -42,4 +42,6 @@ public interface ICentroSaludService {
     public List<CentroSalud> findByIdList(Long id);
     
    public List<CentroSalud> findAllHealthCenterAssignedRedHealth(Long idRedSalud);
+   
+   public List<CentroSalud> findAllHealthCenterAssignedByCodeHealthNetwork(List<String> codeHealthNetwork);
 }

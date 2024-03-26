@@ -394,7 +394,7 @@ public class PaqueteHabilitadoRestCtrl {
 
             TipoArea tipoArea = tipoAreaService.findById(paqueteHabilitadoDTO.getIdParametrica());
 
-            AsignacionCentroSalud asignacionCentroSalud = asignacionCentroSaludService.findAsignacionIdCentroSalud(paqueteHabilitadoDTO.getIdCentroSalud());
+            AsignacionCentroSalud asignacionCentroSalud = asignacionCentroSaludService.findAsignacionIdCentroSaludValidacion(paqueteHabilitadoDTO.getIdCentroSalud());
             ControlSubsidio controlSubsidio = controlSubsidioService
                     .findById(paqueteHabilitadoDTO.getIdControlSubsidio());
 
@@ -452,7 +452,7 @@ public class PaqueteHabilitadoRestCtrl {
             try {
                 TipoArea tipoArea = tipoAreaService.findById(paquetehabilitadoDTO.getIdParametrica());
                 Subsidio subsidio = subsidioService.findById(paquetehabilitadoDTO.getIdSubsidio());
-                AsignacionCentroSalud asignacionCentroSalud = asignacionCentroSaludService.findAsignacionIdCentroSalud(paquetehabilitadoDTO.getIdCentroSalud());
+                AsignacionCentroSalud asignacionCentroSalud = asignacionCentroSaludService.findAsignacionIdCentroSaludValidacion(paquetehabilitadoDTO.getIdCentroSalud());
 
                 controlSubsidio.setEstadoRegistro(true);
                 controlSubsidio.setEstadoControlSubsidio("HABILITADO");

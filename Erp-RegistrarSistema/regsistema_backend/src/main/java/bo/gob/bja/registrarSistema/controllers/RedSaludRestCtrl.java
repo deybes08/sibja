@@ -136,4 +136,9 @@ public class RedSaludRestCtrl {
     public List<RedSalud> findAllHealthRedAssignedDepartamento(@PathVariable Long idDepartamento){
         return redSaludService.findAllHealthRedAssignedDepartamento(idDepartamento);
     }
+    
+    @PostMapping("/redSalud/healthNetworkAssignedByCodeMunicipality")
+    public List<RedSalud> findAllHealthNetworkAssignedByCodeMunicipality(@RequestBody List<String> codeMunicipality){
+        return redSaludService.findAllHealthNetworkAssignedByCodeMunicipality(codeMunicipality);
+    }
 }

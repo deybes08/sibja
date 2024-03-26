@@ -2,7 +2,7 @@
 <!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="paquetesEntregadosBeneficiariaExcel" pageWidth="792" pageHeight="612" orientation="Landscape" columnWidth="736" leftMargin="28" rightMargin="28" topMargin="28" bottomMargin="28" isIgnorePagination="true" uuid="96c6c665-4bf6-447a-8308-e0ceedd853bc">
 	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="SERVER_DESARRROLLO_PG"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="localhost-PG"/>
 	<property name="com.jaspersoft.studio.report.description" value=""/>
 	<property name="com.jaspersoft.studio.unit.topMargin" value="cm"/>
 	<property name="com.jaspersoft.studio.unit.bottomMargin" value="cm"/>
@@ -43,19 +43,12 @@
 	<parameter name="departamento" class="java.lang.String">
 		<defaultValueExpression><![CDATA['9']]></defaultValueExpression>
 	</parameter>
-	<parameter name="redSalud" class="java.lang.String">
-		<defaultValueExpression><![CDATA['%']]></defaultValueExpression>
-	</parameter>
-	<parameter name="centroSalud" class="java.lang.String">
-		<defaultValueExpression><![CDATA['%']]></defaultValueExpression>
-	</parameter>
 	<queryString language="SQL">
-		<![CDATA[select d.codigo as cod_Dep, d.descripcion as departamento, m.codigo as cod_Mun, m.descripcion as municipio, rs.codigo as cod_RedSalud, 
-rs.nombre_red_salud as red_de_Salud, csl.codigo as cod_CentroSalud, csl.nombre_centro_salud as centro_de_Salud, ep.fecha_entrega,
+		<![CDATA[select d.codigo as cod_Dep, d.descripcion as departamento, m.codigo as cod_Mun, m.descripcion as municipio, ep.fecha_entrega,
 pds.nombre as punto_Sedem, case when ph.id_parametrica = 24 then 'RURAL' when ph.id_parametrica = 25 then 'URBANO' end as  area,
 case when cs.primera_habilitacion = true then 'NUEVA' when cs.primera_habilitacion = false then 'ANTIGUA' end as  consulta,
---case when ep.entregado_brigada  = true then 'SI' when ep.entregado_brigada  = false then 'NO' end as  Brigada,
-a.lugar as brigada, pe.primer_apellido, pe.segundo_apellido, pe.tercer_apellido, pe.nombres,pe.nro_documento, ph.numero_paquete, 
+case when ep.entregado_brigada  = true then 'SI' when ep.entregado_brigada  = false then '' end as  brigada,
+pe.primer_apellido, pe.segundo_apellido, pe.tercer_apellido, pe.nombres,pe.nro_documento, ph.numero_paquete, 
 cast(pe.fecha_nacimiento as date) as fecha_nacimiento
 from   nucleo_bono.embarazo e 
     inner join nucleo_bono.beneficiario_condicion bc on e.id_beneficiario_condicion = bc.id_beneficiario_condicion 
@@ -69,16 +62,12 @@ from   nucleo_bono.embarazo e
     inner join nucleo.municipio m on pds.id_municipio = m.id_municipio
     inner join nucleo.provincia p on m.id_provincia = p.id_provincia 
     inner join nucleo.departamento d on p.id_departamento = d.id_departamento     
-    inner join rrhh.asignacion_centro_salud acs on  acs.id_asignacion_centrosalud = ph.id_asignacion_centrosalud
-    inner join nucleo.centro_salud csl on csl.id_centro_salud  = acs.id_centro_salud
-    inner join nucleo.asignacion_redsalud_centrosalud arc on arc.id_centro_salud = csl.id_centro_salud and arc.estado
-	inner join nucleo.red_salud rs on rs.id_red_salud = arc.id_red_salud	
-	left join subsidio.actividad_beneficiaria ab on ab.id_persona = pe.idpersona 
-	left join subsidio.actividad a on a.id_actividad = ab.id_actividad and a.estado_actividad != 'ANULADO' 
-	and ph.fecha_vigente between  a.desde  and  $P{fechaFin} 
-	and a.fecha_creacion >= $P{fechaInicio} and a.fecha_modificacion <= $P{fechaFin} 
 where not ep.fecha_entrega is null and ep.fecha_entrega between $P{fechaInicio} and $P{fechaFin} and ep.estado_registro 
-and d.codigo ilike LTRIM($P{departamento})  and rs.codigo ilike LTRIM($P{redSalud})and csl.codigo ilike LTRIM($P{centroSalud})
+and d.codigo ilike LTRIM($P{departamento})
+group by d.codigo, d.descripcion, m.codigo, m.descripcion,
+ep.fecha_entrega, pds.codigo, pds.nombre, ph.id_parametrica, cs.primera_habilitacion, ep.entregado_brigada, pe.nombres, 
+pe.primer_apellido, pe.segundo_apellido, pe.tercer_apellido, pe.nro_documento, ph.numero_paquete, pe.fecha_nacimiento,
+pe.idpersona
 order by ep.fecha_entrega,brigada, pe.primer_apellido asc]]>
 	</queryString>
 	<field name="cod_dep" class="java.lang.String">
@@ -100,26 +89,6 @@ order by ep.fecha_entrega,brigada, pe.primer_apellido asc]]>
 		<property name="com.jaspersoft.studio.field.name" value="municipio"/>
 		<property name="com.jaspersoft.studio.field.label" value="municipio"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="municipio"/>
-	</field>
-	<field name="cod_redsalud" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="cod_redsalud"/>
-		<property name="com.jaspersoft.studio.field.label" value="cod_redsalud"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="red_salud"/>
-	</field>
-	<field name="red_de_salud" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="red_de_salud"/>
-		<property name="com.jaspersoft.studio.field.label" value="red_de_salud"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="red_salud"/>
-	</field>
-	<field name="cod_centrosalud" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="cod_centrosalud"/>
-		<property name="com.jaspersoft.studio.field.label" value="cod_centrosalud"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="centro_salud"/>
-	</field>
-	<field name="centro_de_salud" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="centro_de_salud"/>
-		<property name="com.jaspersoft.studio.field.label" value="centro_de_salud"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="centro_salud"/>
 	</field>
 	<field name="fecha_entrega" class="java.sql.Date">
 		<property name="com.jaspersoft.studio.field.name" value="fecha_entrega"/>

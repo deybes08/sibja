@@ -8,6 +8,7 @@ import { LoginService } from '../../login/login.service';
 import { CustomDatepickerI18nService, I18n } from '../../services/datepicker-i18n.module';
 import { UsuarioService } from '../../usuario/usuario.service';
 import { MonitoreoPagoService } from '../monitoreoPago.service';
+import { DepartamentoService } from '../../services/departamento/departamento.service';
 
 @Component({
   selector: 'app-monitoreoPagoDepartamento',
@@ -35,7 +36,7 @@ export class MonitoreoPagoDepartamentoComponent implements OnInit {
   dusuario: Usuario = new Usuario();
   
   constructor(private monitoreoPagoService: MonitoreoPagoService, private loginService : LoginService, 
-    private calendar: NgbCalendar, private ngModal:NgbModal,private usuarioService: UsuarioService) {
+    private departamentoService: DepartamentoService, private calendar: NgbCalendar, private ngModal:NgbModal,private usuarioService: UsuarioService) {
       this.modalOptions = {
         backdrop: 'static',
         size:'xl',
@@ -55,7 +56,7 @@ export class MonitoreoPagoDepartamentoComponent implements OnInit {
   }
 
   getDepartamentosUsuario(dusuario) { 
-    this.usuarioService.getAllDepartamentosUsuario(dusuario.idusuario)
+    this.departamentoService.getAllDepartamentosUsuario(dusuario.idusuario)
     .subscribe((response) => {
       this.ddepartamentos = response.departamentos;
     });

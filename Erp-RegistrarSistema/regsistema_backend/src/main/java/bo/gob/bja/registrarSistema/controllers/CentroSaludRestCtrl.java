@@ -235,4 +235,9 @@ public class CentroSaludRestCtrl {
         return centroSaludService.findAllHealthCenterAssignedRedHealth(idRedSalud);
     }   
     
+    @PostMapping("/centroSalud/healthCenterAssignedByCodeHealthNetwork")
+    public List<CentroSalud> findAllHealthCenterAssignedByCodeHealthNetwork(@RequestBody List<String> codeHealthNetwork) {
+        return centroSaludService.findAllHealthCenterAssignedByCodeHealthNetwork(codeHealthNetwork);
+    }   
+    
 }

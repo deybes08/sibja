@@ -38,7 +38,7 @@ import { CentroSalud } from '../../../../../entities/centroSalud';
 import { PaqueteMigradoService } from './../../../services/paqueteMigrado/paqueteMigrado.service';
 import { PaqueteMigrado } from './../../../../../entities/suppv/paqueteMigrado';
 import { TipoEdadGestacional } from '../../../../../entities/suppv/TipoEdadGestacional';
-import { dfechaActual } from '../../../../../config/constantes';
+import { dfechaActual, fecha, sumarDias } from '../../../../../config/constantes';
 import { TipoEmbarazo } from '../../../../../entities/bja/tipoEmbarazo';
 import { TipoEmbarazoService } from '../../tipo-embarazo/tipo-embarazo.service';
 import { TipoEdadGestacionalService } from '../../tipo-edad-gestacional/tipo-edad-gestacional.service';
@@ -386,28 +386,59 @@ export class ValidacionFormularioSubsidioComponent implements OnInit {
     this.addDatosMigracion(formulario,paq);
 
     let paquete = {};
+    let cronogramaPaquete = null;
+    let verificador = 0;
     for (let i = 0; i < this.dtipoEdadGestacionals.length; i++) {
-      var cronogramaPaquete = null;
       this.cronogramaGestacionalService.getCronogramaxTipo(fechaControl, formulario.fum, this.dtipoEdadGestacionals[i].nombreTipo).subscribe((response) => {
         if(response.codigo == 1){
           cronogramaPaquete = response.cronogramaGestacional.find(data => data.nroPaquete == paq && data.fechaControl == fechaControl)
-
-          if(cronogramaPaquete != null){
+          if(cronogramaPaquete != undefined && verificador==0){
             this.dcronogramas = response.cronogramaGestacional;
-
             const idCentroSalud = (this.dcentroSaluds.find(data => data.codigo == formulario.codigoCentroSalud)).idCentroSalud;
             paquete = {nroPaq:paq, fechaControl:fechaControl, idCentroSalud: idCentroSalud,establecimiento:formulario.centroSalud, medico:formulario.medico, tipoCalculo:this.dtipoEdadGestacionals[i].nombreTipo};
 
-            this.agregarCronogramaPaquete(cronogramaPaquete, paquete, paq);
             i = this.dtipoEdadGestacionals.length;
+            verificador = 1;
+            this.agregarCronogramaPaquete(cronogramaPaquete, paquete, paq);            
           }
-
         }else{
-          if(i == (this.dtipoEdadGestacionals.length - 1)){
-            //swal.fire('Alerta!', response.mensaje, 'warning');
-            console.info('La fecha de control no pertenece al Cronograma:', fechaControl + '-' + this.dtipoEdadGestacionals[i].nombreTipo);
+          if(cronogramaPaquete == null && verificador==0){
+            console.info('La fecha de control no pertenece a ningun Cronograma registrado:', fechaControl);
+            i = this.dtipoEdadGestacionals.length;
+            this.agregarCrononogramaPaqueteWARA(cronogramaPaquete,formulario, fechaControl, paq);
+            verificador = 1;
+          }          
+        }
+        if(i == (this.dtipoEdadGestacionals.length-1) && cronogramaPaquete == undefined && verificador==0){
+          console.info('La fecha de control no pertenece al nro de paquete seleccionado dentro del Cronograma:', fechaControl);
+          if(this.dFormularioNuevoSuppv.paquetes.find(data => data.nroPaquete == paq && data.fechaControl == fechaControl) === undefined){
+              i = this.dtipoEdadGestacionals.length;
+              this.agregarCrononogramaPaqueteWARA(cronogramaPaquete,formulario, fechaControl, paq);
+              verificador = 1;
           }
         }
+      });
+    }
+  }
+
+  agregarCrononogramaPaqueteWARA(cronogramaPaquete,formulario, fechaControl, paq){
+    let paquete = {};
+    if(cronogramaPaquete == null){
+      this.cronogramaGestacionalService.getCronogramaxTipo(fechaControl, formulario.fum, 'SEMANAL-OFICIAL').subscribe((response) => {
+       cronogramaPaquete = response.cronogramaGestacional.find(data => data.nroPaquete == paq)
+       cronogramaPaquete.fechaControl = fechaControl;                 
+       for (let p = 0; p < response.cronogramaGestacional.length; p++) {
+         if(paq === response.cronogramaGestacional[p].nroPaquete){
+           response.cronogramaGestacional[p].fechaControl = fechaControl;
+         }else{
+           response.cronogramaGestacional[p].fechaControl = null;
+         }
+       }
+       this.dcronogramas = response.cronogramaGestacional; 
+       const idCentroSalud = (this.dcentroSaluds.find(data => data.codigo == formulario.codigoCentroSalud)).idCentroSalud;
+       paquete = {nroPaq:paq, fechaControl:fechaControl, idCentroSalud: idCentroSalud,establecimiento:formulario.centroSalud, medico:formulario.medico, tipoCalculo:'WARA'};
+
+       this.agregarCronogramaPaquete(cronogramaPaquete, paquete, paq);
       });
     }
   }
@@ -448,6 +479,19 @@ export class ValidacionFormularioSubsidioComponent implements OnInit {
       this.ddatosMigracions.splice(datoMigracionindex,0,{formulario,nroPaq:nropaq});
     }else{
       this.ddatosMigracions.push({formulario,nroPaq:nropaq});
+    }
+  }
+
+  updatePaquetesWara(paquetes,idparametrica){
+    let dias ;
+    if(idparametrica == 24){dias=90;}else{dias=45;}
+    for (let a = 0; a < paquetes.length; a++) {
+      for (let b = 0; b < this.cronograma.length; b++) {
+        if(paquetes[a].nroPaq == this.cronograma[b].nroPaquete && paquetes[a].tipoCalculo == 'WARA'){
+          this.cronograma[b].desde = this.cronograma[b].fechaControl;
+          this.cronograma[b].hasta = fecha(sumarDias(this.cronograma[b].fechaControl,dias));
+        }
+      }
     }
   }
 
@@ -518,7 +562,6 @@ export class ValidacionFormularioSubsidioComponent implements OnInit {
     })
 
     this.dpaquete = this.dFormularioNuevoSuppv.paquetes.find(data => data.nroPaq <= 4);
-
     this.embarazo.fechaControl = this.dpaquete.fechaControl;
     this.embarazo.idPersona = this.beneficiario.idpersona;
 
