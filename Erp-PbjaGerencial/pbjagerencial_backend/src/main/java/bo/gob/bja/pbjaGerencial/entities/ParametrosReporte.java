@@ -1,5 +1,7 @@
 package bo.gob.bja.pbjaGerencial.entities;
 
+import java.util.List;
+
 import lombok.Data;
 
 @Data
@@ -22,5 +24,16 @@ public class ParametrosReporte{
     private String obsTitular;    
     private String tipoActivacion;
     private String activacion;
+    
+    private List<String> dyear;
+    private List<String> dmonth;
+    private List<String> dbrigade;
+    private List<String> dpackageStatus;
+    private List<String> ddepartament;
+    private List<String> dmunicipality;
+    private List<String> dhealthNetwork;
+    private List<String> dhealthSector;
+    private List<String> dhealthLevel;
+    private List<String> dhealthCenter;
 
 }

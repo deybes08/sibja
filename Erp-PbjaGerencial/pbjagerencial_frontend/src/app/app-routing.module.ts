@@ -35,6 +35,7 @@ import { DetalleActivacionBeneficiarioComponent } from './pages/views/activacion
 import { NuevosPaquetesHabilitadosComponent } from './pages/views/suppv/nuevos-paquetes-habilitados/nuevos-paquetes-habilitados.component';
 import { SeguimientoPaquetesHabilitadosComponent } from './pages/views/suppv/seguimiento-paquetes-habilitados/seguimiento-paquetes-habilitados.component';
 import { ObservacionAtendidaActResumenComponent } from './pages/views/activacion/observacionAtendidaActResumen/observacionAtendidaActResumen.component';
+import { SeguimientoPaquetesHabilitadosEntregadosComponent } from './pages/views/suppv/seguimientoPaquetesHabilitadosEntregados/seguimientoPaquetesHabilitadosEntregados.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -75,6 +76,7 @@ const routes: Routes = [
   //suppv
   { path: 'nuevosPaquetesHabilitados', component: NuevosPaquetesHabilitadosComponent, canActivate:[AuthGuard], data: { title: 'Nuevos Paquetes Habilitados Suppv' } },
   { path: 'seguimientoPaquetesHabilitados', component: SeguimientoPaquetesHabilitadosComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento Paquetes Habilitados Suppv' } },
+  { path: 'seguimientoPaquetesHabilitadosEntregados', component: SeguimientoPaquetesHabilitadosEntregadosComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento Paquetes Habilitados Entregados Suppv' } },
 
 ];
 

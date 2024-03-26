@@ -13,6 +13,7 @@ import { CentroSaludService } from '../../services/centroSalud/centroSalud.servi
 import { RedSaludService } from '../../services/redSalud/redSalud.service';
 import { UsuarioService } from '../../usuario/usuario.service';
 import { ActivacionService } from '../activacion.service';
+import { DepartamentoService } from '../../services/departamento/departamento.service';
 
 @Component({
   selector: 'app-seguimientoObservacionAct',
@@ -52,7 +53,7 @@ export class SeguimientoObservacionActComponent implements OnInit {
   dObsActivacion: ObsActivacionDTO;
 
   constructor(private activacionService: ActivacionService, private loginService : LoginService,private usuarioService: UsuarioService,
-    private redSaludService: RedSaludService, private centroSaludService: CentroSaludService) {
+    private departamentoService: DepartamentoService, private redSaludService: RedSaludService, private centroSaludService: CentroSaludService) {
     }
 
   ngOnInit() {   
@@ -107,7 +108,7 @@ export class SeguimientoObservacionActComponent implements OnInit {
   }
 
   getDepartamentosUsuario(dusuario) { 
-    this.usuarioService.getAllDepartamentosUsuario(dusuario.idusuario)
+    this.departamentoService.getAllDepartamentosUsuario(dusuario.idusuario)
     .subscribe((response) => {
       this.ddepartamentos = response.departamentos;
     });

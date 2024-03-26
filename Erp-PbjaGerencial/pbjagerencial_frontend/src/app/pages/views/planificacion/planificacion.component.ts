@@ -15,6 +15,7 @@ import { ProvinciaService } from '../services/provincia/provincia.service';
 import { RedSaludService } from '../services/redSalud/redSalud.service';
 import { UsuarioService } from '../usuario/usuario.service';
 import { PlanificacionService } from './planificacion.service';
+import { DepartamentoService } from '../services/departamento/departamento.service';
 @Component({
   selector: 'app-planificacion',
   templateUrl: './planificacion.component.html'
@@ -49,7 +50,7 @@ export class PlanificacionComponent implements OnInit {
 
   constructor(private planificacionService: PlanificacionService, private loginService : LoginService, 
     private provinciaService: ProvinciaService,private municipioService: MunicipioService,private redSaludService: RedSaludService,
-    private centroSaludService: CentroSaludService, private ngModal:NgbModal,private usuarioService: UsuarioService) {
+    private departamentoService: DepartamentoService, private centroSaludService: CentroSaludService, private ngModal:NgbModal,private usuarioService: UsuarioService) {
       this.modalOptions = {
         backdrop: 'static',
         size:'xl',
@@ -68,7 +69,7 @@ export class PlanificacionComponent implements OnInit {
   }
 
   getDepartamentosUsuario(dusuario) { 
-    this.usuarioService.getAllDepartamentosUsuario(dusuario.idusuario)
+    this.departamentoService.getAllDepartamentosUsuario(dusuario.idusuario)
     .subscribe((response) => {
       this.ddepartamentos = response.departamentos;
     });

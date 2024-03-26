@@ -57,6 +57,11 @@ public class RedSaludServiceImpl implements IRedSaludService{
 	public List<RedSalud> findAllHealthRedAssignedDepartamento(Long idDepartamento) {
 		return redSaludDao.findAllHealthRedAssignedDepartamento(idDepartamento);
 	}
+
+	@Override
+	public List<RedSalud> findAllHealthNetworkAssignedByCodeMunicipality(List<String> codeMunicipality) {
+		return redSaludDao.findAllHealthNetworkAssignedByCodeMunicipality(codeMunicipality);
+	}
     
 
 }
