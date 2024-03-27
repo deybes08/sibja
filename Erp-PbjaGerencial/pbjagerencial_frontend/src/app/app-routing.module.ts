@@ -84,6 +84,7 @@ const routes: Routes = [
   { path: 'paquetesEntregados', component: PaquetesEntregadosComponent, canActivate:[AuthGuard], data: { title: 'Paquetes Entregados SUPPV' } },
   { path: 'montoInversionPaquetesHabilitadosEntregados', component: MontoInversionPaquetesHabilitadosEntregadosComponent, canActivate:[AuthGuard], data: { title: 'Monto Inversion Paquetes Habilitados - Entregados SUPPV' } },
 
+  
 ];
 
 @NgModule({

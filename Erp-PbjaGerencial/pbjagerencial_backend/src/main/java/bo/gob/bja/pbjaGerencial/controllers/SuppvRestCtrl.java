@@ -623,6 +623,7 @@ public class SuppvRestCtrl {
         datos.put("brigada", parametrosReporte.getDbrigade());
         datos.put("estado", parametrosReporte.getDpackageStatus());
             
+        
         try (Connection conexion = primaryDataSource.getConnection();){
         	
         	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);   
