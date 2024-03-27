@@ -61,7 +61,7 @@ export class PlanificacionComponent implements OnInit {
 
   ngOnInit() {    
 
-    this.dgestions = JSON.parse(gestiones);
+    this.dgestions = gestiones();
     this.dmeses = JSON.parse(meses);
 
     this.dusuario = JSON.parse(this.loginService.leerCookie('usuario')) as Usuario;

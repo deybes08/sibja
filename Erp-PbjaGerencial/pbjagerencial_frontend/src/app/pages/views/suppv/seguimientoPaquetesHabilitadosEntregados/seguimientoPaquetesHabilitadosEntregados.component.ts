@@ -117,7 +117,7 @@ export class SeguimientoPaquetesHabilitadosEntregadosComponent implements OnInit
 
   selectYear(dyear) {
     if(dyear && Array.isArray(dyear)){
-      this.dparametrosReporte.dyear = dyear.map(data => data.gestion);
+      this.dparametrosReporte.dyear = dyear.map(data => parseInt(data.gestion));
     }
   }
   

@@ -18,7 +18,7 @@ export class ParametrosReporte {
     tipoActivacion: string;
     activacion: string;
 
-    dyear: string[];
+    dyear: number[];
     dmonth: number[];
     ddepartament: string[];
     dmunicipality: string[];

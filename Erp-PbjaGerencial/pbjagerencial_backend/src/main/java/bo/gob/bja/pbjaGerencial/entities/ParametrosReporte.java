@@ -25,7 +25,7 @@ public class ParametrosReporte{
     private String tipoActivacion;
     private String activacion;
     
-    private List<String> dyear;
+    private List<Integer> dyear;
     private List<Integer> dmonth;
     private List<String> dbrigade;
     private List<String> dpackageStatus;
