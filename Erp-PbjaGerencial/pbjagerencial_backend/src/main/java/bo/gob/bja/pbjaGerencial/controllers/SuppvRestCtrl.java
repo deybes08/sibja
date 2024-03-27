@@ -155,7 +155,7 @@ public class SuppvRestCtrl {
     public void seguimientoPaquetesHabilitadosEntregados(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
         
     	System.out.println("recibiendo datos");
-    	System.out.println(parametrosReporte.getDyear());
+    	System.out.println("mis datos "+ parametrosReporte.getDyear());
     	System.out.println(parametrosReporte.getDmonth());
     	
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  

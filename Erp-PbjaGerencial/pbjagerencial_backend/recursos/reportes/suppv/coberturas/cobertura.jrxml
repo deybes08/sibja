@@ -7,14 +7,23 @@
 	<property name="com.jaspersoft.studio.property.dataset.dialog.DatasetDialog.sash.w1" value="633"/>
 	<property name="com.jaspersoft.studio.property.dataset.dialog.DatasetDialog.sash.w2" value="353"/>
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="coberturas\DataAdapter.jrdax"/>
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
 	<subDataset name="Dataset1" uuid="27274b69-a5e8-4cfc-9abe-dc28669e5080">
 		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 		<queryString>
 			<![CDATA[]]>
 		</queryString>
 	</subDataset>
-	<parameter name="gestion" class="java.lang.Integer"/>
-	<parameter name="mes" class="java.lang.Integer"/>
+	<parameter name="gestion" class="java.util.List" nestedType="java.lang.Integer"/>
+	<parameter name="mes" class="java.util.List" nestedType="java.lang.Integer"/>
 	<parameter name="departamento" class="java.util.List" nestedType="java.lang.String"/>
 	<parameter name="municipio" class="java.util.List" nestedType="java.lang.String"/>
 	<parameter name="red" class="java.util.List" nestedType="java.lang.String"/>
@@ -27,27 +36,74 @@
 	<parameter name="estado" class="java.util.List" nestedType="java.lang.String"/>
 	<queryString language="plsql">
 		<![CDATA[select 
-       gestion,
-         case when mes=1 then 'ENERO' 
-              when mes=2 then 'FEBRERO' 
-              when mes =3 then 'MARZO'
-              when mes =4 then 'ABRIL'
-              when mes=2 then 'MAYO' 
-              when mes =3 then 'JUNIO'
-              when mes =4 then 'JULIO'
-              when mes=2 then 'AGOSTO' 
-              when mes =3 then 'SEPTIEMBRE'
-              when mes =4 then 'OCTUBRE'
-              when mes=2 then 'NOVIEMBRE' 
-              when mes =3 then 'DICIEMBRE'
+       SUM(cantidad_paquetes)as paquetes_entregados,estado,gestion,   
+            case when mes='1' then 'ENERO' 
+              when mes='2' then 'FEBRERO' 
+              when mes ='3' then 'MARZO'
+              when mes ='4' then 'ABRIL'
+              when mes='5' then 'MAYO' 
+              when mes ='6' then 'JUNIO'
+              when mes ='7' then 'JULIO'
+              when mes='8' then 'AGOSTO' 
+              when mes ='9' then 'SEPTIEMBRE'
+              when mes ='10' then 'OCTUBRE'
+              when mes='11' then 'NOVIEMBRE' 
+              when mes ='12' then 'DICIEMBRE'
                 end as mes 
-		FROM subsidio.v_cobertura vc
+		FROM subsidio.v_coberturas vc
 		WHERE 
-	 vc.gestion = $P{gestion}
-	 AND vc.mes = $P{mes}
-	
-	 group by gestion,mes]]>
+	$X{IN,vc.gestion,gestion} 
+	 AND $X{IN,vc.mes,mes} 
+	 AND $X{IN,vc.codigo_departamento,departamento} 
+	 AND $X{IN,vc.codigo_municipio,municipio} 
+	 AND $X{IN,vc.codigo_red,red} 
+	 AND $X{IN,vc.nivel,nivel} 
+	 AND $X{IN,vc.sector,sector} 
+	 AND $X{IN,vc.codigo_centro_salud,establecimiento_salud} 
+	 AND $X{IN,vc.estado,estado} 
+	 AND $X{IN,vc.entregado_brigada,brigada}
+	 and estado ='ENTREGADO'
+	 group by gestion,mes,estado	 
+	 union	 
+	 SELECT  SUM(cantidad_paquetes) as activos,estado,gestion,
+	  case when mes='1' then 'ENERO' 
+              when mes='2' then 'FEBRERO' 
+              when mes ='3' then 'MARZO'
+              when mes ='4' then 'ABRIL'
+              when mes='5' then 'MAYO' 
+              when mes ='6' then 'JUNIO'
+              when mes ='7' then 'JULIO'
+              when mes='8' then 'AGOSTO' 
+              when mes ='9' then 'SEPTIEMBRE'
+              when mes ='10' then 'OCTUBRE'
+              when mes='11' then 'NOVIEMBRE' 
+              when mes ='12' then 'DICIEMBRE'
+                end as mes 
+		FROM subsidio.v_coberturas vc
+		WHERE 
+		$X{IN,vc.gestion,gestion} 
+	 AND $X{IN,vc.mes,mes} 
+	 AND $X{IN,vc.codigo_departamento,departamento} 
+	 AND $X{IN,vc.codigo_municipio,municipio} 
+	 AND $X{IN,vc.codigo_red,red} 
+	 AND $X{IN,vc.nivel,nivel} 
+	 AND $X{IN,vc.sector,sector} 
+	 AND $X{IN,vc.codigo_centro_salud,establecimiento_salud} 
+	 AND $X{IN,vc.estado,estado} 
+	 AND $X{IN,vc.entregado_brigada,brigada}
+	 and estado ='ACTIVO'
+	 group by gestion,mes,estado
+	 ORDER BY gestion,mes]]>
 	</queryString>
+	<field name="paquetes_entregados" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="paquetes_entregados"/>
+		<property name="com.jaspersoft.studio.field.label" value="paquetes_entregados"/>
+	</field>
+	<field name="estado" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="estado"/>
+		<property name="com.jaspersoft.studio.field.label" value="estado"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="v_cobertura"/>
+	</field>
 	<field name="gestion" class="java.lang.Integer">
 		<property name="com.jaspersoft.studio.field.name" value="gestion"/>
 		<property name="com.jaspersoft.studio.field.label" value="gestion"/>
@@ -56,14 +112,19 @@
 	<field name="mes" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="mes"/>
 		<property name="com.jaspersoft.studio.field.label" value="mes"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="v_cobertura"/>
 	</field>
+	<variable name="contador" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$V{contador}+1]]></variableExpression>
+		<initialValueExpression><![CDATA[1]]></initialValueExpression>
+	</variable>
 	<background>
 		<band splitType="Stretch"/>
 	</background>
 	<pageHeader>
-		<band height="61" splitType="Stretch">
+		<band height="58" splitType="Stretch">
 			<frame>
-				<reportElement x="7" y="11" width="737" height="39" uuid="06ce9bb8-a078-46dc-84c1-3f11545c4286"/>
+				<reportElement x="0" y="11" width="750" height="39" uuid="06ce9bb8-a078-46dc-84c1-3f11545c4286"/>
 				<box leftPadding="0">
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -142,7 +203,7 @@
 					<imageExpression><![CDATA[$P{dirlogo}]]></imageExpression>
 				</image>
 				<textField>
-					<reportElement x="80" y="0" width="570" height="39" uuid="4b9fec45-359f-4a27-b7d9-78f82b44be31">
+					<reportElement x="79" y="0" width="570" height="39" uuid="4b9fec45-359f-4a27-b7d9-78f82b44be31">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<box>
@@ -153,18 +214,20 @@
 						<font isBold="true"/>
 					</textElement>
 					<textFieldExpression><![CDATA["COBERTURA POR DEPARTAMENTO-MUNICIPIO- ESTABLECIMIENTO DE SALUD "+
- "PAQUETES ENTREGADOS - PAQUETES ACTIVOS" +"\n"+" GESTION "+ $P{gestion}+ " MES "+$F{mes}]]></textFieldExpression>
+ "PAQUETES ENTREGADOS - PAQUETES ACTIVOS"]]></textFieldExpression>
 				</textField>
 			</frame>
 		</band>
 	</pageHeader>
 	<columnHeader>
-		<band splitType="Stretch"/>
+		<band splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</band>
 	</columnHeader>
 	<detail>
-		<band height="75">
+		<band height="118">
 			<subreport>
-				<reportElement x="7" y="2" width="737" height="68" uuid="d24779b0-b93a-4771-8681-da4da71d0cc7"/>
+				<reportElement x="0" y="0" width="750" height="100" uuid="b0c5b8c2-b778-4fe7-8c47-2a722932661b"/>
 				<subreportParameter name="gestion">
 					<subreportParameterExpression><![CDATA[$P{gestion}]]></subreportParameterExpression>
 				</subreportParameter>
@@ -196,12 +259,12 @@
 					<subreportParameterExpression><![CDATA[$P{estado}]]></subreportParameterExpression>
 				</subreportParameter>
 				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
-				<subreportExpression><![CDATA["coberturas/cobertura_detalle.jasper"]]></subreportExpression>
+				<subreportExpression><![CDATA["recursos/reportes/suppv/coberturas/cobertura_detalle.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="38">
+		<band height="40">
 			<subreport>
-				<reportElement x="488" y="2" width="190" height="36" uuid="2456dd35-d4c0-4d15-b732-4bd4da7e883f"/>
+				<reportElement x="480" y="4" width="190" height="36" uuid="2456dd35-d4c0-4d15-b732-4bd4da7e883f"/>
 				<subreportParameter name="brigada">
 					<subreportParameterExpression><![CDATA[$P{brigada}]]></subreportParameterExpression>
 				</subreportParameter>
@@ -233,7 +296,7 @@
 					<subreportParameterExpression><![CDATA[$P{sector}]]></subreportParameterExpression>
 				</subreportParameter>
 				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
-				<subreportExpression><![CDATA["coberturas/cobertura_entregado.jasper"]]></subreportExpression>
+				<subreportExpression><![CDATA["recursos/reportes/suppv/coberturas/cobertura_entregado.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 	</detail>
