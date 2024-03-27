@@ -186,4 +186,19 @@ public interface IPaqueteHabilitadoDao extends JpaRepository<PaqueteHabilitado, 
     		+ "and cs.fecha_control > cast(current_date - interval '12 month' as date)\n"
     		+ "order by ph.numero_paquete", nativeQuery = true)
     public List<Object[]> allPaquetesHabilitados(String nroDocumento, Date fechaNacimiento);
+
+	@Query(value = "select ph.*\n" + 
+				"from subsidio.paquete_habilitado ph \n" + 
+				"inner join subsidio.control_subsidio cs on ph.idcontrolsubsidio = cs.id_control_subsidio \n" + 
+				"inner join subsidio.subsidio s on s.id_subsidio = cs.idsubsidio\n" +
+				"inner join nucleo_bono.embarazo e on e.id_inscripcion = s.idinscripcion\n" +
+				"inner join nucleo_bono.beneficiario_condicion bc on e.id_beneficiario_condicion = bc.id_beneficiario_condicion \n" +
+				"inner join subsidio.actividad_beneficiaria ab on ab.id_persona = bc.idpersona\n" + 
+				"inner join subsidio.actividad a on a.id_actividad = ab.id_actividad \n" + 
+				"where ph.id_paquete_habilitado = :idPaquete\n" + 
+				"and ph.estado_registro and ph.estado = 'ACTIVO'\n" + 
+				"and cs.estado_registro and s.estado_registro \n" + 
+				"and bc.estado_registro and ab.estado_registro \n" +
+				"and current_date between a.desde and a.hasta ", nativeQuery = true)
+    public List<PaqueteHabilitado> verificarBrigadaActualParaEntrega(Long idPaquete);
 }

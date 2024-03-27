@@ -16,6 +16,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.sql.Date;
+import java.time.LocalDate;
 import java.time.LocalTime;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
@@ -43,37 +44,18 @@ public class EntregaPaqueteRestCtrl {
     @Operation(summary = "Este endpoint permite registrar la entrega de un paquete.")
     @PostMapping("/entregaPaquete")
     @ApiResponses(value = {
-        @ApiResponse(
-                responseCode = "200",
-                description = "Petición Correcta",
-                content = {
-                    @Content(mediaType = "application/json",
-                            schema = @Schema(implementation = EntregaPaqueteResponse.class))
-                }
-        ),
-        @ApiResponse(
-                responseCode = "401",
-                description = "Petición no autorizada",
-                content = {
+            @ApiResponse(responseCode = "200", description = "Petición Correcta", content = {
+                    @Content(mediaType = "application/json", schema = @Schema(implementation = EntregaPaqueteResponse.class))
+            }),
+            @ApiResponse(responseCode = "401", description = "Petición no autorizada", content = {
                     @Content(mediaType = "application/json")
-                }
-        ),
-        @ApiResponse(
-                responseCode = "400",
-                description = "Petición incorrecta",
-                content = {
-                    @Content(mediaType = "application/json",
-                            schema = @Schema(implementation = ServicesResponse.class))
-                }
-        ),
-        @ApiResponse(
-                responseCode = "500",
-                description = "Error en el procesamiento del servidor",
-                content = {
-                    @Content(mediaType = "application/json",
-                            schema = @Schema(implementation = ServicesResponse.class))
-                }
-        )
+            }),
+            @ApiResponse(responseCode = "400", description = "Petición incorrecta", content = {
+                    @Content(mediaType = "application/json", schema = @Schema(implementation = ServicesResponse.class))
+            }),
+            @ApiResponse(responseCode = "500", description = "Error en el procesamiento del servidor", content = {
+                    @Content(mediaType = "application/json", schema = @Schema(implementation = ServicesResponse.class))
+            })
     })
     public ResponseEntity<?> entregaPaquete(@RequestBody EntregaPaqueteDTO entregaPaquete) {
 
@@ -81,8 +63,9 @@ public class EntregaPaqueteRestCtrl {
         EntregaPaquete entregaPaqueteCast = new EntregaPaquete();
         ServicesResponse res = new ServicesResponse();
 
-        //todos los campos fueron enviados ?
-        if (entregaPaquete.getIdPuntoDistribucionSedem() == null || entregaPaquete.getIdPuntoDistribucionSedem().equals("")) {
+        // todos los campos fueron enviados ?
+        if (entregaPaquete.getIdPuntoDistribucionSedem() == null
+                || entregaPaquete.getIdPuntoDistribucionSedem().equals("")) {
             res.setCode("400");
             res.setMessage("El campo idPuntoDistribucionSedem es requerido");
             res.setState("WARNING");
@@ -92,7 +75,7 @@ public class EntregaPaqueteRestCtrl {
             res.setCode("400");
             res.setMessage("El campo idPaqueteHabilitado es requerido");
             res.setState("WARNING");
-            return new ResponseEntity<>(res, HttpStatus.BAD_REQUEST);            
+            return new ResponseEntity<>(res, HttpStatus.BAD_REQUEST);
         }
         if (entregaPaquete.getNroDistribucion() == null || entregaPaquete.getNroDistribucion().equals("")) {
             res.setCode("400");
@@ -106,7 +89,7 @@ public class EntregaPaqueteRestCtrl {
             res.setState("WARNING");
             return new ResponseEntity<>(res, HttpStatus.BAD_REQUEST);
         }
-        //valida tipo de campo
+        // valida tipo de campo
         if (!(entregaPaquete.getEntregadoBrigada() instanceof Boolean)) {
             res.setCode("400");
             res.setMessage("El campo entregadoBrigada debe ser de tipo Boolean");
@@ -120,7 +103,7 @@ public class EntregaPaqueteRestCtrl {
             return new ResponseEntity<>(res, HttpStatus.BAD_REQUEST);
         }
 
-        //la fecha tiene formato correcto
+        // la fecha tiene formato correcto
         try {
             Date.valueOf(entregaPaquete.getFechaEntrega());
         } catch (Exception e) {
@@ -129,7 +112,7 @@ public class EntregaPaqueteRestCtrl {
             res.setState("WARNING");
             return new ResponseEntity<>(res, HttpStatus.BAD_REQUEST);
         }
-        //la hora tiene formato correcto
+        // la hora tiene formato correcto
         try {
             LocalTime.of(entregaPaquete.getHoraEntrega().getHour(), entregaPaquete.getHoraEntrega().getMinute());
         } catch (Exception e) {
@@ -138,39 +121,58 @@ public class EntregaPaqueteRestCtrl {
             res.setState("WARNING");
             return new ResponseEntity<>(res, HttpStatus.BAD_REQUEST);
         }
-        //el nro de paquete ya fue entregado?
+        // el nro de paquete ya fue entregado?
         if (verificarPaqueteEntregado(entregaPaquete.getIdPaqueteHabilitado())) {
             res.setCode("400");
             res.setMessage("El paquete con ID: " + entregaPaquete.getIdPaqueteHabilitado() + " ya fue entregado.");
             res.setState("WARNING");
             return new ResponseEntity<>(res, HttpStatus.BAD_REQUEST);
         }
-        //existe el punto distribucion?
+        // existe el punto distribucion?
         if (puntoDistribucionSedemService.findById(entregaPaquete.getIdPuntoDistribucionSedem()) == null) {
             res.setCode("400");
-            res.setMessage("El punto de distribución SEDEM con ID: " + entregaPaquete.getIdPuntoDistribucionSedem() + " no existe.");
+            res.setMessage("El punto de distribución SEDEM con ID: " + entregaPaquete.getIdPuntoDistribucionSedem()
+                    + " no existe.");
             res.setState("WARNING");
             return new ResponseEntity<>(res, HttpStatus.BAD_REQUEST);
         }
-        //existe id paquete a entregar?
+        // existe id paquete a entregar?
         if (paqueteHabilitadoService.findById(entregaPaquete.getIdPaqueteHabilitado()) == null) {
             res.setCode("400");
             res.setMessage("El paquete con ID: " + entregaPaquete.getIdPaqueteHabilitado() + " no existe.");
             res.setState("WARNING");
             return new ResponseEntity<>(res, HttpStatus.BAD_REQUEST);
         }
-                
-        //verificar si es entregado en brigada debe estar en una brigada o feria
-        if (entregaPaquete.getEntregadoBrigada() && (paqueteHabilitadoService.verificarBrigada(entregaPaquete.getIdPaqueteHabilitado())).isEmpty() ) {
+
+        // verificar si es entregado en brigada debe estar en una brigada o feria
+        if (entregaPaquete.getEntregadoBrigada()
+                && (paqueteHabilitadoService.verificarBrigada(entregaPaquete.getIdPaqueteHabilitado())).isEmpty()) {
             res.setCode("400");
-            res.setMessage("El paquete con ID: " + entregaPaquete.getIdPaqueteHabilitado() + " no es parte de una brigada");
+            res.setMessage(
+                    "El paquete con ID: " + entregaPaquete.getIdPaqueteHabilitado() + " no es parte de una brigada");
+            res.setState("WARNING");
+            return new ResponseEntity<>(res, HttpStatus.BAD_REQUEST);
+        }
+
+        //Verificar si existe una brigada llevandose en la fecha de la que se quiere realizar la entrega del paquete
+        if (entregaPaquete.getEntregadoBrigada()
+                && (paqueteHabilitadoService.verificarBrigadaActualParaEntrega(entregaPaquete.getIdPaqueteHabilitado()))
+                        .isEmpty()) {
+            LocalDate fechaActual = LocalDate.now();
+
+            res.setCode("400");
+            res.setMessage("No existe una brigada que se este llevando en fecha: " + fechaActual
+                    + ", por lo cual no es posible hacer la entrega del paquete con ID: "
+                    + entregaPaquete.getIdPaqueteHabilitado());
             res.setState("WARNING");
             return new ResponseEntity<>(res, HttpStatus.BAD_REQUEST);
         }
 
         try {
-            PaqueteHabilitado paqueteHabilitado = paqueteHabilitadoService.findById(entregaPaquete.getIdPaqueteHabilitado());
-            PuntoDistribucionSedem puntoDistribucionSedem = puntoDistribucionSedemService.findById(entregaPaquete.getIdPuntoDistribucionSedem());
+            PaqueteHabilitado paqueteHabilitado = paqueteHabilitadoService
+                    .findById(entregaPaquete.getIdPaqueteHabilitado());
+            PuntoDistribucionSedem puntoDistribucionSedem = puntoDistribucionSedemService
+                    .findById(entregaPaquete.getIdPuntoDistribucionSedem());
 
             entregaPaqueteCast.setFechaEntrega(entregaPaquete.getFechaEntrega());
             entregaPaqueteCast.setHoraEntrega(entregaPaquete.getHoraEntrega());
@@ -183,7 +185,7 @@ public class EntregaPaqueteRestCtrl {
 
             paqueteHabilitado.setEstado("ENTREGADO");
             paqueteHabilitadoService.save(paqueteHabilitado);
-                        
+
             EntregaPaqueteResponse respuesta = new EntregaPaqueteResponse();
             respuesta.setCode("200");
             respuesta.setMessage("Petición Correcta");

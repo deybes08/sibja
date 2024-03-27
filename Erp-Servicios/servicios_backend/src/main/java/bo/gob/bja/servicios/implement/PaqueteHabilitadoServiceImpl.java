@@ -148,4 +148,9 @@ public class PaqueteHabilitadoServiceImpl implements IPaqueteHabilitadoService {
         return paqueteHabilitados;
     }
 
+    @Override
+    public List<PaqueteHabilitado> verificarBrigadaActualParaEntrega(Long idPaquete) {
+        return paqueteHabilitadoDao.verificarBrigadaActualParaEntrega(idPaquete);
+    }
+
 }
