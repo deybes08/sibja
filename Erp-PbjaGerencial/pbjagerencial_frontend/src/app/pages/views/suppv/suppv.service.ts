@@ -36,16 +36,6 @@ export class SuppvService {
     );
   }
   
-  getMontoInversionPaquetesHabilitadosEntregados(parametrosReporte:ParametrosReporte): Observable<any> {
-    return this.http.post<any>(`${this.host}/montoInversionPaquetesHabilitadosEntregados`,parametrosReporte,httpOptionsPDF).pipe(
-      catchError(e=>{
-        console.log(e.error.mensaje);
-        Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
-        return throwError(e);
-      })
-    );
-  }
-
   getMujeresGestantesHablitadas(parametrosReporte:ParametrosReporte): Observable<any> {
     return this.http.post<any>(`${this.host}/mujeresGestantesHablitadas`,parametrosReporte,httpOptionsPDF).pipe(
       catchError(e=>{
@@ -68,6 +58,16 @@ export class SuppvService {
 
   getPaquetesEntregados(parametrosReporte:ParametrosReporte): Observable<any> {
     return this.http.post<any>(`${this.host}/paquetesEntregados`,parametrosReporte,httpOptionsPDF).pipe(
+      catchError(e=>{
+        console.log(e.error.mensaje);
+        Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  getMontoInversionPaquetesHabilitadosEntregados(parametrosReporte:ParametrosReporte): Observable<any> {
+    return this.http.post<any>(`${this.host}/montoInversionPaquetesHabilitadosEntregados`,parametrosReporte,httpOptionsPDF).pipe(
       catchError(e=>{
         console.log(e.error.mensaje);
         Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
@@ -98,16 +98,6 @@ export class SuppvService {
     );
   }
 
-  getMontoInversionPaquetesHabilitadosEntregadosExcel(parametrosReporte:ParametrosReporte): Observable<any> {
-    return this.http.post<any>(`${this.host}/montoInversionPaquetesHabilitadosEntregadosExcel`,parametrosReporte,httpOptionsPDF).pipe(
-      catchError(e=>{
-        console.log(e.error.mensaje);
-        Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
-        return throwError(e);
-      })
-    );
-  }
-
   getMujeresGestantesHablitadasExcel(parametrosReporte:ParametrosReporte): Observable<any> {
     return this.http.post<any>(`${this.host}/mujeresGestantesHablitadasExcel`,parametrosReporte,httpOptionsPDF).pipe(
       catchError(e=>{
@@ -130,6 +120,16 @@ export class SuppvService {
 
   getPaquetesEntregadosExcel(parametrosReporte:ParametrosReporte): Observable<any> {
     return this.http.post<any>(`${this.host}/paquetesEntregadosExcel`,parametrosReporte,httpOptionsPDF).pipe(
+      catchError(e=>{
+        console.log(e.error.mensaje);
+        Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  getMontoInversionPaquetesHabilitadosEntregadosExcel(parametrosReporte:ParametrosReporte): Observable<any> {
+    return this.http.post<any>(`${this.host}/montoInversionPaquetesHabilitadosEntregadosExcel`,parametrosReporte,httpOptionsPDF).pipe(
       catchError(e=>{
         console.log(e.error.mensaje);
         Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
