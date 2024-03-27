@@ -45,6 +45,9 @@ import 'nvd3';
 import { NZ_I18N, es_ES } from 'ng-zorro-antd/i18n';
 import { NzSelectModule } from 'ng-zorro-antd/select';
 
+//multiselect
+import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
+
 // Pages
 import { HomeComponent } from './pages/views/home/home.component';
 import { PerfilusuarioComponent } from './pages/views/usuario/perfilusuario.component';
@@ -80,8 +83,11 @@ import { DetalleActivacionBeneficiarioComponent } from './pages/views/activacion
 import { NuevosPaquetesHabilitadosComponent } from './pages/views/suppv/nuevos-paquetes-habilitados/nuevos-paquetes-habilitados.component';
 import { ObservacionAtendidaActResumenComponent } from './pages/views/activacion/observacionAtendidaActResumen/observacionAtendidaActResumen.component';
 import { SeguimientoPaquetesHabilitadosComponent } from './pages/views/suppv/seguimiento-paquetes-habilitados/seguimiento-paquetes-habilitados.component';
-import { SeguimientoPaquetesHabilitadosEntregadosComponent } from './pages/views/suppv/seguimientoPaquetesHabilitadosEntregados/seguimientoPaquetesHabilitadosEntregados.component';
-import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
+
+import { MontoInversionPaquetesHabilitadosEntregadosComponent } from './pages/views/suppv/montoInversionPaquetesHabilitadosEntregados/montoInversionPaquetesHabilitadosEntregados.component';
+import { MujeresGestantesHabilitadasComponent } from './pages/views/suppv/mujeresGestantesHabilitadas/mujeresGestantesHabilitadas.component';
+import { PaquetesHabilitadosComponent } from './pages/views/suppv/paquetesHabilitados/paquetesHabilitados.component';
+import { PaquetesEntregadosComponent } from './pages/views/suppv/paquetesEntregados/paquetesEntregados.component';
 
 @NgModule({
   declarations: [
@@ -124,7 +130,10 @@ import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
     NuevosPaquetesHabilitadosComponent,
     ObservacionAtendidaActResumenComponent,
     SeguimientoPaquetesHabilitadosComponent,
-    SeguimientoPaquetesHabilitadosEntregadosComponent
+    PaquetesEntregadosComponent,
+    PaquetesHabilitadosComponent,
+    MujeresGestantesHabilitadasComponent,
+    MontoInversionPaquetesHabilitadosEntregadosComponent
 
   ],
   imports: [

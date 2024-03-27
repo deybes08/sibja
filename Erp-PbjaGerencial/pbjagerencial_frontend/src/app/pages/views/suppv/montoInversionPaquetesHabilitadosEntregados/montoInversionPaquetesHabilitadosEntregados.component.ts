@@ -19,21 +19,21 @@ import { Municipio } from '../../../../entities/sibja/municipio';
 import { GestionSuppvDTO } from '../../../../entities/sibja/gestionSuppv';
 
 @Component({
-  selector: 'app-seguimientoPaquetesHabilitadosEntregados',
-  templateUrl: './seguimientoPaquetesHabilitadosEntregados.component.html',
+  selector: 'app-montoInversionPaquetesHabilitadosEntregados',
+  templateUrl: './montoInversionPaquetesHabilitadosEntregados.component.html',
   providers: [I18n,{provide: NgbDatepickerI18n, useClass: CustomDatepickerI18nService}],
   styles: [`nz-select {
     width: 50%;
   }`]
 })
-export class SeguimientoPaquetesHabilitadosEntregadosComponent implements OnInit {
-  tituloPanel :String = "Seguimiento Paquetes Habilitados SUPPV";
+export class MontoInversionPaquetesHabilitadosEntregadosComponent implements OnInit {
+  tituloPanel :String = "Monto Inversion Paquetes Habilitados - Entregados SUPPV";
   titulo: String;
   modalOptions:NgbModalOptions;
   fechainicio: NgbDateStruct;
   fechafin: NgbDateStruct;
   reporteURL: string;
-  nombreReporte: string = 'SeguimientoPaquetesHabilitadosEntregadosSuppv';
+  nombreReporte: string = 'MontoInversionPaquetesHabilitadosEntregadosSuppv';
   formatdatepicker = formatdatepicker;
   dropdownSettings:IDropdownSettings = {};
   dropdownSettingsYear:IDropdownSettings = {};
@@ -221,7 +221,7 @@ export class SeguimientoPaquetesHabilitadosEntregadosComponent implements OnInit
     if(tipo === 'pdf'){
       this.deletehijo();
     }
-    this.getSeguimientoPaquetesHabilitadosEntregados();
+    this.getMontoInversionPaquetesHabilitadosEntregados();
   }
 
   deletehijo(){
@@ -231,8 +231,8 @@ export class SeguimientoPaquetesHabilitadosEntregadosComponent implements OnInit
     }
   }
 
-  getSeguimientoPaquetesHabilitadosEntregados(){
-    this.suppvService.getSeguimientoPaquetesHabilitadosEntregados(this.dparametrosReporte).subscribe( data=> {
+  getMontoInversionPaquetesHabilitadosEntregados(){
+    this.suppvService.getMontoInversionPaquetesHabilitadosEntregados(this.dparametrosReporte).subscribe( data=> {
       const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });
       this.reporteURL = window.URL.createObjectURL(file);
       this.carga = false;
@@ -245,11 +245,11 @@ export class SeguimientoPaquetesHabilitadosEntregadosComponent implements OnInit
     this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);
     this.carga = true;
     //this.deletehijo();
-    this.getSeguimientoPaquetesHabilitadosEntregadosExcel();
+    this.getMontoInversionPaquetesHabilitadosEntregadosExcel();
   }
 
-  getSeguimientoPaquetesHabilitadosEntregadosExcel(){
-    this.suppvService.getSeguimientoPaquetesHabilitadosEntregadosExcel(this.dparametrosReporte).subscribe( data=> {
+  getMontoInversionPaquetesHabilitadosEntregadosExcel(){
+    this.suppvService.getMontoInversionPaquetesHabilitadosEntregadosExcel(this.dparametrosReporte).subscribe( data=> {
       const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });
       this.reporteURL = window.URL.createObjectURL(file);
       this.carga = false;

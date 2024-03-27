@@ -1,0 +1,155 @@
+<!-- begin panel -->
+<panel title="{{tituloPanel}}" class="m-b-0">
+  <div class="panel-body p-5">
+      <div class="row p-b-5">
+
+        <div class="col-md-2 p-l-5 p-r-5"> 
+          <div class="form-group">
+            <label class="col-form-label font-weight-bold text-right p-r-5">Gestion : </label>
+            <ng-multiselect-dropdown [placeholder]="'Selecione Gestion'" [settings]="dropdownSettingsYear" [data]="dyears"
+            [(ngModel)]="year" name="year" (ngModelChange)="selectYear(year);">
+            </ng-multiselect-dropdown>
+          </div>
+        </div>
+
+        <div class="col-md-2 p-l-5 p-r-5"> 
+          <div class="form-group">
+            <label class="col-form-label font-weight-bold text-right p-r-5">Mes : </label>
+            <ng-multiselect-dropdown [placeholder]="'Selecione Mes'" [settings]="dropdownSettingsMonth" [data]="dmonths"
+            [(ngModel)]="month" name="month" (ngModelChange)="selectMonth(month);">
+            </ng-multiselect-dropdown>
+          </div>
+        </div>  
+        
+        <div class="col-md-2 p-l-5 p-r-5"> 
+          <div class="form-group">
+            <label class="col-form-label font-weight-bold text-right p-r-5">Brigada : </label>
+            <ng-multiselect-dropdown [placeholder]="'Selecione Brigada'" [settings]="dropdownSettingsBrigade" [data]="dbrigades"
+            [(ngModel)]="brigade" name="brigade" (ngModelChange)="selectBrigades(brigade);">
+            </ng-multiselect-dropdown>
+          </div>
+        </div> 
+
+        <div class="col-md-3 p-l-5 p-r-5"> 
+
+        </div>         
+                  
+        <div class="col-md-3 text-right">
+          <button class="btn btn-danger m-l-5" type="button" (click)="getCargarReporte('pdf')" title="Generar Pdf"><i class="fa fa-file-pdf"></i> Pdf </button>   
+          <button class="btn btn-success m-l-5" type="button" (click)="getCargarReporteExcel('xlsx')" title="Generar Excel"><i class="fa fa-file-excel"></i> Excel </button>
+        </div>  
+
+      </div>
+
+      <div class="row-fluid p-b-5">
+        <span class="p-l-5">
+          <p *ngIf="!mostrar" (click)="showDetails()" class="m-b-0 label label-info f-s-13"> <i class="fas fa-plus-circle"></i> Mostrar Mas Detalles </p>
+          <p *ngIf="mostrar" (click)="showDetails()" class="m-b-0 label label-warning f-s-13"> <i class="fas fa-minus-circle"></i> Ocultar Detalles </p>
+        </span>  
+      </div>
+
+      <div class="row p-b-5" *ngIf="mostrar">    
+
+        <div class="col-md-3 p-l-5 p-r-5"> 
+          <div class="form-group">
+            <label class="col-form-label font-weight-bold text-right p-r-5">Departamento : </label>
+            <ng-multiselect-dropdown [placeholder]="'Selecione Departamento'" [settings]="dropdownSettingsDepartment" [data]="ddepartments"
+            [(ngModel)]="department" name="department" (ngModelChange)="getAllMunicipalitys(department);">
+            </ng-multiselect-dropdown>
+          </div>
+        </div>
+
+        <div class="col-md-3 p-l-5 p-r-5"> 
+          <div class="form-group">
+            <label class="col-form-label font-weight-bold text-right p-r-5">Municipio : </label>
+            <ng-multiselect-dropdown [placeholder]="'Selecione Municipio'" [settings]="dropdownSettingsMunicipality" [data]="dmunicipalitys"
+            [(ngModel)]="municipality" name="municipality" (ngModelChange)="getAllHealthNetworks(municipality);">
+            </ng-multiselect-dropdown>
+          </div>
+        </div>
+
+        <div class="col-md-3 p-l-5 p-r-5"> 
+          <div class="form-group">
+            <label class="col-form-label font-weight-bold text-right p-r-5">Red de Salud : </label>
+            <ng-multiselect-dropdown [placeholder]="'Selecione Red de Salud'" [settings]="dropdownSettingsHealthNetwork" [data]="dhealthNetworks"
+            [(ngModel)]="healthNetwork" name="healthNetwork" (ngModelChange)="getAllHealthCenters(healthNetwork);">
+            </ng-multiselect-dropdown>
+          </div>
+        </div>
+
+        <div class="col-md-2 p-l-5 p-r-5"> 
+          <div class="form-group">
+            <label class="col-form-label font-weight-bold text-right p-r-5">Sector de Salud : </label>
+            <ng-multiselect-dropdown [placeholder]="'Selecione Sector de Salud'" [settings]="dropdownSettingsHealthSector" [data]="dhealthSectors"
+            [(ngModel)]="healthSector" name="healthSector" (ngModelChange)="selectHealthSector(healthSector);">
+            </ng-multiselect-dropdown>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="row p-b-5" *ngIf="mostrar">    
+
+        <div class="col-md-2 p-l-5 p-r-5"> 
+          <div class="form-group">
+            <label class="col-form-label font-weight-bold text-right p-r-5">Nivel de Salud : </label>
+            <ng-multiselect-dropdown [placeholder]="'Selecione Nivel'" [settings]="dropdownSettingsHealthLevel" [data]="dhealthLevels"
+            [(ngModel)]="healthLevel" name="healthLevel" (ngModelChange)="selectHealthLevel(healthLevel);">
+            </ng-multiselect-dropdown>
+          </div>
+        </div> 
+
+        <div class="col-md-4 p-l-5 p-r-5"> 
+          <div class="form-group">
+            <label class="col-form-label font-weight-bold text-right p-r-5">Centro de Salud : </label>
+            <ng-multiselect-dropdown [placeholder]="'Selecione Centro de Salud'" [settings]="dropdownSettingsHealthCenter" [data]="dhealthCenters"
+            [(ngModel)]="healthCenter" name="healthCenter" (ngModelChange)="selectHealthCenters(healthCenter);">
+            </ng-multiselect-dropdown>
+          </div>
+        </div> 
+
+      </div>
+
+      <hr class="m-5"/>
+
+      <div class="row-fluid p-t-10" data-scrollbar="true" data-height="280px">
+        <div class="alert alert-info m-t-10 text-center" *ngIf="carga">
+          <span class="align-bottom"><i class="fa-pulse fa-spinner fas fa-2x"></i> <b>  CARGANDO INFORMACION ...</b> </span>   
+        </div> 
+        <div id="pdfvizualizador"></div>
+
+      </div>
+
+</div> 
+          
+</panel>
+<!-- end panel --> 
+
+<!-- begin modal -->
+
+<ng-template #am let-c="close" let-d="dismiss">
+  <div class="modal-header">
+  <h4 class="modal-title">{{titulo}}</h4>
+  </div>
+  <div class="modal-body">
+  <form class="form-horizontal form-bordered" name="reportes" #reporteForm="ngForm">
+
+      <div class="form-group row">
+        <label class="col-md-9 col-form-label p-5 text-center">Seleccione una Opcion para Generar el Reporte <b class="text-red">(*)</b></label> 
+
+        <button class="btn btn-danger m-l-5" type="button" (click)="getCargarReporte('pdf')" ><i class="fa fa-file-pdf"></i> Genera PDF </button>   
+        <button class="btn btn-success m-l-5" type="button" (click)="getCargarReporte('xlsx')" ><i class="fa fa-file-excel"></i> Genera XLS </button>
+      </div>            
+      
+      <div class="form-group row" id="pdfvizualizador">
+          <!--embed id="pdfvizualizador" [src]="reporteURL | safe : 'url'" type="application/pdf" width="100%" height="600px" /-->
+      </div>
+
+  </form>
+  </div>
+  <div class="modal-footer">
+  <!--button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</!--button-->
+  </div>
+</ng-template>
+  <!-- end modal -->
+<!-- end modal --> 

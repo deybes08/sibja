@@ -35,7 +35,10 @@ import { DetalleActivacionBeneficiarioComponent } from './pages/views/activacion
 import { NuevosPaquetesHabilitadosComponent } from './pages/views/suppv/nuevos-paquetes-habilitados/nuevos-paquetes-habilitados.component';
 import { SeguimientoPaquetesHabilitadosComponent } from './pages/views/suppv/seguimiento-paquetes-habilitados/seguimiento-paquetes-habilitados.component';
 import { ObservacionAtendidaActResumenComponent } from './pages/views/activacion/observacionAtendidaActResumen/observacionAtendidaActResumen.component';
-import { SeguimientoPaquetesHabilitadosEntregadosComponent } from './pages/views/suppv/seguimientoPaquetesHabilitadosEntregados/seguimientoPaquetesHabilitadosEntregados.component';
+import { MontoInversionPaquetesHabilitadosEntregadosComponent } from './pages/views/suppv/montoInversionPaquetesHabilitadosEntregados/montoInversionPaquetesHabilitadosEntregados.component';
+import { PaquetesEntregadosComponent } from './pages/views/suppv/paquetesEntregados/paquetesEntregados.component';
+import { PaquetesHabilitadosComponent } from './pages/views/suppv/paquetesHabilitados/paquetesHabilitados.component';
+import { MujeresGestantesHabilitadasComponent } from './pages/views/suppv/mujeresGestantesHabilitadas/mujeresGestantesHabilitadas.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -76,7 +79,10 @@ const routes: Routes = [
   //suppv
   { path: 'nuevosPaquetesHabilitados', component: NuevosPaquetesHabilitadosComponent, canActivate:[AuthGuard], data: { title: 'Nuevos Paquetes Habilitados Suppv' } },
   { path: 'seguimientoPaquetesHabilitados', component: SeguimientoPaquetesHabilitadosComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento Paquetes Habilitados Suppv' } },
-  { path: 'seguimientoPaquetesHabilitadosEntregados', component: SeguimientoPaquetesHabilitadosEntregadosComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento Paquetes Habilitados Entregados Suppv' } },
+  { path: 'mujeresGestantesHabilitadas', component: MujeresGestantesHabilitadasComponent, canActivate:[AuthGuard], data: { title: 'Mujeres Gestantes Habilitadas SUPPV' } },
+  { path: 'paquetesHabilitados', component: PaquetesHabilitadosComponent, canActivate:[AuthGuard], data: { title: 'Paquetes Habilitados SUPPV' } },
+  { path: 'paquetesEntregados', component: PaquetesEntregadosComponent, canActivate:[AuthGuard], data: { title: 'Paquetes Entregados SUPPV' } },
+  { path: 'montoInversionPaquetesHabilitadosEntregados', component: MontoInversionPaquetesHabilitadosEntregadosComponent, canActivate:[AuthGuard], data: { title: 'Monto Inversion Paquetes Habilitados - Entregados SUPPV' } },
 
 ];
 
