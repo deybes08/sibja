@@ -163,12 +163,25 @@ export const httpOptionsPDF ={
   reportProgress:true  
 }
 
-export const gestiones = JSON.stringify([{id:'2016',desc:'2016'},{id:'2017',desc:'2017'},{id:'2018',desc:'2018'},
+/*export const gestiones = JSON.stringify([{id:'2016',desc:'2016'},{id:'2017',desc:'2017'},{id:'2018',desc:'2018'},
 {id:'2019',desc:'2019'},{id:'2020',desc:'2020'},{id:'2021',desc:'2021'},{id:'2022',desc:'2022'},{id:'2023',desc:'2023'}]);
+*/
+
+export const gestiones = function(){
+    const gestion = [];
+    for (let i = 2016; i <= new Date().getFullYear(); i++) {
+        gestion.push({id:i.toString(),desc:i.toString()});
+    }
+    return gestion;
+}
 
 export const meses = JSON.stringify([{id:'01',desc:'Enero'},{id:'02',desc:'Febrero'},{id:'03',desc:'Marzo'},
 {id:'04',desc:'Abril'},{id:'05',desc:'Mayo'},{id:'06',desc:'Junio'},{id:'07',desc:'Julio'},{id:'08',desc:'Agosto'},
 {id:'09',desc:'Septiembre'},{id:'10',desc:'Octubre'},{id:'11',desc:'Noviembre'},{id:'12',desc:'Diciembre'}]);
+
+export const mesesInt = JSON.stringify([{id:1,desc:'Enero'},{id:2,desc:'Febrero'},{id:3,desc:'Marzo'},
+{id:4,desc:'Abril'},{id:5,desc:'Mayo'},{id:6,desc:'Junio'},{id:7,desc:'Julio'},{id:8,desc:'Agosto'},
+{id:9,desc:'Septiembre'},{id:10,desc:'Octubre'},{id:11,desc:'Noviembre'},{id:12,desc:'Diciembre'}]);
 
 export const nombremes = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
 

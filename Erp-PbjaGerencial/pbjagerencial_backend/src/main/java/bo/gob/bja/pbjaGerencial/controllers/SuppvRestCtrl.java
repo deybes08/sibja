@@ -9,10 +9,7 @@ import java.sql.Connection;
 import java.sql.Date;
 import java.sql.SQLException;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
-import java.util.regex.Pattern;
-import java.util.stream.Stream;
 
 import javax.servlet.http.HttpServletResponse;
 import javax.sql.DataSource;
@@ -159,6 +156,7 @@ public class SuppvRestCtrl {
         
     	System.out.println("recibiendo datos");
     	System.out.println(parametrosReporte.getDyear());
+    	System.out.println(parametrosReporte.getDmonth());
     	
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
         Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
@@ -166,9 +164,6 @@ public class SuppvRestCtrl {
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
-        
-        //parametrosReporte.getDmonth()
-        int[] dmonth = Stream.of(parametrosReporte.getDmonth()).mapToInt(Integer::parseInt).toArray();
 
         Map<String, Object> datos = new HashMap<>();         
         datos.put("dirlogo", dirlogo.toString());

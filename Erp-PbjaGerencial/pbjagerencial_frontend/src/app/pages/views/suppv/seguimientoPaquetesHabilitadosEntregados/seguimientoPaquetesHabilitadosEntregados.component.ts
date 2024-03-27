@@ -1,7 +1,7 @@
 import { SuppvDTOService } from './../../services/suppv/suppvDTO.service';
 import { Component, OnInit } from '@angular/core';
 import { NgbDateStruct, NgbModal, NgbModalOptions, NgbCalendar, NgbDate, NgbDatepickerI18n } from '@ng-bootstrap/ng-bootstrap';
-import { danio, ddia, dfechafin, dfechainicio, dmes, formatdatepicker,meses,quitarAcentos,verificadorFiltroReporte, brigade, packageStatus } from '../../../../config/constantes';
+import { danio, ddia, dfechafin, dfechainicio, dmes, formatdatepicker,mesesInt,quitarAcentos,verificadorFiltroReporte, brigade, packageStatus, gestiones } from '../../../../config/constantes';
 import { ParametrosReporte } from '../../../../entities/parametrosReporte';
 import { LoginService } from '../../login/login.service';
 import { CustomDatepickerI18nService, I18n } from '../../services/datepicker-i18n.module';
@@ -109,7 +109,7 @@ export class SeguimientoPaquetesHabilitadosEntregadosComponent implements OnInit
   getAllYearsSuppv() { 
     this.suppvDTOService.getAllYearsSuppv().subscribe((response) => {
       this.dyears = response;
-      this.dmonths = JSON.parse(meses);
+      this.dmonths = JSON.parse(mesesInt);
       this.dbrigades = JSON.parse(brigade);
       this.packageStatuss = JSON.parse(packageStatus);
     });
@@ -124,6 +124,7 @@ export class SeguimientoPaquetesHabilitadosEntregadosComponent implements OnInit
   selectMonth(dmonth) {
     if(dmonth && Array.isArray(dmonth)){
       this.dparametrosReporte.dmonth = dmonth.map(data => data.id);
+
     }
   }
 

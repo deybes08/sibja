@@ -26,7 +26,7 @@ public class ParametrosReporte{
     private String activacion;
     
     private List<String> dyear;
-    private List<String> dmonth;
+    private List<Integer> dmonth;
     private List<String> dbrigade;
     private List<String> dpackageStatus;
     private List<String> ddepartament;
