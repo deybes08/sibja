@@ -9,7 +9,10 @@ import java.sql.Connection;
 import java.sql.Date;
 import java.sql.SQLException;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.regex.Pattern;
+import java.util.stream.Stream;
 
 import javax.servlet.http.HttpServletResponse;
 import javax.sql.DataSource;
@@ -156,7 +159,6 @@ public class SuppvRestCtrl {
         
     	System.out.println("recibiendo datos");
     	System.out.println(parametrosReporte.getDyear());
-    	System.out.println(parametrosReporte.getDdepartament());
     	
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
         Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
@@ -164,13 +166,24 @@ public class SuppvRestCtrl {
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+        
+        //parametrosReporte.getDmonth()
+        int[] dmonth = Stream.of(parametrosReporte.getDmonth()).mapToInt(Integer::parseInt).toArray();
 
         Map<String, Object> datos = new HashMap<>();         
         datos.put("dirlogo", dirlogo.toString());
-        datos.put("dirlogopie", dirlogopie.toString());
         datos.put("format", parametrosReporte.getTipo());        
         datos.put("usuario", parametrosReporte.getUsuario());
-        datos.put("miArray", parametrosReporte.getDdepartament());
+        datos.put("gestion", parametrosReporte.getDyear());
+        datos.put("mes", parametrosReporte.getDmonth());
+        datos.put("departamento", parametrosReporte.getDdepartament());
+        datos.put("municipio", parametrosReporte.getDmunicipality());
+        datos.put("red", parametrosReporte.getDhealthNetwork());
+        datos.put("nivel", parametrosReporte.getDhealthLevel());
+        datos.put("sector", parametrosReporte.getDhealthSector());
+        datos.put("establecimiento_salud", parametrosReporte.getDhealthCenter());
+        datos.put("brigada", parametrosReporte.getDbrigade());
+        datos.put("estado", parametrosReporte.getDpackageStatus());
 
         try (Connection conexion = primaryDataSource.getConnection();){
         	
