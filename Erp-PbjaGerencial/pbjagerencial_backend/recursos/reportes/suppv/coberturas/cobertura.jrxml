@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Cobertura" pageWidth="792" pageHeight="612" orientation="Landscape" columnWidth="752" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="db30e051-7c2a-4ed1-b8dd-c44ea8cc4221">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Cobertura" pageWidth="792" pageHeight="612" orientation="Landscape" columnWidth="752" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" isSummaryNewPage="true" isSummaryWithPageHeaderAndFooter="true" isFloatColumnFooter="true" uuid="db30e051-7c2a-4ed1-b8dd-c44ea8cc4221">
 	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
 	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w1" value="186"/>
 	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w2" value="807"/>
@@ -37,18 +37,18 @@
 	<queryString language="plsql">
 		<![CDATA[select 
        SUM(cantidad_paquetes)as paquetes_entregados,estado,gestion,   
-            case when mes='1' then 'ENERO' 
-              when mes='2' then 'FEBRERO' 
-              when mes ='3' then 'MARZO'
-              when mes ='4' then 'ABRIL'
-              when mes='5' then 'MAYO' 
-              when mes ='6' then 'JUNIO'
-              when mes ='7' then 'JULIO'
-              when mes='8' then 'AGOSTO' 
-              when mes ='9' then 'SEPTIEMBRE'
-              when mes ='10' then 'OCTUBRE'
-              when mes='11' then 'NOVIEMBRE' 
-              when mes ='12' then 'DICIEMBRE'
+            case when mes=1 then 'ENERO' 
+              when mes=2 then 'FEBRERO' 
+              when mes =3 then 'MARZO'
+              when mes =4 then 'ABRIL'
+              when mes=5 then 'MAYO' 
+              when mes =6 then 'JUNIO'
+              when mes =7 then 'JULIO'
+              when mes=8 then 'AGOSTO' 
+              when mes =9 then 'SEPTIEMBRE'
+              when mes =10 then 'OCTUBRE'
+              when mes=11 then 'NOVIEMBRE' 
+              when mes =12 then 'DICIEMBRE'
                 end as mes 
 		FROM subsidio.v_coberturas vc
 		WHERE 
@@ -63,37 +63,7 @@
 	 AND $X{IN,vc.estado,estado} 
 	 AND $X{IN,vc.entregado_brigada,brigada}
 	 and estado ='ENTREGADO'
-	 group by gestion,mes,estado	 
-	 union	 
-	 SELECT  SUM(cantidad_paquetes) as activos,estado,gestion,
-	  case when mes='1' then 'ENERO' 
-              when mes='2' then 'FEBRERO' 
-              when mes ='3' then 'MARZO'
-              when mes ='4' then 'ABRIL'
-              when mes='5' then 'MAYO' 
-              when mes ='6' then 'JUNIO'
-              when mes ='7' then 'JULIO'
-              when mes='8' then 'AGOSTO' 
-              when mes ='9' then 'SEPTIEMBRE'
-              when mes ='10' then 'OCTUBRE'
-              when mes='11' then 'NOVIEMBRE' 
-              when mes ='12' then 'DICIEMBRE'
-                end as mes 
-		FROM subsidio.v_coberturas vc
-		WHERE 
-		$X{IN,vc.gestion,gestion} 
-	 AND $X{IN,vc.mes,mes} 
-	 AND $X{IN,vc.codigo_departamento,departamento} 
-	 AND $X{IN,vc.codigo_municipio,municipio} 
-	 AND $X{IN,vc.codigo_red,red} 
-	 AND $X{IN,vc.nivel,nivel} 
-	 AND $X{IN,vc.sector,sector} 
-	 AND $X{IN,vc.codigo_centro_salud,establecimiento_salud} 
-	 AND $X{IN,vc.estado,estado} 
-	 AND $X{IN,vc.entregado_brigada,brigada}
-	 and estado ='ACTIVO'
-	 group by gestion,mes,estado
-	 ORDER BY gestion,mes]]>
+	 group by gestion,mes,estado]]>
 	</queryString>
 	<field name="paquetes_entregados" class="java.lang.Long">
 		<property name="com.jaspersoft.studio.field.name" value="paquetes_entregados"/>
@@ -102,17 +72,16 @@
 	<field name="estado" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="estado"/>
 		<property name="com.jaspersoft.studio.field.label" value="estado"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="v_cobertura"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="v_coberturas"/>
 	</field>
 	<field name="gestion" class="java.lang.Integer">
 		<property name="com.jaspersoft.studio.field.name" value="gestion"/>
 		<property name="com.jaspersoft.studio.field.label" value="gestion"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="v_cobertura"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="v_coberturas"/>
 	</field>
 	<field name="mes" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="mes"/>
 		<property name="com.jaspersoft.studio.field.label" value="mes"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="v_cobertura"/>
 	</field>
 	<variable name="contador" class="java.lang.Integer" calculation="Count">
 		<variableExpression><![CDATA[$V{contador}+1]]></variableExpression>
@@ -225,7 +194,44 @@
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="118">
+		<band height="63">
+			<subreport>
+				<reportElement x="84" y="0" width="300" height="60" uuid="72809698-dbce-4716-8a8c-b400411ff828"/>
+				<subreportParameter name="brigada">
+					<subreportParameterExpression><![CDATA[$P{brigada}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="departamento">
+					<subreportParameterExpression><![CDATA[$P{departamento}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="establecimiento_salud">
+					<subreportParameterExpression><![CDATA[$P{establecimiento_salud}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="estado">
+					<subreportParameterExpression><![CDATA[$P{estado}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="gestion">
+					<subreportParameterExpression><![CDATA[$P{gestion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="mes">
+					<subreportParameterExpression><![CDATA[$P{mes}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="municipio">
+					<subreportParameterExpression><![CDATA[$P{municipio}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="nivel">
+					<subreportParameterExpression><![CDATA[$P{nivel}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="red">
+					<subreportParameterExpression><![CDATA[$P{red}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="sector">
+					<subreportParameterExpression><![CDATA[$P{sector}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["cobertura_mujeres_gestantes.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="103">
 			<subreport>
 				<reportElement x="0" y="0" width="750" height="100" uuid="b0c5b8c2-b778-4fe7-8c47-2a722932661b"/>
 				<subreportParameter name="gestion">
@@ -259,51 +265,14 @@
 					<subreportParameterExpression><![CDATA[$P{estado}]]></subreportParameterExpression>
 				</subreportParameter>
 				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
-				<subreportExpression><![CDATA["recursos/reportes/suppv/coberturas/cobertura_detalle.jasper"]]></subreportExpression>
-			</subreport>
-		</band>
-		<band height="40">
-			<subreport>
-				<reportElement x="480" y="4" width="190" height="36" uuid="2456dd35-d4c0-4d15-b732-4bd4da7e883f"/>
-				<subreportParameter name="brigada">
-					<subreportParameterExpression><![CDATA[$P{brigada}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="departamento">
-					<subreportParameterExpression><![CDATA[$P{departamento}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="establecimiento_salud">
-					<subreportParameterExpression><![CDATA[$P{establecimiento_salud}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="estado">
-					<subreportParameterExpression><![CDATA[$P{estado}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="gestion">
-					<subreportParameterExpression><![CDATA[$P{gestion}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="mes">
-					<subreportParameterExpression><![CDATA[$P{mes}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="municipio">
-					<subreportParameterExpression><![CDATA[$P{municipio}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="nivel">
-					<subreportParameterExpression><![CDATA[$P{nivel}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="red">
-					<subreportParameterExpression><![CDATA[$P{red}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="sector">
-					<subreportParameterExpression><![CDATA[$P{sector}]]></subreportParameterExpression>
-				</subreportParameter>
-				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
-				<subreportExpression><![CDATA["recursos/reportes/suppv/coberturas/cobertura_entregado.jasper"]]></subreportExpression>
+				<subreportExpression><![CDATA["detalle_mujeres_gestantes.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 	</detail>
 	<pageFooter>
-		<band height="33" splitType="Stretch">
+		<band height="56" splitType="Stretch">
 			<textField>
-				<reportElement x="2" y="1" width="748" height="28" uuid="d280aa19-d1c1-4382-9c6e-59f14ad93347"/>
+				<reportElement x="6" y="5" width="741" height="28" uuid="d280aa19-d1c1-4382-9c6e-59f14ad93347"/>
 				<textElement textAlignment="Center">
 					<font size="5"/>
 				</textElement>

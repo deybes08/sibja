@@ -150,9 +150,10 @@ public class SuppvRestCtrl {
 			e.printStackTrace();
 		}   
     };
-    
-    @PostMapping("/suppv/mujeresGestantesHablitadas")
-    public void mujeresGestantesHablitadas(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
+
+
+	@PostMapping("/suppv/seguimientoPaquetesHabilitadosEntregados")
+    public void seguimientoPaquetesHabilitadosEntregados(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
         
     	System.out.println("recibiendo datos");
     	System.out.println("mis datos "+ parametrosReporte.getDyear());
@@ -161,6 +162,70 @@ public class SuppvRestCtrl {
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
         Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
         Path reporte = Paths.get(rutareporte+"/suppv/coberturas").resolve("cobertura.jrxml").toAbsolutePath();
+
+        File file = ResourceUtils.getFile(reporte.toString());
+        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+
+        Map<String, Object> datos = new HashMap<>();         
+        datos.put("dirlogo", dirlogo.toString());
+        datos.put("format", parametrosReporte.getTipo());        
+        datos.put("usuario", parametrosReporte.getUsuario());
+        datos.put("gestion", parametrosReporte.getDyear());
+        datos.put("mes", parametrosReporte.getDmonth());
+        datos.put("departamento", parametrosReporte.getDdepartament());
+        datos.put("municipio", parametrosReporte.getDmunicipality());
+        datos.put("red", parametrosReporte.getDhealthNetwork());
+        datos.put("nivel", parametrosReporte.getDhealthLevel());
+        datos.put("sector", parametrosReporte.getDhealthSector());
+        datos.put("establecimiento_salud", parametrosReporte.getDhealthCenter());
+        datos.put("brigada", parametrosReporte.getDbrigade());
+        datos.put("estado", parametrosReporte.getDpackageStatus());
+
+        try (Connection conexion = primaryDataSource.getConnection();){
+        	
+            JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion); 
+            
+	        if(parametrosReporte.getTipo().equals("pdf")){
+	            response.setContentType("application/x-pdf");
+	        }else{
+	            response.setContentType("application/vnd.ms-excel");
+	        }
+	
+	        response.setHeader("Content-disposition", "inline; filename=seguimientoPaquetesHabilitadosEntregados."+parametrosReporte.getTipo());
+	
+	        OutputStream outStream = response.getOutputStream();
+	
+	        if(parametrosReporte.getTipo().equals("pdf")){
+	            JasperExportManager.exportReportToPdfStream(jasperPrint,outStream);
+	        }
+	        if(parametrosReporte.getTipo().equals("xlsx")){
+	            JRXlsxExporter exporter = new JRXlsxExporter();
+	            exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+	            exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+	            SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+	            configuration.setOnePagePerSheet(true);
+	            configuration.setDetectCellType(true);
+	            exporter.setConfiguration(configuration);
+	            exporter.exportReport();
+	        }   
+        
+		} catch (JRException| SQLException  e) {
+			e.printStackTrace();
+		}   
+    };
+    
+
+    
+    @PostMapping("/suppv/mujeresGestantesHabilitadas")
+    public void mujeresGestantesHablitadas(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
+        
+    	System.out.println("recibiendo datos");
+    	System.out.println("mis datos "+ parametrosReporte.getDyear());
+    	System.out.println(parametrosReporte.getDmonth());
+    	
+        Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
+        Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
+        Path reporte = Paths.get(rutareporte+"/suppv/mujeres_gestantes_habilitadas").resolve("mujeres_gestantes_habilitadas.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
@@ -222,7 +287,7 @@ public class SuppvRestCtrl {
     	
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
         Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
-        Path reporte = Paths.get(rutareporte+"/suppv/coberturas").resolve("cobertura.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte+"/suppv/paquetes_habilitados").resolve("gestantes_habilitadas.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
@@ -284,7 +349,7 @@ public class SuppvRestCtrl {
     	
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
         Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
-        Path reporte = Paths.get(rutareporte+"/suppv/coberturas").resolve("cobertura.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte+"/suppv/paquetes_entregados").resolve("paquetes_entregados.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
@@ -346,7 +411,7 @@ public class SuppvRestCtrl {
     	
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
         Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
-        Path reporte = Paths.get(rutareporte+"/suppv/coberturas").resolve("cobertura.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte+"/suppv/monto_inversion_paquetes").resolve("monto_inversion_paquetes.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
@@ -433,6 +498,11 @@ public class SuppvRestCtrl {
 			e.printStackTrace();
 		}  
     };
+
+
+
+
+
     
     @PostMapping("/suppv/seguimientoPaquetesHabilitadosExcel")
     public void seguimientoPaquetesHabilitadosExcel(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
@@ -559,7 +629,7 @@ public class SuppvRestCtrl {
     @PostMapping("/suppv/paquetesEntregadosExcel")
     public void paquetesEntregadosExcel(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
         
-        Path reporte = Paths.get(rutareporte+"/suppv").resolve("PaquetesEntregadosSuppvExcel.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte+"/suppv/paquetes_entregados").resolve("paquetes_entregados.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
