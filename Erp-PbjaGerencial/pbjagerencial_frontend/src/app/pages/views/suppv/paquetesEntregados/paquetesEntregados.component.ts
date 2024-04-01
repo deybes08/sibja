@@ -212,7 +212,7 @@ export class PaquetesEntregadosComponent implements OnInit {
     if(tipo === 'pdf'){
       this.deletehijo();
     }
-    this.getMontoInversionPaquetesHabilitadosEntregados();
+    this.getPaquetesEntregados();
   }
 
   deletehijo(){
@@ -222,8 +222,8 @@ export class PaquetesEntregadosComponent implements OnInit {
     }
   }
 
-  getMontoInversionPaquetesHabilitadosEntregados(){
-    this.suppvService.getMontoInversionPaquetesHabilitadosEntregados(this.dparametrosReporte).subscribe( data=> {
+  getPaquetesEntregados(){
+    this.suppvService.getPaquetesEntregados(this.dparametrosReporte).subscribe( data=> {
       const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });
       this.reporteURL = window.URL.createObjectURL(file);
       this.carga = false;
@@ -236,11 +236,11 @@ export class PaquetesEntregadosComponent implements OnInit {
     this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);
     this.carga = true;
     //this.deletehijo();
-    this.getMontoInversionPaquetesHabilitadosEntregadosExcel();
+    this.getPaquetesEntregadosExcel();
   }
 
-  getMontoInversionPaquetesHabilitadosEntregadosExcel(){
-    this.suppvService.getMontoInversionPaquetesHabilitadosEntregadosExcel(this.dparametrosReporte).subscribe( data=> {
+  getPaquetesEntregadosExcel(){
+    this.suppvService.getPaquetesEntregadosExcel(this.dparametrosReporte).subscribe( data=> {
       const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });
       this.reporteURL = window.URL.createObjectURL(file);
       this.carga = false;

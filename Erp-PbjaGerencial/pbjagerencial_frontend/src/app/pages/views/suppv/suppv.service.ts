@@ -35,13 +35,23 @@ export class SuppvService {
       })
     );
   }
-  
-  getMujeresGestantesHablitadas(parametrosReporte:ParametrosReporte): Observable<any> {
-    return this.http.post<any>(`${this.host}/mujeresGestantesHablitadas`,parametrosReporte,httpOptionsPDF).pipe(
+
+  getseguimientoPaquetesHabilitadosEntregados(parametrosReporte:ParametrosReporte): Observable<any> {
+    return this.http.post<any>(`${this.host}/seguimientoPaquetesHabilitadosEntregados`,parametrosReporte,httpOptionsPDF).pipe(
       catchError(e=>{
         console.log(e.error.mensaje);
         Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
         return throwError(e);
+      })
+    );
+  }
+
+  getMujeresGestantesHablitadas(parametrosReporte:ParametrosReporte): Observable<any> {
+    return this.http.post<any>(`${this.host}/mujeresGestantesHabilitadas`,parametrosReporte,httpOptionsPDF).pipe(
+      catchError(e=>{
+        console.log(e.error.mensaje);
+        Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
+        return throwError(e);  
       })
     );
   }
