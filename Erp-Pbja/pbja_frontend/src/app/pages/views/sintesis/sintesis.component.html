@@ -92,14 +92,14 @@
                         href="javascript:void(0)" class="btn btn-sm btn-purple mr-1"
                         title="ACTUALIZAR LISTA DE MODIFICADOS"
                         (click)="getAllBeneficiariosModificados()"
-                        [disabled]="persona.titularPagoVigente=='0'">
+                        [disabled]="persona.titularPagoVigente==0">
                             <i class="fa fa-sync-alt"> Actualizar</i>
                         </button>
                         <button
                         href="javascript:void(0)" class="btn btn-sm btn-pink mr-1"
                         title="EXPORTAR TXT"
                         (click)="downloadTxtFile()"
-                        [disabled]="persona.titularPagoVigente=='0'">
+                        [disabled]="persona.titularPagoVigente==0">
                             <i class="fa fa-cloud-download-alt"> Exportar .txt</i>
                         </button>
                     </div>
