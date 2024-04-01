@@ -585,7 +585,7 @@ public class SuppvRestCtrl {
     @PostMapping("/suppv/mujeresGestantesHablitadasExcel")
     public void mujeresGestantesHablitadasExcel(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
         
-        Path reporte = Paths.get(rutareporte+"/suppv/").resolve("mujeresGestantesHablitadasExcel.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte+"/suppv/mujeres_gestantes_habilitadas").resolve("mujeres_gestantes_habilitadas_excel.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
