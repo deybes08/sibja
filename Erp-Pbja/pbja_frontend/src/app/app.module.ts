@@ -103,6 +103,7 @@ import { PerfilusuarioComponent } from './pages/views/usuario/perfilusuario.comp
 import { UsuarioComponent } from './pages/views/usuario/usuario.component';
 import { PaqueteBeneficiariaComponent } from './pages/views/suupv/paqueteBeneficiaria/paqueteBeneficiaria.component';
 import { ActualizarDatosComponent } from './pages/views/suupv/actualizar-datos/actualizar-datos.component';
+import { SintesisComponent } from './pages/views/sintesis/sintesis.component';
 import { PaquetesEntregadosBeneficiariaComponent } from './pages/views/suupv/reportes/paquetesEntregadosBeneficiaria/paquetesEntregadosBeneficiaria.component';
 import { PaquetesHabilitadosBeneficiariaComponent } from './pages/views/suupv/reportes/paquetesHabilitadosBeneficiaria/paquetesHabilitadosBeneficiaria.component';
 @NgModule({
@@ -167,6 +168,7 @@ import { PaquetesHabilitadosBeneficiariaComponent } from './pages/views/suupv/re
     ValidacionFormularioSubsidioComponent,
     PaqueteBeneficiariaComponent,
     ActualizarDatosComponent,
+    SintesisComponent,
     PaquetesEntregadosBeneficiariaComponent,
     PaquetesHabilitadosBeneficiariaComponent
   ],

@@ -9,7 +9,6 @@ import java.sql.Connection;
 import java.sql.Date;
 import java.sql.SQLException;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.Period;
 import java.util.HashMap;
 import java.util.List;
@@ -47,9 +46,11 @@ import bo.gob.bja.suppv.entities.Beneficiario;
 import bo.gob.bja.suppv.entities.Persona;
 import bo.gob.bja.suppv.entitiesDtos.PersonaSedemDto;
 import bo.gob.bja.suppv.entitiesDtos.ResponseSedemPersonaDTO;
+import bo.gob.bja.suppv.entitiesSecondary.UpdateSintesis;
 import bo.gob.bja.suppv.services.IBeneficiarioService;
 import bo.gob.bja.suppv.services.IGestanteSuppvService;
 import bo.gob.bja.suppv.services.IPersonaService;
+import bo.gob.bja.suppv.services.IUpdateSintesisService;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperCompileManager;
 import net.sf.jasperreports.engine.JasperExportManager;
@@ -76,6 +77,9 @@ public class BeneficiarioRestCtrl {
 
     @Autowired
     private IPersonaService personaService;
+
+    @Autowired
+    private IUpdateSintesisService sintesisService;
 
     @Autowired
     private IGestanteSuppvService gestanteService;
@@ -494,6 +498,49 @@ public class BeneficiarioRestCtrl {
             }
         }
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
-    }       
+    }
 
+    @PutMapping("/beneficiario/updateBja/{id}")
+    public ResponseEntity<?> updateBeneficiariaBja(@RequestBody bo.gob.bja.suppv.entitiesSecondary.Persona persona, @PathVariable String id)
+            throws JsonProcessingException {
+        Map<String, Object> response = new HashMap<>();
+
+        
+        if(persona.getTipoDocumentoIdentidad().equals("2")){
+            persona.setTipoDocumentoIdentidad("0");
+            persona.setExpedido(1L);
+        } else if (persona.getTipoDocumentoIdentidad().equals("1")) {
+            persona.setExpedido(2L);
+        }
+        
+        try {
+            List<UpdateSintesis> listBeneficiarias = sintesisService.beneficiarioActualizados(persona.getId());
+
+            if( !listBeneficiarias.isEmpty() ) {
+                response.put("mensaje", "Los datos del titular ya fueron modificados y estan pendientes de generar el archivo.txt");
+                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
+            } else {
+
+                gestanteService.updateDataBeneficiariaBJA(persona.getPrimerNombre(), persona.getSegundoNombre(), persona.getTercerNombre(),
+                                                            persona.getPrimerApellido(), persona.getSegundoApellido(), persona.getTercerApellido(),
+                                                            persona.getFechaNacimiento(), persona.getDocumentoIdentidad(), Long.parseLong(persona.getTipoDocumentoIdentidad()), 
+                                                            persona.getExpedido(), persona.getSexo(), persona.getCelular().toString());
+    
+                UpdateSintesis sintesis = new UpdateSintesis();
+    
+                sintesis.setGenerado(0);
+                sintesis.setIdBeneficiaria(persona.getId());
+                
+                sintesis = sintesisService.save(sintesis);
+            }
+
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al actualizar en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
+        response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+    }      
 }

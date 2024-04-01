@@ -10,6 +10,7 @@ import { UsuarioComponent } from './pages/views/usuario/usuario.component';
 import { RegistrobeneficiarioComponent } from './pages/views/beneficiario/registrobeneficiario/registrobeneficiario.component';
 import { VerificacionbeneficiarioComponent } from './pages/views/beneficiario/verificacionbeneficiario/verificacionbeneficiario.component';
 import { KardexbeneficiarioComponent } from './pages/views/beneficiario/kardexbeneficiario/kardexbeneficiario.component';
+import { DesbancarizacionComponent } from './pages/views/desbancarizacion/desbancarizacion.component';
 
 
 
@@ -21,8 +22,8 @@ const routes: Routes = [
   { path: 'beneficiario', component: BeneficiarioComponent, canActivate:[AuthGuard], data: { title: 'Listar Beneficiarios ' } },
   { path: 'registrobeneficiario', component: RegistrobeneficiarioComponent, canActivate:[AuthGuard], data: { title: 'Registro Beneficiario ' } },
   { path: 'verificacionbeneficiario', component: VerificacionbeneficiarioComponent, canActivate:[AuthGuard], data: { title: 'Verificacion Beneficiario ' } },
-  { path: 'kardexbeneficiario', component: KardexbeneficiarioComponent, canActivate:[AuthGuard], data: { title: 'Kardex Beneficiario ' } }
-  
+  { path: 'kardexbeneficiario', component: KardexbeneficiarioComponent, canActivate:[AuthGuard], data: { title: 'Kardex Beneficiario ' } },
+  { path: 'desbancarizacion', component: DesbancarizacionComponent, canActivate:[AuthGuard], data: { title: 'Desbancarizacion' } }
 ];
 
 @NgModule({

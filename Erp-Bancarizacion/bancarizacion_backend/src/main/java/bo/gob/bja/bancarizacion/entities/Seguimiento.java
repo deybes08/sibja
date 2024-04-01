@@ -9,6 +9,10 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.PrePersist;
 import javax.persistence.Table;
+import javax.servlet.http.HttpServletRequest;
+
+import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.context.request.ServletRequestAttributes;
 
 import lombok.Data;
 
@@ -27,7 +31,10 @@ public class Seguimiento  implements Serializable{
     
     @PrePersist
     public void prePersist() {
+        HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.currentRequestAttributes())
+                .getRequest();
     	this.fechaRegistro = LocalDate.now();
+        this.usuario = request.getUserPrincipal().getName();
     }
 
 }

@@ -60,4 +60,19 @@ public class PersonaServiceImpl implements IPersonaService{
 	public Page<Persona> findAllPersonasBja(Pageable pageable, String busqueda) {
     	return personaDao.findAllPersonasBja(pageable, busqueda);
 	}
+
+	@Override
+	public Persona findByPersonaBancarizacion(String busqueda) {
+		return personaDao.findByPersonaBancarizacion(busqueda);
+	}
+
+	@Override
+	public void updateMadre(String nroDocumento) {
+		personaDao.updateMadre(nroDocumento);
+	}
+
+	@Override
+	public void updateTutor(String nroDocumento) {
+		personaDao.updateTutor(nroDocumento);
+	}
 }

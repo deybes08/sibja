@@ -82,5 +82,31 @@ public class PersonasRestCtrl {
         }
         return personaService.findAllPersonasBja(PageRequest.of(page, 10),busqueda);    
     }
+
+    @GetMapping("/persona/bancarizacion/{busqueda}")
+    public ResponseEntity<?> showPersonaBancarizacion(@PathVariable String busqueda){
+        
+    	Persona persona = null;
+        Map<String, Object> response = new HashMap<>();
+
+        try {
+            persona = personaService.findByPersonaBancarizacion(busqueda);
+        } catch (DataAccessException e) {
+            response.put("status", 500);
+            response.put("mensaje", "Error al realizar la busqueda en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        if (persona == null) {
+            response.put("status", 404);
+            response.put("mensaje", "El Parametro: ".concat(busqueda).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+        } 
+        response.put("status", 200);
+        response.put("mensaje", "Se ha encontro al Beneficiario");
+        response.put("persona", persona);
+
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
+    }
     
 }

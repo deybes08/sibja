@@ -46,6 +46,7 @@ import { VerificacionbeneficiarioComponent } from './pages/views/beneficiario/ve
 import { TokenInterceptor } from './interceptors/token.interceptor';
 import { AuthInterceptor } from './interceptors/auth.interceptor';
 import { KardexbeneficiarioComponent } from './pages/views/beneficiario/kardexbeneficiario/kardexbeneficiario.component';
+import { DesbancarizacionComponent } from './pages/views/desbancarizacion/desbancarizacion.component';
 
 @NgModule({
   declarations: [
@@ -64,7 +65,8 @@ import { KardexbeneficiarioComponent } from './pages/views/beneficiario/kardexbe
     BeneficiarioComponent,
     RegistrobeneficiarioComponent,
     VerificacionbeneficiarioComponent,
-    KardexbeneficiarioComponent
+    KardexbeneficiarioComponent,
+    DesbancarizacionComponent
 
   ],
   imports: [

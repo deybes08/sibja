@@ -50,7 +50,29 @@ public class GestanteSuppvServiceImpl implements IGestanteSuppvService {
 
 	@Override
 	@Transactional
-	public void updateDataBeneficiaria(String primerNombre,String segundoNombre,String tercerNombre,String primerApellido,String segundoApellido,String tercerApellido, LocalDate fechaNacimiento, String numeroDocumento,Long expedicion,String ci) {
-		gestanteSuppvDao.updateDataBeneficiaria(primerNombre, segundoNombre, tercerNombre, primerApellido, segundoApellido, tercerApellido, fechaNacimiento, numeroDocumento,expedicion,ci);
+	public void updateDataBeneficiaria(String primerNombre, String segundoNombre, String tercerNombre,
+			String primerApellido, String segundoApellido, String tercerApellido, LocalDate fechaNacimiento,
+			String nroDocumento) {
+
+		gestanteSuppvDao.updateDataBeneficiaria(primerNombre, segundoNombre, tercerNombre, primerApellido,
+				segundoApellido, tercerApellido, fechaNacimiento, nroDocumento);
+	}
+
+	@Override
+	public void updateDataBeneficiariaBJA(String primerNombre, String segundoNombre, String tercerNombre,
+			String primerApellido, String segundoApellido, String tercerApellido, LocalDate fechaNacimiento,
+			String nroDocumento, Long tipoDocumentoIdentidad, Long idLugarExpedido, String sexo, String celular) {
+
+		gestanteSuppvDao.updateDataBeneficiariaBJA(primerNombre, segundoNombre, tercerNombre, primerApellido,
+				segundoApellido, tercerApellido, fechaNacimiento, nroDocumento, tipoDocumentoIdentidad, idLugarExpedido,
+				sexo, celular);
+	}
+
+	public void updateDataBeneficiaria(String primerNombre, String segundoNombre, String tercerNombre,
+			String primerApellido, String segundoApellido, String tercerApellido, LocalDate fechaNacimiento,
+			String numeroDocumento, Long expedicion, String ci) {
+				
+		gestanteSuppvDao.updateDataBeneficiaria(primerNombre, segundoNombre, tercerNombre, primerApellido,
+				segundoApellido, tercerApellido, fechaNacimiento, numeroDocumento, expedicion, ci);
 	}
 }
