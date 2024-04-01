@@ -24,7 +24,7 @@
               when mes =10 then 'OCTUBRE'
               when mes=11 then 'NOVIEMBRE' 
               when mes =12 then 'DICIEMBRE'
-                end as mes_actual from subsidio.v_mujeres_gestantes_habilitadas vc
+                end as mes_actual from subsidio.v_paquetes_habilitados vc
          where 	  $X{IN,vc.gestion,gestion}  
 	 AND  $X{IN,vc.mes,mes}  
 	 AND $X{IN,vc.codigo_departamento,departamento} 
@@ -38,102 +38,102 @@
 	<field name="estado" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="estado"/>
 		<property name="com.jaspersoft.studio.field.label" value="estado"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="v_mujeres_gestantes_habilitadas"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="v_paquetes_habilitados"/>
 	</field>
 	<field name="areas" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="areas"/>
 		<property name="com.jaspersoft.studio.field.label" value="areas"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="v_mujeres_gestantes_habilitadas"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="v_paquetes_habilitados"/>
 	</field>
 	<field name="numero_paquete" class="java.lang.Integer">
 		<property name="com.jaspersoft.studio.field.name" value="numero_paquete"/>
 		<property name="com.jaspersoft.studio.field.label" value="numero_paquete"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="v_mujeres_gestantes_habilitadas"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="v_paquetes_habilitados"/>
 	</field>
 	<field name="mes_gestacion" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="mes_gestacion"/>
 		<property name="com.jaspersoft.studio.field.label" value="mes_gestacion"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="v_mujeres_gestantes_habilitadas"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="v_paquetes_habilitados"/>
 	</field>
 	<field name="nombre_centro_salud" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="nombre_centro_salud"/>
 		<property name="com.jaspersoft.studio.field.label" value="nombre_centro_salud"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="v_mujeres_gestantes_habilitadas"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="v_paquetes_habilitados"/>
 	</field>
 	<field name="codigo_centro_salud" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="codigo_centro_salud"/>
 		<property name="com.jaspersoft.studio.field.label" value="codigo_centro_salud"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="v_mujeres_gestantes_habilitadas"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="v_paquetes_habilitados"/>
 	</field>
 	<field name="nombre_municipio" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="nombre_municipio"/>
 		<property name="com.jaspersoft.studio.field.label" value="nombre_municipio"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="v_mujeres_gestantes_habilitadas"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="v_paquetes_habilitados"/>
 	</field>
 	<field name="nombre_departamento" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="nombre_departamento"/>
 		<property name="com.jaspersoft.studio.field.label" value="nombre_departamento"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="v_mujeres_gestantes_habilitadas"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="v_paquetes_habilitados"/>
 	</field>
 	<field name="gestion" class="java.lang.Integer">
 		<property name="com.jaspersoft.studio.field.name" value="gestion"/>
 		<property name="com.jaspersoft.studio.field.label" value="gestion"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="v_mujeres_gestantes_habilitadas"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="v_paquetes_habilitados"/>
 	</field>
 	<field name="mes" class="java.lang.Integer">
 		<property name="com.jaspersoft.studio.field.name" value="mes"/>
 		<property name="com.jaspersoft.studio.field.label" value="mes"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="v_mujeres_gestantes_habilitadas"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="v_paquetes_habilitados"/>
 	</field>
 	<field name="codigo_departamento" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="codigo_departamento"/>
 		<property name="com.jaspersoft.studio.field.label" value="codigo_departamento"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="v_mujeres_gestantes_habilitadas"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="v_paquetes_habilitados"/>
 	</field>
 	<field name="codigo_municipio" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="codigo_municipio"/>
 		<property name="com.jaspersoft.studio.field.label" value="codigo_municipio"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="v_mujeres_gestantes_habilitadas"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="v_paquetes_habilitados"/>
 	</field>
 	<field name="sector" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="sector"/>
 		<property name="com.jaspersoft.studio.field.label" value="sector"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="v_mujeres_gestantes_habilitadas"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="v_paquetes_habilitados"/>
 	</field>
 	<field name="nivel" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="nivel"/>
 		<property name="com.jaspersoft.studio.field.label" value="nivel"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="v_mujeres_gestantes_habilitadas"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="v_paquetes_habilitados"/>
 	</field>
 	<field name="id_centro_salud" class="java.lang.Integer">
 		<property name="com.jaspersoft.studio.field.name" value="id_centro_salud"/>
 		<property name="com.jaspersoft.studio.field.label" value="id_centro_salud"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="v_mujeres_gestantes_habilitadas"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="v_paquetes_habilitados"/>
 	</field>
 	<field name="nombre_red_salud" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="nombre_red_salud"/>
 		<property name="com.jaspersoft.studio.field.label" value="nombre_red_salud"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="v_mujeres_gestantes_habilitadas"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="v_paquetes_habilitados"/>
 	</field>
 	<field name="fecha_nacimiento" class="java.sql.Date">
 		<property name="com.jaspersoft.studio.field.name" value="fecha_nacimiento"/>
 		<property name="com.jaspersoft.studio.field.label" value="fecha_nacimiento"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="v_mujeres_gestantes_habilitadas"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="v_paquetes_habilitados"/>
 	</field>
 	<field name="edad" class="java.lang.Double">
 		<property name="com.jaspersoft.studio.field.name" value="edad"/>
 		<property name="com.jaspersoft.studio.field.label" value="edad"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="v_mujeres_gestantes_habilitadas"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="v_paquetes_habilitados"/>
 	</field>
 	<field name="nombre_completo" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="nombre_completo"/>
 		<property name="com.jaspersoft.studio.field.label" value="nombre_completo"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="v_mujeres_gestantes_habilitadas"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="v_paquetes_habilitados"/>
 	</field>
 	<field name="codigo_red" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="codigo_red"/>
 		<property name="com.jaspersoft.studio.field.label" value="codigo_red"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="v_mujeres_gestantes_habilitadas"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="v_paquetes_habilitados"/>
 	</field>
 	<field name="mes_actual" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="mes_actual"/>

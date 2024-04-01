@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <jdbcDataAdapter class="net.sf.jasperreports.data.jdbc.JdbcDataAdapterImpl">
-  <name>New Data Adapter 1</name>
+  <name>local</name>
   <driver>org.postgresql.Driver</driver>
   <username>desarrollo</username>
   <password>bjadesarrollo</password>

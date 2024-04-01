@@ -190,8 +190,7 @@
 					<subreportParameterExpression><![CDATA[$P{dirlogo}]]></subreportParameterExpression>
 				</subreportParameter>
 				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
-				<subreportExpression><![CDATA[
-"recursos/reportes/suppv/paquetes_entregados/cobertura_entregado.jasper"]]></subreportExpression>
+				<subreportExpression><![CDATA["cobertura_entregado.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 		<band height="126">
@@ -228,7 +227,7 @@
 					<subreportParameterExpression><![CDATA[$P{dirlogo}]]></subreportParameterExpression>
 				</subreportParameter>
 				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
-				<subreportExpression><![CDATA["recursos/reportes/suppv/paquetes_entregados/detalle_paquetes.jasper"]]></subreportExpression>
+				<subreportExpression><![CDATA["detalle_paquetes.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 	</detail>

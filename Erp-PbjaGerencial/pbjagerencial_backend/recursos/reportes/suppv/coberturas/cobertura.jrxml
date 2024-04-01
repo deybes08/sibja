@@ -228,7 +228,7 @@
 					<subreportParameterExpression><![CDATA[$P{sector}]]></subreportParameterExpression>
 				</subreportParameter>
 				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
-				<subreportExpression><![CDATA["cobertura_mujeres_gestantes.jasper"]]></subreportExpression>
+				<subreportExpression><![CDATA["recursos/reportes/suppv/coberturas/cobertura_entregado.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 		<band height="103">
@@ -265,7 +265,7 @@
 					<subreportParameterExpression><![CDATA[$P{estado}]]></subreportParameterExpression>
 				</subreportParameter>
 				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
-				<subreportExpression><![CDATA["detalle_mujeres_gestantes.jasper"]]></subreportExpression>
+				<subreportExpression><![CDATA["recursos/reportes/suppv/coberturas/cobertura_detalle.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 	</detail>

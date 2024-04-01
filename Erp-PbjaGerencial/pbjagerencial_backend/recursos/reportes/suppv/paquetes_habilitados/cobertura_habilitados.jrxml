@@ -14,7 +14,7 @@
 	<parameter name="usuario" class="java.lang.String"/>
 	<parameter name="dirlogo" class="java.lang.String"/>
 	<queryString>
-		<![CDATA[         select  COUNT(*) as cantidad ,case when mes=1 then 'ENERO' 
+		<![CDATA[select  COUNT(*) as cantidad ,case when mes=1 then 'ENERO' 
               when mes=2 then 'FEBRERO' 
               when mes =3 then 'MARZO'
               when mes =4 then 'ABRIL'
@@ -26,7 +26,7 @@
               when mes =10 then 'OCTUBRE'
               when mes=11 then 'NOVIEMBRE' 
               when mes =12 then 'DICIEMBRE'
-                end as mes_actual,gestion from subsidio.v_mujeres_gestantes_habilitadas vc
+                end as mes_actual,gestion from subsidio.v_paquetes_habilitados vc
          where 	  $X{IN,vc.gestion,gestion}  
 	 AND  $X{IN,vc.mes,mes}  
 	 AND $X{IN,vc.codigo_departamento,departamento} 
@@ -35,10 +35,7 @@
 	 AND $X{IN,vc.nivel,nivel} 
 	 AND $X{IN,vc.sector,sector} 
 	 AND $X{IN,vc.codigo_centro_salud,establecimiento_salud} 
-   group by mes,gestion
-
-
-]]>
+   group by mes,gestion]]>
 	</queryString>
 	<field name="cantidad" class="java.lang.Long">
 		<property name="com.jaspersoft.studio.field.name" value="cantidad"/>
@@ -51,7 +48,7 @@
 	<field name="gestion" class="java.lang.Integer">
 		<property name="com.jaspersoft.studio.field.name" value="gestion"/>
 		<property name="com.jaspersoft.studio.field.label" value="gestion"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="v_mujeres_gestantes_habilitadas"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="v_paquetes_habilitados"/>
 	</field>
 	<background>
 		<band splitType="Stretch"/>
