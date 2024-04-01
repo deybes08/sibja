@@ -1,9 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { DesbancarizacionService } from './desbancarizacion.service';
-import { Persona } from '../../../entities/persona';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { Seguimiento } from '../../../entities/seguimiento';
 import { DataDesbancarizacionDto } from '../../../DTO/DataDesbancarizacionDto';
+import { Persona } from '../../../entitiesSecondary/Persona';
+import swal from "sweetalert2";
+import { DataDesbancarizadosDTO } from '../../../DTO/DataDesbancarizadosDTO';
 
 @Component({
   selector: 'app-desbancarizacion',
@@ -22,7 +24,8 @@ export class DesbancarizacionComponent implements OnInit {
   mostrarTabla: boolean = false;
   mensajeBusqueda: String;
   modalOptions: NgbModalOptions;
-  data: DataDesbancarizacionDto;
+  data: DataDesbancarizacionDto = new DataDesbancarizacionDto();
+  desbancarizados: DataDesbancarizadosDTO[];
 
   seguimiento: Seguimiento = new Seguimiento();
 
@@ -39,10 +42,10 @@ export class DesbancarizacionComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.getAllDesbacarizadosToDay();
   }
 
   getSearchPersonaBja() {
-    console.log('Ingreso al mentodo');
     this.mostrarTabla = false;
     this.cargando = false;
     this.mostrarMensaje = false;
@@ -51,7 +54,6 @@ export class DesbancarizacionComponent implements OnInit {
     this.desbancarizacionService.getSearchPersonaBja(this.nroDocumento).subscribe((response) => {
 
       this.persona = response.persona;
-      console.log('Dataaaaaa:', this.persona);
 
       if(this.persona != null) {
         this.mostrarTabla = true;
@@ -66,8 +68,30 @@ export class DesbancarizacionComponent implements OnInit {
     });
   }
 
+  desbancarizar(): void {
+    this.data.nroDocumento = this.persona.documentoIdentidad;
+    this.data.tipo = this.persona.tipo;
+
+    this.desbancarizacionService.desbancarizar(this.data).subscribe((response) => {
+      this.ngModal.dismissAll();
+      swal.fire(
+        "Nuevo Registro",
+        `<b>DESBANCARIZACION</b> : ${response.mensaje}`,
+        "success"
+      );
+      this.getAllDesbacarizadosToDay();
+    });
+  }
+
   abrirModal(mDesbancarizar) {
     this.ngModal.open(mDesbancarizar, this.modalOptions);
+  }
+
+  getAllDesbacarizadosToDay() {
+    this.desbancarizados = []; 
+    this.desbancarizacionService.getDesbancarizados().subscribe((response) => {
+      this.desbancarizados = response;
+    });
   }
 
   close() {

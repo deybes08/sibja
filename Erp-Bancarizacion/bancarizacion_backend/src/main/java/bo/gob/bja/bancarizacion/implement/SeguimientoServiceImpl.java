@@ -1,5 +1,7 @@
 package bo.gob.bja.bancarizacion.implement;
 
+import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -8,6 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import bo.gob.bja.bancarizacion.dao.ISeguimientoDao;
 import bo.gob.bja.bancarizacion.entities.Seguimiento;
+import bo.gob.bja.bancarizacion.entitiesDtos.DataDesbancarizadosDTO;
 import bo.gob.bja.bancarizacion.services.ISeguimientoService;
 
 @Service
@@ -38,5 +41,27 @@ public class SeguimientoServiceImpl implements ISeguimientoService{
     @Transactional
     public void delete(Long id) {
         seguimientoDao.deleteById(id);
+    }
+
+    @Override
+    public List<DataDesbancarizadosDTO> desbancarizados() {
+
+        List<Object[]> datos = seguimientoDao.desbancarizados();
+        
+        List<DataDesbancarizadosDTO> dataDesbancarizados = new ArrayList<>();
+
+        for (Object[] objeto : datos) {
+            DataDesbancarizadosDTO desbancarizado = new DataDesbancarizadosDTO();
+
+            desbancarizado.setNombreCompleto(objeto[0].toString());
+            desbancarizado.setDocumentoIdentidad(objeto[1].toString());
+            desbancarizado.setFechaNacimiento(LocalDate.parse(objeto[2].toString()));
+            desbancarizado.setObservacion(objeto[3].toString());
+            desbancarizado.setFechaRegistro(LocalDate.parse(objeto[4].toString()));
+            desbancarizado.setUsuario(objeto[5].toString());
+
+            dataDesbancarizados.add(desbancarizado);
+        }
+        return dataDesbancarizados;
     }
 }

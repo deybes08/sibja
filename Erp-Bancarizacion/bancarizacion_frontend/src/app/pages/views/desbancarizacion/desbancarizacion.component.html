@@ -1,7 +1,7 @@
 <panel title="{{tituloPanel}}" >
     <div class="panel-body">
         <div class="row">
-            <div class="row col-md-4">
+            <div class="col-md-4">
                 <div class="col-md-12">
                     <div class="col-md-12 mb-2">
                         <b>Búsqueda Lista de Beneficiaria</b>
@@ -66,15 +66,16 @@
                                     <span class="badge badge-green" *ngIf="persona.tipo=='MADRE'">{{persona.tipo}}</span>
                                     <span class="badge badge-yellow" *ngIf="persona.tipo=='TUTOR'">{{persona.tipo}}</span>
                                     <br>
-                                    <span class="badge badge-danger" *ngIf="persona.abonoCuenta=='NO'">NO BANCARIZADA</span>
+                                    <span class="badge badge-yellow" *ngIf="persona.abonoCuenta=='NO'">NO BANCARIZADA</span>
                                     <span class="badge badge-success" *ngIf="persona.abonoCuenta=='SI'">BANCARIZADA</span>
+                                    <span class="badge badge-danger" *ngIf="persona.abonoCuenta=='DB'">DESBANCARIZADA</span>
                                 </td>
                                 <td>
                                     <button
                                     href="javascript:void(0)" class="btn btn-sm btn-red mr-1"
                                     title="EDITAR CURSO"
                                     (click)="abrirModal(mDesbancarizar)"
-                                    [disabled]="persona.abonoCuenta=='NO'">
+                                    [disabled]="persona.abonoCuenta=='NO' || persona.abonoCuenta=='DB'">
                                         <i class="fa fa-thumbs-down"></i>
                                     </button>
                                 </td>
@@ -82,6 +83,32 @@
                         </tbody>
                     </table>
                 </div>
+            </div>
+
+            <div class="col-md-8 text-center">
+                <div class="col-md-12 mb-2">
+                    <b>Beneficiarias desbancarizadas</b>
+                </div>
+                <table class="table table-bordered table-responsive table-sm mt-3" *ngIf="desbancarizados?.length>0">
+                    <thead>
+                        <th class="text-center"><b>Nombre completo</b></th>
+                        <th class="text-center"><b>Nro. documento</b></th>
+                        <th class="text-center"><b>Fecha nacimiento</b></th>
+                        <th class="text-center"><b>Observación</b></th>
+                        <th class="text-center"><b>Fecha registro</b></th>
+                        <th class="text-center"><b>Usuario</b></th>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let item of desbancarizados; let i = index ">
+                            <td class="text-left">{{item.nombreCompleto}}</td>
+                            <td class="text-right">{{item.documentoIdentidad}}</td>
+                            <td class="text-center">{{item.fechaNacimiento}}</td>
+                            <td class="text-left">{{item.observacion}}</td>
+                            <td class="text-center">{{item.fechaRegistro}}</td>
+                            <td class="text-left">{{item.usuario}}</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
@@ -102,7 +129,7 @@
                     </label>
                     <input
                     type="text"
-                    [(ngModel)]="data.observacion"
+                    [(ngModel)]="data.hojaDeRuta"
                     name="observacion"
                     class="form-control"
                     placeholder="Ej.: BJA-1515-BJA"
@@ -121,7 +148,7 @@
         <button
         *ngIf="!verSubsidio"
         class="btn btn-warning"
-        (click)="update()"
+        (click)="desbancarizar()"
         [hidden]="nuevo"
         [disabled]="myForm.invalid">
         <i class="fas fa-save"></i>

@@ -5,6 +5,7 @@ import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { DataDesbancarizacionDto } from '../../../DTO/DataDesbancarizacionDto';
 import swal from 'sweetalert2';
+import { DataDesbancarizadosDTO } from '../../../DTO/DataDesbancarizadosDTO';
 
 @Injectable({
   providedIn: 'root'
@@ -37,5 +38,9 @@ export class DesbancarizacionService {
         return throwError(e);
       })
     );
+  }
+
+  getDesbancarizados(): Observable<DataDesbancarizadosDTO[]> {
+    return this.http.get<DataDesbancarizadosDTO[]>(`${this.host}/desbancarizadas`);
   }
 }
