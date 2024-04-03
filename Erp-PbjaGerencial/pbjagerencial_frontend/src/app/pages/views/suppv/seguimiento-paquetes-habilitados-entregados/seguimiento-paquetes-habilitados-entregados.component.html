@@ -20,17 +20,8 @@
               </ng-multiselect-dropdown>
             </div>
           </div>  
-          
-          <div class="col-md-2 p-l-5 p-r-5"> 
-            <div class="form-group">
-              <label class="col-form-label font-weight-bold text-right p-r-5">Brigada : </label>
-              <ng-multiselect-dropdown [placeholder]="'Selecione Brigada'" [settings]="dropdownSettingsBrigade" [data]="dbrigades"
-              #brigade name="brigade" (ngModelChange)="selectBrigades(brigade);">
-              </ng-multiselect-dropdown>
-            </div>
-          </div> 
-  
-          <div class="col-md-3 p-l-5 p-r-5"> 
+            
+          <div class="col-md-5 p-l-5 p-r-5"> 
   
           </div>         
                     
@@ -104,6 +95,15 @@
               <label class="col-form-label font-weight-bold text-right p-r-5">Centro de Salud : </label>
               <ng-multiselect-dropdown [placeholder]="'Selecione Centro de Salud'" [settings]="dropdownSettingsHealthCenter" [data]="dhealthCenters"
               #healthCenter name="healthCenter" (ngModelChange)="selectHealthCenters(healthCenter);">
+              </ng-multiselect-dropdown>
+            </div>
+          </div> 
+
+          <div class="col-md-2 p-l-5 p-r-5"> 
+            <div class="form-group">
+              <label class="col-form-label font-weight-bold text-right p-r-5">Brigada : </label>
+              <ng-multiselect-dropdown [placeholder]="'Selecione Brigada'" [settings]="dropdownSettingsBrigade" [data]="dbrigades"
+              #brigade name="brigade" (ngModelChange)="selectBrigades(brigade);">
               </ng-multiselect-dropdown>
             </div>
           </div> 

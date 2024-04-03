@@ -22,22 +22,7 @@
         </div>  
         
         <div class="col-md-2 p-l-5 p-r-5"> 
-          <div class="form-group">
-            <label class="col-form-label font-weight-bold text-right p-r-5">Brigada : </label>
-            <ng-multiselect-dropdown [placeholder]="'Selecione Brigada'" [settings]="dropdownSettingsBrigade" [data]="dbrigades"
-            #brigade name="brigade" (ngModelChange)="selectBrigades(brigade);">
-            </ng-multiselect-dropdown>
-          </div>
-        </div> 
-
-        <div class="col-md-3 p-l-5 p-r-5"> 
-          <div class="form-group">
-            <label class="col-form-label font-weight-bold text-right p-r-5">Estado Paquete : </label>
-            <ng-multiselect-dropdown [placeholder]="'Selecione Estado Paquete'" [settings]="dropdownSettingsPackageStatus" [data]="packageStatuss"
-            #packageStatus name="packageStatus" (ngModelChange)="selectPackageStatus(packageStatus);">
-            </ng-multiselect-dropdown>
-          </div>
-        </div>         
+        </div>
                   
         <div class="col-md-3 text-right">
           <button class="btn btn-danger m-l-5" type="button" (click)="getCargarReporte('pdf')" title="Generar Pdf"><i class="fa fa-file-pdf"></i> Pdf </button>   
@@ -112,6 +97,24 @@
             </ng-multiselect-dropdown>
           </div>
         </div> 
+
+        <div class="col-md-2 p-l-5 p-r-5"> 
+          <div class="form-group">
+            <label class="col-form-label font-weight-bold text-right p-r-5">Brigada : </label>
+            <ng-multiselect-dropdown [placeholder]="'Selecione Brigada'" [settings]="dropdownSettingsBrigade" [data]="dbrigades"
+            #brigade name="brigade" (ngModelChange)="selectBrigades(brigade);">
+            </ng-multiselect-dropdown>
+          </div>
+        </div> 
+
+        <div class="col-md-3 p-l-5 p-r-5"> 
+          <div class="form-group">
+            <label class="col-form-label font-weight-bold text-right p-r-5">Estado Paquete : </label>
+            <ng-multiselect-dropdown [placeholder]="'Selecione Estado Paquete'" [settings]="dropdownSettingsPackageStatus" [data]="packageStatuss"
+            #packageStatus name="packageStatus" (ngModelChange)="selectPackageStatus(packageStatus);">
+            </ng-multiselect-dropdown>
+          </div>
+        </div>       
 
       </div>
 
