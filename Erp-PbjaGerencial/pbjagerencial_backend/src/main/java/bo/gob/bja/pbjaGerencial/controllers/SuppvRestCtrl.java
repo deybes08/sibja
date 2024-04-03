@@ -80,7 +80,7 @@ public class SuppvRestCtrl {
 	
 	        response.setHeader("Content-disposition", "inline; filename=NuevosPaquetesHabilitadosSuppv."+parametrosReporte.getTipo());
 	
-	        OutputStream outStream = response.getOutputStream();
+	        OutputStream outStream = response.getOutputStream(); 
 	
 	        if(parametrosReporte.getTipo().equals("pdf")){
 	            JasperExportManager.exportReportToPdfStream(jasperPrint,outStream);
