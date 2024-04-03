@@ -61,7 +61,19 @@ export class SeguimientoPaquetesHabilitadosEntregadosComponent implements OnInit
   dhealthSectors: string[];
   dhealthLevels: string[];
   dhealthCenters: CentroSalud[];
-  
+
+  dyear: GestionSuppvDTO[];
+  dmonth: number[];
+  dbrigade: string[];
+  dpackageStatus: string[];
+  dtypeReport: number = 0;
+  ddepartment: Departamento[];
+  dmunicipality: Municipio[];
+  dhealthNetwork: RedSalud[];
+  dhealthSector: string[];
+  dhealthLevel: string[];
+  dhealthCenter: CentroSalud[];
+
   constructor(private suppvService: SuppvService, private loginService : LoginService, private suppvDTOService : SuppvDTOService, private departamentoService : DepartamentoService,
   private municipioService : MunicipioService, private redSaludService : RedSaludService, private centroSaludService : CentroSaludService, private calendar: NgbCalendar, private ngModal:NgbModal) {
       this.modalOptions = {
@@ -136,12 +148,6 @@ export class SeguimientoPaquetesHabilitadosEntregadosComponent implements OnInit
   selectPackageStatus(dpackageStatus) {
     if(dpackageStatus && Array.isArray(dpackageStatus)){
       this.dparametrosReporte.dpackageStatus = dpackageStatus.map(data => data.id);
-    }
-  }
-
-  selectTypeReport(dtypeReport) {
-    if(dtypeReport && Array.isArray(dtypeReport)){
-      this.dparametrosReporte.dtypeReport = dtypeReport.map(data => data.id);
     }
   }
 
@@ -221,7 +227,6 @@ export class SeguimientoPaquetesHabilitadosEntregadosComponent implements OnInit
     this.dparametrosReporte.tipo = tipo;
     this.dparametrosReporte.usuario = this.loginService.usuario.usuario;
     this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);
-    console.log("parametros cargados", this.dparametrosReporte)
     this.carga = true;
     if(tipo === 'pdf'){
       this.deletehijo();

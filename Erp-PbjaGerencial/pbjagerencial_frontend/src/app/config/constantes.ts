@@ -136,6 +136,8 @@ export const verificadorFiltroReporte = function(parametrosReporte:ParametrosRep
 
     if (parametrosReporte.dpackageStatus && Array.isArray(parametrosReporte.dpackageStatus)){nuevoParametroReporte.dpackageStatus = parametrosReporte.dpackageStatus;}else{nuevoParametroReporte.dpackageStatus = []}
 
+    if (parametrosReporte.dtypeReport === undefined || parametrosReporte.dtypeReport === null){nuevoParametroReporte.dtypeReport = 1;}else{nuevoParametroReporte.dtypeReport = parametrosReporte.dtypeReport;}
+
     return nuevoParametroReporte;
 };
 

@@ -7,7 +7,7 @@
           <div class="form-group">
             <label class="col-form-label font-weight-bold text-right p-r-5">Gestion : </label>
             <ng-multiselect-dropdown [placeholder]="'Seleccione Gestion'" [settings]="dropdownSettingsYear" [data]="dyears"
-            #year name="year" (ngModelChange)="selectYear(year);">
+            [(ngModel)]="dyear" name="dyear" (ngModelChange)="selectYear(dyear);">
             </ng-multiselect-dropdown>
           </div>
         </div>
@@ -16,14 +16,25 @@
           <div class="form-group">
             <label class="col-form-label font-weight-bold text-right p-r-5">Mes : </label>
             <ng-multiselect-dropdown [placeholder]="'Seleccione Mes'" [settings]="dropdownSettingsMonth" [data]="dmonths"
-            #month name="month" (ngModelChange)="selectMonth(month);">
+            [(ngModel)]="dmonth" name="dmonth" (ngModelChange)="selectMonth(dmonth);">
             </ng-multiselect-dropdown>
           </div>
         </div>  
         
-        <div class="col-md-5 p-l-5 p-r-5"> 
+        <div class="col-md-3 p-l-5 p-r-5"> 
+          <div class="form-group">
+            <label class="col-form-label font-weight-bold text-right p-r-5">Tipo Reporte : </label>
+            <select class="form-control" [(ngModel)]="dtypeReport" name="dtypeReport" 
+            (ngModelChange)="dparametrosReporte.dtypeReport = dtypeReport">
+              <option value="undefined" selected>Todos</option>
+              <option *ngFor="let dato of dtypeReports" [value]="dato.id">{{dato.desc}}</option>
+            </select>
+          </div>
+        </div>     
+          
+        <div class="col-md-2 p-l-5 p-r-5"> 
 
-        </div>         
+        </div>          
                   
         <div class="col-md-3 text-right">
           <button class="btn btn-danger m-l-5" type="button" (click)="getCargarReporte('pdf')" title="Generar Pdf"><i class="fa fa-file-pdf"></i> Pdf </button>   
@@ -45,7 +56,7 @@
           <div class="form-group">
             <label class="col-form-label font-weight-bold text-right p-r-5">Departamento : </label>
             <ng-multiselect-dropdown [placeholder]="'Seleccione Departamento'" [settings]="dropdownSettingsDepartment" [data]="ddepartments"
-            #department name="department" (ngModelChange)="getAllMunicipalitys(department);">
+            [(ngModel)]="ddepartment" name="ddepartment" (ngModelChange)="getAllMunicipalitys(ddepartment);">
             </ng-multiselect-dropdown>
           </div>
         </div>
@@ -54,7 +65,7 @@
           <div class="form-group">
             <label class="col-form-label font-weight-bold text-right p-r-5">Municipio : </label>
             <ng-multiselect-dropdown [placeholder]="'Seleccione Municipio'" [settings]="dropdownSettingsMunicipality" [data]="dmunicipalitys"
-            #municipality name="municipality" (ngModelChange)="getAllHealthNetworks(municipality);">
+            [(ngModel)]="dmunicipality" name="dmunicipality" (ngModelChange)="getAllHealthNetworks(dmunicipality);">
             </ng-multiselect-dropdown>
           </div>
         </div>
@@ -63,7 +74,7 @@
           <div class="form-group">
             <label class="col-form-label font-weight-bold text-right p-r-5">Red de Salud : </label>
             <ng-multiselect-dropdown [placeholder]="'Seleccione Red de Salud'" [settings]="dropdownSettingsHealthNetwork" [data]="dhealthNetworks"
-            #healthNetwork name="healthNetwork" (ngModelChange)="getAllHealthCenters(healthNetwork);">
+            [(ngModel)]="dhealthNetwork" name="dhealthNetwork" (ngModelChange)="getAllHealthCenters(dhealthNetwork);">
             </ng-multiselect-dropdown>
           </div>
         </div>
@@ -72,7 +83,7 @@
           <div class="form-group">
             <label class="col-form-label font-weight-bold text-right p-r-5">Sector de Salud : </label>
             <ng-multiselect-dropdown [placeholder]="'Seleccione Sector de Salud'" [settings]="dropdownSettingsHealthSector" [data]="dhealthSectors"
-            #healthSector name="healthSector" (ngModelChange)="selectHealthSector(healthSector);">
+            [(ngModel)]="dhealthSector" name="dhealthSector" (ngModelChange)="selectHealthSector(dhealthSector);">
             </ng-multiselect-dropdown>
           </div>
         </div>
@@ -85,7 +96,7 @@
           <div class="form-group">
             <label class="col-form-label font-weight-bold text-right p-r-5">Nivel de Salud : </label>
             <ng-multiselect-dropdown [placeholder]="'Seleccione Nivel'" [settings]="dropdownSettingsHealthLevel" [data]="dhealthLevels"
-            #healthLevel name="healthLevel" (ngModelChange)="selectHealthLevel(healthLevel);">
+            [(ngModel)]="dhealthLevel" name="dhealthLevel" (ngModelChange)="selectHealthLevel(dhealthLevel);">
             </ng-multiselect-dropdown>
           </div>
         </div> 
@@ -94,7 +105,7 @@
           <div class="form-group">
             <label class="col-form-label font-weight-bold text-right p-r-5">Centro de Salud : </label>
             <ng-multiselect-dropdown [placeholder]="'Seleccione Centro de Salud'" [settings]="dropdownSettingsHealthCenter" [data]="dhealthCenters"
-            #healthCenter name="healthCenter" (ngModelChange)="selectHealthCenters(healthCenter);">
+            [(ngModel)]="dhealthCenter" name="dhealthCenter" (ngModelChange)="selectHealthCenters(dhealthCenter);">
             </ng-multiselect-dropdown>
           </div>
         </div> 
@@ -103,7 +114,7 @@
           <div class="form-group">
             <label class="col-form-label font-weight-bold text-right p-r-5">Brigada : </label>
             <ng-multiselect-dropdown [placeholder]="'Seleccione Brigada'" [settings]="dropdownSettingsBrigade" [data]="dbrigades"
-            #brigade name="brigade" (ngModelChange)="selectBrigades(brigade);">
+            [(ngModel)]="dbrigade" name="dbrigade" (ngModelChange)="selectBrigades(dbrigade);">
             </ng-multiselect-dropdown>
           </div>
         </div> 

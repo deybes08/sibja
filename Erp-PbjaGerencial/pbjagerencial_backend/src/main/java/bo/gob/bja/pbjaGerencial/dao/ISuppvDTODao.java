@@ -13,6 +13,6 @@ public interface ISuppvDTODao extends JpaRepository<Subsidio, Long>  {
     		+ "from subsidio.subsidio s \n"
     		+ "where extract(year from s.fecha_habilitacion) <= extract(year from now())\n"
     		+ "group by extract(year from s.fecha_habilitacion) \n"
-    		+ "order by 2 asc"  ,nativeQuery = true)
+    		+ "order by 2 desc" ,nativeQuery = true)
     List<Object[]> findAllYearsSuppv(); 
 }
