@@ -6,7 +6,7 @@
 	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w2" value="807"/>
 	<property name="com.jaspersoft.studio.property.dataset.dialog.DatasetDialog.sash.w1" value="633"/>
 	<property name="com.jaspersoft.studio.property.dataset.dialog.DatasetDialog.sash.w2" value="353"/>
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="coberturas\DataAdapter.jrdax"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="DataAdapter.jrdax"/>
 	<property name="com.jaspersoft.studio.unit." value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
@@ -194,41 +194,44 @@
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="63">
+		<band height="66">
 			<subreport>
-				<reportElement x="84" y="0" width="300" height="60" uuid="72809698-dbce-4716-8a8c-b400411ff828"/>
-				<subreportParameter name="brigada">
-					<subreportParameterExpression><![CDATA[$P{brigada}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="departamento">
-					<subreportParameterExpression><![CDATA[$P{departamento}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="establecimiento_salud">
-					<subreportParameterExpression><![CDATA[$P{establecimiento_salud}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="estado">
-					<subreportParameterExpression><![CDATA[$P{estado}]]></subreportParameterExpression>
-				</subreportParameter>
+				<reportElement x="0" y="10" width="750" height="52" uuid="2027038a-762b-4ff2-b530-47a3d815cfa8"/>
 				<subreportParameter name="gestion">
 					<subreportParameterExpression><![CDATA[$P{gestion}]]></subreportParameterExpression>
 				</subreportParameter>
 				<subreportParameter name="mes">
 					<subreportParameterExpression><![CDATA[$P{mes}]]></subreportParameterExpression>
 				</subreportParameter>
+				<subreportParameter name="departamento">
+					<subreportParameterExpression><![CDATA[$P{departamento}]]></subreportParameterExpression>
+				</subreportParameter>
 				<subreportParameter name="municipio">
 					<subreportParameterExpression><![CDATA[$P{municipio}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="nivel">
-					<subreportParameterExpression><![CDATA[$P{nivel}]]></subreportParameterExpression>
 				</subreportParameter>
 				<subreportParameter name="red">
 					<subreportParameterExpression><![CDATA[$P{red}]]></subreportParameterExpression>
 				</subreportParameter>
+				<subreportParameter name="nivel">
+					<subreportParameterExpression><![CDATA[$P{nivel}]]></subreportParameterExpression>
+				</subreportParameter>
 				<subreportParameter name="sector">
 					<subreportParameterExpression><![CDATA[$P{sector}]]></subreportParameterExpression>
 				</subreportParameter>
+				<subreportParameter name="establecimiento_salud">
+					<subreportParameterExpression><![CDATA[$P{establecimiento_salud}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="brigada">
+					<subreportParameterExpression><![CDATA[$P{brigada}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="usuario">
+					<subreportParameterExpression><![CDATA[$P{usuario}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="estado">
+					<subreportParameterExpression><![CDATA[$P{estado}]]></subreportParameterExpression>
+				</subreportParameter>
 				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
-				<subreportExpression><![CDATA["recursos/reportes/suppv/coberturas/cobertura_entregado.jasper"]]></subreportExpression>
+				<subreportExpression><![CDATA["recursos/reportes/suppv/coberturas/crostab_activos.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 		<band height="103">
@@ -270,7 +273,7 @@
 		</band>
 	</detail>
 	<pageFooter>
-		<band height="56" splitType="Stretch">
+		<band height="41" splitType="Stretch">
 			<textField>
 				<reportElement x="6" y="5" width="741" height="28" uuid="d280aa19-d1c1-4382-9c6e-59f14ad93347"/>
 				<textElement textAlignment="Center">

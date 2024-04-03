@@ -147,5 +147,14 @@ export class SuppvService {
       })
     );
   }
+  getSeguimientoPaquetesHabilitadosEntregadosExcel(parametrosReporte:ParametrosReporte): Observable<any> {
+    return this.http.post<any>(`${this.host}/seguimientoPaquetesHabilitadosEntregadosExcel`,parametrosReporte,httpOptionsPDF).pipe(
+      catchError(e=>{
+        console.log(e.error.mensaje);
+        Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
+        return throwError(e);
+      })
+    );
+  }
 
 }

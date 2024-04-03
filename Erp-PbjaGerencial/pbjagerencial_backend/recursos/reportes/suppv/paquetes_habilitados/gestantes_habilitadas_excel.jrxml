@@ -157,7 +157,7 @@
 	<detail>
 		<band height="44">
 			<subreport>
-				<reportElement x="100" y="3" width="298" height="38" uuid="fdde8bb0-489f-40c7-993e-1c5f729e5bd2"/>
+				<reportElement x="2" y="0" width="748" height="30" uuid="fdde8bb0-489f-40c7-993e-1c5f729e5bd2"/>
 				<subreportParameter name="gestion">
 					<subreportParameterExpression><![CDATA[$P{gestion}]]></subreportParameterExpression>
 				</subreportParameter>
@@ -189,12 +189,12 @@
 					<subreportParameterExpression><![CDATA[$P{dirlogo}]]></subreportParameterExpression>
 				</subreportParameter>
 				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
-				<subreportExpression><![CDATA["recursos/reportes/suppv/paquetes_habilitados/cobertura_habilitados_excel.jasper"]]></subreportExpression>
+				<subreportExpression><![CDATA["recursos/reportes/suppv/paquetes_habilitados/paquetes_habilitados_resumen.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="126">
+		<band height="101">
 			<subreport>
-				<reportElement x="2" y="4" width="725" height="100" uuid="9168b603-820d-410c-a134-40c875449d09"/>
+				<reportElement x="2" y="4" width="748" height="96" uuid="9168b603-820d-410c-a134-40c875449d09"/>
 				<subreportParameter name="gestion">
 					<subreportParameterExpression><![CDATA[$P{gestion}]]></subreportParameterExpression>
 				</subreportParameter>

@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="gestantes_habilitadas" pageWidth="792" pageHeight="612" orientation="Landscape" columnWidth="752" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="6da1b451-4e1d-45f1-b5cc-a5734605540f">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="DataAdapter.jrdax"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<parameter name="gestion" class="java.util.List" nestedType="java.lang.Integer"/>
+	<parameter name="mes" class="java.util.List" nestedType="java.lang.Integer"/>
+	<parameter name="departamento" class="java.util.List" nestedType="java.lang.String"/>
+	<parameter name="municipio" class="java.util.List" nestedType="java.lang.String"/>
+	<parameter name="red" class="java.util.List" nestedType="java.lang.String"/>
+	<parameter name="nivel" class="java.util.List" nestedType="java.lang.String"/>
+	<parameter name="sector" class="java.util.List" nestedType="java.lang.String"/>
+	<parameter name="establecimiento_salud" class="java.util.List" nestedType="java.lang.String"/>
+	<parameter name="usuario" class="java.lang.String"/>
+	<parameter name="dirlogo" class="java.lang.String"/>
+	<parameter name="brigada" class="java.util.List" nestedType="java.lang.String"/>
+	<queryString>
+		<![CDATA[select  vc.monto_paquete as monto, gestion,vc.nombre_departamento,
+         case when mes=1 then 'ENERO' 
+              when mes=2 then 'FEBRERO' 
+              when mes =3 then 'MARZO'
+              when mes =4 then 'ABRIL'
+              when mes=5 then 'MAYO' 
+              when mes =6 then 'JUNIO'
+              when mes =7 then 'JULIO'
+              when mes=8 then 'AGOSTO' 
+              when mes =9 then 'SEPTIEMBRE'
+              when mes =10 then 'OCTUBRE'
+              when mes=11 then 'NOVIEMBRE' 
+              when mes =12 then 'DICIEMBRE'
+                end as mes_actual  
+                from subsidio.v_monto_inversion_paquetes  vc
+         where 	  $X{IN,vc.gestion,gestion}  
+	 AND  $X{IN,vc.mes,mes}  
+	 AND $X{IN,vc.codigo_departamento,departamento} 
+	 AND $X{IN,vc.codigo_municipio,municipio} 
+	 AND $X{IN,vc.codigo_red,red} 
+	 AND $X{IN,vc.nivel,nivel} 
+	 AND $X{IN,vc.sector,sector} 
+	 AND $X{IN,vc.codigo_centro_salud,establecimiento_salud}
+	 AND $X{IN,vc.entregado_brigada,brigada}
+    order by gestion,mes
+    limit 1]]>
+	</queryString>
+	<field name="monto" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="monto"/>
+		<property name="com.jaspersoft.studio.field.label" value="monto"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="v_monto_inversion_paquetes"/>
+	</field>
+	<field name="gestion" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="gestion"/>
+		<property name="com.jaspersoft.studio.field.label" value="gestion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="v_monto_inversion_paquetes"/>
+	</field>
+	<field name="nombre_departamento" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nombre_departamento"/>
+		<property name="com.jaspersoft.studio.field.label" value="nombre_departamento"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="v_monto_inversion_paquetes"/>
+	</field>
+	<field name="mes_actual" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="mes_actual"/>
+		<property name="com.jaspersoft.studio.field.label" value="mes_actual"/>
+	</field>
+	<variable name="contador" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$V{contador}+1]]></variableExpression>
+		<initialValueExpression><![CDATA[1]]></initialValueExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<pageHeader>
+		<band height="44" splitType="Stretch">
+			<frame>
+				<reportElement x="0" y="1" width="750" height="39" uuid="8eb6d34d-d26d-456a-ace3-f1efefc19eeb"/>
+				<box leftPadding="0">
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textField evaluationTime="Master">
+					<reportElement x="653" y="25" width="84" height="10" uuid="92632054-eb82-466f-bf05-90a06f0f7cdd">
+						<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="cm"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font size="5"/>
+						<paragraph leftIndent="3"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Página: "+$V{MASTER_CURRENT_PAGE}+" de "+$V{MASTER_TOTAL_PAGES}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="652" y="14" width="84" height="10" uuid="480416bc-7b86-4517-bf7f-87a7b236ca01">
+						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					</reportElement>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font size="5"/>
+						<paragraph leftIndent="3"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Usuario: " + $P{usuario}]]></textFieldExpression>
+				</textField>
+				<textField pattern="MMMMM dd, yyyy">
+					<reportElement x="652" y="3" width="84" height="10" uuid="c9bba244-d267-4ef4-970e-52c126f68fd1">
+						<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="cm"/>
+						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					</reportElement>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font size="5"/>
+						<paragraph leftIndent="3"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Fecha y Hora : " +  DAY(new java.util.Date())+"/"+MONTH(new java.util.Date())+"/"+YEAR(new java.util.Date())     + " " +  HOUR(new java.util.Date())+":"+ MINUTE(new java.util.Date())]]></textFieldExpression>
+				</textField>
+				<image scaleImage="FillFrame" vAlign="Middle" isLazy="true">
+					<reportElement positionType="Float" x="11" y="8" width="58" height="25" uuid="e105de5b-1d66-400a-bd1f-87c212ace88f">
+						<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<imageExpression><![CDATA[$P{dirlogo}]]></imageExpression>
+				</image>
+				<textField>
+					<reportElement x="83" y="0" width="570" height="39" uuid="53ef8cd5-7748-4191-88a7-c5845de7cd4b">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<box>
+						<leftPen lineWidth="1.0"/>
+						<rightPen lineWidth="1.0"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["MONTO DE INVERSION POR LOS PAQUETES HABILITADOS Y ENTREGADOS (300 Bs/Paquete)"]]></textFieldExpression>
+				</textField>
+			</frame>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="126">
+			<subreport>
+				<reportElement x="2" y="4" width="748" height="100" uuid="9168b603-820d-410c-a134-40c875449d09"/>
+				<subreportParameter name="gestion">
+					<subreportParameterExpression><![CDATA[$P{gestion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="mes">
+					<subreportParameterExpression><![CDATA[$P{mes}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="departamento">
+					<subreportParameterExpression><![CDATA[$P{departamento}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="municipio">
+					<subreportParameterExpression><![CDATA[$P{municipio}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="red">
+					<subreportParameterExpression><![CDATA[$P{red}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="nivel">
+					<subreportParameterExpression><![CDATA[$P{nivel}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="sector">
+					<subreportParameterExpression><![CDATA[$P{sector}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="establecimiento_salud">
+					<subreportParameterExpression><![CDATA[$P{establecimiento_salud}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="usuario">
+					<subreportParameterExpression><![CDATA[$P{usuario}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="dirlogo">
+					<subreportParameterExpression><![CDATA[$P{dirlogo}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["monto_inversion_paquetes/detalle_inversion.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="70" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="14" width="741" height="28" uuid="446def24-452a-462c-a031-a70760f995e4"/>
+				<textElement textAlignment="Center">
+					<font size="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA["2024 Año de la Revolución Cultural para la Despatriarcalización con una Vida Libre de Violencia Contra las Mujeres"+"\n\n"+"Dirección: Zona Central, calle Corneta Mamani entre 20 de Octubre Telf: (591-2) 2426965 - 2417313" +"\n"+"www.bja.gob.bo"+"\n"+"La Paz - Bolivia"]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>

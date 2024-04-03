@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="gestantes_habilitadas" pageWidth="792" pageHeight="612" orientation="Landscape" columnWidth="752" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="6da1b451-4e1d-45f1-b5cc-a5734605540f">
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="local.jrdax"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="DataAdapter.jrdax"/>
 	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
 	<parameter name="gestion" class="java.util.List" nestedType="java.lang.Integer"/>
 	<parameter name="mes" class="java.util.List" nestedType="java.lang.Integer"/>
@@ -155,9 +155,9 @@
 		</band>
 	</pageHeader>
 	<detail>
-		<band height="40">
+		<band height="73">
 			<subreport>
-				<reportElement x="80" y="2" width="298" height="38" uuid="fdde8bb0-489f-40c7-993e-1c5f729e5bd2"/>
+				<reportElement x="0" y="0" width="750" height="70" uuid="eeced980-eef9-4cb2-886a-718f30a6e891"/>
 				<subreportParameter name="gestion">
 					<subreportParameterExpression><![CDATA[$P{gestion}]]></subreportParameterExpression>
 				</subreportParameter>
@@ -189,12 +189,12 @@
 					<subreportParameterExpression><![CDATA[$P{dirlogo}]]></subreportParameterExpression>
 				</subreportParameter>
 				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
-				<subreportExpression><![CDATA["recursos/reportes/suppv/mujeres_gestantes_habilitadas/cobertura_mujeres_gestantes.jasper"]]></subreportExpression>
+				<subreportExpression><![CDATA["recursos/reportes/suppv/mujeres_gestantes_habilitadas/resumen_mujeres_gestantes.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="103">
+		<band height="97">
 			<subreport>
-				<reportElement x="0" y="6" width="742" height="90" uuid="e62fd081-0241-4ea9-9a28-c8f234b7a6f9"/>
+				<reportElement x="0" y="6" width="750" height="90" uuid="e62fd081-0241-4ea9-9a28-c8f234b7a6f9"/>
 				<subreportParameter name="gestion">
 					<subreportParameterExpression><![CDATA[$P{gestion}]]></subreportParameterExpression>
 				</subreportParameter>
@@ -225,9 +225,9 @@
 		</band>
 	</detail>
 	<pageFooter>
-		<band height="70" splitType="Stretch">
+		<band height="21" splitType="Stretch">
 			<textField>
-				<reportElement x="0" y="14" width="741" height="28" uuid="446def24-452a-462c-a031-a70760f995e4"/>
+				<reportElement x="0" y="10" width="741" height="11" uuid="446def24-452a-462c-a031-a70760f995e4"/>
 				<textElement textAlignment="Center">
 					<font size="5"/>
 				</textElement>

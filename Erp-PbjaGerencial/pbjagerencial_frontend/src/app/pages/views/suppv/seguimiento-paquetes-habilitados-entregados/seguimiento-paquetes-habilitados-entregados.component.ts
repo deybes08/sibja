@@ -243,7 +243,7 @@ export class SeguimientoPaquetesHabilitadosEntregadosComponent implements OnInit
   }
 
   getSeguimientoPaquetesHabilitadosEntregadosExcel(){
-    this.suppvService.getMontoInversionPaquetesHabilitadosEntregadosExcel(this.dparametrosReporte).subscribe( data=> {
+    this.suppvService.getSeguimientoPaquetesHabilitadosEntregadosExcel(this.dparametrosReporte).subscribe( data=> {
       const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });
       this.reporteURL = window.URL.createObjectURL(file);
       this.carga = false;
