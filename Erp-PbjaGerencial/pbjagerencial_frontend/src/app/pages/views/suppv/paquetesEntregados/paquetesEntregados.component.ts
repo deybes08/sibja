@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbDateStruct, NgbModal, NgbModalOptions, NgbCalendar, NgbDate, NgbDatepickerI18n } from '@ng-bootstrap/ng-bootstrap';
-import { danio, ddia, dfechafin, dfechainicio, dmes, formatdatepicker,mesesInt,quitarAcentos,verificadorFiltroReporte, brigade, packageStatus, gestiones } from '../../../../config/constantes';
+import { danio, ddia, dfechafin, dfechainicio, dmes, formatdatepicker,mesesInt,quitarAcentos,verificadorFiltroReporte, brigade, packageStatus, gestiones, typeReport } from '../../../../config/constantes';
 import { ParametrosReporte } from '../../../../entities/parametrosReporte';
 import { LoginService } from '../../login/login.service';
 import { CustomDatepickerI18nService, I18n } from '../../services/datepicker-i18n.module';
@@ -55,6 +55,7 @@ export class PaquetesEntregadosComponent implements OnInit {
   dmonths: string[];
   dbrigades: string[];
   packageStatuss: string[];
+  dtypeReports: number[];
   ddepartments: Departamento[];
   dmunicipalitys: Municipio[];
   dhealthNetworks: RedSalud[];
@@ -62,6 +63,18 @@ export class PaquetesEntregadosComponent implements OnInit {
   dhealthLevels: string[];
   dhealthCenters: CentroSalud[];
   
+  dyear: GestionSuppvDTO[];
+  dmonth: number[];
+  dbrigade: string[];
+  dpackageStatus: string[];
+  dtypeReport: number = 0;
+  ddepartment: Departamento[];
+  dmunicipality: Municipio[];
+  dhealthNetwork: RedSalud[];
+  dhealthSector: string[];
+  dhealthLevel: string[];
+  dhealthCenter: CentroSalud[];
+
   constructor(private suppvService: SuppvService, private loginService : LoginService, private suppvDTOService : SuppvDTOService, private departamentoService : DepartamentoService,
   private municipioService : MunicipioService, private redSaludService : RedSaludService, private centroSaludService : CentroSaludService, private calendar: NgbCalendar, private ngModal:NgbModal) {
       this.modalOptions = {
@@ -109,6 +122,7 @@ export class PaquetesEntregadosComponent implements OnInit {
       this.dmonths = JSON.parse(mesesInt);
       this.dbrigades = JSON.parse(brigade);
       this.packageStatuss = JSON.parse(packageStatus);
+      this.dtypeReports = JSON.parse(typeReport);
     });
   }
 
@@ -207,7 +221,6 @@ export class PaquetesEntregadosComponent implements OnInit {
     this.dparametrosReporte.tipo = tipo;
     this.dparametrosReporte.usuario = this.loginService.usuario.usuario;
     this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);
-    console.log("parametros cargados", this.dparametrosReporte)
     this.carga = true;
     if(tipo === 'pdf'){
       this.deletehijo();

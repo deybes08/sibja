@@ -80,6 +80,7 @@ export class DesbancarizacionComponent implements OnInit {
         "success"
       );
       this.getAllDesbacarizadosToDay();
+      this.getSearchPersonaBja();
     });
   }
 
