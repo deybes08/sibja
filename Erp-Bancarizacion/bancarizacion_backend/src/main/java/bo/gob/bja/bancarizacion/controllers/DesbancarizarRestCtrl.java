@@ -49,6 +49,8 @@ public class DesbancarizarRestCtrl {
             if(beneficiario != null) {
                 
                 List<Seguimiento> seguimientoList = new ArrayList<Seguimiento>();
+
+                seguimientoList = beneficiario.getSeguimientos();
                 Seguimiento seguimientoNew = new Seguimiento();
                 
                 seguimientoNew.setObservacion("Desbancarizacion de Beneficiario de a cuerdo a Hoja de Ruta : " + data.getHojaDeRuta());
