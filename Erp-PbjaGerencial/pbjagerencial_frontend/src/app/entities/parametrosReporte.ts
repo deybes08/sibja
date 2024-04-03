@@ -28,4 +28,5 @@ export class ParametrosReporte {
     dhealthCenter: string[];
     dbrigade: string[];
     dpackageStatus: string[];
+    dtypeReport: number[];
 }

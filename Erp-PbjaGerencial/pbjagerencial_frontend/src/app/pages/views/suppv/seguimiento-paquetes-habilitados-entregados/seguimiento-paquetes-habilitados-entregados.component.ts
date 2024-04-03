@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbDateStruct, NgbModal, NgbModalOptions, NgbCalendar, NgbDate, NgbDatepickerI18n } from '@ng-bootstrap/ng-bootstrap';
-import { danio, ddia, dfechafin, dfechainicio, dmes, formatdatepicker,mesesInt,quitarAcentos,verificadorFiltroReporte, brigade, packageStatus, gestiones } from '../../../../config/constantes';
+import { danio, ddia, dfechafin, dfechainicio, dmes, formatdatepicker,mesesInt,quitarAcentos,verificadorFiltroReporte, brigade, packageStatus, gestiones, typeReport } from '../../../../config/constantes';
 import { ParametrosReporte } from '../../../../entities/parametrosReporte';
 import { LoginService } from '../../login/login.service';
 import { IDropdownSettings } from 'ng-multiselect-dropdown';
@@ -21,6 +21,7 @@ import { SuppvDTOService } from './../../services/suppv/suppvDTO.service';
   templateUrl: './seguimiento-paquetes-habilitados-entregados.component.html'
 })
 export class SeguimientoPaquetesHabilitadosEntregadosComponent implements OnInit {
+
   tituloPanel :String = "Cobertura Paquetes Entregados - Habilitados SUPPV";
   titulo: String;
   modalOptions:NgbModalOptions;
@@ -34,6 +35,7 @@ export class SeguimientoPaquetesHabilitadosEntregadosComponent implements OnInit
   dropdownSettingsMonth:IDropdownSettings = {};
   dropdownSettingsBrigade:IDropdownSettings = {};
   dropdownSettingsPackageStatus:IDropdownSettings = {};
+  dropdownSettingsTypeReport:IDropdownSettings = {};
   dropdownSettingsDepartment:IDropdownSettings = {};
   dropdownSettingsMunicipality:IDropdownSettings = {};
   dropdownSettingsHealthNetwork:IDropdownSettings = {};
@@ -49,9 +51,10 @@ export class SeguimientoPaquetesHabilitadosEntregadosComponent implements OnInit
   dusuario: Usuario = new Usuario();
 
   dyears: GestionSuppvDTO[];
-  dmonths: string[];
+  dmonths: number[];
   dbrigades: string[];
-  packageStatuss: string[];
+  dpackageStatuss: string[];
+  dtypeReports: number[];
   ddepartments: Departamento[];
   dmunicipalitys: Municipio[];
   dhealthNetworks: RedSalud[];
@@ -84,6 +87,7 @@ export class SeguimientoPaquetesHabilitadosEntregadosComponent implements OnInit
       this.dropdownSettingsMonth = {...this.dropdownSettings, idField:'id', textField:'desc'};  
       this.dropdownSettingsBrigade = {...this.dropdownSettings, idField:'id', textField:'desc'};  
       this.dropdownSettingsPackageStatus = {...this.dropdownSettings, idField:'id', textField:'desc'};  
+      this.dropdownSettingsTypeReport = {...this.dropdownSettings, idField:'id', textField:'desc'};  
       this.dropdownSettingsDepartment = {...this.dropdownSettings, idField:'codigo', textField:'descripcion'};      
       this.dropdownSettingsMunicipality = {...this.dropdownSettings, idField:'codigo', textField:'descripcion'};    
       this.dropdownSettingsHealthNetwork = {...this.dropdownSettings, idField:'codigo', textField:'nombreRedSalud'};  
@@ -105,7 +109,8 @@ export class SeguimientoPaquetesHabilitadosEntregadosComponent implements OnInit
       this.dyears = response;
       this.dmonths = JSON.parse(mesesInt);
       this.dbrigades = JSON.parse(brigade);
-      this.packageStatuss = JSON.parse(packageStatus);
+      this.dpackageStatuss = JSON.parse(packageStatus);
+      this.dtypeReports = JSON.parse(typeReport);
     });
   }
 
@@ -131,6 +136,12 @@ export class SeguimientoPaquetesHabilitadosEntregadosComponent implements OnInit
   selectPackageStatus(dpackageStatus) {
     if(dpackageStatus && Array.isArray(dpackageStatus)){
       this.dparametrosReporte.dpackageStatus = dpackageStatus.map(data => data.id);
+    }
+  }
+
+  selectTypeReport(dtypeReport) {
+    if(dtypeReport && Array.isArray(dtypeReport)){
+      this.dparametrosReporte.dtypeReport = dtypeReport.map(data => data.id);
     }
   }
 
