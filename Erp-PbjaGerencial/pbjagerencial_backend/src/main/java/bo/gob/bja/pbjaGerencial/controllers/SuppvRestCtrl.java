@@ -160,9 +160,9 @@ public class SuppvRestCtrl {
         Path reporte = Paths.get(rutareporte+"/suppv/coberturas");
         
         switch (parametrosReporte.getDtypeReport()) {
-            case 1: 	reporte = reporte.resolve("cobertura-RESUMEN.jrxml").toAbsolutePath(); break;
-            case 2: reporte = reporte.resolve("cobertura-DETALLE.jrxml").toAbsolutePath(); break;
-            case 3: reporte = reporte.resolve("cobertura-RESUMENDETALLE.jrxml").toAbsolutePath(); break;
+            case 1: reporte = reporte.resolve("cobertura_resumen.jrxml").toAbsolutePath(); break;
+            case 2: reporte = reporte.resolve("cobertura_detalle_resumen.jrxml").toAbsolutePath(); break;
+            case 3: reporte = reporte.resolve("cobertura.jrxml").toAbsolutePath(); break;
         }
 
         File file = ResourceUtils.getFile(reporte.toString());
@@ -224,8 +224,8 @@ public class SuppvRestCtrl {
         Path reporte = Paths.get(rutareporte+"/suppv/mujeres_gestantes_habilitadas");
         
         switch (parametrosReporte.getDtypeReport()) {
-            case 1: 	reporte = reporte.resolve("mujeres_gestantes_habilitadas.jrxml").toAbsolutePath(); break;
-            case 2: reporte = reporte.resolve("mujeres_gestantes_habilitadas.jrxml").toAbsolutePath(); break;
+            case 1: reporte = reporte.resolve("mujeres_gestantes_habilitadas_resumen.jrxml").toAbsolutePath(); break;
+            case 2: reporte = reporte.resolve("mujeres_gestantes_habilitadas_detalle.jrxml").toAbsolutePath(); break;
             case 3: reporte = reporte.resolve("mujeres_gestantes_habilitadas.jrxml").toAbsolutePath(); break;
         }
         
@@ -288,8 +288,8 @@ public class SuppvRestCtrl {
         Path reporte = Paths.get(rutareporte+"/suppv/paquetes_habilitados");
         
         switch (parametrosReporte.getDtypeReport()) {
-	        case 1: 	reporte = reporte.resolve("gestantes_habilitadas.jrxml").toAbsolutePath(); break;
-	        case 2: reporte = reporte.resolve("gestantes_habilitadas.jrxml").toAbsolutePath(); break;
+	        case 1: reporte = reporte.resolve("gestantes_habilitadas_resumen.jrxml").toAbsolutePath(); break;
+	        case 2: reporte = reporte.resolve("gestantes_habilitadas_detalle.jrxml").toAbsolutePath(); break;
 	        case 3: reporte = reporte.resolve("gestantes_habilitadas.jrxml").toAbsolutePath(); break;
         }
         
@@ -352,8 +352,8 @@ public class SuppvRestCtrl {
         Path reporte = Paths.get(rutareporte+"/suppv/paquetes_entregados");
         
         switch (parametrosReporte.getDtypeReport()) {
-        	case 1: 	reporte = reporte.resolve("paquetes_entregados.jrxml").toAbsolutePath(); break;
-        	case 2: reporte = reporte.resolve("paquetes_entregados.jrxml").toAbsolutePath(); break;
+        	case 1: 	reporte = reporte.resolve("paquetes_entregados_resumen.jrxml").toAbsolutePath(); break;
+        	case 2: reporte = reporte.resolve("paquetes_entregados_detalle.jrxml").toAbsolutePath(); break;
         	case 3: reporte = reporte.resolve("paquetes_entregados.jrxml").toAbsolutePath(); break;
         }
         
@@ -416,8 +416,8 @@ public class SuppvRestCtrl {
         Path reporte = Paths.get(rutareporte+"/suppv/monto_inversion_paquetes");
      
         switch (parametrosReporte.getDtypeReport()) {
-    		case 1: 	reporte = reporte.resolve("monto_inversion_paquetes.jrxml").toAbsolutePath(); break;
-    		case 2: reporte = reporte.resolve("monto_inversion_paquetes.jrxml").toAbsolutePath(); break;
+    		case 1: reporte = reporte.resolve("monto_inversion_paquetes_resumen.jrxml").toAbsolutePath(); break;
+    		case 2: reporte = reporte.resolve("monto_inversion_paquetes_detalle.jrxml").toAbsolutePath(); break;
     		case 3: reporte = reporte.resolve("monto_inversion_paquetes.jrxml").toAbsolutePath(); break;
         }
         
@@ -447,12 +447,9 @@ public class SuppvRestCtrl {
 	            response.setContentType("application/x-pdf");
 	        }else{
 	            response.setContentType("application/vnd.ms-excel");
-	        }
-	
+	        }	
 	        response.setHeader("Content-disposition", "inline; filename=MontoInversionPaquetesHabilitadosEntregadosSuppv."+parametrosReporte.getTipo());
-	
 	        OutputStream outStream = response.getOutputStream();
-	
 	        if(parametrosReporte.getTipo().equals("pdf")){
 	            JasperExportManager.exportReportToPdfStream(jasperPrint,outStream);
 	        }
