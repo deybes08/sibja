@@ -155,9 +155,9 @@
 		</band>
 	</pageHeader>
 	<detail>
-		<band height="40">
+		<band height="86">
 			<subreport>
-				<reportElement x="80" y="2" width="298" height="38" uuid="fdde8bb0-489f-40c7-993e-1c5f729e5bd2"/>
+				<reportElement x="0" y="5" width="750" height="75" uuid="754e9742-8470-46fb-8fbe-4bdaac000b72"/>
 				<subreportParameter name="gestion">
 					<subreportParameterExpression><![CDATA[$P{gestion}]]></subreportParameterExpression>
 				</subreportParameter>
@@ -189,7 +189,7 @@
 					<subreportParameterExpression><![CDATA[$P{dirlogo}]]></subreportParameterExpression>
 				</subreportParameter>
 				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
-				<subreportExpression><![CDATA["recursos/reportes/suppv/mujeres_gestantes_habilitadas/cobertura_mujeres_gestantes_excel.jasper"]]></subreportExpression>
+				<subreportExpression><![CDATA["recursos/reportes/suppv/mujeres_gestantes_habilitadas/resumen_mujeres_gestantes.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 		<band height="103">

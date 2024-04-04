@@ -196,7 +196,7 @@ export const dfechafinActual = (new Date(new Date().getFullYear(), new Date().ge
 
 export const brigade = JSON.stringify([{id:'SI',desc:'SI'},{id:'NO',desc:'NO'}]);
 
-export const packageStatus = JSON.stringify([{id:'ACTIVADO',desc:'HABILITADO'},{id:'ENTREGADO',desc:'ENTREGADO'}]);
+export const packageStatus = JSON.stringify([{id:'ACTIVO',desc:'ACTIVO'},{id:'ENTREGADO',desc:'ENTREGADO'}]);
 
 export const typeReport = JSON.stringify([{id:1,desc:'RESUMEN'},{id:2,desc:'DETALLE'},{id:3,desc:'RESUMEN Y DETALLE'}]);
 
