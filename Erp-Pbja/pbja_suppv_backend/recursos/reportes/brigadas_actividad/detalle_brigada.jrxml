@@ -17,7 +17,8 @@
 		<defaultValueExpression><![CDATA[$P{id}]]></defaultValueExpression>
 	</parameter>
 	<queryString language="SQL">
-		<![CDATA[select  s.id_subsidio,cs.id_control_subsidio, np.idpersona,np.nro_documento,
+		<![CDATA[select  s.id_subsidio,cs.id_control_subsidio, np.idpersona,np.nro_documento, 
+case when np.complemento=null or np.complemento='' then '' else concat('-',np.complemento) end as complemento,
 case when np.primer_apellido is null then '' else np.primer_apellido  end as primer_apellido,
 case when np.segundo_apellido is null then '' else np.segundo_apellido  end as segundo_apellido,
 case when np.tercer_apellido is null  then '' else np.tercer_apellido end as tercer_apellido,
@@ -36,7 +37,7 @@ group  by  np.idpersona,np.nro_documento,np.primer_apellido,np.segundo_apellido,
 cs.fecha_control,a.desde,ph.fecha_vigente,s.id_subsidio, cs.id_control_subsidio,np.tercer_apellido,ph.id_paquete_habilitado,ph.fecha_vigente
 
 union 
-select  s.id_subsidio,cs.id_control_subsidio, np.idpersona,np.nro_documento,
+select  s.id_subsidio,cs.id_control_subsidio, np.idpersona,np.nro_documento,case when np.complemento=null or np.complemento='' then '' else concat('-',np.complemento) end as complemento,
 case when np.primer_apellido is null then '' else np.primer_apellido  end as primer_apellido,
 case when np.segundo_apellido is null then '' else np.segundo_apellido  end as segundo_apellido,
 case when np.tercer_apellido is null  then '' else np.tercer_apellido end as tercer_apellido,
@@ -75,6 +76,10 @@ cs.fecha_control,a.desde,ph.fecha_vigente,s.id_subsidio, cs.id_control_subsidio,
 		<property name="com.jaspersoft.studio.field.name" value="nro_documento"/>
 		<property name="com.jaspersoft.studio.field.label" value="nro_documento"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+	</field>
+	<field name="complemento" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="complemento"/>
+		<property name="com.jaspersoft.studio.field.label" value="complemento"/>
 	</field>
 	<field name="primer_apellido" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="primer_apellido"/>
@@ -376,7 +381,7 @@ cs.fecha_control,a.desde,ph.fecha_vigente,s.id_subsidio, cs.id_control_subsidio,
 					<font size="6" isBold="false"/>
 					<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{nro_documento}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{nro_documento}+$F{complemento}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,###">
 				<reportElement style="colorNegativo" stretchType="ElementGroupHeight" x="424" y="0" width="53" height="12" forecolor="#080102" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="25e7d7f9-5369-4e5d-ad8c-677f3ecb3235">
