@@ -189,7 +189,7 @@
 								<textElement textAlignment="Center" verticalAlignment="Bottom">
 									<font size="7" isBold="true"/>
 								</textElement>
-								<text><![CDATA[Total Meses
+								<text><![CDATA[Total
 ]]></text>
 							</staticText>
 						</cellContents>

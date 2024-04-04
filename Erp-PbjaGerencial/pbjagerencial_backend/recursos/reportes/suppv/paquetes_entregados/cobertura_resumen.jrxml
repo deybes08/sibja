@@ -47,6 +47,7 @@
 	<parameter name="nivel" class="java.util.List" nestedType="java.lang.String"/>
 	<parameter name="sector" class="java.util.List" nestedType="java.lang.String"/>
 	<parameter name="establecimiento_salud" class="java.util.List" nestedType="java.lang.String"/>
+	<parameter name="brigada" class="java.util.List" nestedType="java.lang.String"/>
 	<queryString language="SQL">
 		<![CDATA[select  vc.nombre_departamento,vc.gestion,case when mes=1 then 'ENE' 
               when mes=2 then 'FEB' 
@@ -68,7 +69,9 @@
 	 AND $X{IN,vc.codigo_red,red} 
 	 AND $X{IN,vc.nivel,nivel} 
 	 AND $X{IN,vc.sector,sector} 
-	 AND $X{IN,vc.codigo_centro_salud,establecimiento_salud}]]>
+	 AND $X{IN,vc.codigo_centro_salud,establecimiento_salud}
+	 AND $X{IN,vc.entregado_brigada,brigada}
+	 ]]>
 	</queryString>
 	<field name="nombre_departamento" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="nombre_departamento"/>

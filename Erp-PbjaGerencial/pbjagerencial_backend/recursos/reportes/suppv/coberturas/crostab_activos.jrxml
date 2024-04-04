@@ -114,7 +114,7 @@
 				<textElement>
 					<font fontName="Arial" size="8" isBold="true" isItalic="true"/>
 				</textElement>
-				<text><![CDATA[RESUMEN COBERTURA PAQUETES- ENTREGADOS - HABILITADOS]]></text>
+				<text><![CDATA[RESUMEN PAQUETES ACTIVOS/ENTREGADOS]]></text>
 			</staticText>
 		</band>
 	</title>
@@ -207,7 +207,7 @@
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font size="7"/>
 								</textElement>
-								<text><![CDATA[Total estado]]></text>
+								<text><![CDATA[Total]]></text>
 							</staticText>
 						</cellContents>
 					</crosstabTotalColumnHeader>

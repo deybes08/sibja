@@ -35,24 +35,23 @@
 	<parameter name="dirlogo" class="java.lang.String"/>
 	<parameter name="estado" class="java.util.List" nestedType="java.lang.String"/>
 	<queryString language="plsql">
-		<![CDATA[select 
-       SUM(cantidad_paquetes)as paquetes_entregados,estado,gestion,   
-            case when mes=1 then 'ENERO' 
-              when mes=2 then 'FEBRERO' 
-              when mes =3 then 'MARZO'
-              when mes =4 then 'ABRIL'
-              when mes=5 then 'MAYO' 
-              when mes =6 then 'JUNIO'
-              when mes =7 then 'JULIO'
-              when mes=8 then 'AGOSTO' 
-              when mes =9 then 'SEPTIEMBRE'
-              when mes =10 then 'OCTUBRE'
-              when mes=11 then 'NOVIEMBRE' 
-              when mes =12 then 'DICIEMBRE'
-                end as mes 
+		<![CDATA[SELECT  cantidad_paquetes,gestion,nombre_departamento,estado,
+	  case when mes=1 then 'ENE' 
+              when mes=2 then 'FEB' 
+              when mes =3 then 'MAR'
+              when mes =4 then 'ABR'
+              when mes=5 then 'MAY' 
+              when mes =6 then 'JUN'
+              when mes =7 then 'JUL'
+              when mes=8 then 'AGO' 
+              when mes =9 then 'SEP'
+              when mes =10 then 'OCT'
+              when mes=11 then 'NOV' 
+              when mes =12 then 'DIC'
+                end as mes_actual
 		FROM subsidio.v_coberturas vc
 		WHERE 
-	$X{IN,vc.gestion,gestion} 
+		$X{IN,vc.gestion,gestion} 
 	 AND $X{IN,vc.mes,mes} 
 	 AND $X{IN,vc.codigo_departamento,departamento} 
 	 AND $X{IN,vc.codigo_municipio,municipio} 
@@ -62,16 +61,12 @@
 	 AND $X{IN,vc.codigo_centro_salud,establecimiento_salud} 
 	 AND $X{IN,vc.estado,estado} 
 	 AND $X{IN,vc.entregado_brigada,brigada}
-	 and estado ='ENTREGADO'
-	 group by gestion,mes,estado]]>
+	 and estado<>'ANULADO'
+	 limit 1 ]]>
 	</queryString>
-	<field name="paquetes_entregados" class="java.lang.Long">
-		<property name="com.jaspersoft.studio.field.name" value="paquetes_entregados"/>
-		<property name="com.jaspersoft.studio.field.label" value="paquetes_entregados"/>
-	</field>
-	<field name="estado" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="estado"/>
-		<property name="com.jaspersoft.studio.field.label" value="estado"/>
+	<field name="cantidad_paquetes" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="cantidad_paquetes"/>
+		<property name="com.jaspersoft.studio.field.label" value="cantidad_paquetes"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="v_coberturas"/>
 	</field>
 	<field name="gestion" class="java.lang.Integer">
@@ -79,9 +74,19 @@
 		<property name="com.jaspersoft.studio.field.label" value="gestion"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="v_coberturas"/>
 	</field>
-	<field name="mes" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="mes"/>
-		<property name="com.jaspersoft.studio.field.label" value="mes"/>
+	<field name="nombre_departamento" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nombre_departamento"/>
+		<property name="com.jaspersoft.studio.field.label" value="nombre_departamento"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="v_coberturas"/>
+	</field>
+	<field name="estado" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="estado"/>
+		<property name="com.jaspersoft.studio.field.label" value="estado"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="v_coberturas"/>
+	</field>
+	<field name="mes_actual" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="mes_actual"/>
+		<property name="com.jaspersoft.studio.field.label" value="mes_actual"/>
 	</field>
 	<variable name="contador" class="java.lang.Integer" calculation="Count">
 		<variableExpression><![CDATA[$V{contador}+1]]></variableExpression>
@@ -182,8 +187,8 @@
 					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font isBold="true"/>
 					</textElement>
-					<textFieldExpression><![CDATA["COBERTURA POR DEPARTAMENTO-MUNICIPIO- ESTABLECIMIENTO DE SALUD "+
- "PAQUETES ENTREGADOS - PAQUETES ACTIVOS"]]></textFieldExpression>
+					<textFieldExpression><![CDATA["SEGUIMIENTO  PAQUETES ENTREGADOS - PAQUETES ACTIVOS POR DEPARTAMENTO-MUNICIPIO - RED DE SALUD Y  ESTABLECIMIENTO DE SALUD "
+]]></textFieldExpression>
 				</textField>
 			</frame>
 		</band>

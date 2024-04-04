@@ -80,7 +80,7 @@ public class SuppvRestCtrl {
 	
 	        response.setHeader("Content-disposition", "inline; filename=NuevosPaquetesHabilitadosSuppv."+parametrosReporte.getTipo());
 	
-	        OutputStream outStream = response.getOutputStream(); 
+	        OutputStream outStream = response.getOutputStream();
 	
 	        if(parametrosReporte.getTipo().equals("pdf")){
 	            JasperExportManager.exportReportToPdfStream(jasperPrint,outStream);
@@ -155,6 +155,7 @@ public class SuppvRestCtrl {
 	@PostMapping("/suppv/seguimientoPaquetesHabilitadosEntregados")
     public void seguimientoPaquetesHabilitadosEntregados(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
             	
+        System.err.println("mis parametrosoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"+parametrosReporte);
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
         Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
         Path reporte = Paths.get(rutareporte+"/suppv/coberturas");
@@ -507,6 +508,7 @@ public class SuppvRestCtrl {
     @PostMapping("/suppv/seguimientoPaquetesHabilitadosExcel")
     public void seguimientoPaquetesHabilitadosExcel(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
         
+  
         Path reporte = Paths.get(rutareporte+"/suppv").resolve("SeguimientoPaquetesHabilitadosSuppvExcel.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());

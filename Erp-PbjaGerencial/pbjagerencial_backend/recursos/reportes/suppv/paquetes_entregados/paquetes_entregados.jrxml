@@ -13,6 +13,7 @@
 	<parameter name="establecimiento_salud" class="java.util.List" nestedType="java.lang.String"/>
 	<parameter name="usuario" class="java.lang.String"/>
 	<parameter name="dirlogo" class="java.lang.String"/>
+	<parameter name="brigada" class="java.util.List" nestedType="java.lang.String"/>
 	<queryString>
 		<![CDATA[select  vc.nombre_departamento,vc.gestion,case when mes=1 then 'ENE' 
               when mes=2 then 'FEB' 
@@ -35,6 +36,7 @@
 	 AND $X{IN,vc.nivel,nivel} 
 	 AND $X{IN,vc.sector,sector} 
 	 AND $X{IN,vc.codigo_centro_salud,establecimiento_salud}
+	  AND $X{IN,vc.entregado_brigada,brigada}	 
 	 limit 1]]>
 	</queryString>
 	<field name="nombre_departamento" class="java.lang.String">

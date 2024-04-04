@@ -49,7 +49,7 @@
 	<parameter name="establecimiento_salud" class="java.util.List" nestedType="java.lang.String"/>
 	<parameter name="brigada" class="java.util.List" nestedType="java.lang.String"/>
 	<queryString language="SQL">
-		<![CDATA[   select  vc.monto_paquete as monto, gestion,vc.nombre_departamento,
+		<![CDATA[select  vc.monto_paquete as monto, gestion,vc.nombre_departamento,
          case when mes=1 then 'ENERO' 
               when mes=2 then 'FEBRERO' 
               when mes =3 then 'MARZO'
@@ -73,8 +73,7 @@
 	 AND $X{IN,vc.sector,sector} 
 	 AND $X{IN,vc.codigo_centro_salud,establecimiento_salud}
 	 AND $X{IN,vc.entregado_brigada,brigada}
-    order by gestion,mes
-   ]]>
+    order by gestion,mes]]>
 	</queryString>
 	<field name="monto" class="java.lang.Integer">
 		<property name="com.jaspersoft.studio.field.name" value="monto"/>
@@ -198,7 +197,7 @@
 								<textElement textAlignment="Center" verticalAlignment="Bottom">
 									<font size="7" isBold="true"/>
 								</textElement>
-								<text><![CDATA[Total mes_actual]]></text>
+								<text><![CDATA[Total]]></text>
 							</staticText>
 						</cellContents>
 					</crosstabTotalColumnHeader>
