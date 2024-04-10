@@ -6,7 +6,7 @@
 	<property name="com.jaspersoft.studio.unit." value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="DataAdapter1.jrdax"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="DataAdapter.jrdax"/>
 	<parameter name="mes_literal" class="java.lang.String"/>
 	<parameter name="mes" class="java.lang.Integer"/>
 	<parameter name="departamento" class="java.lang.String"/>
@@ -59,10 +59,6 @@ group by pds.nombre, m.descripcion, a.desde, pds.id_municipio]]>
 	<field name="total_entregados" class="java.lang.Integer">
 		<property name="com.jaspersoft.studio.field.name" value="total_entregados"/>
 		<property name="com.jaspersoft.studio.field.label" value="total_entregados"/>
-	</field>
-	<field name="?column?" class="java.lang.Integer">
-		<property name="com.jaspersoft.studio.field.name" value="?column?"/>
-		<property name="com.jaspersoft.studio.field.label" value="?column?"/>
 	</field>
 	<field name="total_atendidas" class="java.lang.Integer">
 		<property name="com.jaspersoft.studio.field.name" value="total_atendidas"/>
