@@ -197,7 +197,7 @@
 					<subreportParameterExpression><![CDATA[$P{brigada}]]></subreportParameterExpression>
 				</subreportParameter>
 				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
-				<subreportExpression><![CDATA["monto_inversion_paquetes/monto_inversion_resumen.jasper"]]></subreportExpression>
+				<subreportExpression><![CDATA["recursos/reportes/suppv/monto_inversion_paquetes/monto_inversion_resumen.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 	</detail>

@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="detalle_gestantes" pageWidth="755" pageHeight="612" orientation="Landscape" columnWidth="755" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" isIgnorePagination="true" uuid="13429985-b901-4bc3-abff-b8fd74d9bf22">
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="coberturas\DataAdapter.jrdax"/>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="detalle_gestantes" pageWidth="755" pageHeight="612" orientation="Landscape" columnWidth="755" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" isSummaryNewPage="true" isIgnorePagination="true" uuid="13429985-b901-4bc3-abff-b8fd74d9bf22">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="DataAdapter.jrdax"/>
 	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="net.sf.jasperreports.print.create.bookmarks" value="false"/>
 	<parameter name="gestion" class="java.util.List" nestedType="java.lang.Integer"/>
 	<parameter name="departamento" class="java.util.List" nestedType="java.lang.String"/>
 	<parameter name="mes" class="java.util.List" nestedType="java.lang.Integer"/>
@@ -33,7 +34,7 @@
 	 AND $X{IN,vc.nivel,nivel} 
 	 AND $X{IN,vc.sector,sector} 
 	 AND $X{IN,vc.codigo_centro_salud,establecimiento_salud} 
-	 order by gestion,mes,codigo_departamento,codigo_municipio]]>
+	 order by gestion,codigo_departamento]]>
 	</queryString>
 	<field name="estado" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="estado"/>
@@ -147,7 +148,7 @@
 		<band splitType="Stretch"/>
 	</background>
 	<columnHeader>
-		<band height="33" splitType="Stretch">
+		<band height="29" splitType="Stretch">
 			<staticText>
 				<reportElement stretchType="ContainerHeight" mode="Opaque" x="0" y="0" width="750" height="15" forecolor="#000000" backcolor="#BBDEFB" uuid="40801846-b2a9-4476-9bde-2fe620976c7c">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -163,10 +164,10 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="6" isBold="true"/>
 				</textElement>
-				<text><![CDATA[DETALLE]]></text>
+				<text><![CDATA[DETALLE PAQUETES HABILITADOS]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="637" y="15" width="28" height="18" forecolor="#000000" backcolor="#BBDEFB" uuid="7ac987f3-d325-4093-b00b-83a5f087edc1">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="637" y="15" width="28" height="14" forecolor="#000000" backcolor="#BBDEFB" uuid="7ac987f3-d325-4093-b00b-83a5f087edc1">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -183,7 +184,7 @@
 				<text><![CDATA[EDAD]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="30" y="15" width="32" height="18" forecolor="#000000" backcolor="#BBDEFB" uuid="f8bac61f-b108-42e2-b807-272ce634ef37">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="30" y="15" width="32" height="14" forecolor="#000000" backcolor="#BBDEFB" uuid="f8bac61f-b108-42e2-b807-272ce634ef37">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="cm"/>
 					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
@@ -201,7 +202,7 @@
 				<text><![CDATA[GESTION]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="62" y="15" width="40" height="18" forecolor="#000000" backcolor="#BBDEFB" uuid="7bb79a87-780b-4919-9c87-ab35aeba0656">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="62" y="15" width="40" height="14" forecolor="#000000" backcolor="#BBDEFB" uuid="7bb79a87-780b-4919-9c87-ab35aeba0656">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -217,7 +218,7 @@
 				<text><![CDATA[MES]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="719" y="15" width="31" height="18" forecolor="#000000" backcolor="#BBDEFB" uuid="4c968daf-0cd7-4c94-80ff-b64ceae804a3">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="719" y="15" width="31" height="14" forecolor="#000000" backcolor="#BBDEFB" uuid="4c968daf-0cd7-4c94-80ff-b64ceae804a3">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -229,12 +230,12 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="6" isBold="true"/>
+					<font size="5" isBold="true"/>
 				</textElement>
 				<text><![CDATA[NRO.PAQUETE]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="470" y="15" width="130" height="18" forecolor="#000000" backcolor="#BBDEFB" uuid="ff5de799-ecf1-4b54-8fae-4e31c4878fa8">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="470" y="15" width="130" height="14" forecolor="#000000" backcolor="#BBDEFB" uuid="ff5de799-ecf1-4b54-8fae-4e31c4878fa8">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -251,7 +252,7 @@
 				<text><![CDATA[ESTABLECIMIENTO DE SALUD]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="314" y="15" width="28" height="18" forecolor="#000000" backcolor="#BBDEFB" uuid="65565948-1fae-4d93-8449-59ac4722d564">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="314" y="15" width="28" height="14" forecolor="#000000" backcolor="#BBDEFB" uuid="65565948-1fae-4d93-8449-59ac4722d564">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -268,7 +269,7 @@
 				<text><![CDATA[CODIGO MUN]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="0" y="15" width="30" height="18" forecolor="#000000" backcolor="#BBDEFB" uuid="1b3ce692-8ba1-4c0d-b0d6-bd978c1c8225">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="0" y="15" width="30" height="14" forecolor="#000000" backcolor="#BBDEFB" uuid="1b3ce692-8ba1-4c0d-b0d6-bd978c1c8225">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -285,7 +286,7 @@
 				<text><![CDATA[Nro]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="442" y="15" width="28" height="18" forecolor="#000000" backcolor="#BBDEFB" uuid="0eb3c875-0a7f-4d0b-8c33-bb4631de8774">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="442" y="15" width="28" height="14" forecolor="#000000" backcolor="#BBDEFB" uuid="0eb3c875-0a7f-4d0b-8c33-bb4631de8774">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -296,13 +297,13 @@
 					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="6" isBold="true"/>
+				<textElement textAlignment="Justified" verticalAlignment="Middle">
+					<font size="5" isBold="true"/>
 				</textElement>
-				<text><![CDATA[CODIGO ESTAB]]></text>
+				<text><![CDATA[COD.EST.]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="342" y="15" width="100" height="18" forecolor="#000000" backcolor="#BBDEFB" uuid="c9b5286d-ec47-4327-9c26-0bfb4559cda9">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="342" y="15" width="100" height="14" forecolor="#000000" backcolor="#BBDEFB" uuid="c9b5286d-ec47-4327-9c26-0bfb4559cda9">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
 				</reportElement>
@@ -319,7 +320,7 @@
 				<text><![CDATA[MUNICIPIO]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="130" y="15" width="56" height="18" forecolor="#000000" backcolor="#BBDEFB" uuid="9271b5bc-9f48-4a0d-a854-80b4c2ba781a">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="130" y="15" width="56" height="14" forecolor="#000000" backcolor="#BBDEFB" uuid="9271b5bc-9f48-4a0d-a854-80b4c2ba781a">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="cm"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -337,7 +338,7 @@
 				<text><![CDATA[DEPARTAMENTO]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="186" y="15" width="28" height="18" forecolor="#000000" backcolor="#BBDEFB" uuid="4a4eea77-015c-445f-80c0-b8f89d05216e">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="186" y="15" width="28" height="14" forecolor="#000000" backcolor="#BBDEFB" uuid="4a4eea77-015c-445f-80c0-b8f89d05216e">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -354,7 +355,7 @@
 				<text><![CDATA[CODIGO RED SALUD]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="214" y="15" width="100" height="18" forecolor="#000000" backcolor="#BBDEFB" uuid="d5d7e688-3663-44f0-b96e-e642bfe10c62">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="214" y="15" width="100" height="14" forecolor="#000000" backcolor="#BBDEFB" uuid="d5d7e688-3663-44f0-b96e-e642bfe10c62">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -371,7 +372,7 @@
 				<text><![CDATA[RED SALUD]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="600" y="15" width="37" height="18" forecolor="#000000" backcolor="#BBDEFB" uuid="0eb5d4cf-1400-48c3-b6f3-fc567f505c77">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="600" y="15" width="37" height="14" forecolor="#000000" backcolor="#BBDEFB" uuid="0eb5d4cf-1400-48c3-b6f3-fc567f505c77">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -388,7 +389,7 @@
 				<text><![CDATA[AREA]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="665" y="15" width="54" height="18" forecolor="#000000" backcolor="#BBDEFB" uuid="9de55b22-dc0e-4a58-a572-6cea9888c2a1">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="665" y="15" width="54" height="14" forecolor="#000000" backcolor="#BBDEFB" uuid="9de55b22-dc0e-4a58-a572-6cea9888c2a1">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -405,7 +406,7 @@
 				<text><![CDATA[MES GESTACION]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="102" y="15" width="28" height="18" forecolor="#000000" backcolor="#BBDEFB" uuid="43a613d4-c3f1-404c-9f53-98f8bd3df66c">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="102" y="15" width="28" height="14" forecolor="#000000" backcolor="#BBDEFB" uuid="43a613d4-c3f1-404c-9f53-98f8bd3df66c">
 					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="cm"/>

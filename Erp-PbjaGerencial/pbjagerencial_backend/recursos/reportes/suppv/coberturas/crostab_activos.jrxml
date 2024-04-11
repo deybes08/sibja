@@ -51,7 +51,7 @@
 	<parameter name="usuario" class="java.util.List" nestedType="java.lang.String"/>
 	<parameter name="estado" class="java.util.List" nestedType="java.lang.String"/>
 	<queryString>
-		<![CDATA[SELECT  cantidad_paquetes,gestion,nombre_departamento,estado,
+		<![CDATA[SELECT  cantidad_paquetes,gestion,nombre_departamento,estado,codigo_departamento,
 	  case when mes=1 then 'ENE' 
               when mes=2 then 'FEB' 
               when mes =3 then 'MAR'
@@ -78,7 +78,7 @@
 	 AND $X{IN,vc.estado,estado} 
 	 AND $X{IN,vc.entregado_brigada,brigada}
 	 and estado<>'ANULADO'
-	 ORDER BY gestion,mes]]>
+	 ORDER BY gestion,codigo_departamento]]>
 	</queryString>
 	<field name="cantidad_paquetes" class="java.lang.Integer">
 		<property name="com.jaspersoft.studio.field.name" value="cantidad_paquetes"/>
@@ -100,6 +100,11 @@
 		<property name="com.jaspersoft.studio.field.label" value="estado"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="v_coberturas"/>
 	</field>
+	<field name="codigo_departamento" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="codigo_departamento"/>
+		<property name="com.jaspersoft.studio.field.label" value="codigo_departamento"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="v_coberturas"/>
+	</field>
 	<field name="mes_actual" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="mes_actual"/>
 		<property name="com.jaspersoft.studio.field.label" value="mes_actual"/>
@@ -119,9 +124,9 @@
 		</band>
 	</title>
 	<summary>
-		<band height="100" splitType="Stretch">
+		<band height="81" splitType="Stretch">
 			<crosstab>
-				<reportElement x="0" y="0" width="792" height="100" uuid="fc357bdb-cb6e-43d9-9285-c02a334276b9">
+				<reportElement x="0" y="0" width="792" height="80" uuid="c42716da-ffce-4b15-9c54-eb85c10b3f30">
 					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
 					<property name="com.jaspersoft.studio.crosstab.style.header" value="Crosstab_CH"/>
 					<property name="com.jaspersoft.studio.crosstab.style.group" value="Crosstab_CG"/>
@@ -138,9 +143,9 @@
 					<crosstabRowHeader>
 						<cellContents mode="Opaque" style="Crosstab_CH">
 							<textField>
-								<reportElement x="0" y="0" width="20" height="40" uuid="12a751f0-2a6b-4679-b4e3-31fe954333ed"/>
+								<reportElement x="0" y="0" width="20" height="20" uuid="3e3915e3-1dcf-464d-95d4-1b837ceb076e"/>
 								<textElement textAlignment="Center" verticalAlignment="Bottom">
-									<font size="7" isBold="true"/>
+									<font size="8" isBold="true"/>
 								</textElement>
 								<textFieldExpression><![CDATA[$V{gestion}]]></textFieldExpression>
 							</textField>
@@ -149,12 +154,33 @@
 					<crosstabTotalRowHeader>
 						<cellContents mode="Opaque" style="Crosstab_CT">
 							<staticText>
-								<reportElement x="0" y="0" width="80" height="20" forecolor="#FFFFFF" uuid="fc1f7a67-ad6a-460f-b92d-da8b7b631c80"/>
+								<reportElement x="0" y="0" width="90" height="20" forecolor="#FFFFFF" uuid="7ba1741d-accd-436b-99bc-fe54b7e8b6d9"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
-									<font size="7"/>
+									<font size="8" isBold="true"/>
 								</textElement>
 								<text><![CDATA[Total gestion]]></text>
 							</staticText>
+						</cellContents>
+					</crosstabTotalRowHeader>
+				</rowGroup>
+				<rowGroup name="codigo_departamento" width="10" totalPosition="End">
+					<bucket class="java.lang.String">
+						<bucketExpression><![CDATA[$F{codigo_departamento}]]></bucketExpression>
+					</bucket>
+					<crosstabRowHeader>
+						<cellContents mode="Opaque" style="Crosstab_CH">
+							<textField>
+								<reportElement x="0" y="0" width="10" height="20" uuid="23ec0073-62d7-4cac-b8d1-b6db5ac9f6ec"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="8" isBold="true"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$V{codigo_departamento}]]></textFieldExpression>
+							</textField>
+						</cellContents>
+					</crosstabRowHeader>
+					<crosstabTotalRowHeader>
+						<cellContents mode="Opaque" style="Crosstab_CG">
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						</cellContents>
 					</crosstabTotalRowHeader>
 				</rowGroup>
@@ -165,9 +191,9 @@
 					<crosstabRowHeader>
 						<cellContents mode="Opaque" style="Crosstab_CH">
 							<textField>
-								<reportElement x="0" y="0" width="60" height="20" uuid="98263f95-72e8-41ff-8f4b-6c390e669abe"/>
+								<reportElement x="0" y="0" width="60" height="20" uuid="c2f635d2-9bd1-43e6-a295-01eb784c9c87"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
-									<font size="7" isBold="true"/>
+									<font size="8" isBold="true"/>
 								</textElement>
 								<textFieldExpression><![CDATA[$V{nombre_departamento}]]></textFieldExpression>
 							</textField>
@@ -175,13 +201,7 @@
 					</crosstabRowHeader>
 					<crosstabTotalRowHeader>
 						<cellContents mode="Opaque" style="Crosstab_CG">
-							<staticText>
-								<reportElement x="0" y="0" width="60" height="20" uuid="83f667e4-b400-44ed-a823-064350e6650e"/>
-								<textElement textAlignment="Center" verticalAlignment="Middle">
-									<font size="7" isBold="true"/>
-								</textElement>
-								<text><![CDATA[Total Departamento]]></text>
-							</staticText>
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						</cellContents>
 					</crosstabTotalRowHeader>
 				</rowGroup>
@@ -192,9 +212,9 @@
 					<crosstabColumnHeader>
 						<cellContents mode="Opaque" style="Crosstab_CH">
 							<textField>
-								<reportElement x="0" y="0" width="50" height="20" uuid="2d0b32eb-cca1-47c7-b688-f7e563fd1bcb"/>
-								<textElement textAlignment="Right" verticalAlignment="Middle">
-									<font size="7" isBold="true"/>
+								<reportElement x="0" y="0" width="60" height="20" uuid="941aa016-b52c-470b-aa62-657fa74ec67b"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="8" isBold="true"/>
 								</textElement>
 								<textFieldExpression><![CDATA[$V{estado}]]></textFieldExpression>
 							</textField>
@@ -203,11 +223,11 @@
 					<crosstabTotalColumnHeader>
 						<cellContents mode="Opaque" style="Crosstab_CT">
 							<staticText>
-								<reportElement x="0" y="0" width="30" height="40" forecolor="#FFFFFF" uuid="5935adde-897a-4702-ad61-1c3e4895a37a"/>
+								<reportElement x="0" y="0" width="30" height="40" forecolor="#FFFFFF" uuid="418ef163-51e0-45ca-8955-dd934c4ec493"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
-									<font size="7"/>
+									<font size="8" isBold="true"/>
 								</textElement>
-								<text><![CDATA[Total]]></text>
+								<text><![CDATA[Total estado]]></text>
 							</staticText>
 						</cellContents>
 					</crosstabTotalColumnHeader>
@@ -219,9 +239,9 @@
 					<crosstabColumnHeader>
 						<cellContents mode="Opaque" style="Crosstab_CH">
 							<textField>
-								<reportElement x="0" y="0" width="20" height="20" uuid="117df67e-ede1-4e45-b550-416c71f4d760"/>
+								<reportElement x="0" y="0" width="30" height="20" uuid="ecbf28a7-c7f6-4393-b821-7a03e31f3435"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
-									<font size="7"/>
+									<font size="8" isBold="true"/>
 								</textElement>
 								<textFieldExpression><![CDATA[$V{mes_actual}]]></textFieldExpression>
 							</textField>
@@ -230,11 +250,11 @@
 					<crosstabTotalColumnHeader>
 						<cellContents mode="Opaque" style="Crosstab_CG">
 							<staticText>
-								<reportElement x="0" y="0" width="30" height="20" uuid="0da6829a-7739-44e6-88d7-2b85136e21af"/>
+								<reportElement x="0" y="0" width="30" height="20" uuid="fe1131e9-b4d5-48e8-9318-bbe7d87fb77e"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
-									<font size="7"/>
+									<font size="8" isBold="true"/>
 								</textElement>
-								<text><![CDATA[Total]]></text>
+								<text><![CDATA[Total mes_actual]]></text>
 							</staticText>
 						</cellContents>
 					</crosstabTotalColumnHeader>
@@ -242,12 +262,12 @@
 				<measure name="cantidad_paquetes_MEASURE" class="java.lang.Integer" calculation="Sum">
 					<measureExpression><![CDATA[$F{cantidad_paquetes}]]></measureExpression>
 				</measure>
-				<crosstabCell width="20" height="20">
+				<crosstabCell width="30" height="20">
 					<cellContents mode="Opaque" style="Crosstab_CD">
 						<textField>
-							<reportElement x="0" y="0" width="20" height="20" uuid="e3c95ceb-ae71-4ef6-afc6-b05a95a9f043"/>
+							<reportElement x="0" y="0" width="30" height="20" uuid="8494974b-e589-41d7-a8e8-62d424f01c27"/>
 							<textElement textAlignment="Center" verticalAlignment="Middle">
-								<font size="7"/>
+								<font size="8"/>
 							</textElement>
 							<textFieldExpression><![CDATA[$V{cantidad_paquetes_MEASURE}]]></textFieldExpression>
 						</textField>
@@ -256,9 +276,9 @@
 				<crosstabCell width="30" height="20" columnTotalGroup="estado">
 					<cellContents mode="Opaque" style="Crosstab_CT">
 						<textField>
-							<reportElement x="0" y="0" width="30" height="20" forecolor="#FFFFFF" uuid="08a33ae2-47bc-4432-ad0f-9a588576087b"/>
+							<reportElement x="0" y="0" width="30" height="20" forecolor="#FFFFFF" uuid="cd289079-9d88-45d1-96a1-3f4ba36f3962"/>
 							<textElement textAlignment="Center" verticalAlignment="Middle">
-								<font size="7" isBold="true"/>
+								<font size="8"/>
 							</textElement>
 							<textFieldExpression><![CDATA[$V{cantidad_paquetes_MEASURE}]]></textFieldExpression>
 						</textField>
@@ -267,20 +287,20 @@
 				<crosstabCell width="30" height="20" columnTotalGroup="mes_actual">
 					<cellContents mode="Opaque" style="Crosstab_CG">
 						<textField>
-							<reportElement x="0" y="0" width="30" height="20" uuid="061276a0-da40-4f35-a5aa-965f6d5a02fc"/>
+							<reportElement x="0" y="0" width="30" height="20" uuid="bca3cad8-47e8-4382-b15f-ba2087ee23f5"/>
 							<textElement textAlignment="Center" verticalAlignment="Middle">
-								<font size="7" isBold="true"/>
+								<font size="8"/>
 							</textElement>
 							<textFieldExpression><![CDATA[$V{cantidad_paquetes_MEASURE}]]></textFieldExpression>
 						</textField>
 					</cellContents>
 				</crosstabCell>
-				<crosstabCell width="20" height="20" rowTotalGroup="gestion">
+				<crosstabCell width="30" height="20" rowTotalGroup="gestion">
 					<cellContents mode="Opaque" style="Crosstab_CT">
 						<textField>
-							<reportElement x="0" y="0" width="20" height="20" forecolor="#FFFFFF" uuid="9d88b426-52dc-4303-bb9c-47c170fae848"/>
+							<reportElement x="0" y="0" width="30" height="20" forecolor="#FFFFFF" uuid="ff89a10d-dd44-486d-bcc1-7345c92674be"/>
 							<textElement textAlignment="Center" verticalAlignment="Middle">
-								<font size="7" isBold="true"/>
+								<font size="8" isBold="true"/>
 							</textElement>
 							<textFieldExpression><![CDATA[$V{cantidad_paquetes_MEASURE}]]></textFieldExpression>
 						</textField>
@@ -289,9 +309,9 @@
 				<crosstabCell width="30" height="20" rowTotalGroup="gestion" columnTotalGroup="estado">
 					<cellContents mode="Opaque" style="Crosstab_CT">
 						<textField>
-							<reportElement x="0" y="0" width="30" height="20" forecolor="#FFFFFF" uuid="3914b2b4-7ed8-46fd-b275-1580c4b435d6"/>
+							<reportElement x="0" y="0" width="30" height="20" forecolor="#FFFFFF" uuid="f93f048a-ea1c-4e45-a5c7-88a5cf80ccc1"/>
 							<textElement textAlignment="Center" verticalAlignment="Middle">
-								<font size="7" isBold="true"/>
+								<font size="8" isBold="true"/>
 							</textElement>
 							<textFieldExpression><![CDATA[$V{cantidad_paquetes_MEASURE}]]></textFieldExpression>
 						</textField>
@@ -300,46 +320,31 @@
 				<crosstabCell width="30" height="20" rowTotalGroup="gestion" columnTotalGroup="mes_actual">
 					<cellContents mode="Opaque" style="Crosstab_CT">
 						<textField>
-							<reportElement x="0" y="0" width="30" height="20" forecolor="#FFFFFF" uuid="9cbfdcd3-5579-487c-a327-0543c4dd86f9"/>
+							<reportElement x="0" y="0" width="30" height="20" forecolor="#FFFFFF" uuid="8cd34f54-a542-411c-a3b6-a8ed10d4996a"/>
 							<textElement textAlignment="Center" verticalAlignment="Middle">
-								<font size="7" isBold="true"/>
+								<font size="8" isBold="true"/>
 							</textElement>
 							<textFieldExpression><![CDATA[$V{cantidad_paquetes_MEASURE}]]></textFieldExpression>
 						</textField>
 					</cellContents>
 				</crosstabCell>
-				<crosstabCell width="20" height="20" rowTotalGroup="nombre_departamento">
-					<cellContents mode="Opaque" style="Crosstab_CG">
-						<textField>
-							<reportElement x="0" y="0" width="20" height="20" uuid="5ff35f18-48ee-4f28-bd48-3e8393999f0e"/>
-							<textElement textAlignment="Center" verticalAlignment="Middle">
-								<font size="7" isBold="true"/>
-							</textElement>
-							<textFieldExpression><![CDATA[$V{cantidad_paquetes_MEASURE}]]></textFieldExpression>
-						</textField>
-					</cellContents>
+				<crosstabCell width="30" height="0" rowTotalGroup="nombre_departamento">
+					<cellContents mode="Opaque" style="Crosstab_CG"/>
 				</crosstabCell>
-				<crosstabCell width="30" height="20" rowTotalGroup="nombre_departamento" columnTotalGroup="estado">
-					<cellContents mode="Opaque" style="Crosstab_CT">
-						<textField>
-							<reportElement x="0" y="0" width="30" height="20" forecolor="#FFFFFF" uuid="f75d2b0f-6ba7-453a-9725-32d11e8faf62"/>
-							<textElement textAlignment="Center" verticalAlignment="Middle">
-								<font size="7" isBold="true"/>
-							</textElement>
-							<textFieldExpression><![CDATA[$V{cantidad_paquetes_MEASURE}]]></textFieldExpression>
-						</textField>
-					</cellContents>
+				<crosstabCell width="30" height="0" rowTotalGroup="nombre_departamento" columnTotalGroup="estado">
+					<cellContents mode="Opaque" style="Crosstab_CT"/>
 				</crosstabCell>
-				<crosstabCell width="30" height="20" rowTotalGroup="nombre_departamento" columnTotalGroup="mes_actual">
-					<cellContents mode="Opaque" style="Crosstab_CG">
-						<textField>
-							<reportElement x="0" y="0" width="30" height="20" uuid="ed1b7af2-5434-4ef3-9548-8ddfd3b51fc6"/>
-							<textElement textAlignment="Center" verticalAlignment="Middle">
-								<font size="7" isBold="true"/>
-							</textElement>
-							<textFieldExpression><![CDATA[$V{cantidad_paquetes_MEASURE}]]></textFieldExpression>
-						</textField>
-					</cellContents>
+				<crosstabCell width="30" height="0" rowTotalGroup="nombre_departamento" columnTotalGroup="mes_actual">
+					<cellContents mode="Opaque" style="Crosstab_CG"/>
+				</crosstabCell>
+				<crosstabCell width="30" height="0" rowTotalGroup="codigo_departamento">
+					<cellContents mode="Opaque" style="Crosstab_CG"/>
+				</crosstabCell>
+				<crosstabCell width="30" height="0" rowTotalGroup="codigo_departamento" columnTotalGroup="estado">
+					<cellContents mode="Opaque" style="Crosstab_CT"/>
+				</crosstabCell>
+				<crosstabCell width="30" height="0" rowTotalGroup="codigo_departamento" columnTotalGroup="mes_actual">
+					<cellContents mode="Opaque" style="Crosstab_CG"/>
 				</crosstabCell>
 			</crosstab>
 		</band>

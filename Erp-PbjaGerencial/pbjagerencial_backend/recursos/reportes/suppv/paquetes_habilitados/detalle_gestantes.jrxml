@@ -33,7 +33,7 @@
 	 AND $X{IN,vc.nivel,nivel} 
 	 AND $X{IN,vc.sector,sector} 
 	 AND $X{IN,vc.codigo_centro_salud,establecimiento_salud} 
-	 order by gestion,mes,codigo_departamento,codigo_municipio]]>
+	 order by gestion,codigo_departamento]]>
 	</queryString>
 	<field name="estado" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="estado"/>
