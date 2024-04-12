@@ -54,6 +54,8 @@ public class BeneficiarioServiceImpl implements IBeneficiarioService{
         return beneficiarioDao.findByIdPersona(idPersona);
     }
 
-  
-
+    @Override
+    public Beneficiario findPersonaBeneficiaria(String nroDocumento) {
+        return beneficiarioDao.findPersonaBeneficiaria(nroDocumento);
+    }
 }

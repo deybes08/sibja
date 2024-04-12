@@ -19,4 +19,5 @@ public interface IBeneficiarioService {
 
     public String findByIdPersona(Long idPersona);
 
+    public Beneficiario findPersonaBeneficiaria(String nroDocumento);
 }

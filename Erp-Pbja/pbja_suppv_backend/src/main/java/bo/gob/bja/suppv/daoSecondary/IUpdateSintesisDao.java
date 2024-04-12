@@ -21,7 +21,7 @@ public interface IUpdateSintesisDao extends JpaRepository<UpdateSintesis, Long> 
             + " where \n"
             + "    fecha_registro = convert(char(10), \n"
             + "    getdate(), \n"
-            + "    103)", nativeQuery = true)
+            + "    120)", nativeQuery = true)
     void updateGenerate();
 
     @Query(value = "select \n"
@@ -31,6 +31,6 @@ public interface IUpdateSintesisDao extends JpaRepository<UpdateSintesis, Long> 
             + "where \n"
             + "	us.id_beneficiaria = :id \n"
             + "	and us.generado = 0 \n"
-            + "	and us.fecha_registro = convert(char(10), getdate(), 103)", nativeQuery = true)
+            + "	and us.fecha_registro = convert(char(10), getdate(), 120)", nativeQuery = true)
     List<UpdateSintesis> beneficiarioActualizados(Long id);
 }
