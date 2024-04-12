@@ -354,9 +354,12 @@ public class BeneficiarioRestCtrl {
         }
            personaSedem.setFechaNacimiento(beneficiario.getFechaNacimiento().toString());
 
-        if (beneficiario.getTipoDocumento().getIdTipoDocumento() == 5) {
+       
+       
+           if (beneficiario.getTipoDocumento().getIdTipoDocumento() == 5) {
             personaSedem.setIdcExpedido(10);
-        } else {
+        } else { 
+             if(beneficiario.getTipoDocumento().getIdTipoDocumento() == 1 || beneficiario.getTipoDocumento().getIdTipoDocumento() == 4 ){
             switch (beneficiario.getExtension()) {
                 case "LP":
                     personaSedem.setIdcExpedido(2);
@@ -386,6 +389,7 @@ public class BeneficiarioRestCtrl {
                     personaSedem.setIdcExpedido(4);
                     break;
             }
+        }
         }
 
         personaSedem.setNombre(beneficiario.getNombres());
