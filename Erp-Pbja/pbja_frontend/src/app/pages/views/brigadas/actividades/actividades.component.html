@@ -73,6 +73,7 @@
                 <thead>
                     <tr class="table-secondary">
                         <th>Nro</th>
+                        <th>Nomre Brigada</th>
                         <th>Tipo</th>
                         <th>Mes</th>
                         <th>Ubicación</th>
@@ -86,6 +87,7 @@
                 <tbody>
                     <tr *ngFor="let item of actividades; let i = index ">
                         <td>{{i+1}} </td>
+                        <td>{{item.nombreBrigada}}</td>
                         <td>{{item.tipoActividad.descripcion}}</td>
                         <td>{{item.mes}}</td>
                         <td>{{item.municipio.provincia.departamento.descripcion}} - {{item.municipio.descripcion}}</td>
@@ -164,6 +166,24 @@
             <div class="row">
                 <div class="col-md-12 text-right">
                     <h3 class="mr-3 cssFont_1">{{'GESTION ' + parameterBrigade.gestion.gestion}}</h3>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <label>Nombre brigada:</label>
+                    <input 
+                        type="text"
+                        class="form-control"
+                        name="nombre"
+                        [(ngModel)]="actividad.nombreBrigada" 
+                        #nombreB="ngModel"
+                        [ngClass]="{'is-invalid animated shake': nombreB?.errors && (nombreB?.touched || nombreB?.dirty), 'is-valid':nombreB?.valid}"
+                        required>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="nombreB?.errors?.required">
+                        Campo requerido
+                        </strong>
+                    </div>
                 </div>
             </div>
             <div class="row">

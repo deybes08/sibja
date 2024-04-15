@@ -31,7 +31,10 @@ public class Actividad implements Serializable{
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_actividad")
     private Long idActividad;
-    private String mes; 
+    private String mes;
+    
+    @Column(name = "nombre_brigada")
+    private String nombreBrigada;
     
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)

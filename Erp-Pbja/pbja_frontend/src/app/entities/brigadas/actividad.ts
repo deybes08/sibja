@@ -3,6 +3,7 @@ import { Municipio } from "../municipio";
 
 export class Actividad {
   idActividad: number;
+  nombreBrigada: String;
   mes: string;
   tipo: string;
   municipio:Municipio;
