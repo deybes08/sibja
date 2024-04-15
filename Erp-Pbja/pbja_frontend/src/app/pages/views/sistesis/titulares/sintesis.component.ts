@@ -1,19 +1,20 @@
 import { Component, OnInit } from '@angular/core';
 import { SintesisService } from './sintesis.service';
-import { PersonaBjaDto } from '../../../entities/Dto/PersonaBjaDto';
-import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import { BeneficiarioService } from '../suupv/beneficiario/beneficiario.service';
-import { TipoDocumentoService } from '../services/tipo-documento/tipo-documento.service';
-import { GeneroService } from '../services/genero/genero.service';
-import { PaisService } from '../services/pais/pais.service';
-import { TipoDocumento } from '../../../entities/tipodocumento';
-import { Genero } from '../../../entities/genero';
-import { Pais } from '../../../entities/pais';
-import { Beneficiario } from '../../../entities/bja/beneficiario';
 import Swal from 'sweetalert2';
 
 import { HttpClient } from '@angular/common/http';
-import { SintesisTitularesModificadosDTO } from '../../../entities/Dto/SintesisTitularesModificadosDTO';
+import { PersonaBjaDto } from '../../../../entities/Dto/PersonaBjaDto';
+import { TipoDocumento } from '../../../../entities/tipodocumento';
+import { Genero } from '../../../../entities/genero';
+import { Pais } from '../../../../entities/pais';
+import { Beneficiario } from '../../../../entities/bja/beneficiario';
+import { SintesisTitularesModificadosDTO } from '../../../../entities/Dto/SintesisTitularesModificadosDTO';
+import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
+import { BeneficiarioService } from '../../suupv/beneficiario/beneficiario.service';
+import { TipoDocumentoService } from '../../services/tipo-documento/tipo-documento.service';
+import { GeneroService } from '../../services/genero/genero.service';
+import { PaisService } from '../../services/pais/pais.service';
+import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
 
 @Component({
   selector: 'app-sintesis',
@@ -90,6 +91,19 @@ export class SintesisComponent implements OnInit {
     });
   }
 
+  update(): void {
+    this.sintesisService.updateBeneficiario(this.persona)
+    .subscribe((response) => {
+      this.close();
+      Swal.fire('Actualización:',`${response.mensaje}`, 'success');
+      this.getAllBeneficiariosModificados();
+      this.getSearchPersonaBja();
+    }, (e) => {
+      this.close();
+      Swal.fire('Alerta:',`${e}`, 'warning');
+    });
+  }
+
   getAllBeneficiariosModificados() {
     this.sintesisMofificados = []; 
     this.sintesisService.getSintesisModificados().subscribe((response) => {
@@ -117,15 +131,6 @@ export class SintesisComponent implements OnInit {
     this.paisService.getAllPais()
     .subscribe((response) => {
       this.paises = response;
-    });
-  }
-
-  update(): void {
-    this.sintesisService.updateBeneficiario(this.persona)
-    .subscribe((response) => {
-      this.close();
-      Swal.fire('Actualización:',`${response.mensaje}`, 'success');
-      this.getAllBeneficiariosModificados();
     });
   }
 

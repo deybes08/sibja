@@ -70,7 +70,7 @@ public interface IPersonaBjaDao extends JpaRepository<Persona, Long> {
             + "t.EstadoRegistro !=2 and not t.CodigoUnico is null \n"
             + "and t.Id in (select us.id_beneficiaria \n"
             + "            from BJACENTRAL.dbo.updateSintesis us \n"
-            + "            where us.fecha_registro = convert(char(10), getdate(), 103) \n"
+            + "            where us.fecha_registro = convert(char(10), getdate(), 120) \n"
             + "                and us.generado = 0) \n"
             + "union all \n"
             + "select cast(coalesce(t.Id,null,0) as bigint) as Id, cast(coalesce(t.DocumentoIdentidad,null,'') as text) as DocumentoIdentidad, \n"
@@ -91,7 +91,7 @@ public interface IPersonaBjaDao extends JpaRepository<Persona, Long> {
             + "t.EstadoRegistro !=2 and not t.CodigoUnico is null \n"
             + "and t.Id in (select us.id_beneficiaria \n"
             + "            from BJACENTRAL.dbo.updateSintesis us \n"
-            + "            where us.fecha_registro = convert(char(10), getdate(), 103) \n"
+            + "            where us.fecha_registro = convert(char(10), getdate(), 120) \n"
             + "                and us.generado = 0)", nativeQuery = true)
     public List<Object[]> datosModificadosSintesis();
 }
