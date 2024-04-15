@@ -6,7 +6,7 @@
 	<property name="com.jaspersoft.studio.property.dataset.dialog.DatasetDialog.sash.w2" value="464"/>
 	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w1" value="262"/>
 	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w2" value="731"/>
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="coberturas\DataAdapter.jrdax"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="DataAdapter.jrdax"/>
 	<property name="com.jaspersoft.studio.unit." value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
@@ -240,7 +240,7 @@ WHERE
 				<text><![CDATA[NIVEL ]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="149" y="12" width="118" height="18" forecolor="#000000" backcolor="#BBDEFB" uuid="c369360b-5b54-4ab4-a67e-06f9cc3f8366">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="160" y="12" width="106" height="18" forecolor="#000000" backcolor="#BBDEFB" uuid="c369360b-5b54-4ab4-a67e-06f9cc3f8366">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="cm"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -378,7 +378,7 @@ WHERE
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="7" isBold="true"/>
 				</textElement>
-				<text><![CDATA[DETALLE]]></text>
+				<text><![CDATA[SEGUIMIENTO DE PAQUETES HABILITADOS - ENTREGADOS ]]></text>
 			</staticText>
 		</band>
 	</columnHeader>

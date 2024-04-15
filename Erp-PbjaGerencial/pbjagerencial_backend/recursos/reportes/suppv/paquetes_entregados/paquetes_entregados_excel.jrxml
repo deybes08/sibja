@@ -158,38 +158,7 @@
 	<detail>
 		<band height="134">
 			<subreport>
-				<reportElement x="2" y="5" width="748" height="115" uuid="439cdf20-9a67-4369-a110-b823ca8bb980"/>
-				<subreportParameter name="gestion">
-					<subreportParameterExpression><![CDATA[$P{gestion}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="mes">
-					<subreportParameterExpression><![CDATA[$P{mes}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="departamento">
-					<subreportParameterExpression><![CDATA[$P{departamento}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="municipio">
-					<subreportParameterExpression><![CDATA[$P{municipio}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="red">
-					<subreportParameterExpression><![CDATA[$P{red}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="nivel">
-					<subreportParameterExpression><![CDATA[$P{nivel}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="sector">
-					<subreportParameterExpression><![CDATA[$P{sector}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="establecimiento_salud">
-					<subreportParameterExpression><![CDATA[$P{establecimiento_salud}]]></subreportParameterExpression>
-				</subreportParameter>
-				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
-				<subreportExpression><![CDATA["recursos/reportes/suppv/paquetes_entregados/cobertura_resumen.jasper"]]></subreportExpression>
-			</subreport>
-		</band>
-		<band height="126">
-			<subreport>
-				<reportElement x="2" y="4" width="748" height="100" uuid="9168b603-820d-410c-a134-40c875449d09"/>
+				<reportElement x="0" y="17" width="748" height="100" uuid="9168b603-820d-410c-a134-40c875449d09"/>
 				<subreportParameter name="gestion">
 					<subreportParameterExpression><![CDATA[$P{gestion}]]></subreportParameterExpression>
 				</subreportParameter>

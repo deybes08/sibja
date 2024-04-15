@@ -126,7 +126,7 @@ export class ActualizarDatosComponent implements OnInit {
     this.tituloModal = "Actualizar datos de la beneficiaria";
     this.beneficiario = item;  
     this.verElementosComplemento=true;
-    if(this.beneficiario.tipoDocumento.idTipoDocumento == 1){
+    if(this.beneficiario.tipoDocumento.idTipoDocumento == 1 || this.beneficiario.tipoDocumento.idTipoDocumento==4){
       this.verElementosExpedido= true;
     } 
     else {
@@ -213,14 +213,15 @@ export class ActualizarDatosComponent implements OnInit {
       this.beneficiario.pais = pais;
       this.pais = pais;
     }
-    if(tipoDocumento.idTipoDocumento == 1) {
+    if(tipoDocumento.idTipoDocumento == 1 || tipoDocumento.idTipoDocumento == 4) {
       this.verElementosComplemento = true;
       this.verElementosExpedido = true;
-      console.log(this.beneficiario.extension)
-    } else if(tipoDocumento.idTipoDocumento == 5 || tipoDocumento.idTipoDocumento == 4){
+
+    } else if(tipoDocumento.idTipoDocumento == 5){
       this.verElementosComplemento = true;
       this.verElementosExpedido = false;
       this.beneficiario.extension = '';
+
     }else {
       this.verElementosComplemento = false;
       this.verElementosExpedido = false;

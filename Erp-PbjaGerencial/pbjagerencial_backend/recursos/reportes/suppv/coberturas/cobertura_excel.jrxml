@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="cobertura_excel" pageWidth="792" pageHeight="612" orientation="Landscape" columnWidth="752" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" isSummaryNewPage="true" isSummaryWithPageHeaderAndFooter="true" isFloatColumnFooter="true" isIgnorePagination="true" uuid="db30e051-7c2a-4ed1-b8dd-c44ea8cc4221">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="cobertura_excel" pageWidth="792" pageHeight="612" orientation="Landscape" columnWidth="752" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" isSummaryNewPage="true" isSummaryWithPageHeaderAndFooter="true" isIgnorePagination="true" uuid="db30e051-7c2a-4ed1-b8dd-c44ea8cc4221">
 	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
 	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w1" value="186"/>
 	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w2" value="807"/>
@@ -196,44 +196,7 @@
 	<detail>
 		<band height="108">
 			<subreport>
-				<reportElement x="0" y="0" width="747" height="100" uuid="f964a590-5310-407c-bc3a-d7391ea4ad7b"/>
-				<subreportParameter name="gestion">
-					<subreportParameterExpression><![CDATA[$P{gestion}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="mes">
-					<subreportParameterExpression><![CDATA[$P{mes}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="departamento">
-					<subreportParameterExpression><![CDATA[$P{departamento}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="municipio">
-					<subreportParameterExpression><![CDATA[$P{municipio}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="red">
-					<subreportParameterExpression><![CDATA[$P{red}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="nivel">
-					<subreportParameterExpression><![CDATA[$P{nivel}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="sector">
-					<subreportParameterExpression><![CDATA[$P{sector}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="establecimiento_salud">
-					<subreportParameterExpression><![CDATA[$P{establecimiento_salud}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="brigada">
-					<subreportParameterExpression><![CDATA[$P{brigada}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="estado">
-					<subreportParameterExpression><![CDATA[$P{estado}]]></subreportParameterExpression>
-				</subreportParameter>
-				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
-				<subreportExpression><![CDATA["recursos/reportes/suppv/coberturas/crostab_activos.jasper"]]></subreportExpression>
-			</subreport>
-		</band>
-		<band height="108">
-			<subreport>
-				<reportElement x="0" y="8" width="750" height="100" uuid="b0c5b8c2-b778-4fe7-8c47-2a722932661b"/>
+				<reportElement x="0" y="0" width="750" height="100" uuid="b0c5b8c2-b778-4fe7-8c47-2a722932661b"/>
 				<subreportParameter name="gestion">
 					<subreportParameterExpression><![CDATA[$P{gestion}]]></subreportParameterExpression>
 				</subreportParameter>

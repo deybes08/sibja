@@ -35,7 +35,8 @@
 	 AND $X{IN,vc.nivel,nivel} 
 	 AND $X{IN,vc.sector,sector} 
 	 AND $X{IN,vc.codigo_centro_salud,establecimiento_salud} 
-   group by mes,gestion]]>
+   group by mes,gestion
+   limit 1 ]]>
 	</queryString>
 	<field name="cantidad" class="java.lang.Long">
 		<property name="com.jaspersoft.studio.field.name" value="cantidad"/>

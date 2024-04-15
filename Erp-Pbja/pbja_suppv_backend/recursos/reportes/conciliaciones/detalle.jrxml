@@ -13,12 +13,13 @@
 	<parameter name="idDepartamento" class="java.lang.Long"/>
 	<parameter name="gestion" class="java.lang.Integer"/>
 	<queryString language="SQL">
-		<![CDATA[select 1 as id, pds.nombre as distribuidora,
+		<![CDATA[select  a.distribuidora,a.municipio,a.fecha_viaje,sum(a.total) as cantidad_paquetes_entregados,count(idpersona) as total_beneficiarias from (
+select 1 as id, pds.nombre as distribuidora,
 	m.descripcion as municipio,
 	a.desde::text as fecha_viaje, 
-	count(bc.idpersona) as total_entregados,
-	pds.id_municipio,
-	count(*) as total_atendidas
+	count(bc.idpersona) as total,
+    bc.idpersona,
+    a.id_actividad
 	from subsidio.entrega_paquete ep 
 join subsidio.paquete_habilitado ph on ep.idpaquetehabilitado = ph.id_paquete_habilitado 
 join subsidio.control_subsidio cs on ph.idcontrolsubsidio = cs.id_control_subsidio 
@@ -35,13 +36,12 @@ where ep.estado_registro
 and ep.entregado_brigada
 and d.id_departamento=$P{idDepartamento}
 and extract(month from ep.fecha_entrega) = $P{mes}
-and extract(year from ep.fecha_entrega) = $P{gestion}
-group by pds.nombre, m.descripcion, a.desde, pds.id_municipio]]>
+and extract(year from ep.fecha_entrega) = $P{gestion} and extract(month from a.desde)=$P{mes}
+ and a.estado_actividad ='FINALIZADO' and a.estado_registro
+group by pds.nombre,m.descripcion,a.desde,bc.idpersona,a.id_actividad ) a 
+group by  a.distribuidora,a.municipio,a.fecha_viaje
+]]>
 	</queryString>
-	<field name="id" class="java.lang.Integer">
-		<property name="com.jaspersoft.studio.field.name" value="id"/>
-		<property name="com.jaspersoft.studio.field.label" value="id"/>
-	</field>
 	<field name="distribuidora" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="distribuidora"/>
 		<property name="com.jaspersoft.studio.field.label" value="distribuidora"/>
@@ -56,28 +56,28 @@ group by pds.nombre, m.descripcion, a.desde, pds.id_municipio]]>
 		<property name="com.jaspersoft.studio.field.name" value="fecha_viaje"/>
 		<property name="com.jaspersoft.studio.field.label" value="fecha_viaje"/>
 	</field>
-	<field name="total_entregados" class="java.lang.Integer">
-		<property name="com.jaspersoft.studio.field.name" value="total_entregados"/>
-		<property name="com.jaspersoft.studio.field.label" value="total_entregados"/>
+	<field name="cantidad_paquetes_entregados" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="cantidad_paquetes_entregados"/>
+		<property name="com.jaspersoft.studio.field.label" value="cantidad_paquetes_entregados"/>
 	</field>
-	<field name="total_atendidas" class="java.lang.Integer">
-		<property name="com.jaspersoft.studio.field.name" value="total_atendidas"/>
-		<property name="com.jaspersoft.studio.field.label" value="total_atendidas"/>
+	<field name="total_beneficiarias" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="total_beneficiarias"/>
+		<property name="com.jaspersoft.studio.field.label" value="total_beneficiarias"/>
 	</field>
 	<variable name="contador" class="java.lang.Integer" calculation="Count">
 		<variableExpression><![CDATA[$V{contador}+1]]></variableExpression>
 		<initialValueExpression><![CDATA[1]]></initialValueExpression>
 	</variable>
 	<variable name="sumEntregados" class="java.lang.Integer" calculation="Sum">
-		<variableExpression><![CDATA[$F{total_entregados}]]></variableExpression>
+		<variableExpression><![CDATA[$F{cantidad_paquetes_entregados}]]></variableExpression>
 		<initialValueExpression><![CDATA[0]]></initialValueExpression>
 	</variable>
 	<variable name="sumM" class="java.lang.Integer" calculation="Sum">
-		<variableExpression><![CDATA[$F{total_atendidas}]]></variableExpression>
+		<variableExpression><![CDATA[$F{total_beneficiarias}]]></variableExpression>
 		<initialValueExpression><![CDATA[0]]></initialValueExpression>
 	</variable>
 	<columnHeader>
-		<band height="26" splitType="Stretch">
+		<band height="27" splitType="Stretch">
 			<staticText>
 				<reportElement stretchType="ContainerHeight" mode="Opaque" x="342" y="0" width="75" height="26" forecolor="#000000" backcolor="#BBDEFB" uuid="5a80021d-2cae-45ce-9f0e-016d10950491">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
@@ -192,25 +192,8 @@ group by pds.nombre, m.descripcion, a.desde, pds.id_municipio]]>
 		<band height="12" splitType="Stretch">
 			<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField textAdjust="StretchHeight">
-				<reportElement stretchType="ElementGroupHeight" x="3" y="0" width="20" height="12" uuid="3c351319-eec3-4e71-bd76-768c463106fc">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
-					<pen lineWidth="1.0" lineStyle="Solid"/>
-					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="6" isBold="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{id}]]></textFieldExpression>
-			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,##0">
-				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="23" y="0" width="117" height="12" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="eebf99ad-a580-4a91-babf-17560dfc5445">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="23" y="-1" width="117" height="12" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="eebf99ad-a580-4a91-babf-17560dfc5445">
 					<property name="com.jaspersoft.studio.unit.spacingBefore" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.firstLineIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
@@ -223,14 +206,14 @@ group by pds.nombre, m.descripcion, a.desde, pds.id_municipio]]>
 					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
+				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="6" isBold="false"/>
 					<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{distribuidora}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,##0">
-				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="140" y="0" width="120" height="12" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="9b5e54db-0137-403d-bbda-f60e85426edf">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="140" y="-1" width="120" height="12" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="9b5e54db-0137-403d-bbda-f60e85426edf">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
@@ -242,14 +225,14 @@ group by pds.nombre, m.descripcion, a.desde, pds.id_municipio]]>
 					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
+				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="6" isBold="false"/>
 					<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{municipio}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,###">
-				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="260" y="0" width="82" height="12" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="2cf91e59-3a72-49f8-8c5a-1e439f23bfc8">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="260" y="-1" width="82" height="12" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="2cf91e59-3a72-49f8-8c5a-1e439f23bfc8">
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="cm"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -268,42 +251,44 @@ group by pds.nombre, m.descripcion, a.desde, pds.id_municipio]]>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{fecha_viaje}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" pattern="#,##0.##">
-				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="342" y="0" width="75" height="12" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="12492dd4-f475-4e5d-b78c-696b88f0d4ee">
-					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
-					<pen lineWidth="1.0"/>
+			<textField>
+				<reportElement x="342" y="-1" width="74" height="12" uuid="bc2b72eb-4dcf-4cab-9edf-29431ffe7235"/>
+				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="6" isBold="false"/>
-					<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
+					<font size="6"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{total_entregados}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{cantidad_paquetes_entregados}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" pattern="#,###">
-				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="417" y="0" width="75" height="12" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="38954a34-cada-4354-9d8d-aae656455046">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.spacingBefore" value="pixel"/>
-					<property name="com.jaspersoft.studio.unit.firstLineIndent" value="px"/>
-				</reportElement>
-				<box rightPadding="0">
-					<pen lineWidth="1.0"/>
+			<textField>
+				<reportElement x="416" y="-1" width="76" height="12" uuid="62bac886-a155-447d-ac8a-18968d1fb8f2"/>
+				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="6" isBold="false"/>
-					<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
+					<font size="6"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{total_atendidas}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{total_beneficiarias}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="3" y="-1" width="20" height="12" uuid="2fcba70a-7080-4c05-b482-17bb70b6fe06"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{contador}]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>
@@ -311,7 +296,7 @@ group by pds.nombre, m.descripcion, a.desde, pds.id_municipio]]>
 		<band height="10">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="3" y="0" width="339" height="10" forecolor="#030000" backcolor="#63B4F6" uuid="7b1dc7dd-5e72-45b0-bb6d-128f53f23bfa">
+				<reportElement positionType="Float" mode="Opaque" x="3" y="-1" width="339" height="10" forecolor="#030000" backcolor="#63B4F6" uuid="7b1dc7dd-5e72-45b0-bb6d-128f53f23bfa">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -330,7 +315,7 @@ group by pds.nombre, m.descripcion, a.desde, pds.id_municipio]]>
 				<text><![CDATA[TOTAL:   ]]></text>
 			</staticText>
 			<textField pattern="#,##0">
-				<reportElement mode="Opaque" x="342" y="0" width="75" height="10" forecolor="#030000" backcolor="#63B4F6" uuid="40888df9-1464-4c80-87c3-5cc14c258c10">
+				<reportElement mode="Opaque" x="342" y="-1" width="75" height="10" forecolor="#030000" backcolor="#63B4F6" uuid="40888df9-1464-4c80-87c3-5cc14c258c10">
 					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
 				</reportElement>
 				<box rightPadding="0">
@@ -347,7 +332,7 @@ group by pds.nombre, m.descripcion, a.desde, pds.id_municipio]]>
 				<textFieldExpression><![CDATA[$V{sumEntregados}]]></textFieldExpression>
 			</textField>
 			<textField pattern="#,##0">
-				<reportElement mode="Opaque" x="417" y="0" width="75" height="10" forecolor="#030000" backcolor="#63B4F6" uuid="9f0d4565-59c3-45f7-904e-bfb9505f9cee">
+				<reportElement mode="Opaque" x="417" y="-1" width="75" height="10" forecolor="#030000" backcolor="#63B4F6" uuid="9f0d4565-59c3-45f7-904e-bfb9505f9cee">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="cm"/>
 					<property name="com.jaspersoft.studio.unit.width" value="cm"/>

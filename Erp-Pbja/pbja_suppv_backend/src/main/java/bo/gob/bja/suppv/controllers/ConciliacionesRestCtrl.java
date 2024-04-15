@@ -1,5 +1,6 @@
 package bo.gob.bja.suppv.controllers;
 
+import bo.gob.bja.suppv.entities.Gestion;
 import bo.gob.bja.suppv.entities.Usuario;
 import bo.gob.bja.suppv.services.IDepartamentoService;
 import bo.gob.bja.suppv.services.IUsuarioService;
@@ -56,10 +57,10 @@ public class ConciliacionesRestCtrl {
 
     @GetMapping("/conciliacion/acta/{gestion}/{mes}/{idDepartamento}")
     public void reportePaquetesHabilitados(HttpServletResponse response, @PathVariable Integer gestion, @PathVariable Integer mes, @PathVariable Long idDepartamento) throws JRException, IOException, SQLException {
-
+         System.out.println("AQUI LLEGUEeeeeeeeeeeeeeeeeeeeeeeeeeeeee "+ gestion);
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         Usuario usuario = usuarioService.findByUsuario(auth.getName());
-
+       
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();
         Path dirlogominsal = Paths.get(rutalogo).resolve("logo_min_salud.jpg").toAbsolutePath();
         Path dirlogosedem = Paths.get(rutalogo).resolve("logo_sedem.png").toAbsolutePath();

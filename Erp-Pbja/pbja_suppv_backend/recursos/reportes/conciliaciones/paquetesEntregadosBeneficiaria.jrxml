@@ -2,7 +2,7 @@
 <!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="paquetesEntregadosBeneficiaria" pageWidth="797" pageHeight="612" orientation="Landscape" columnWidth="741" leftMargin="28" rightMargin="28" topMargin="28" bottomMargin="28" uuid="96c6c665-4bf6-447a-8308-e0ceedd853bc">
 	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="DataAdapter.jrdax"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="reportes\local.jrdax"/>
 	<property name="com.jaspersoft.studio.report.description" value=""/>
 	<property name="com.jaspersoft.studio.unit.pageWidth" value="cm"/>
 	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
@@ -68,7 +68,7 @@ from   nucleo_bono.embarazo e
     inner join nucleo.municipio m on pds.id_municipio = m.id_municipio
     inner join nucleo.provincia p on m.id_provincia = p.id_provincia 
     inner join nucleo.departamento d on p.id_departamento = d.id_departamento     
-where not ep.fecha_entrega is null and ep.fecha_entrega between $P{fechaInicio} and $P{fechaFin} and ep.estado_registro 
+where not ep.fecha_entrega is null and ep.fecha_entrega between $P{fechaInicio} and $P{fechaFin} and ep.estado_registro and ph.estado_registro 
 and d.codigo ilike LTRIM($P{departamento})
 group by d.codigo, d.descripcion, m.codigo, m.descripcion,
 ep.fecha_entrega, pds.codigo, pds.nombre, ph.id_parametrica, cs.primera_habilitacion, ep.entregado_brigada, pe.nombres, 
@@ -661,7 +661,7 @@ order by ep.fecha_entrega,brigada, pe.primer_apellido asc]]>
 					<font size="6" isBold="false"/>
 					<paragraph firstLineIndent="0" leftIndent="0" rightIndent="2"/>
 				</textElement>
-				<textFieldExpression><![CDATA[ $F{nro_documento}+$F{complemento}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{nro_documento}+$F{complemento}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,##0">
 				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="695" y="0" width="45" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="f459fa9f-3bac-4d52-850e-3a11b545cff8">

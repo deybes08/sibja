@@ -543,7 +543,7 @@ public class SuppvRestCtrl {
 	@PostMapping("/suppv/seguimientoPaquetesHabilitadosEntregadosExcel")
     public void seguimientoPaquetesHabilitadosEntregadosExcel(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
         
-        Path reporte = Paths.get(rutareporte+"/suppv/coberturas").resolve("cobertura_excel.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte+"/suppv/coberturas").resolve("cobertura_detalle_excel.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
@@ -587,7 +587,7 @@ public class SuppvRestCtrl {
     @PostMapping("/suppv/mujeresGestantesHablitadasExcel")
     public void mujeresGestantesHablitadasExcel(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
         
-        Path reporte = Paths.get(rutareporte+"/suppv/mujeres_gestantes_habilitadas").resolve("mujeres_gestantes_habilitadas_excel.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte+"/suppv/mujeres_gestantes_habilitadas").resolve("detalle_mujeres_gestantes_excel.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
@@ -631,7 +631,7 @@ public class SuppvRestCtrl {
     @PostMapping("/suppv/paquetesHabilitadosExcel")
     public void paquetesHabilitadosExcel(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
         
-        Path reporte = Paths.get(rutareporte+"/suppv/paquetes_habilitados").resolve("gestantes_habilitadas_excel.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte+"/suppv/paquetes_habilitados").resolve("detalle_gestantes_excel.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
@@ -675,7 +675,7 @@ public class SuppvRestCtrl {
     @PostMapping("/suppv/paquetesEntregadosExcel")
     public void paquetesEntregadosExcel(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
         
-        Path reporte = Paths.get(rutareporte+"/suppv/paquetes_entregados").resolve("paquetes_entregados_excel.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte+"/suppv/paquetes_entregados").resolve("detalle_paquetes_excel.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
@@ -719,7 +719,7 @@ public class SuppvRestCtrl {
     @PostMapping("/suppv/montoInversionPaquetesHabilitadosEntregadosExcel")
     public void montoInversionPaquetesHabilitadosEntregadosExcel(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
         
-        Path reporte = Paths.get(rutareporte+"/suppv/monto_inversion_paquetes").resolve("monto_inversion_paquetes_excel.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte+"/suppv/monto_inversion_paquetes").resolve("detalle_inversion_excel.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());

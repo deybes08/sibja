@@ -63,7 +63,7 @@ from   nucleo_bono.embarazo e
     inner join nucleo.municipio m on pds.id_municipio = m.id_municipio
     inner join nucleo.provincia p on m.id_provincia = p.id_provincia 
     inner join nucleo.departamento d on p.id_departamento = d.id_departamento     
-where not ep.fecha_entrega is null and ep.fecha_entrega between $P{fechaInicio} and $P{fechaFin} and ep.estado_registro 
+where not ep.fecha_entrega is null and ep.fecha_entrega between $P{fechaInicio} and $P{fechaFin} and ep.estado_registro and ph.estado_registro 
 and d.codigo ilike LTRIM($P{departamento})
 group by d.codigo, d.descripcion, m.codigo, m.descripcion,
 ep.fecha_entrega, pds.codigo, pds.nombre, ph.id_parametrica, cs.primera_habilitacion, ep.entregado_brigada, pe.nombres, 
