@@ -561,13 +561,19 @@ public class BeneficiarioRestCtrl {
                 
                 sintesis = sintesisService.save(sintesis);
 
-                // //Logica para actualizar en sibja
+                //Logica para actualizar en sibja
                 // Beneficiario beneficiario;
                 // String nroDocumento = persona.getTipoDocumentoIdentidad().replace("-", "");
                 // beneficiario = beneficiarioService.findPersonaBeneficiaria(nroDocumento);
 
-                // if ( beneficiario!=null ) {
-
+                // if ( beneficiario != null ) {
+                //     String nombres = persona.getPrimerNombre() + persona.getSegundoNombre() + persona.getTercerNombre();
+                //     beneficiario.setNombres(nombres.trim());
+                //     beneficiario.setPrimerApellido(beneficiario.getPrimerApellido());
+                //     beneficiario.setSegundoApellido(beneficiario.getSegundoApellido());
+                //     beneficiario.setTercerApellido(beneficiario.getTercerApellido());
+                //     beneficiario.setFechaNacimiento(beneficiario.getFechaNacimiento());
+                //     beneficiario.setCelular(beneficiario.getCelular());
                 // }
             }
 
