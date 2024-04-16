@@ -39,4 +39,9 @@ public class MotivoDesbancarizacionServiceImpl implements IMotivoDesbancarizacio
 	public void delete(Long id) {
     	motivoDesbancarizacionDao.deleteById(id);		
 	}
+
+    @Override
+    public List<MotivoDesbancarizacion> findMotivo(String motivo) {
+        return motivoDesbancarizacionDao.findMotivo(motivo);
+    }
 }

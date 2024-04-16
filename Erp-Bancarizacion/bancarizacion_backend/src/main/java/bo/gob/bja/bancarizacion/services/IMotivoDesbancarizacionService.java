@@ -13,4 +13,6 @@ public interface IMotivoDesbancarizacionService {
 	public MotivoDesbancarizacion save(MotivoDesbancarizacion motivoDesbancarizacion);
 
 	public void delete(Long id);
+
+	public List<MotivoDesbancarizacion> findMotivo(String motivo);
 }
