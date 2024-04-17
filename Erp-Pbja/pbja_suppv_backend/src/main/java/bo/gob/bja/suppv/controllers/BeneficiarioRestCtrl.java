@@ -127,6 +127,33 @@ public class BeneficiarioRestCtrl {
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
+    @GetMapping("/beneficiario/buscar/{nroDocumento}")
+    public ResponseEntity<?> getBeneficiaria(@PathVariable String nroDocumento) {
+
+        Beneficiario beneficiario;
+        Map<String, Object> response = new HashMap<>();
+
+        nroDocumento = nroDocumento.replace("-", "");
+        
+        try {
+            beneficiario = beneficiarioService.findPersonaBeneficiaria(nroDocumento);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+        }           
+        if (beneficiario == null) {
+            response.put("mensaje", "El ID: ".concat(nroDocumento).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
+        }
+
+        // agregar edad y mensaje de edad
+        response.put("beneficiario", beneficiario);
+        response.put("menorDeEdadMensaje", menosEdadMensaje(beneficiario.getFechaNacimiento()));
+        //
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
     @PostMapping("/beneficiario")
     public ResponseEntity<?> create(@RequestBody Beneficiario beneficiario) {
         Beneficiario beneficiarioNew = null;
@@ -521,8 +548,9 @@ public class BeneficiarioRestCtrl {
             List<UpdateSintesis> listBeneficiarias = sintesisService.beneficiarioActualizados(persona.getId());
 
             if( !listBeneficiarias.isEmpty() ) {
+                response.put("status", 400);
                 response.put("mensaje", "Los datos del titular ya fueron modificados y estan pendientes de generar el archivo.txt");
-                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
+                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.BAD_REQUEST);
             } else {
 
                 gestanteService.updateDataBeneficiariaBJA(persona.getPrimerNombre(), persona.getSegundoNombre(), persona.getTercerNombre(),
@@ -536,14 +564,31 @@ public class BeneficiarioRestCtrl {
                 sintesis.setIdBeneficiaria(persona.getId());
                 
                 sintesis = sintesisService.save(sintesis);
+
+                //Logica para actualizar en sibja
+                // Beneficiario beneficiario;
+                // String nroDocumento = persona.getTipoDocumentoIdentidad().replace("-", "");
+                // beneficiario = beneficiarioService.findPersonaBeneficiaria(nroDocumento);
+
+                // if ( beneficiario != null ) {
+                //     String nombres = persona.getPrimerNombre() + persona.getSegundoNombre() + persona.getTercerNombre();
+                //     beneficiario.setNombres(nombres.trim());
+                //     beneficiario.setPrimerApellido(beneficiario.getPrimerApellido());
+                //     beneficiario.setSegundoApellido(beneficiario.getSegundoApellido());
+                //     beneficiario.setTercerApellido(beneficiario.getTercerApellido());
+                //     beneficiario.setFechaNacimiento(beneficiario.getFechaNacimiento());
+                //     beneficiario.setCelular(beneficiario.getCelular());
+                // }
             }
 
         } catch (DataAccessException e) {
+            response.put("status", 500);
             response.put("mensaje", "Error al actualizar en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
 
+        response.put("status", 200);
         response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }      

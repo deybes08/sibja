@@ -1,11 +1,10 @@
 import { Injectable } from '@angular/core';
-import { environment } from '../../../../environments/environment';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
-import Swal from 'sweetalert2';
-import { PersonaBjaDto } from '../../../entities/Dto/PersonaBjaDto';
-import { SintesisTitularesModificadosDTO } from '../../../entities/Dto/SintesisTitularesModificadosDTO';
+import { SintesisTitularesModificadosDTO } from '../../../../entities/Dto/SintesisTitularesModificadosDTO';
+import { PersonaBjaDto } from '../../../../entities/Dto/PersonaBjaDto';
+import { environment } from '../../../../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -35,10 +34,13 @@ export class SintesisService {
 
   updateBeneficiario(persona: PersonaBjaDto): Observable<any> {
     return this.http.put<any>(`${this.host}/beneficiario/updateBja/${persona.documentoIdentidad}`, persona).pipe(
-      catchError(e => {
-        console.log(e.error.mensaje);
-        Swal.fire('Error al Editar', e.error.error, 'error');
-        return throwError(e);
+      catchError((e: HttpErrorResponse) => {
+        if(e.status === 400) {
+          console.log('Error 400: petición incorrecta');
+          return throwError(e.error.mensaje);
+        } else {
+          return throwError(e.message);
+        }
       })
     );
   }
