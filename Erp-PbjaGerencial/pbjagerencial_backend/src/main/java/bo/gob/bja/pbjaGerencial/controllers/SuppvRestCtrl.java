@@ -677,6 +677,7 @@ public class SuppvRestCtrl {
         
         Path reporte = Paths.get(rutareporte+"/suppv/paquetes_entregados").resolve("detalle_paquetes_excel.jrxml").toAbsolutePath();
 
+        
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
 
