@@ -409,7 +409,7 @@ public class SuppvRestCtrl {
 		}   
     };
     
-    @PostMapping("/suppv/montoInversionPaquetesHabilitadosEntregados")
+    @PostMapping("/suppv/montoInversionPaquetesHabilitadosEntregados") 
     public void montoInversionPaquetesHabilitadosEntregados(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
     	
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
