@@ -155,9 +155,7 @@ public class SuppvRestCtrl {
 	@PostMapping("/suppv/seguimientoPaquetesHabilitadosEntregados")
     public void seguimientoPaquetesHabilitadosEntregados(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
             	
-        System.err.println("mis parametrosoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"+parametrosReporte);
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
-        Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
         Path reporte = Paths.get(rutareporte+"/suppv/coberturas");
         
         switch (parametrosReporte.getDtypeReport()) {
@@ -221,7 +219,6 @@ public class SuppvRestCtrl {
     public void mujeresGestantesHablitadas(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
     	
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
-        Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
         Path reporte = Paths.get(rutareporte+"/suppv/mujeres_gestantes_habilitadas");
         
         switch (parametrosReporte.getDtypeReport()) {
@@ -285,7 +282,6 @@ public class SuppvRestCtrl {
     public void paquetesHabilitados(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
     	
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
-        Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
         Path reporte = Paths.get(rutareporte+"/suppv/paquetes_habilitados");
         
         switch (parametrosReporte.getDtypeReport()) {
@@ -349,7 +345,6 @@ public class SuppvRestCtrl {
     public void paquetesEntregados(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
 
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
-        Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
         Path reporte = Paths.get(rutareporte+"/suppv/paquetes_entregados");
         
         switch (parametrosReporte.getDtypeReport()) {
@@ -413,7 +408,6 @@ public class SuppvRestCtrl {
     public void montoInversionPaquetesHabilitadosEntregados(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
     	
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
-        Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
         Path reporte = Paths.get(rutareporte+"/suppv/monto_inversion_paquetes");
      
         switch (parametrosReporte.getDtypeReport()) {
