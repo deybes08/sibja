@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="detalle_mujeres_gestantes" pageWidth="755" pageHeight="612" orientation="Landscape" columnWidth="755" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" isIgnorePagination="true" uuid="13429985-b901-4bc3-abff-b8fd74d9bf22">
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="DataAdapter.jrdax"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="producci.jrdax"/>
 	<property name="net.sf.jasperreports.export.xls.exclude.origin.keep.first.band.1" value="pageHeader"/>
 	<property name="net.sf.jasperreports.export.xls.exclude.origin.band.2" value="false"/>
 	<property name="net.sf.jasperreports.export.xls.exclude.origin.band.3" value="false"/>
@@ -170,9 +170,9 @@
 		<property name="com.jaspersoft.studio.field.label" value="nombre_red_salud"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="v_mujeres_gestantes_habilitadas"/>
 	</field>
-	<field name="codigo_red_salud" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="codigo_red_salud"/>
-		<property name="com.jaspersoft.studio.field.label" value="codigo_red_salud"/>
+	<field name="codigo_red" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="codigo_red"/>
+		<property name="com.jaspersoft.studio.field.label" value="codigo_red"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="v_mujeres_gestantes_habilitadas"/>
 	</field>
 	<field name="mes_actual" class="java.lang.String">
@@ -708,7 +708,7 @@
 					<font size="7" isBold="false"/>
 					<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{codigo_red_salud}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{codigo_red}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,###">
 				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="184" y="0" width="76" height="12" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="5628079b-c40d-4da8-894b-e41a7100ddac">
