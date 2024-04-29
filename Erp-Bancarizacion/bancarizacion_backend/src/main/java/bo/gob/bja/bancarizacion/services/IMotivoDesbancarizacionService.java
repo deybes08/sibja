@@ -15,4 +15,6 @@ public interface IMotivoDesbancarizacionService {
 	public void delete(Long id);
 
 	public List<MotivoDesbancarizacion> findMotivo(String motivo);
+
+	public List<MotivoDesbancarizacion> findByEstadoTrue();
 }

@@ -3,7 +3,7 @@ import { environment } from '../../../../environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { MotivoDesbancarizacion } from '../../../entities/MotivoDesbancarizacion';
 import { Observable, throwError } from 'rxjs';
-import { catchError } from 'rxjs/operators';
+import { catchError, map, tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
 
 @Injectable({
@@ -17,6 +17,20 @@ export class MotivoDesbancarizacionService {
 
   getAllMotivoDesbancarizacion(): Observable<MotivoDesbancarizacion[]> {
     return this.http.get<MotivoDesbancarizacion[]>(this.host);
+  }
+
+  getAllMotivoEstadoTrue(): Observable<MotivoDesbancarizacion[]> {
+    return this.http.get<MotivoDesbancarizacion[]>(`${this.host}/activos`);
+  }
+
+  getFindMotivoDesbacarizacion(buscar: String): Observable<MotivoDesbancarizacion[]> {
+    return this.http.get<MotivoDesbancarizacion[]>(`${this.host}/busqueda/${buscar}`).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Crear', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
   }
 
   createMotivoDesbancarizacion(motivoDesbancarizacion: MotivoDesbancarizacion): Observable<any> {

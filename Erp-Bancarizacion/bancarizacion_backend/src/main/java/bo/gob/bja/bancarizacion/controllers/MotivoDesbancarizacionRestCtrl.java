@@ -26,10 +26,27 @@ public class MotivoDesbancarizacionRestCtrl {
     
     @Autowired
     private IMotivoDesbancarizacionService motivoDesbancarizacionService;
+
+    @GetMapping("/motivoDesbancarizacion/activos")
+    public List<MotivoDesbancarizacion> findByEstadoTrue(){
+        return motivoDesbancarizacionService.findByEstadoTrue();
+    }
     
     @GetMapping("/motivoDesbancarizacion")
     public List<MotivoDesbancarizacion> index(){
         return motivoDesbancarizacionService.findAll();
+    }
+
+    @GetMapping("/motivoDesbancarizacion/busqueda/{buscar}")
+    public List<MotivoDesbancarizacion> searchMotivo(@PathVariable String buscar){
+
+        if (buscar.equals("*")) {
+            buscar = "%";
+        }
+
+        List<MotivoDesbancarizacion> motivos = motivoDesbancarizacionService.findMotivo(buscar);
+        
+        return motivos;
     }
 
     @GetMapping("/motivoDesbancarizacion/{id}")
@@ -71,7 +88,7 @@ public class MotivoDesbancarizacionRestCtrl {
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
 
-    @PutMapping("/genero/{id}")
+    @PutMapping("/motivoDesbancarizacion/{id}")
     public ResponseEntity<?> update(@RequestBody MotivoDesbancarizacion motivoDesbancarizacion, @PathVariable Long id) {
         
         MotivoDesbancarizacion motivoDesbancarizacionActual = motivoDesbancarizacionService.findById(id);

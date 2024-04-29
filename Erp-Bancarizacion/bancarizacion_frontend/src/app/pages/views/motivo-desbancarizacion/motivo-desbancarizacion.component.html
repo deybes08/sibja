@@ -8,7 +8,7 @@
             type="text"
             class="form-control"
             name="buscar"
-            (keyup.enter)="getAllMotivosDesbancarizacion()"
+            (keyup.enter)="getFindMotivosDesbancarizacion()"
             [(ngModel)]="buscar"
             (ngModelChange)="buscar = $event.toUpperCase()"
           />
@@ -17,7 +17,7 @@
               class="btn btn-info"
               type="button"
               title="BUSCAR"
-              (click)="getAllMotivosDesbancarizacion()"
+              (click)="getFindMotivosDesbancarizacion()"
             >
               <i class="fa fa-search">
                 <span class="d-none d-lg-inline ml-1">Buscar</span>
@@ -55,7 +55,8 @@
           <thead class="bg-light text-black">
             <tr>
               <th>NRO.</th>
-              <th>GENERO</th>
+              <th>MOTIVO</th>
+              <th>ESTADO</th>
               <th class="text-center">OPCIONES</th>
             </tr>
           </thead>
@@ -64,6 +65,10 @@
               <td>{{ i + 1 }}</td>
               <td>
                 <b class="text-info">{{ item.descripcion }}</b>
+              </td>
+              <td>
+                <span class="badge badge-warning" *ngIf="!item.estado">INACTIVO</span>
+                <span class="badge badge-success" *ngIf="item.estado">ACTIVO</span>
               </td>
               <td class="text-center">
                 <a

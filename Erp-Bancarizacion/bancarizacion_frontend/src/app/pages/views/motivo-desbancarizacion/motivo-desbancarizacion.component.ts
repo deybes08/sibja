@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { MotivoDesbancarizacion } from '../../../entities/MotivoDesbancarizacion';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import { MotivoDesbancarizacionService } from './motivo-desbancarizacion.service';
 import swal from 'sweetalert2';
+import { MotivoDesbancarizacion } from '../../../entities/MotivoDesbancarizacion';
+import { MotivoDesbancarizacionService } from './motivo-desbancarizacion.service';
 
 @Component({
   selector: 'app-motivo-desbancarizacion',
@@ -18,8 +18,9 @@ export class MotivoDesbancarizacionComponent implements OnInit {
   modalOptions: NgbModalOptions;
   titulo: String;
   nuevo: Boolean;
-  buscar:string;
+  buscar:string = '';
   estadoBoton: boolean;
+  http: any;
 
   constructor(
     private motivoDesbancarizacionService: MotivoDesbancarizacionService, 
@@ -33,15 +34,15 @@ export class MotivoDesbancarizacionComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.getAllMotivosDesbancarizacion();
+    this.getFindMotivosDesbancarizacion();
     this.estadoBoton = true;
   }
 
-  getAllMotivosDesbancarizacion() {
-    this.motivoDesbancarizacionService.getAllMotivoDesbancarizacion()
+  getFindMotivosDesbancarizacion() {
+    this.motivoDesbancarizacionService.getFindMotivoDesbacarizacion(
+      this.buscar == '' ? '*' : this.buscar)
     .subscribe((response) => {
       this.motivosDesbancarizacion = response;
-      this.total = this.motivosDesbancarizacion.length;
     });
   }
 
@@ -63,7 +64,7 @@ export class MotivoDesbancarizacionComponent implements OnInit {
       this.motivoDesbancarizacionService.createMotivoDesbancarizacion(this.motivoDesbancarizacion)
       .subscribe((response) => {
         this.close();
-        this.getAllMotivosDesbancarizacion();
+        this.getFindMotivosDesbancarizacion();
 
         swal.fire({
           title: 'Nuevo Registro',
@@ -86,7 +87,7 @@ export class MotivoDesbancarizacionComponent implements OnInit {
     this.motivoDesbancarizacionService.updateMotivoDesbancarizacion(this.motivoDesbancarizacion)
     .subscribe((response) => {
       this.close();
-      this.getAllMotivosDesbancarizacion();
+      this.getFindMotivosDesbancarizacion();
       swal.fire('Actualizacion', `<b>${response.motivoDesbancarizacion.descripcion}</b> : ${response.mensaje}`, 'success');
     });
   }
@@ -105,7 +106,7 @@ export class MotivoDesbancarizacionComponent implements OnInit {
       if (result.value) {
         this.motivoDesbancarizacionService.deleteMotivoDesbancarizacion(motivoDesbancarizacion)
         .subscribe((response) => {
-          this.getAllMotivosDesbancarizacion();
+          this.getFindMotivosDesbancarizacion();
           swal.fire('Eliminado!', `${response.mensaje}`, 'success');
         });
       }

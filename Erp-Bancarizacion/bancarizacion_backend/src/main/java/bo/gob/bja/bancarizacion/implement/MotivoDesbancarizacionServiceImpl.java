@@ -44,4 +44,9 @@ public class MotivoDesbancarizacionServiceImpl implements IMotivoDesbancarizacio
     public List<MotivoDesbancarizacion> findMotivo(String motivo) {
         return motivoDesbancarizacionDao.findMotivo(motivo);
     }
+
+    @Override
+    public List<MotivoDesbancarizacion> findByEstadoTrue() {
+        return motivoDesbancarizacionDao.findByEstadoTrue();
+    }
 }

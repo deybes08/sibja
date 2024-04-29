@@ -36,8 +36,8 @@ public class DetalleDesbancarizacion implements Serializable{
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_detalle_desabancarizacion")
-    private DetalleDesbancarizacion detalleDesbancarizacion;
+    @JoinColumn(name = "id_departamento")
+    private Departamento departamento;
 
     @Column(name = "fecha_solicitud")
     private LocalDate fechaSolicitud;
