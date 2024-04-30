@@ -89,23 +89,44 @@
                 <div class="col-md-12 mb-2">
                     <b>Beneficiarias desbancarizadas</b>
                 </div>
-                <table class="table table-bordered table-responsive table-sm mt-3" *ngIf="desbancarizados?.length>0">
+                <table class="table table-bordered table-sm mt-3" *ngIf="desbancarizados?.length>0">
                     <thead>
-                        <th class="text-center"><b>Nombre completo</b></th>
-                        <th class="text-center"><b>Nro. documento</b></th>
-                        <th class="text-center"><b>Fecha nacimiento</b></th>
-                        <th class="text-center"><b>Observación</b></th>
-                        <th class="text-center"><b>Fecha registro</b></th>
+                        <th class="text-center"><b>Titular</b></th>
+                        <th class="text-center"><b>Detalle</b></th>
                         <th class="text-center"><b>Usuario</b></th>
+                        <th class="text-center"><b>Departamento</b></th>
                     </thead>
                     <tbody>
                         <tr *ngFor="let item of desbancarizados; let i = index ">
-                            <td class="text-left">{{item.nombreCompleto}}</td>
-                            <td class="text-right">{{item.documentoIdentidad}}</td>
-                            <td class="text-center">{{item.fechaNacimiento}}</td>
-                            <td class="text-left">{{item.observacion}}</td>
-                            <td class="text-center">{{item.fechaRegistro}}</td>
+                            <td class="text-left">
+                                <div class="font-weight-bold text-blue">
+                                    {{ item.nombreCompleto }}
+                                </div>
+                                <div class="mb-2px text-gray-500">
+                                    <span class="text-aqua">Nro. Documento:</span>
+                                    {{ item.documentoIdentidad }}
+                                </div>
+                                <div class="mb-2px text-gray-500">
+                                    <span class="text-aqua">Fecha nacimiento:</span>
+                                    {{  item.fechaNacimiento | date: 'dd-MM-yyyy'}}
+                                </div>
+                            </td>
+                            <td class="text-left">
+                                <div class="mb-2px text-gray-500">
+                                    <span class="text-aqua">Fecha solicitud:</span>
+                                    {{ item.fechaSolicitud | date: 'dd-MM-yyyy' }}
+                                </div>
+                                <div class="mb-2px text-gray-500">
+                                    <span class="text-aqua">Motivo:</span>
+                                    {{ item.motivo }}
+                                </div>
+                                <div class="mb-2px text-gray-500">
+                                    <span class="text-aqua">Descripción:</span>
+                                    {{  item.observacion }}
+                                </div>
+                            </td>
                             <td class="text-left">{{item.usuario}}</td>
+                            <td class="text-left">{{item.departamento}}</td>
                         </tr>
                     </tbody>
                 </table>
@@ -122,32 +143,44 @@
     <div class="modal-body">
         <form #myForm="ngForm">
             <div class="row">
-                <pre>{{data | json}}</pre>
                 <div class="col-md-12 mb-3">
-                    <label class="font-weight-bold">
-                        <span class="text-danger">*</span>
+                    <label class="font-weight-bold d-flex justify-content-between">
                         Hoja de Ruta:
+                        <strong
+                        class="text-danger small ml-2 mt-1"
+                        *ngIf="observacion?.errors?.required">
+                            * Campo requerido
+                        </strong>
                     </label>
                     <input
-                    type="text"
-                    [(ngModel)]="data.hojaDeRuta"
-                    name="observacion"
-                    class="form-control"
-                    placeholder="Ej.: BJA-1515-BJA"
-                    #observacion="ngModel"
-                    [ngClass]="{'is-invalid': observacion?.errors && (observacion?.touched || observacion?.dirty), 'is-valid':observacion?.valid}"
-                    (ngModelChange)="observacion.observacion = $event.toUpperCase()"
-                    required>
-                    <div class="invalid-feedback">
-                        <strong *ngIf="observacion?.errors?.required">Campo requerido</strong>
-                    </div>
+                        type="text"
+                        [(ngModel)]="data.hojaDeRuta"
+                        name="observacion"
+                        class="form-control"
+                        placeholder="Ej.: BJA-1515-BJA"
+                        #observacion="ngModel"
+                        [ngClass]="{'is-invalid animated shake': observacion?.errors && (observacion?.touched || observacion?.dirty), 'is-valid': observacion?.valid}"
+                        (ngModelChange)="observacion.observacion = $event.toUpperCase()"
+                        (ngModelChange)="data.hojaDeRuta = $event.toUpperCase()"
+                        required>
                 </div>
-                <div class="col-md-12">
-                    <label class="font-weight-bold">Departamento:</label>
+                <div class="col-md-12 mb-3">
+                    <label class="font-weight-bold d-flex justify-content-between">
+                        Departamento:
+                        <strong
+                        class="text-danger small ml-2 mt-1"
+                        *ngIf="dpto?.errors?.required">
+                            * Campo requerido
+                        </strong>
+                    </label>
                     <select 
                     class="form-control"
                     name="departamento"
-                    [(ngModel)]="data.departamento">
+                    [(ngModel)]="data.departamento"
+                    #dpto="ngModel"
+                    [ngClass]="{'is-invalid animated shake': dpto?.errors && (dpto?.touched || dpto?.dirty), 'is-valid':dpto?.valid}"
+                    required>
+                        <option value="undefined" disabled selected>Seleccione . . .</option>
                         <option 
                             *ngFor="let item of departamentos" 
                             [ngValue]="item">
@@ -155,12 +188,23 @@
                         </option>
                     </select>
                 </div>
-                <div class="col-md-12">
-                    <label class="font-weight-bold">Motivo:</label>
+                <div class="col-md-12 mb-3">
+                    <label class="font-weight-bold d-flex justify-content-between">
+                        Motivo:
+                        <strong
+                        class="text-danger small ml-2 mt-1"
+                        *ngIf="motivo?.errors?.required">
+                            * Campo requerido
+                        </strong>
+                    </label>
                     <select 
                     class="form-control"
                     name="motivo"
-                    [(ngModel)]="data.motivo">
+                    [(ngModel)]="data.motivo"
+                    #motivo="ngModel"
+                    [ngClass]="{'is-invalid animated shake': motivo?.errors && (motivo?.touched || motivo?.dirty), 'is-valid':motivo?.valid}"
+                    required>
+                        <option value="undefined" disabled selected>Seleccione . . .</option>
                         <option 
                             *ngFor="let motivo of motivos" 
                             [ngValue]="motivo">
@@ -169,9 +213,13 @@
                     </select>
                 </div>
                 <div class="col-md-12 mb-3">
-                    <label class="font-weight-bold">
-                        <span class="text-danger">*</span>
+                    <label class="font-weight-bold d-flex justify-content-between">
                         Fecha solicitud:
+                        <strong
+                        class="text-danger small ml-2 mt-1"
+                        *ngIf="fechaS?.errors?.required">
+                            * Campo requerido
+                        </strong>
                     </label>
                     <input
                     type="date"
@@ -180,11 +228,8 @@
                     name="fechaSolicitud"
                     class="form-control"
                     #fechaS="ngModel"
-                    [ngClass]="{'is-invalid': fechaS?.errors && (fechaS?.touched || fechaS?.dirty), 'is-valid':fechaS?.valid}"
+                    [ngClass]="{'is-invalid animated shake': fechaS?.errors && (fechaS?.touched || fechaS?.dirty), 'is-valid':fechaS?.valid}"
                     required>
-                    <div class="invalid-feedback">
-                        <strong *ngIf="fechaS?.errors?.required">Campo requerido</strong>
-                    </div>
                 </div>
             </div>
         </form>
@@ -192,12 +237,12 @@
     <div class="modal-footer">
         <button
         *ngIf="!verSubsidio"
-        class="btn btn-warning"
+        class="btn btn-success"
         (click)="desbancarizar()"
         [hidden]="nuevo"
         [disabled]="myForm.invalid">
         <i class="fas fa-save"></i>
-            Guardar Cambios
+            Guardar
         </button>
 
         <button

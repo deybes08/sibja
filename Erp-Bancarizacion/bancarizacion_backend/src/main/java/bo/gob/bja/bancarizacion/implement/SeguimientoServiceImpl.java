@@ -44,9 +44,9 @@ public class SeguimientoServiceImpl implements ISeguimientoService{
     }
 
     @Override
-    public List<DataDesbancarizadosDTO> desbancarizados() {
+    public List<DataDesbancarizadosDTO> desbancarizados(String usuario) {
 
-        List<Object[]> datos = seguimientoDao.desbancarizados();
+        List<Object[]> datos = seguimientoDao.desbancarizados(usuario);
         
         List<DataDesbancarizadosDTO> dataDesbancarizados = new ArrayList<>();
 
@@ -59,9 +59,17 @@ public class SeguimientoServiceImpl implements ISeguimientoService{
             desbancarizado.setObservacion(objeto[3].toString());
             desbancarizado.setFechaRegistro(LocalDate.parse(objeto[4].toString()));
             desbancarizado.setUsuario(objeto[5].toString());
+            desbancarizado.setMotivo(objeto[6].toString());
+            desbancarizado.setDepartamento(objeto[7].toString());
+            desbancarizado.setFechaSolicitud(LocalDate.parse(objeto[8].toString()));
 
             dataDesbancarizados.add(desbancarizado);
         }
         return dataDesbancarizados;
+    }
+
+    @Override
+    public Seguimiento findByObservacion(String observacion) {
+        return seguimientoDao.findByObservacion(observacion);
     }
 }

@@ -6,4 +6,7 @@ export class DataDesbancarizadosDTO {
     observacion: String;
     fechaRegistro: Date;
     usuario: String;
+    motivo: String;
+    departamento: String;
+    fechaSolicitud: Date;
 }

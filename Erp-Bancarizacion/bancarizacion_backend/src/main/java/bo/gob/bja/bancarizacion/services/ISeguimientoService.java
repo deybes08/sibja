@@ -15,5 +15,7 @@ public interface ISeguimientoService {
 
 	public void delete(Long id);
 
-	public List<DataDesbancarizadosDTO> desbancarizados();
+	public List<DataDesbancarizadosDTO> desbancarizados(String usuario);
+
+	public Seguimiento findByObservacion(String observacion);
 }
