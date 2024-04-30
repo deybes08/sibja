@@ -122,6 +122,7 @@
     <div class="modal-body">
         <form #myForm="ngForm">
             <div class="row">
+                <pre>{{data | json}}</pre>
                 <div class="col-md-12 mb-3">
                     <label class="font-weight-bold">
                         <span class="text-danger">*</span>
@@ -139,6 +140,50 @@
                     required>
                     <div class="invalid-feedback">
                         <strong *ngIf="observacion?.errors?.required">Campo requerido</strong>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <label class="font-weight-bold">Departamento:</label>
+                    <select 
+                    class="form-control"
+                    name="departamento"
+                    [(ngModel)]="data.departamento">
+                        <option 
+                            *ngFor="let item of departamentos" 
+                            [ngValue]="item">
+                                {{item.descripcion}}
+                        </option>
+                    </select>
+                </div>
+                <div class="col-md-12">
+                    <label class="font-weight-bold">Motivo:</label>
+                    <select 
+                    class="form-control"
+                    name="motivo"
+                    [(ngModel)]="data.motivo">
+                        <option 
+                            *ngFor="let motivo of motivos" 
+                            [ngValue]="motivo">
+                                {{motivo.descripcion}}
+                        </option>
+                    </select>
+                </div>
+                <div class="col-md-12 mb-3">
+                    <label class="font-weight-bold">
+                        <span class="text-danger">*</span>
+                        Fecha solicitud:
+                    </label>
+                    <input
+                    type="date"
+                    [(ngModel)]="fecha"
+                    [(ngModel)]="data.fechaSolicitud"
+                    name="fechaSolicitud"
+                    class="form-control"
+                    #fechaS="ngModel"
+                    [ngClass]="{'is-invalid': fechaS?.errors && (fechaS?.touched || fechaS?.dirty), 'is-valid':fechaS?.valid}"
+                    required>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="fechaS?.errors?.required">Campo requerido</strong>
                     </div>
                 </div>
             </div>

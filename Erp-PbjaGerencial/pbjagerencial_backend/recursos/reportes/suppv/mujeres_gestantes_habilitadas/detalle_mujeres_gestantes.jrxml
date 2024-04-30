@@ -2,6 +2,19 @@
 <!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="detalle_mujeres_gestantes" pageWidth="755" pageHeight="612" orientation="Landscape" columnWidth="755" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" isIgnorePagination="true" uuid="13429985-b901-4bc3-abff-b8fd74d9bf22">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="DataAdapter.jrdax"/>
+<<<<<<< HEAD
+=======
+	<property name="net.sf.jasperreports.export.xls.exclude.origin.keep.first.band.1" value="pageHeader"/>
+	<property name="net.sf.jasperreports.export.xls.exclude.origin.band.2" value="false"/>
+	<property name="net.sf.jasperreports.export.xls.exclude.origin.band.3" value="false"/>
+	<property name="net.sf.jasperreports.export.xls.remove.empty.space.between.rows" value="true"/>
+	<property name="net.sf.jasperreports.export.xls.remove.empty.space.between.columns" value="true"/>
+	<property name="net.sf.jasperreports.export.xls.white.page.background" value="false"/>
+	<property name="net.sf.jasperreports.export.xls.detect.cell.type" value="true"/>
+	<property name="net.sf.jasperreports.export.xls.ignore.graphis" value="false"/>
+	<property name="net.sf.jasperreports.export.xls.ignore.cell.border" value="true"/>
+	<property name="net.sf.jasperreports.page.break.no.pagination" value="true"/>
+>>>>>>> ec357756a9e2401adddf06649e938a2673bebc81
 	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
 	<property name="com.jaspersoft.studio.property.dataset.dialog.DatasetDialog.sash.w1" value="484"/>
 	<property name="com.jaspersoft.studio.property.dataset.dialog.DatasetDialog.sash.w2" value="506"/>
@@ -160,9 +173,15 @@
 		<property name="com.jaspersoft.studio.field.label" value="nombre_red_salud"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="v_mujeres_gestantes_habilitadas"/>
 	</field>
+<<<<<<< HEAD
 	<field name="cantidad_paquetes" class="java.lang.Integer">
 		<property name="com.jaspersoft.studio.field.name" value="cantidad_paquetes"/>
 		<property name="com.jaspersoft.studio.field.label" value="cantidad_paquetes"/>
+=======
+	<field name="codigo_red_salud" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="codigo_red_salud"/>
+		<property name="com.jaspersoft.studio.field.label" value="codigo_red_salud"/>
+>>>>>>> ec357756a9e2401adddf06649e938a2673bebc81
 		<property name="com.jaspersoft.studio.field.tree.path" value="v_mujeres_gestantes_habilitadas"/>
 	</field>
 	<field name="mes_actual" class="java.lang.String">
@@ -681,6 +700,28 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{nombre_departamento}]]></textFieldExpression>
 			</textField>
+<<<<<<< HEAD
+=======
+			<textField textAdjust="StretchHeight" pattern="#,##0">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="156" y="0" width="28" height="12" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="b29bcc1d-3f24-450c-8cd7-b221d61cdeca">
+					<property name="com.jaspersoft.studio.unit.spacingBefore" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.firstLineIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
+				</reportElement>
+				<box rightPadding="0">
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="false"/>
+					<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{codigo_red_salud}]]></textFieldExpression>
+			</textField>
+>>>>>>> ec357756a9e2401adddf06649e938a2673bebc81
 			<textField textAdjust="StretchHeight" pattern="#,###">
 				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="184" y="0" width="76" height="12" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="5628079b-c40d-4da8-894b-e41a7100ddac">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
