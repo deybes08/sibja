@@ -1,11 +1,14 @@
 import { Component, OnInit } from '@angular/core';
-import { DesbancarizacionService } from './desbancarizacion.service';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import { Seguimiento } from '../../../entities/seguimiento';
 import { DataDesbancarizacionDto } from '../../../DTO/DataDesbancarizacionDto';
-import { Persona } from '../../../entitiesSecondary/Persona';
-import swal from "sweetalert2";
 import { DataDesbancarizadosDTO } from '../../../DTO/DataDesbancarizadosDTO';
+import { MotivoDesbancarizacion } from '../../../entities/MotivoDesbancarizacion';
+import { Departamento } from '../../../entities/departamento';
+import { Seguimiento } from '../../../entities/seguimiento';
+import { Persona } from '../../../entitiesSecondary/Persona';
+import { MotivoDesbancarizacionService } from '../motivo-desbancarizacion/motivo-desbancarizacion.service';
+import { DepartamentoService } from '../servicios/departamento.service';
+import { DesbancarizacionService } from './desbancarizacion.service';
 
 @Component({
   selector: 'app-desbancarizacion',
@@ -26,12 +29,16 @@ export class DesbancarizacionComponent implements OnInit {
   modalOptions: NgbModalOptions;
   data: DataDesbancarizacionDto = new DataDesbancarizacionDto();
   desbancarizados: DataDesbancarizadosDTO[];
+  departamentos: Departamento[];
+  motivos: MotivoDesbancarizacion[];
 
   seguimiento: Seguimiento = new Seguimiento();
 
   constructor(
     private desbancarizacionService: DesbancarizacionService,
     private ngModal: NgbModal, 
+    private departamentoService: DepartamentoService,
+    private motivoDesbancarizacionService: MotivoDesbancarizacionService
   ) {
     this.modalOptions = {
       backdrop: "static",
@@ -43,6 +50,8 @@ export class DesbancarizacionComponent implements OnInit {
 
   ngOnInit() {
     this.getAllDesbacarizadosToDay();
+    this.getAllDepartamentos();
+    this.getMotivosEstadoTrue();
   }
 
   getSearchPersonaBja() {
@@ -72,16 +81,18 @@ export class DesbancarizacionComponent implements OnInit {
     this.data.nroDocumento = this.persona.documentoIdentidad;
     this.data.tipo = this.persona.tipo;
 
-    this.desbancarizacionService.desbancarizar(this.data).subscribe((response) => {
-      this.ngModal.dismissAll();
-      swal.fire(
-        "Nuevo Registro",
-        `<b>DESBANCARIZACION</b> : ${response.mensaje}`,
-        "success"
-      );
-      this.getAllDesbacarizadosToDay();
-      this.getSearchPersonaBja();
-    });
+    console.log('Data:', this.data);
+
+    // this.desbancarizacionService.desbancarizar(this.data).subscribe((response) => {
+    //   this.ngModal.dismissAll();
+    //   swal.fire(
+    //     "Nuevo Registro",
+    //     `<b>DESBANCARIZACION</b> : ${response.mensaje}`,
+    //     "success"
+    //   );
+    //   this.getAllDesbacarizadosToDay();
+    //   this.getSearchPersonaBja();
+    // });
   }
 
   abrirModal(mDesbancarizar) {
@@ -93,6 +104,23 @@ export class DesbancarizacionComponent implements OnInit {
     this.desbancarizacionService.getDesbancarizados().subscribe((response) => {
       this.desbancarizados = response;
     });
+  }
+
+  getAllDepartamentos() {
+    this.departamentoService
+      .getAllDepartamentosActivos()
+      .subscribe((response) => {
+        this.departamentos = response;
+      });
+  }
+
+  getMotivosEstadoTrue() {
+    this.motivoDesbancarizacionService
+      .getAllMotivoEstadoTrue()
+      .subscribe((response) => {
+        this.motivos = response;
+        console.log('Motivos:', this.motivos);
+      });
   }
 
   close() {
