@@ -409,7 +409,7 @@ public class SuppvRestCtrl {
 		}   
     };
     
-    @PostMapping("/suppv/montoInversionPaquetesHabilitadosEntregados")
+    @PostMapping("/suppv/montoInversionPaquetesHabilitadosEntregados") 
     public void montoInversionPaquetesHabilitadosEntregados(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
     	
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
@@ -677,6 +677,7 @@ public class SuppvRestCtrl {
         
         Path reporte = Paths.get(rutareporte+"/suppv/paquetes_entregados").resolve("detalle_paquetes_excel.jrxml").toAbsolutePath();
 
+        
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
 

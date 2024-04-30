@@ -108,25 +108,7 @@
             [(ngModel)]="dhealthCenter" name="dhealthCenter" (ngModelChange)="selectHealthCenters(dhealthCenter);">
             </ng-multiselect-dropdown>
           </div>
-        </div> 
-
-        <div class="col-md-2 p-l-5 p-r-5"> 
-          <div class="form-group">
-            <label class="col-form-label font-weight-bold text-right p-r-5">Brigada : </label>
-            <ng-multiselect-dropdown [placeholder]="'Seleccione Brigada'" [settings]="dropdownSettingsBrigade" [data]="dbrigades"
-            [(ngModel)]="dbrigade" name="dbrigade" (ngModelChange)="selectBrigades(dbrigade);">
-            </ng-multiselect-dropdown>
-          </div>
-        </div> 
-
-        <div class="col-md-3 p-l-5 p-r-5"> 
-          <div class="form-group">
-            <label class="col-form-label font-weight-bold text-right p-r-5">Estado Paquete : </label>
-            <ng-multiselect-dropdown [placeholder]="'Seleccione Estado Paquete'" [settings]="dropdownSettingsPackageStatus" [data]="packageStatuss"
-            [(ngModel)]="dpackageStatus" name="dpackageStatus" (ngModelChange)="selectPackageStatus(dpackageStatus);">
-            </ng-multiselect-dropdown>
-          </div>
-        </div>       
+        </div>     
 
       </div>
 
