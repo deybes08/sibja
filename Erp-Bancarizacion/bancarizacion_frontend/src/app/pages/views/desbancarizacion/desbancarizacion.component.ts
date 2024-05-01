@@ -9,6 +9,7 @@ import { Persona } from '../../../entitiesSecondary/Persona';
 import { MotivoDesbancarizacionService } from '../motivo-desbancarizacion/motivo-desbancarizacion.service';
 import { DepartamentoService } from '../servicios/departamento.service';
 import { DesbancarizacionService } from './desbancarizacion.service';
+import swal from 'sweetalert2';
 
 @Component({
   selector: 'app-desbancarizacion',
@@ -81,21 +82,22 @@ export class DesbancarizacionComponent implements OnInit {
     this.data.nroDocumento = this.persona.documentoIdentidad;
     this.data.tipo = this.persona.tipo;
 
-    console.log('Data:', this.data);
+    this.desbancarizacionService.desbancarizar(this.data)
+      .subscribe((response) => {
 
-    // this.desbancarizacionService.desbancarizar(this.data).subscribe((response) => {
-    //   this.ngModal.dismissAll();
-    //   swal.fire(
-    //     "Nuevo Registro",
-    //     `<b>DESBANCARIZACION</b> : ${response.mensaje}`,
-    //     "success"
-    //   );
-    //   this.getAllDesbacarizadosToDay();
-    //   this.getSearchPersonaBja();
-    // });
+        this.ngModal.dismissAll();
+        
+        swal.fire('Exitoso!', response.mensaje, 'success');
+        this.getAllDesbacarizadosToDay();
+        this.getSearchPersonaBja();
+      }, (e) => {
+        this.mensajeBusqueda = e;
+        swal.fire('Atención!', e, 'warning');
+      });
   }
 
   abrirModal(mDesbancarizar) {
+    this.data = new DataDesbancarizacionDto();
     this.ngModal.open(mDesbancarizar, this.modalOptions);
   }
 
@@ -119,7 +121,6 @@ export class DesbancarizacionComponent implements OnInit {
       .getAllMotivoEstadoTrue()
       .subscribe((response) => {
         this.motivos = response;
-        console.log('Motivos:', this.motivos);
       });
   }
 

@@ -1,10 +1,9 @@
-import { Injectable } from '@angular/core';
-import { environment } from '../../../../environments/environment';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
+import { environment } from '../../../../environments/environment';
 import { DataDesbancarizacionDto } from '../../../DTO/DataDesbancarizacionDto';
-import swal from 'sweetalert2';
 import { DataDesbancarizadosDTO } from '../../../DTO/DataDesbancarizadosDTO';
 
 @Injectable({
@@ -23,6 +22,9 @@ export class DesbancarizacionService {
         if(e.status === 404) {
           console.log('Error 404: Recurso no encontrado');
           return throwError(e.error.mensaje);
+        } else if (e.status === 500) {
+          console.log('Error 500: Ocurrio un error interno');
+          return throwError(e.error.mensaje);
         } else {
           return throwError(e.message);
         }
@@ -32,10 +34,13 @@ export class DesbancarizacionService {
 
   desbancarizar(data: DataDesbancarizacionDto): Observable<any> {
     return this.http.post<any>(`${this.host}/desbancarizar`, data).pipe(
-      catchError(e => {
-        console.log(e.error.mensaje);
-        swal.fire('Error al Crear', e.error.mensaje, 'error');
-        return throwError(e);
+      catchError((e: HttpErrorResponse) => {
+        if(e.status === 400) {
+          console.log('Error 400: Error en la solicitud');
+          return throwError(e.error.mensaje);
+        } else {
+          return throwError(e.message);
+        }
       })
     );
   }

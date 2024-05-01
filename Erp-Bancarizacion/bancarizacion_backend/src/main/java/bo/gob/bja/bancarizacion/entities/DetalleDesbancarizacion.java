@@ -30,6 +30,11 @@ public class DetalleDesbancarizacion implements Serializable{
     private Long idDetalleDesbancarizacion;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_parametrica")
+    private MotivoDesbancarizacion motivoDesbancarizacion;
+
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idobservacion")
     private Seguimiento seguimiento;

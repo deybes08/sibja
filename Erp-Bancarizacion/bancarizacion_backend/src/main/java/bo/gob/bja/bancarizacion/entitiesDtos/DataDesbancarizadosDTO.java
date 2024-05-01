@@ -13,4 +13,7 @@ public class DataDesbancarizadosDTO {
     private String observacion;
     private LocalDate fechaRegistro;
     private String usuario; 
+    private String motivo;
+    private String departamento;
+    private LocalDate fechaSolicitud;
 }

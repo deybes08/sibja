@@ -1,14 +1,17 @@
 package bo.gob.bja.bancarizacion.controllers;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.springframework.security.core.Authentication;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -16,12 +19,16 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.bancarizacion.entities.Beneficiario;
+import bo.gob.bja.bancarizacion.entities.DetalleDesbancarizacion;
 import bo.gob.bja.bancarizacion.entities.Seguimiento;
+import bo.gob.bja.bancarizacion.entities.Usuario;
 import bo.gob.bja.bancarizacion.entitiesDtos.DataDesbancarizacionDTO;
 import bo.gob.bja.bancarizacion.entitiesDtos.DataDesbancarizadosDTO;
 import bo.gob.bja.bancarizacion.services.IBeneficiarioService;
+import bo.gob.bja.bancarizacion.services.IDetalleDesbancarizacionService;
 import bo.gob.bja.bancarizacion.services.IPersonaService;
 import bo.gob.bja.bancarizacion.services.ISeguimientoService;
+import bo.gob.bja.bancarizacion.services.IUsuarioService;
 
 @RestController
 @RequestMapping("/api")
@@ -36,16 +43,28 @@ public class DesbancarizarRestCtrl {
     @Autowired
     private IBeneficiarioService beneficiarioService;
 
+    @Autowired
+    private IDetalleDesbancarizacionService detalleDesbancarizacionService;
+
+    @Autowired
+    private IUsuarioService usuarioService;
+
     @PostMapping("/desbancarizar")
     public ResponseEntity<?> create(@RequestBody DataDesbancarizacionDTO data) {
 
         Beneficiario beneficiario = beneficiarioService.findBeneficiaria(data.getNroDocumento());
-
+        LocalDate fechaSistema = LocalDate.now();
         
-        Map<String, Object> response = new HashMap<>();
-        
+        Map<String, Object> response = new HashMap<>();        
         
         try {
+
+            if(data.getFechaSolicitud().compareTo(fechaSistema) > 0) {
+                response.put("status", 400);
+                response.put("mensaje", "La fecha no puede ser superior a la fecha actual");
+                return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+            }
+
             if(beneficiario != null) {
                 
                 List<Seguimiento> seguimientoList = new ArrayList<Seguimiento>();
@@ -59,6 +78,17 @@ public class DesbancarizarRestCtrl {
 
                 beneficiario.setSeguimientos(seguimientoList);
                 beneficiarioService.save(beneficiario);
+
+                Seguimiento seguimiento = seguimientoService.findByObservacion(seguimientoNew.getObservacion());
+
+                DetalleDesbancarizacion detalleDesbancarizacion = new DetalleDesbancarizacion();
+
+                detalleDesbancarizacion.setDepartamento(data.getDepartamento());
+                detalleDesbancarizacion.setFechaSolicitud(data.getFechaSolicitud());
+                detalleDesbancarizacion.setSeguimiento(seguimiento);
+                detalleDesbancarizacion.setMotivoDesbancarizacion(data.getMotivo());
+
+                detalleDesbancarizacionService.save(detalleDesbancarizacion);
 
 
                 response.put("seguimiento", seguimientoNew);
@@ -83,6 +113,10 @@ public class DesbancarizarRestCtrl {
 
     @GetMapping("/desbancarizadas")
     public List<DataDesbancarizadosDTO> index(){
-        return seguimientoService.desbancarizados();
+        
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        Usuario usuario = usuarioService.findByUsuario(auth.getName());
+
+        return seguimientoService.desbancarizados(usuario.getUsuario());
     }
 }
