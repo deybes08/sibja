@@ -47,15 +47,13 @@ import { ValidacionFormularioSubsidioComponent } from './pages/views/suupv/valid
 import { ValidacionSubsidioComponent } from './pages/views/suupv/validacion-subsidio/validacion-subsidio.component';
 import { PerfilusuarioComponent } from './pages/views/usuario/perfilusuario.component';
 import { UsuarioComponent } from './pages/views/usuario/usuario.component';
-import { CorrecionFormularioComponent } from './pages/views/suupv/validacion/correcionFormulario/correcionFormulario.component';
 
-import { ActivacionValidacionComponent } from './pages/views/suupv/activacion-validacion/activacion-validacion.component';
-import { ValidacionFormularioComponent } from './pages/views/suupv/activacion-validacion/validacion-formulario/validacion-formulario.component';
+import { SintesisComponent } from './pages/views/sintesis/titulares/sintesis.component';
 import { ActualizarDatosComponent } from './pages/views/suupv/actualizar-datos/actualizar-datos.component';
 import { PaqueteBeneficiariaComponent } from './pages/views/suupv/paqueteBeneficiaria/paqueteBeneficiaria.component';
 import { PaquetesEntregadosBeneficiariaComponent } from './pages/views/suupv/reportes/paquetesEntregadosBeneficiaria/paquetesEntregadosBeneficiaria.component';
 import { PaquetesHabilitadosBeneficiariaComponent } from './pages/views/suupv/reportes/paquetesHabilitadosBeneficiaria/paquetesHabilitadosBeneficiaria.component';
-import { SintesisComponent } from './pages/views/sistesis/titulares/sintesis.component';
+import { TitularesInformaticosComponent } from './pages/views/sintesis/titulares-informaticos/titulares-informaticos.component';
 
 
 
@@ -111,6 +109,7 @@ const routes: Routes = [
   
   //Generar archivos sintesis
   { path: 'sintesis', component: SintesisComponent, canActivate: [AuthGuard], data: { title: 'Sintesis' } },
+  { path: 'sintesis-informaticos', component: TitularesInformaticosComponent, canActivate: [AuthGuard], data: { title: 'Sintesis informaticos' } },
   
   //brigadas
   { path: 'actividades', component: ActividadesComponent, canActivate: [AuthGuard], data: { title: 'Actividades' } },

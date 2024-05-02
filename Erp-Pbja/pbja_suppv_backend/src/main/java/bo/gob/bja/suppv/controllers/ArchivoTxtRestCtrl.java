@@ -7,13 +7,17 @@ import java.util.List;
 import javax.servlet.http.HttpServletResponse;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import bo.gob.bja.suppv.entities.Usuario;
 import bo.gob.bja.suppv.entitiesDtos.SintesisTitularesModificadosDTO;
 import bo.gob.bja.suppv.services.IPersonaBjaService;
 import bo.gob.bja.suppv.services.IUpdateSintesisService;
+import bo.gob.bja.suppv.services.IUsuarioService;
 
 @RestController
 @RequestMapping("/api")
@@ -24,6 +28,9 @@ public class ArchivoTxtRestCtrl {
 
     @Autowired
     private IUpdateSintesisService updateSintesisService;
+
+    @Autowired
+    private IUsuarioService usuarioService;
     
     @GetMapping("/export-txt")
     public void exportTxt(HttpServletResponse response) throws IOException {
@@ -76,6 +83,15 @@ public class ArchivoTxtRestCtrl {
     @GetMapping("/modificadosSintesis")
     public List<SintesisTitularesModificadosDTO> index(){
         return personaBjaService.datosModificadosSintesis();
+    }
+
+    @GetMapping("/modificadosSintesis/usuario")
+    public List<SintesisTitularesModificadosDTO> listUpdateByUsuario(){
+
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        Usuario usuario = usuarioService.findByUsuario(auth.getName());
+        
+        return personaBjaService.datosModificadosByUsuario(usuario.getUsuario());
     }
 
     private String obtenerCodigo(String codigo) {

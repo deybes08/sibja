@@ -20,4 +20,5 @@ public class SintesisTitularesModificadosDTO {
     private String sexo;
     private Integer tipoDocumentoIdentidad;
     private String codigoMunicipio;
+    private String usuario;
 }

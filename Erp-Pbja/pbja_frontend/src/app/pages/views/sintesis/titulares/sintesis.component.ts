@@ -1,20 +1,17 @@
 import { Component, OnInit } from '@angular/core';
-import { SintesisService } from './sintesis.service';
 import Swal from 'sweetalert2';
+import { SintesisService } from './sintesis.service';
 
-import { HttpClient } from '@angular/common/http';
+import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { PersonaBjaDto } from '../../../../entities/Dto/PersonaBjaDto';
-import { TipoDocumento } from '../../../../entities/tipodocumento';
+import { SintesisTitularesModificadosDTO } from '../../../../entities/Dto/SintesisTitularesModificadosDTO';
+import { Beneficiario } from '../../../../entities/bja/beneficiario';
 import { Genero } from '../../../../entities/genero';
 import { Pais } from '../../../../entities/pais';
-import { Beneficiario } from '../../../../entities/bja/beneficiario';
-import { SintesisTitularesModificadosDTO } from '../../../../entities/Dto/SintesisTitularesModificadosDTO';
-import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import { BeneficiarioService } from '../../suupv/beneficiario/beneficiario.service';
-import { TipoDocumentoService } from '../../services/tipo-documento/tipo-documento.service';
+import { TipoDocumento } from '../../../../entities/tipodocumento';
 import { GeneroService } from '../../services/genero/genero.service';
 import { PaisService } from '../../services/pais/pais.service';
-import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
+import { TipoDocumentoService } from '../../services/tipo-documento/tipo-documento.service';
 
 @Component({
   selector: 'app-sintesis',
@@ -43,11 +40,9 @@ export class SintesisComponent implements OnInit {
   constructor(
     private sintesisService: SintesisService, 
     private ngModal: NgbModal,
-    private beneficiarioService: BeneficiarioService,
     private tipoDocumentoService: TipoDocumentoService,
     private generoService: GeneroService,
     private paisService: PaisService,
-    private http: HttpClient,
   ) { 
     this.modalOptions = {
       backdrop: "static",

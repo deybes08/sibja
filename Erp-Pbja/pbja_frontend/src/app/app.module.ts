@@ -105,7 +105,8 @@ import { PaqueteBeneficiariaComponent } from './pages/views/suupv/paqueteBenefic
 import { ActualizarDatosComponent } from './pages/views/suupv/actualizar-datos/actualizar-datos.component';
 import { PaquetesEntregadosBeneficiariaComponent } from './pages/views/suupv/reportes/paquetesEntregadosBeneficiaria/paquetesEntregadosBeneficiaria.component';
 import { PaquetesHabilitadosBeneficiariaComponent } from './pages/views/suupv/reportes/paquetesHabilitadosBeneficiaria/paquetesHabilitadosBeneficiaria.component';
-import { SintesisComponent } from './pages/views/sistesis/titulares/sintesis.component';
+import { SintesisComponent } from './pages/views/sintesis/titulares/sintesis.component';
+import { TitularesInformaticosComponent } from './pages/views/sintesis/titulares-informaticos/titulares-informaticos.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -170,7 +171,8 @@ import { SintesisComponent } from './pages/views/sistesis/titulares/sintesis.com
     ActualizarDatosComponent,
     SintesisComponent,
     PaquetesEntregadosBeneficiariaComponent,
-    PaquetesHabilitadosBeneficiariaComponent
+    PaquetesHabilitadosBeneficiariaComponent,
+    TitularesInformaticosComponent
   ],
   imports: [
     AppRoutingModule,
