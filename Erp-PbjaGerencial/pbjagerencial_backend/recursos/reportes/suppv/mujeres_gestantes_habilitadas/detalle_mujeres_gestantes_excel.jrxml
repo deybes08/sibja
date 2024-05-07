@@ -170,15 +170,9 @@
 		<property name="com.jaspersoft.studio.field.label" value="nombre_red_salud"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="v_mujeres_gestantes_habilitadas"/>
 	</field>
-<<<<<<< HEAD
-	<field name="cantidad_paquetes" class="java.lang.Integer">
-		<property name="com.jaspersoft.studio.field.name" value="cantidad_paquetes"/>
-		<property name="com.jaspersoft.studio.field.label" value="cantidad_paquetes"/>
-=======
-	<field name="codigo_red_salud" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="codigo_red_salud"/>
-		<property name="com.jaspersoft.studio.field.label" value="codigo_red_salud"/>
->>>>>>> ec357756a9e2401adddf06649e938a2673bebc81
+	<field name="codigo_red" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="codigo_red"/>
+		<property name="com.jaspersoft.studio.field.label" value="codigo_red"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="v_mujeres_gestantes_habilitadas"/>
 	</field>
 	<field name="mes_actual" class="java.lang.String">
@@ -697,8 +691,6 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{nombre_departamento}]]></textFieldExpression>
 			</textField>
-<<<<<<< HEAD
-=======
 			<textField textAdjust="StretchHeight" pattern="#,##0">
 				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="156" y="0" width="28" height="12" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="a45d8db5-6080-42b5-9870-d029b409a349">
 					<property name="com.jaspersoft.studio.unit.spacingBefore" value="pixel"/>
@@ -716,9 +708,8 @@
 					<font size="7" isBold="false"/>
 					<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{codigo_red_salud}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{codigo_red}]]></textFieldExpression>
 			</textField>
->>>>>>> ec357756a9e2401adddf06649e938a2673bebc81
 			<textField textAdjust="StretchHeight" pattern="#,###">
 				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="184" y="0" width="76" height="12" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="cfc8a9fd-1b6d-4b98-84c3-e7a6ebc35853">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
