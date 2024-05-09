@@ -33,17 +33,22 @@ public class CorresponsabilidadSuppvRestCtrl {
     public ResponseEntity<?> buscarCorresponsabilidadesMadre(@PathVariable Long id) {
         Map<String, Object> response = new HashMap<>();
 
-        List<CorresponsabilidadesSuppv> corresponsabilidades = corresponsabilidadService.buscarCorresponsabilidadesMadre(id);
-        List<CorresponsabilidadesSuppv> corresponsabilidadesExistente= new ArrayList<>();
-        Integer contador ;
+        List<CorresponsabilidadesSuppv> corresponsabilidades = corresponsabilidadService
+                .buscarCorresponsabilidadesMadre(id);
+        List<CorresponsabilidadesSuppv> corresponsabilidadesExistente = new ArrayList<>();
+        Integer contador;
+
         for (int i = 0; i < corresponsabilidades.size(); i++) {
             if (!(subsidioService.findSubsidiosByCorresponsabilidad(corresponsabilidades.get(i).getId())).isEmpty()) {
-                corresponsabilidadesExistente.add(corresponsabilidades.get(i));  
-            } 
+                corresponsabilidadesExistente.add(corresponsabilidades.get(i));
+            }
         }
         corresponsabilidades.removeAll(corresponsabilidadesExistente);
-        if (corresponsabilidades.size()>=0) {contador = 0;}
-           else {contador = 1;} 
+        if (corresponsabilidades.size() >= 0) {
+            contador = 0;
+        } else {
+            contador = 1;
+        }
         if (contador == 0) {
             response.put("corresponsabilidades", corresponsabilidades);
             response.put("codigo", 1);
@@ -55,27 +60,28 @@ public class CorresponsabilidadSuppvRestCtrl {
 
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
-    
+
     @GetMapping("/corresponsabilidadSuppv/buscarCorresponsabilidadMadre/{id}/{fum}/{numEmbarzo}")
-    public ResponseEntity<?> buscarCorresponsabilidadMadre(@PathVariable Long id, @PathVariable String fum, @PathVariable Integer numEmbarzo) {
+    public ResponseEntity<?> buscarCorresponsabilidadMadre(@PathVariable Long id, @PathVariable String fum,
+            @PathVariable Integer numEmbarzo) {
 
-    	
         CorresponsabilidadesSuppv corresponsabilidad = null;
-		Map<String, Object> response = new HashMap<>();
+        Map<String, Object> response = new HashMap<>();
 
-		try {
-			corresponsabilidad = corresponsabilidadService.buscarCorresponsabilidadMadre(id, LocalDate.parse(fum), numEmbarzo);
-		} catch (DataAccessException e) {
-			response.put("mensaje", "Error al realizar la consulta en la base de datos");
-			response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-			return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
-		}
-		if (corresponsabilidad == null) {
-			response.put("mensaje", "El ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
-			return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
-		}
-		response.put("corresponsabilidad", corresponsabilidad);
-		return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
+        try {
+            corresponsabilidad = corresponsabilidadService.buscarCorresponsabilidadMadre(id, LocalDate.parse(fum),
+                    numEmbarzo);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        if (corresponsabilidad == null) {
+            response.put("mensaje", "El ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+        }
+        response.put("corresponsabilidad", corresponsabilidad);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
     }
 
 }

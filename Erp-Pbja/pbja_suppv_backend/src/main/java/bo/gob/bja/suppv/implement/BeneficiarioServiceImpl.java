@@ -1,6 +1,7 @@
 package bo.gob.bja.suppv.implement;
 
 import java.sql.Date;
+import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -57,5 +58,11 @@ public class BeneficiarioServiceImpl implements IBeneficiarioService{
     @Override
     public Beneficiario findPersonaBeneficiaria(String nroDocumento) {
         return beneficiarioDao.findPersonaBeneficiaria(nroDocumento);
+    }
+
+    @Override
+    public Beneficiario findBeneficiarioRegistrado(String nroDocumento, String complemento,
+            LocalDate fechaNacimiento) {
+        return beneficiarioDao.findBeneficiarioRegistrado(nroDocumento, complemento, fechaNacimiento);
     }
 }

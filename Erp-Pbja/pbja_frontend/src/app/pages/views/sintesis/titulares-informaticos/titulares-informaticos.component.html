@@ -157,15 +157,14 @@
                         <div class="panel-body">
                             <div class="row">
                                 <div class="col-md-12 mb-3">
-                                    <label class="font-weight-bold">
-                                        <span class="text-danger">*</span>
+                                    <label class="font-weight-bold d-flex justify-content-between">
                                         Tipo Documento:
-                                    </label>{{persona.tipoDocumentoIdentidad}}
-                                    <span
-                                    class="text-blue-lighter ml-2"
-                                    *ngIf="!verSubsidio">
-                                        Seleccione tipo documento
-                                    </span>
+                                        <strong
+                                        class="text-danger small ml-2 mt-1"
+                                        *ngIf="tDocumento?.errors?.required">
+                                            * Campo requerido
+                                        </strong>
+                                    </label>
                                     <select
                                     [disabled]="verSubsidio"
                                     class="form-control small p-l-5 p-r-5"
@@ -179,12 +178,6 @@
                                         <option value="1">CEDULA DE IDENTIDAD EXTRANJERA</option>
                                         <option value="2">CEDULA DE IDENTIDAD CODIGO QR</option>
                                     </select>
-
-                                    <div class="invalid-feedback">
-                                        <strong *ngIf="tDocumento?.errors?.required">
-                                        Campo requerido
-                                        </strong>
-                                    </div>
                                 </div>
 
                                 <div class="col-md-7 mb-3">
@@ -255,14 +248,14 @@
                         <div class="panel-body">
                             <div class="row">
                                 <div class="col-md-6 mb-3">
-                                    <label class="font-weight-bold">
-                                        <span class="text-danger">*</span> Primer nombre:
+                                    <label class="font-weight-bold d-flex justify-content-between">
+                                        Primer nombre:
+                                        <strong
+                                        class="text-danger small ml-2 mt-1"
+                                        *ngIf="nombres?.errors?.required">
+                                            * Campo requerido
+                                        </strong>
                                     </label>
-                                    <span
-                                    class="text-blue-lighter ml-2"
-                                    *ngIf="!verSubsidio">
-                                        Ingresar dato
-                                    </span>
                                     <input
                                     type="text"
                                     [disabled]="verSubsidio"
@@ -272,17 +265,11 @@
                                     #nombres="ngModel"
                                     [ngClass]="{'is-invalid animated shake': nombres?.errors && (nombres?.touched || nombres?.dirty), 'is-valid':nombres?.valid}"
                                     required>
-
-                                    <div class="invalid-feedback">
-                                        <strong *ngIf="nombres?.errors?.required">
-                                            Campo requerido
-                                        </strong>
-                                    </div>
                                 </div>
 
                                 <div class="col-md-6 mb-3">
                                     <label class="font-weight-bold">
-                                        <span class="text-danger">*</span> Segundo nombre:
+                                        Segundo nombre:
                                     </label>
                                     <span
                                     class="text-blue-lighter ml-2"

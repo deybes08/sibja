@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
@@ -54,9 +54,6 @@ export class BeneficiarioService {
     );
   }
 
-
-
-
   deleteBeneficiario(beneficiario: Beneficiario): Observable<any> {
     return this.http.delete<any>(`${this.host}/${beneficiario.idpersona}`).pipe(
       catchError(e => {
@@ -69,10 +66,33 @@ export class BeneficiarioService {
 
   createBeneficiario(beneficiario: Beneficiario): Observable<any> {
     return this.http.post<any>(`${this.host}`, beneficiario).pipe(
-      catchError(e => {
-        console.log(e.error.error);
-        swal.fire('Error al Crear', e.error.mensaje, 'error');
-        return throwError(e);
+      catchError((e: HttpErrorResponse) => {
+        if(e.status === 400) {
+          console.log('Error 400: petición incorrecta');
+          return throwError(e.error.mensaje);
+        } else if (e.status === 500) {
+          console.log('Error 500: Ocurrio un error interno');
+          return throwError(e.error.mensaje);
+        } else {
+          return throwError(e.message);
+        }
+      })
+    );
+  }
+
+  getSearchPersonaBja(busqueda: String): Observable<any> {
+    console.log('Ingreso la servicio');
+    return this.http.get<any>(`${this.host}/persona/bancarizacion/${busqueda}`).pipe(
+      catchError((e: HttpErrorResponse) => {
+        if(e.status === 404) {
+          console.log('Error 404: Recurso no encontrado');
+          return throwError(e.error.mensaje);
+        } else if (e.status === 500) {
+          console.log('Error 500: Ocurrio un error interno');
+          return throwError(e.error.mensaje);
+        } else {
+          return throwError(e.message);
+        }
       })
     );
   }

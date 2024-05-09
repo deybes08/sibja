@@ -148,7 +148,8 @@ export class CambiarTitularComponent implements OnInit {
     let pais: Pais = {
       idPais: 23,
       descripcionPais: "BOLIVIA",
-      estado: true
+      estado: true,
+      estadoRegistro: true
     };
 
     if(tipoDocumento.idTipoDocumento == 3){

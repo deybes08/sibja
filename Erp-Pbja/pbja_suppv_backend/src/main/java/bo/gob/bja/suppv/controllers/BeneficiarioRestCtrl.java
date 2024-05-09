@@ -106,14 +106,14 @@ public class BeneficiarioRestCtrl {
 
         Beneficiario beneficiario;
         Map<String, Object> response = new HashMap<>();
-        
+
         try {
             beneficiario = beneficiarioService.findById(id);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
             return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
-        }           
+        }
         if (beneficiario == null) {
             response.put("mensaje", "El ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
             return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
@@ -134,14 +134,14 @@ public class BeneficiarioRestCtrl {
         Map<String, Object> response = new HashMap<>();
 
         nroDocumento = nroDocumento.replace("-", "");
-        
+
         try {
             beneficiario = beneficiarioService.findPersonaBeneficiaria(nroDocumento);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
             return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
-        }           
+        }
         if (beneficiario == null) {
             response.put("mensaje", "El ID: ".concat(nroDocumento).concat(" no existe en la Base de Datos"));
             return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
@@ -156,31 +156,33 @@ public class BeneficiarioRestCtrl {
 
     @PostMapping("/beneficiario")
     public ResponseEntity<?> create(@RequestBody Beneficiario beneficiario) {
+
         Beneficiario beneficiarioNew = null;
-        List<Beneficiario> beneficiarioActual = null;
+        Beneficiario beneficiarioRegistrado = beneficiarioService.findBeneficiarioRegistrado(
+                beneficiario.getNroDocumento(), beneficiario.getComplemento(), beneficiario.getFechaNacimiento());
+
         Map<String, Object> response = new HashMap<>();
+
         try {
-            beneficiarioActual = beneficiarioService.findByDocumentoAndFechaNacimiento(
-                    beneficiario.getNroDocumento().concat(beneficiario.getComplemento()),
-                    Date.valueOf(beneficiario.getFechaNacimiento()));
 
-            if (beneficiarioActual.isEmpty()) {
-                beneficiario.setCorreoElectronico("");
-                beneficiario.setType_class("BENEFICIARIO");
-                beneficiarioNew = beneficiarioService.save(beneficiario);
+            if( beneficiarioRegistrado != null ) {
+                if( beneficiarioRegistrado.equals(beneficiario)) {
+                    response.put("status", 400);
+                    response.put("mensaje", "La beneficiaria ya se encuentra registrada en la base de datos del SUBSIDIO");
+                    return new ResponseEntity<Map<String, Object>>(response, HttpStatus.BAD_REQUEST);
+                } 
+            } 
 
-                response.put("status", 201);
-                response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
-                response.put("beneficiario", beneficiarioNew);
-                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
-            } else {
-                response.put("status", 200);
-                response.put("mensaje", "No se registro, ya existe un beneficiario con Nro. documento: "
-                        .concat(beneficiario.getNroDocumento()).concat("en la base de datos"));
-                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
-            }
+            beneficiario.setCorreoElectronico("");
+            beneficiario.setType_class("BENEFICIARIO");
+            beneficiarioNew = beneficiarioService.save(beneficiario);
 
+            response.put("status", 201);
+            response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
+            response.put("beneficiario", beneficiarioNew);
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
         } catch (DataAccessException e) {
+            response.put("status", 500);
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
@@ -329,21 +331,20 @@ public class BeneficiarioRestCtrl {
             throws JsonProcessingException {
         String ci = beneficiarioService.findByIdPersona(beneficiario.getIdpersona());
         String numeroDocumento = "";
-        Long expedicion =0L;
+        Long expedicion = 0L;
         Beneficiario beneficiarioActual = beneficiarioService.findById(id);
         Beneficiario beneficiarioUpdate = null;
         Map<String, Object> response = new HashMap<>();
         beneficiario.setNombres(beneficiario.getNombres().trim());
-         if(beneficiario.getPrimerApellido()!=null){
-           beneficiario.setPrimerApellido(beneficiario.getPrimerApellido().trim());
-         }
-         if(beneficiario.getSegundoApellido()!=null){
+        if (beneficiario.getPrimerApellido() != null) {
+            beneficiario.setPrimerApellido(beneficiario.getPrimerApellido().trim());
+        }
+        if (beneficiario.getSegundoApellido() != null) {
             beneficiario.setSegundoApellido(beneficiario.getSegundoApellido().trim());
-         }
-         if (beneficiario.getTercerApellido()!=null){ 
-         beneficiario.setTercerApellido(beneficiario.getTercerApellido().trim());
-         }
-
+        }
+        if (beneficiario.getTercerApellido() != null) {
+            beneficiario.setTercerApellido(beneficiario.getTercerApellido().trim());
+        }
 
         if (beneficiarioActual == null) {
             response.put("mensaje",
@@ -372,14 +373,14 @@ public class BeneficiarioRestCtrl {
         personaSedem.setAMaterno(beneficiario.getSegundoApellido());
         personaSedem.setAPaterno(beneficiario.getPrimerApellido());
 
-        if (beneficiario.getComplemento() == null || beneficiario.getComplemento() == "" ) {
+        if (beneficiario.getComplemento() == null || beneficiario.getComplemento() == "") {
             personaSedem.setCedula(beneficiario.getNroDocumento());
-            numeroDocumento = beneficiario.getNroDocumento();          
+            numeroDocumento = beneficiario.getNroDocumento();
         } else {
             personaSedem.setCedula(beneficiario.getNroDocumento() + "-" + beneficiario.getComplemento());
-            numeroDocumento = beneficiario.getNroDocumento() + "-" + beneficiario.getComplemento();    
+            numeroDocumento = beneficiario.getNroDocumento() + "-" + beneficiario.getComplemento();
         }
-           personaSedem.setFechaNacimiento(beneficiario.getFechaNacimiento().toString());
+        personaSedem.setFechaNacimiento(beneficiario.getFechaNacimiento().toString());
 
         if (beneficiario.getTipoDocumento().getIdTipoDocumento() == 5) {
             personaSedem.setIdcExpedido(10);
@@ -417,11 +418,11 @@ public class BeneficiarioRestCtrl {
 
         personaSedem.setNombre(beneficiario.getNombres());
         personaSedem.setCelular(beneficiario.getCelular());
-           ResponseEntity<ResponseSedemPersonaDTO> respuestaServicioRest;
-      
+        ResponseEntity<ResponseSedemPersonaDTO> respuestaServicioRest;
+
         try {
-           beneficiarioUpdate = beneficiarioService.save(beneficiarioActual);
-                    
+            beneficiarioUpdate = beneficiarioService.save(beneficiarioActual);
+
             String primerNombre = "";
             String segundoNombre = " ";
             String tercerNombre = " ";
@@ -450,51 +451,51 @@ public class BeneficiarioRestCtrl {
                     tercerNombre = " ";
                 }
             }
-           
+
             if (beneficiario.getTipoDocumento().getIdTipoDocumento() == 5) {
-                        expedicion=1L;
+                expedicion = 1L;
             } else {
-                  if(beneficiario.getTipoDocumento().getIdTipoDocumento() == 5){
-                    expedicion=2L;
-                 }
-                 else{
-                 
-                switch (beneficiario.getExtension()) {
-                    case "LP":
-                          expedicion=1670488456865000000L;
-                        break;
-                    case "CH":
-                          expedicion=1670488456229000000L;
-                        break;
-                    case "CB":
-                          expedicion=1670488458262000000L;
-                        break;
-                    case "PT":
-                          expedicion=1670488459936000000L;
-                        break;
-                    case "TJ":
-                          expedicion=1670488460804000000L;
-                        break;
-                    case "SC":
-                           expedicion=1670488461084000000L;
-                        break;
-                    case "BE":
-                           expedicion=1670488462270000000L;
-                        break;
-                    case "PD":
-                        expedicion=1670488462734000000L;
-                        break;
-                    case "OR":
-                        expedicion=1670488459166000000L;
-                        break;
+                if (beneficiario.getTipoDocumento().getIdTipoDocumento() == 5) {
+                    expedicion = 2L;
+                } else {
+
+                    switch (beneficiario.getExtension()) {
+                        case "LP":
+                            expedicion = 1670488456865000000L;
+                            break;
+                        case "CH":
+                            expedicion = 1670488456229000000L;
+                            break;
+                        case "CB":
+                            expedicion = 1670488458262000000L;
+                            break;
+                        case "PT":
+                            expedicion = 1670488459936000000L;
+                            break;
+                        case "TJ":
+                            expedicion = 1670488460804000000L;
+                            break;
+                        case "SC":
+                            expedicion = 1670488461084000000L;
+                            break;
+                        case "BE":
+                            expedicion = 1670488462270000000L;
+                            break;
+                        case "PD":
+                            expedicion = 1670488462734000000L;
+                            break;
+                        case "OR":
+                            expedicion = 1670488459166000000L;
+                            break;
+                    }
                 }
             }
-        }
 
-         gestanteService.updateDataBeneficiaria(primerNombre, segundoNombre, tercerNombre,
-            beneficiario.getPrimerApellido(), beneficiario.getSegundoApellido(),
-            beneficiario.getTercerApellido(), beneficiario.getFechaNacimiento(), numeroDocumento,expedicion,ci);
-                        
+            gestanteService.updateDataBeneficiaria(primerNombre, segundoNombre, tercerNombre,
+                    beneficiario.getPrimerApellido(), beneficiario.getSegundoApellido(),
+                    beneficiario.getTercerApellido(), beneficiario.getFechaNacimiento(), numeroDocumento, expedicion,
+                    ci);
+
             ObjectMapper objectMapper = new ObjectMapper();
             String jsonPersona = "{ \"persona\":" + objectMapper.writeValueAsString(personaSedem) + "}";
             System.out.println("Json: " + jsonPersona);
@@ -504,23 +505,23 @@ public class BeneficiarioRestCtrl {
             headers.setBearerAuth(token);
             String request = urlSedem + ci;
             HttpEntity<?> requestEntity = new HttpEntity<>(jsonPersona, headers);
-            respuestaServicioRest = restTemplatePersona.exchange(request, HttpMethod.PUT, requestEntity,ResponseSedemPersonaDTO.class);           
-            } catch (DataAccessException e) {
+            respuestaServicioRest = restTemplatePersona.exchange(request, HttpMethod.PUT, requestEntity,
+                    ResponseSedemPersonaDTO.class);
+        } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
-        }         
+        }
 
         response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
         response.put("beneficiario", respuestaServicioRest);
-        if(beneficiario.getPrimerApellido()!=null && beneficiario.getSegundoApellido()!=null){
-        response.put("nombre", beneficiario.getNombres().concat(" ").concat(beneficiario.getPrimerApellido()).concat(" ").concat(beneficiario.getSegundoApellido()));
-        }
-        else {
-            if(beneficiario.getPrimerApellido()!=null){
+        if (beneficiario.getPrimerApellido() != null && beneficiario.getSegundoApellido() != null) {
+            response.put("nombre", beneficiario.getNombres().concat(" ").concat(beneficiario.getPrimerApellido())
+                    .concat(" ").concat(beneficiario.getSegundoApellido()));
+        } else {
+            if (beneficiario.getPrimerApellido() != null) {
                 response.put("nombre", beneficiario.getNombres().concat(" ").concat(beneficiario.getPrimerApellido()));
-            }
-            else {
+            } else {
                 response.put("nombre", beneficiario.getNombres().concat(" ").concat(beneficiario.getSegundoApellido()));
             }
         }
@@ -528,52 +529,56 @@ public class BeneficiarioRestCtrl {
     }
 
     @PutMapping("/beneficiario/updateBja/{id}")
-    public ResponseEntity<?> updateBeneficiariaBja(@RequestBody bo.gob.bja.suppv.entitiesSecondary.Persona persona, @PathVariable String id)
+    public ResponseEntity<?> updateBeneficiariaBja(@RequestBody bo.gob.bja.suppv.entitiesSecondary.Persona persona,
+            @PathVariable String id)
             throws JsonProcessingException {
         Map<String, Object> response = new HashMap<>();
 
-        
-        if(persona.getTipoDocumentoIdentidad().equals("2")){
+        if (persona.getTipoDocumentoIdentidad().equals("2")) {
             persona.setTipoDocumentoIdentidad("0");
             persona.setExpedido(1L);
         } else if (persona.getTipoDocumentoIdentidad().equals("1")) {
             persona.setExpedido(2L);
         }
-        
+
         try {
             List<UpdateSintesis> listBeneficiarias = sintesisService.beneficiarioActualizados(persona.getId());
 
-            if( !listBeneficiarias.isEmpty() ) {
+            if (!listBeneficiarias.isEmpty()) {
                 response.put("status", 400);
-                response.put("mensaje", "Los datos del titular ya fueron modificados y estan pendientes de generar el archivo.txt");
+                response.put("mensaje",
+                        "Los datos del titular ya fueron modificados y estan pendientes de generar el archivo.txt");
                 return new ResponseEntity<Map<String, Object>>(response, HttpStatus.BAD_REQUEST);
             } else {
 
-                gestanteService.updateDataBeneficiariaBJA(persona.getPrimerNombre(), persona.getSegundoNombre(), persona.getTercerNombre(),
-                                                            persona.getPrimerApellido(), persona.getSegundoApellido(), persona.getTercerApellido(),
-                                                            persona.getFechaNacimiento(), persona.getDocumentoIdentidad(), Long.parseLong(persona.getTipoDocumentoIdentidad()), 
-                                                            persona.getExpedido(), persona.getSexo(), persona.getCelular().toString());
-    
+                gestanteService.updateDataBeneficiariaBJA(persona.getPrimerNombre(), persona.getSegundoNombre(),
+                        persona.getTercerNombre(),
+                        persona.getPrimerApellido(), persona.getSegundoApellido(), persona.getTercerApellido(),
+                        persona.getFechaNacimiento(), persona.getDocumentoIdentidad(),
+                        Long.parseLong(persona.getTipoDocumentoIdentidad()),
+                        persona.getExpedido(), persona.getSexo(), persona.getCelular().toString());
+
                 UpdateSintesis sintesis = new UpdateSintesis();
-    
+
                 sintesis.setGenerado(0);
                 sintesis.setIdBeneficiaria(persona.getId());
-                
+
                 sintesis = sintesisService.save(sintesis);
 
-                //Logica para actualizar en sibja
+                // Logica para actualizar en sibja
                 // Beneficiario beneficiario;
                 // String nroDocumento = persona.getTipoDocumentoIdentidad().replace("-", "");
                 // beneficiario = beneficiarioService.findPersonaBeneficiaria(nroDocumento);
 
                 // if ( beneficiario != null ) {
-                //     String nombres = persona.getPrimerNombre() + persona.getSegundoNombre() + persona.getTercerNombre();
-                //     beneficiario.setNombres(nombres.trim());
-                //     beneficiario.setPrimerApellido(beneficiario.getPrimerApellido());
-                //     beneficiario.setSegundoApellido(beneficiario.getSegundoApellido());
-                //     beneficiario.setTercerApellido(beneficiario.getTercerApellido());
-                //     beneficiario.setFechaNacimiento(beneficiario.getFechaNacimiento());
-                //     beneficiario.setCelular(beneficiario.getCelular());
+                // String nombres = persona.getPrimerNombre() + persona.getSegundoNombre() +
+                // persona.getTercerNombre();
+                // beneficiario.setNombres(nombres.trim());
+                // beneficiario.setPrimerApellido(beneficiario.getPrimerApellido());
+                // beneficiario.setSegundoApellido(beneficiario.getSegundoApellido());
+                // beneficiario.setTercerApellido(beneficiario.getTercerApellido());
+                // beneficiario.setFechaNacimiento(beneficiario.getFechaNacimiento());
+                // beneficiario.setCelular(beneficiario.getCelular());
                 // }
             }
 
@@ -587,5 +592,5 @@ public class BeneficiarioRestCtrl {
         response.put("status", 200);
         response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
-    }      
+    }
 }

@@ -2,6 +2,7 @@ package bo.gob.bja.suppv.entities;
 
 import java.io.Serializable;
 import java.time.LocalDate;
+import java.util.Objects;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -59,16 +60,37 @@ public class Persona implements Serializable {
     @Column(nullable = true, length = 4)
     private String extension;
 
-    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_Genero")
     private Genero genero;
 
-    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_tipo_documento")
     private TipoDocumento tipoDocumento;
 
     private String type_class;
 
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        Persona persona = (Persona) obj;
+        return Objects.equals(nroDocumento, persona.nroDocumento) &&
+                Objects.equals(complemento, persona.complemento) &&
+                fechaNacimiento.isEqual(persona.fechaNacimiento) &&
+                Objects.equals(extension, persona.extension) &&
+                tipoDocumento.getIdTipoDocumento() == persona.tipoDocumento.getIdTipoDocumento();
+
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(nroDocumento, complemento, fechaNacimiento, extension, tipoDocumento.getIdTipoDocumento());
+    }
 }

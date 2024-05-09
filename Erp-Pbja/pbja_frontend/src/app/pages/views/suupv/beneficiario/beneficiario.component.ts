@@ -19,6 +19,7 @@ import { catchError } from 'rxjs/operators';
 import { throwError } from 'rxjs';
 import Swal from 'sweetalert2';
 import { ReporteBeneficiariaService } from "../reporte/reporte-beneficiaria.service";
+import { NgForm } from "@angular/forms";
 
 @Component({
   selector: "app-beneficiario",
@@ -66,6 +67,8 @@ export class BeneficiarioComponent implements OnInit {
   reporteUrl: string;
   modalOptionsPdf: NgbModalOptions;
   tituloReporte: string = 'DATOS DE LA BENEFICIARIA';
+
+  formularioEnviado = false;
   
   constructor(
     private ngModal: NgbModal,
@@ -202,7 +205,8 @@ export class BeneficiarioComponent implements OnInit {
     let pais: Pais = {
       idPais: 23,
       descripcionPais: "BOLIVIA",
-      estado: true
+      estado: true,
+      estadoRegistro: true
     };
 
     if(tipoDocumento.idTipoDocumento == 3){
@@ -230,19 +234,25 @@ export class BeneficiarioComponent implements OnInit {
     }
   }
 
-  createBeneficiario(): void {
+  createBeneficiario(form: NgForm): void {
     this.getAllTipoDocumentos();
     this.getAllGenero();
     this.getAllPais();
-    this.beneficiarioService.createBeneficiario(this.beneficiario).subscribe((response) => {
-      this.ngModal.dismissAll();
-      this.getBeneficiario();
-      swal.fire(
-        "Nuevo Registro",
-        `<b>${response.beneficiario.nombres} ${response.beneficiario.primerApellido} ${response.beneficiario.segundoApellido!=null?response.beneficiario.segundoApellido:''} ${response.beneficiario.tercerApellido!=null?response.beneficiario.tercerApellido:'' } </b> : ${response.mensaje}`,
-        "success"
-      );
-    });
+
+    if (!this.formularioEnviado) {
+      this.beneficiarioService.createBeneficiario(this.beneficiario).subscribe((response) => {
+        this.ngModal.dismissAll();
+        this.getBeneficiario();
+        swal.fire(
+          "Nuevo Registro",
+          `<b>${response.beneficiario.nombres} ${response.beneficiario.primerApellido} ${response.beneficiario.segundoApellido!=null?response.beneficiario.segundoApellido:''} ${response.beneficiario.tercerApellido!=null?response.beneficiario.tercerApellido:'' } </b> : ${response.mensaje}`,
+          "success"
+        );
+      }, (e) => {
+        swal.fire("Alerta!", `<b>${e}`, "warning");
+      });
+    }
+    this.formularioEnviado = true;
   }
 
   getCargarReporte(mPdf, item) {

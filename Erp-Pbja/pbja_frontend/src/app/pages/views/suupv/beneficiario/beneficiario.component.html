@@ -162,15 +162,14 @@
                         <div class="panel-body">
                             <div class="row">
                                 <div class="col-md-12 mb-3">
-                                    <label class="font-weight-bold">
-                                        <span class="text-danger">*</span>
+                                    <label class="font-weight-bold d-flex justify-content-between">
                                         Tipo Documento:
+                                        <strong
+                                        class="text-danger small ml-2 mt-1"
+                                        *ngIf="tDocumento?.errors?.required">
+                                            * Campo requerido
+                                        </strong>
                                     </label>
-                                    <span
-                                    class="text-blue-lighter ml-2"
-                                    *ngIf="!verSubsidio">
-                                        Seleccione tipo documento
-                                    </span>
                                     <select
                                     [disabled]="verSubsidio"
                                     [compareWith]="compararTipoDocumento"
@@ -187,12 +186,6 @@
                                             {{tipoDocumento.tipoDocumento}}
                                         </option>
                                     </select>
-
-                                    <div class="invalid-feedback">
-                                        <strong *ngIf="tDocumento?.errors?.required">
-                                        Campo requerido
-                                        </strong>
-                                    </div>
                                 </div>
 
                                 <div class="col-md-7 mb-3">
@@ -240,14 +233,14 @@
 
 
                                 <div class="col-md-6" *ngIf="verElementosExpedido">
-                                    <label class="font-weight-bold">
-                                        <span class="text-danger">*</span> Expedido en:
+                                    <label class="font-weight-bold d-flex justify-content-between">
+                                        Expedido en:
+                                        <strong
+                                        class="text-danger small ml-2 mt-1"
+                                        *ngIf="extension?.errors?.required">
+                                            * Campo requerido
+                                        </strong>
                                     </label>
-                                    <span
-                                    class="text-blue-lighter ml-2"
-                                    *ngIf="!verSubsidio">
-                                        Seleccione opción
-                                    </span>
                                     <select
                                     name="extension"
                                     [disabled]="verSubsidio"
@@ -266,12 +259,6 @@
                                         <option value="PD">PD</option>
                                         <option value="OR">OR</option>
                                     </select>
-
-                                    <div class="invalid-feedback">
-                                        <strong *ngIf="extension?.errors?.required">
-                                            Campo requerido
-                                        </strong>
-                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -286,14 +273,14 @@
                         <div class="panel-body">
                             <div class="row">
                                 <div class="col-md-6 mb-3">
-                                    <label class="font-weight-bold">
-                                        <span class="text-danger">*</span> Nombres:
+                                    <label class="font-weight-bold d-flex justify-content-between">
+                                        Nombres:
+                                        <strong
+                                        class="text-danger small ml-2 mt-1"
+                                        *ngIf="nombres?.errors?.required">
+                                            * Campo requerido
+                                        </strong>
                                     </label>
-                                    <span
-                                    class="text-blue-lighter ml-2"
-                                    *ngIf="!verSubsidio">
-                                        Ingresar dato
-                                    </span>
                                     <input
                                     type="text"
                                     [disabled]="verSubsidio"
@@ -303,55 +290,35 @@
                                     #nombres="ngModel"
                                     [ngClass]="{'is-invalid animated shake': nombres?.errors && (nombres?.touched || nombres?.dirty), 'is-valid':nombres?.valid}"
                                     required>
-
-                                    <div class="invalid-feedback">
-                                        <strong *ngIf="nombres?.errors?.required">
-                                            Campo requerido
-                                        </strong>
-                                    </div>
                                 </div>
 
                                 <div class="col-md-6 mb-3">
                                     <label class="font-weight-bold">
-                                        <span class="text-danger">*</span> Género:
+                                        Género: 
                                     </label>
-                                    <span
-                                    class="text-blue-lighter ml-2"
-                                    *ngIf="!verSubsidio">
-                                        Seleccione opción
-                                    </span>
                                     <select
                                     [compareWith]="compararGenero"
                                     class="form-control small p-l-5 p-r-5"
                                     name="genero"
                                     [disabled]="!verSubsidio"
-                                    [(ngModel)]="beneficiario.genero"
-                                    #sexo="ngModel"
-                                    [ngClass]="{'is-invalid animated shake': sexo?.errors && (sexo?.touched || sexo?.dirty), 'is-valid':sexo?.valid}"
-                                    required>
+                                    [(ngModel)]="beneficiario.genero">
                                         <option
                                         *ngFor="let genero of generos"
                                         [ngValue]="genero">
                                             {{genero.descripcion}}
                                         </option>
                                     </select>
-
-                                    <div class="invalid-feedback">
-                                        <strong *ngIf="sexo?.errors?.required">
-                                        Campo requerido
-                                        </strong>
-                                    </div>
                                 </div>
 
                                 <div class="col-md-6 mb-3">
-                                    <label class="font-weight-bold">
-                                        <span class="text-danger">*</span> Primer apellido:
+                                    <label class="font-weight-bold d-flex justify-content-between">
+                                        Primer apellido:
+                                        <strong
+                                        class="text-danger small ml-2 mt-1"
+                                        *ngIf="primerApellido?.errors?.required">
+                                            * Campo requerido
+                                        </strong>
                                     </label>
-                                    <span
-                                    class="text-blue-lighter ml-2"
-                                    *ngIf="!verSubsidio">
-                                        Ingrese dato
-                                    </span>
                                     <input
                                     type="text"
                                     [disabled]="verSubsidio"
@@ -362,12 +329,6 @@
                                     [ngClass]="{'is-invalid animated shake': primerApellido?.errors && (primerApellido?.touched || primerApellido?.dirty), 'is-valid':primerApellido?.valid}"
                                     (ngModelChange)="titular.beneficiario.primerApellido = $event.toUpperCase()"
                                     required>
-
-                                    <div class="invalid-feedback">
-                                        <strong *ngIf="primerApellido?.errors?.required">
-                                            Campo requerido
-                                        </strong>
-                                    </div>
                                 </div>
 
                                 <div class="col-md-6 mb-3">
@@ -386,11 +347,6 @@
                                     <label class="font-weight-bold">
                                         Segundo apellido:
                                     </label>
-                                    <span
-                                    class="text-blue-lighter ml-2"
-                                    *ngIf="!verSubsidio">
-                                        Ingrese dato
-                                    </span>
                                     <input
                                     type="text"
                                     [disabled]="verSubsidio"
@@ -413,11 +369,6 @@
                                     <label class="font-weight-bold">
                                         Tercer apellido:
                                     </label>
-                                    <span
-                                    class="text-blue-lighter ml-2"
-                                    *ngIf="!verSubsidio">
-                                        Ingrese dato
-                                    </span>
                                     <input
                                     type="text"
                                     [(ngModel)]="beneficiario.tercerApellido"
@@ -478,14 +429,9 @@
                                     </div>
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="font-weight-bold">
+                                    <label class="font-weight-bold d-flex justify-content-between">
                                         Teléfono:
                                     </label>
-                                    <span
-                                    class="text-blue-lighter ml-2"
-                                    *ngIf="!verSubsidio">
-                                        Ingresar dato
-                                    </span>
                                     <input
                                     type="number"
                                     [disabled]="verSubsidio"
@@ -494,15 +440,14 @@
                                     class="form-control">
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="font-weight-bold">
-                                        <span class="text-danger">*</span>
+                                    <label class="font-weight-bold d-flex justify-content-between">
                                         Celular:
+                                        <strong
+                                        class="text-danger small ml-2 mt-1"
+                                        *ngIf="celular?.errors?.required">
+                                            * Campo requerido
+                                        </strong>
                                     </label>
-                                    <span
-                                    class="text-blue-lighter ml-2"
-                                    *ngIf="!verSubsidio">
-                                        Ingresar dato
-                                    </span>
                                     <input
                                     type="number"
                                     [disabled]="verSubsidio"
@@ -513,23 +458,19 @@
                                     [ngClass]="{'is-invalid animated shake': celular?.errors && (celular?.touched || celular?.dirty), 'is-valid':celular?.valid}"
                                     autocomplete="off"
                                     required>
-
-                                    <div class="invalid-feedback">
-                                        <strong *ngIf="celular?.errors?.required">
-                                            Campo requerido
-                                        </strong>
-                                    </div>
                                 </div>
                             </div>
                             <p>
                             <div class="row">
-                                <div class="col-md-2">
-                                    <label class="font-weight-bold">
-                                        <span class="text-danger">*</span>
-                                        Pueblo Indígena Originario Campesino (PIOC):
+                                <div class="col-md-4">
+                                    <label class="font-weight-bold d-flex justify-content-between">
+                                        PIOC:
+                                        <strong
+                                        class="text-danger small ml-2 mt-1"
+                                        *ngIf="pioc?.errors?.required">
+                                            * Campo requerido
+                                        </strong>
                                     </label>
-                                </div>
-                                <div class="col-md-2">
                                     <select
                                     name="pioc"
                                     [disabled]="verSubsidio"
@@ -541,19 +482,16 @@
                                         <option value="true">SI</option>
                                         <option value="false">NO</option>
                                     </select>
-                                    <div class="invalid-feedback">
-                                        <strong *ngIf="pioc?.errors?.required">
-                                            Campo requerido
-                                        </strong>
-                                    </div>
                                 </div>
-                                <div class="col-md-1">
-                                    <label class="font-weight-bold">
-                                        <span class="text-danger">*</span>
+                                <div class="col-md-8">
+                                    <label class="font-weight-bold d-flex justify-content-between">
                                         Dirección:
+                                        <strong
+                                        class="text-danger small ml-2 mt-1"
+                                        *ngIf="direccion?.errors?.required">
+                                            * Campo requerido
+                                        </strong>
                                     </label>
-                                </div>
-                                <div class="col-md-7">
                                     <input
                                     type="text"
                                     [disabled]="verSubsidio"
@@ -565,11 +503,6 @@
                                     autocomplete="off"
                                     (ngModelChange)="beneficiario.direccion = $event.toUpperCase()"
                                     required>
-                                    <div class="invalid-feedback">
-                                        <strong *ngIf="direccion?.errors?.required">
-                                            Campo requerido
-                                        </strong>
-                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -579,15 +512,16 @@
         </form>
     </div>
     <div class="modal-footer">
-        <button
-        *ngIf="!verSubsidio"
-        class="btn btn-warning"
-        (click)="createBeneficiario()"
-        [hidden]="nuevo"
-        [disabled]="myForm.invalid">
-        <i class="fas fa-save"></i>
-            Guardar Cambios
-        </button>
+        <form #miFormulario="ngForm" (ngSubmit)="createBeneficiario(miFormulario)">
+            <button
+            *ngIf="!verSubsidio"
+            class="btn btn-warning"
+            [hidden]="nuevo"
+            [disabled]="myForm.invalid">
+            <i class="fas fa-save"></i>
+                Guardar Cambios
+            </button>
+        </form>
 
         <button
             class="btn btn-danger"
