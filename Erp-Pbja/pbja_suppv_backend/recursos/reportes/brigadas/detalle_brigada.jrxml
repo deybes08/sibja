@@ -11,8 +11,8 @@
 		<defaultValueExpression><![CDATA[$P{id}]]></defaultValueExpression>
 	</parameter>
 	<queryString language="SQL">
-		<![CDATA[
-select  s.id_subsidio,cs.id_control_subsidio, np.idpersona,np.nro_documento,
+		<![CDATA[select  s.id_subsidio,cs.id_control_subsidio, np.idpersona,np.nro_documento,
+case when np.complemento=null or np.complemento='' then '' else concat('-',np.complemento) end as complemento,
 case when np.primer_apellido is null then '' else np.primer_apellido  end as primer_apellido,
 case when np.segundo_apellido is null then '' else np.segundo_apellido  end as segundo_apellido,
 case when np.tercer_apellido is null  then '' else np.tercer_apellido end as tercer_apellido,
@@ -32,6 +32,7 @@ cs.fecha_control,a.desde,ph.fecha_vigente,s.id_subsidio, cs.id_control_subsidio,
 
 union 
 select  s.id_subsidio,cs.id_control_subsidio, np.idpersona,np.nro_documento,
+case when np.complemento=null or np.complemento='' then '' else concat('-',np.complemento) end as complemento,
 case when np.primer_apellido is null then '' else np.primer_apellido  end as primer_apellido,
 case when np.segundo_apellido is null then '' else np.segundo_apellido  end as segundo_apellido,
 case when np.tercer_apellido is null  then '' else np.tercer_apellido end as tercer_apellido,
@@ -49,8 +50,7 @@ inner join subsidio.paquete_habilitado ph on cs.id_control_subsidio = ph.idcontr
 inner join subsidio.entrega_paquete ep on ph.id_paquete_habilitado =ep.idpaquetehabilitado 
 where a.id_actividad =$P{id} and s.estado_subsidio ='ACTIVO' and s.estado_registro and ph.estado in ('ENTREGADO') and ep.entregado_brigada  and  ep.fecha_entrega between a.desde and a.hasta  
 group  by  np.idpersona,np.nro_documento,np.primer_apellido,np.segundo_apellido,np.nombres,np.fecha_nacimiento,ph.numero_paquete,
-cs.fecha_control,a.desde,ph.fecha_vigente,s.id_subsidio, cs.id_control_subsidio,np.tercer_apellido,ph.id_paquete_habilitado,ph.fecha_vigente,ph.fecha_desde
-]]>
+cs.fecha_control,a.desde,ph.fecha_vigente,s.id_subsidio, cs.id_control_subsidio,np.tercer_apellido,ph.id_paquete_habilitado,ph.fecha_vigente,ph.fecha_desde]]>
 	</queryString>
 	<field name="id_subsidio" class="java.lang.Long">
 		<property name="com.jaspersoft.studio.field.name" value="id_subsidio"/>
@@ -71,6 +71,10 @@ cs.fecha_control,a.desde,ph.fecha_vigente,s.id_subsidio, cs.id_control_subsidio,
 		<property name="com.jaspersoft.studio.field.name" value="nro_documento"/>
 		<property name="com.jaspersoft.studio.field.label" value="nro_documento"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+	</field>
+	<field name="complemento" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="complemento"/>
+		<property name="com.jaspersoft.studio.field.label" value="complemento"/>
 	</field>
 	<field name="primer_apellido" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="primer_apellido"/>
@@ -355,7 +359,7 @@ cs.fecha_control,a.desde,ph.fecha_vigente,s.id_subsidio, cs.id_control_subsidio,
 					<font size="6" isBold="false"/>
 					<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{nro_documento}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{nro_documento}+$F{complemento}]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>
