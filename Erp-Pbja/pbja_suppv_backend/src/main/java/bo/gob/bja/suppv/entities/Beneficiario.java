@@ -1,5 +1,7 @@
 package bo.gob.bja.suppv.entities;
 
+import java.util.Objects;
+
 import javax.persistence.Column;
 import javax.persistence.DiscriminatorValue;
 import javax.persistence.Entity;
@@ -14,13 +16,13 @@ import lombok.Data;
 
 @Data
 @Entity
-@Table(name ="beneficiario", schema = "nucleo_bono")
+@Table(name = "beneficiario", schema = "nucleo_bono")
 @DiscriminatorValue("BENEFICIARIO")
-public class Beneficiario extends Persona{
+public class Beneficiario extends Persona {
 
     private Boolean defuncion;
 
-    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_pais")
     private Pais pais;
@@ -32,4 +34,22 @@ public class Beneficiario extends Persona{
     private Long idBeneficiarioMigrado;
     @Column(name = "codigo_unico_migrado", nullable = false)
     private Long codigoUnicoMigrado;
+
+    @Override
+    public boolean equals(Object obj) {
+        if (!super.equals(obj)) {
+            return false;
+        }
+        Beneficiario beneficiario = (Beneficiario) obj;
+        return defuncion == beneficiario.defuncion &&
+                pioc == beneficiario.pioc &&
+                Objects.equals(tipoMigrado, beneficiario.tipoMigrado) &&
+                idBeneficiarioMigrado.equals(beneficiario.idBeneficiarioMigrado) &&
+                codigoUnicoMigrado.equals(beneficiario.codigoUnicoMigrado);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(defuncion, pioc, tipoMigrado, idBeneficiarioMigrado, codigoUnicoMigrado);
+    }
 }

@@ -100,7 +100,7 @@
                         title="EXPORTAR TXT"
                         (click)="downloadTxtFile()"
                         [disabled]="persona.titularPagoVigente==0">
-                            <i class="fa fa-cloud-download-alt"> Exportar .txt</i>
+                            <i class="fa fa-cloud-download-alt"> Consolidar</i>
                         </button>
                     </div>
                     <table class="text-font table table-bordered table-responsive table-sm mt-3" *ngIf="sintesisMofificados?.length>0">
@@ -117,6 +117,7 @@
                             <th class="text-center"><b>Fecha Nacimiento</b></th>
                             <th class="text-center"><b>Sexo</b></th>
                             <th class="text-center"><b>Celular</b></th>
+                            <th class="text-center"><b>Usuario</b></th>
                         </thead>
                         <tbody>
                             <tr *ngFor="let item of sintesisMofificados; let i = index ">
@@ -147,6 +148,7 @@
                                 <td>{{item.fechaNacimiento}}</td>
                                 <td>{{item.sexo}}</td>
                                 <td>{{item.celular}}</td>
+                                <td>{{item.usuario}}</td>
                             </tr>
                         </tbody>
                     </table>

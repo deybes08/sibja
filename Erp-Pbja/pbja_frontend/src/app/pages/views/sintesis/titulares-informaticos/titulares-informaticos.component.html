@@ -1,0 +1,472 @@
+<panel title="{{tituloPanel}}" >
+    <div class="panel-body">
+        <div class="row">
+            <div class="row col-md-4">
+                <div class="col-md-12">
+                    <div class="col-md-12 mb-2">
+                        <b>Búsqueda Lista de Beneficiaria</b>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="input-group">
+                            <input
+                            type="text"
+                            [(ngModel)]="nroDocumento"
+                            name="nroDocumento"
+                            class="form-control"
+                            placeholder="Ej.: 8643549"
+                            >
+                            <span class="input-group-append">
+                                <button
+                                class="btn btn-info"
+                                type="button"
+                                (click)="getSearchPersonaBja()"
+                                [disabled]="!nroDocumento">
+                                    <i class="fa fa-search"> Buscar</i>
+                                </button>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="alert m-t-10 text-center mt-3" *ngIf="!cargando">
+                            <span class="text-primary">
+                                <i class="fa-pulse fa-spinner fas fa-2x"></i>
+                                <b class="ml-2">Buscando. . .</b>
+                            </span>
+                        </div>
+                        <div class="alert alert-info mt-3" *ngIf="mostrarMensaje">
+                            <p class="text text-center"><b>{{mensajeBusqueda}}</b></p>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <table class="table table-hover mt-3" *ngIf="mostrarTabla">
+                            <thead class="table-secondary">
+                                <tr>
+                                    <th>Beneficiaria</th>
+                                    <th>Tipo</th>
+                                    <th>Opciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="font-weight-bold text-blue">
+                                            {{ persona.nombreCompleto }}
+                                        </div>
+                                        <div class="mb-2px text-gray-500">
+                                            <span class="text-aqua">Nro. Documento:</span>
+                                            {{ persona.documentoIdentidad }}
+                                        </div>
+                                        <div class="mb-2px text-gray-500">
+                                            <span class="text-aqua">Fecha nacimiento:</span>
+                                            {{  persona.fechaNacimiento }}
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge badge-green" *ngIf="persona.tipo=='MADRE'">{{persona.tipo}}</span>
+                                        <span class="badge badge-yellow" *ngIf="persona.tipo=='TUTOR'">{{persona.tipo}}</span>
+                                        <br>
+                                        <span class="badge badge-danger" *ngIf="persona.titularPagoVigente==0">NO ES TITULAR</span>
+                                        <span class="badge badge-success" *ngIf="persona.titularPagoVigente==1">ES TITULAR</span>
+                                    </td>
+                                    <td>
+                                        <button
+                                        href="javascript:void(0)" class="btn btn-sm btn-warning mr-1"
+                                        title="EDITAR CURSO"
+                                        (click)="abrirModal(verificar)"
+                                        [disabled]="persona.titularPagoVigente=='0'">
+                                            <i class="fa fa-edit"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="col-md-8 text-center">
+                <div class="col-md-12 mb-2">
+                    <b>Titulares actualizados</b>
+                    <table class="text-font table table-bordered table-responsive table-sm mt-3" *ngIf="sintesisMofificados?.length>0">
+                        <thead>
+                            <th class="text-center"><b>Código Único</b></th>
+                            <th class="text-center"><b>Código Municipio</b></th>
+                            <th class="text-center"><b>Primer Apellido</b></th>
+                            <th class="text-center"><b>Segundo Apellido</b></th>
+                            <th class="text-center"><b>Tercer Apellido</b></th>
+                            <th class="text-center"><b>Nombres</b></th>
+                            <th class="text-center"><b>Tipo Documento</b></th>
+                            <th class="text-center"><b>Nro. Documento</b></th>
+                            <th class="text-center"><b>Expedido</b></th>
+                            <th class="text-center"><b>Fecha Nacimiento</b></th>
+                            <th class="text-center"><b>Sexo</b></th>
+                            <th class="text-center"><b>Celular</b></th>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let item of sintesisMofificados; let i = index ">
+                                <td>{{item.codigoUnico}}</td>
+                                <td>{{item.codigoMunicipio}}</td>
+                                <td>{{item.primerApellido}}</td>
+                                <td>{{item.segundoApellido}}</td>
+                                <td>{{item.tercerApellido}}</td>
+                                <td>{{item.nombres}}</td>
+                                <td>
+                                    <span *ngIf="item.tipoDocumentoIdentidad=='0'">CI</span>
+                                    <span *ngIf="item.tipoDocumentoIdentidad=='1'">CIE</span>
+                                </td>
+                                <td>{{item.documentoIdentidad}}</td>
+                                <td>
+                                    <span *ngIf="item.expedido=='1670488456229000000'">10101</span>
+                                    <span *ngIf="item.expedido=='1670488456865000000'">20101</span>
+                                    <span *ngIf="item.expedido=='1670488458262000000'">30101</span>
+                                    <span *ngIf="item.expedido=='1670488459166000000'">40101</span>
+                                    <span *ngIf="item.expedido=='1670488459936000000'">50101</span>
+                                    <span *ngIf="item.expedido=='1670488460804000000'">60101</span>
+                                    <span *ngIf="item.expedido=='1670488461084000000'">70101</span>
+                                    <span *ngIf="item.expedido=='1670488462270000000'">80101</span>
+                                    <span *ngIf="item.expedido=='1670488462734000000'">90101</span>
+                                    <span *ngIf="item.expedido=='1'">99000</span>
+                                    <span *ngIf="item.expedido=='2'">10000</span>
+                                </td>
+                                <td>{{item.fechaNacimiento}}</td>
+                                <td>{{item.sexo}}</td>
+                                <td>{{item.celular}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</panel>
+
+<!-- Modal Datos Beneficiaria -->
+<ng-template #verificar let-c="close" let-d="dismiss" >
+    <div class="modal-header bg-dark text-white">
+        <h4 class="modal-title">{{ tituloModal }}</h4>
+        <p class="text text-danger">(*) Campos Obligatorios</p>
+    </div>
+    <div class="modal-body">
+        <form #myForm="ngForm">
+            <div class="row">
+                <div class="col-md-5">
+                    <div class="panel panel-info">
+                        <div class="panel-heading">
+                            <b>Documento de Identidad</b>
+                        </div>
+                        <div class="panel-body">
+                            <div class="row">
+                                <div class="col-md-12 mb-3">
+                                    <label class="font-weight-bold d-flex justify-content-between">
+                                        Tipo Documento:
+                                        <strong
+                                        class="text-danger small ml-2 mt-1"
+                                        *ngIf="tDocumento?.errors?.required">
+                                            * Campo requerido
+                                        </strong>
+                                    </label>
+                                    <select
+                                    [disabled]="verSubsidio"
+                                    class="form-control small p-l-5 p-r-5"
+                                    name="tipoDocumento"
+                                    [(ngModel)]="persona.tipoDocumentoIdentidad"
+                                    #tDocumento="ngModel"
+                                    (ngModelChange)="(validarCamposTipoDocumento(persona.tipoDocumento))"
+                                    [ngClass]="{'is-invalid animated shake': tDocumento?.errors && (tDocumento?.touched || tDocumento?.dirty), 'is-valid':tDocumento?.valid}"
+                                    required>
+                                        <option value="0">CEDULA DE IDENTIDAD</option>
+                                        <option value="1">CEDULA DE IDENTIDAD EXTRANJERA</option>
+                                        <option value="2">CEDULA DE IDENTIDAD CODIGO QR</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-7 mb-3">
+                                    <label class="font-weight-bold">
+                                        Nro Documento:
+                                    </label>
+                                    <div class="input-group">
+                                        <div class="input-group-prepend" *ngIf="verElementosExtranjero">
+                                            <span class="input-group-text"></span>
+                                        </div>
+                                        <input
+                                        type="text"
+                                        [(ngModel)]="persona.documentoIdentidad"
+                                        name="documento"
+                                        class="form-control"
+                                        placeholder="Documento"
+                                        #documento="ngModel"
+                                        [ngClass]="{'is-invalid': documento?.errors && (documento?.touched || documento?.dirty),
+                                        'is-valid':documento?.valid}"
+                                        (ngModelChange)="beneficiario.nroDocumento = $event.toUpperCase()"
+                                        [disabled]="true"
+                                        required>
+                                    </div>
+
+                                    <div class="invalid-feedback">
+                                        <strong *ngIf="documento?.errors?.required">Campo requerido</strong>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-5" *ngIf="persona.tipoDocumentoIdentidad == '0'">
+                                    <label class="font-weight-bold">
+                                        <span class="text-danger">*</span> Expedido en:
+                                    </label>
+                                    <select
+                                    name="extension"
+                                    class="form-control"
+                                    [(ngModel)]="persona.expedido"
+                                    #extension="ngModel"
+                                    [ngClass]="{'is-invalid animated shake': extension?.errors && (extension?.touched || extension?.dirty), 'is-valid':extension?.valid}"
+                                    required [value]="beneficiario.extension">
+                                        <option value=1670488456229000000>CH</option>
+                                        <option value=1670488456865000000>LP</option>
+                                        <option value=1670488458262000000>CB</option>
+                                        <option value=1670488459936000000>PT</option>
+                                        <option value=1670488460804000000>TJ</option>
+                                        <option value=1670488461084000000>SC</option>
+                                        <option value=1670488462270000000>BE</option>
+                                        <option value=1670488462734000000>PD</option>
+                                        <option value=1670488459166000000>OR</option>
+                                    </select>
+
+                                    <div class="invalid-feedback">
+                                        <strong *ngIf="extension?.errors?.required">
+                                            Campo requerido
+                                        </strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-7">
+                    <div class="panel panel-info">
+                    <div class="panel-heading">
+                        <b>Datos Personales</b>
+                    </div>
+                        <div class="panel-body">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="font-weight-bold d-flex justify-content-between">
+                                        Primer nombre:
+                                        <strong
+                                        class="text-danger small ml-2 mt-1"
+                                        *ngIf="nombres?.errors?.required">
+                                            * Campo requerido
+                                        </strong>
+                                    </label>
+                                    <input
+                                    type="text"
+                                    [disabled]="verSubsidio"
+                                    [(ngModel)]="persona.primerNombre"
+                                    name="nombres"
+                                    class="form-control"
+                                    #nombres="ngModel"
+                                    [ngClass]="{'is-invalid animated shake': nombres?.errors && (nombres?.touched || nombres?.dirty), 'is-valid':nombres?.valid}"
+                                    required>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label class="font-weight-bold">
+                                        Segundo nombre:
+                                    </label>
+                                    <span
+                                    class="text-blue-lighter ml-2"
+                                    *ngIf="!verSubsidio">
+                                        Ingresar dato
+                                    </span>
+                                    <input
+                                    type="text"
+                                    [disabled]="verSubsidio"
+                                    [(ngModel)]="persona.segundoNombre"
+                                    name="segundoNombre"
+                                    class="form-control">
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label class="font-weight-bold">
+                                        <span class="text-danger">*</span> Tercer nombre:
+                                    </label>
+                                    <span
+                                    class="text-blue-lighter ml-2"
+                                    *ngIf="!verSubsidio">
+                                        Ingresar dato
+                                    </span>
+                                    <input
+                                    type="text"
+                                    [disabled]="verSubsidio"
+                                    [(ngModel)]="persona.tercerNombre"
+                                    name="terceroNombre"
+                                    class="form-control">
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label class="font-weight-bold">
+                                        <span class="text-danger">*</span> Género:
+                                    </label>
+                                    <span
+                                    class="text-blue-lighter ml-2"
+                                    *ngIf="!verSubsidio">
+                                        Seleccione opción
+                                    </span>
+                                    <select
+                                    class="form-control small p-l-5 p-r-5"
+                                    name="genero"
+                                    [(ngModel)]="persona.sexo"
+                                    #sexo="ngModel"
+                                    [ngClass]="{'is-invalid animated shake': sexo?.errors && (sexo?.touched || sexo?.dirty), 'is-valid':sexo?.valid}"
+                                    required>
+                                        <option value="F">F</option>
+                                        <option value="M">M</option>
+                                    </select>
+
+                                    <div class="invalid-feedback">
+                                        <strong *ngIf="sexo?.errors?.required">
+                                        Campo requerido
+                                        </strong>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label class="font-weight-bold">
+                                        <span class="text-danger">*</span> Primer apellido:
+                                    </label>
+                                    <span
+                                    class="text-blue-lighter ml-2"
+                                    *ngIf="!verSubsidio">
+                                        Ingrese dato
+                                    </span>
+                                    <input
+                                    type="text"
+                                    [disabled]="verSubsidio"
+                                    [(ngModel)]="persona.primerApellido"
+                                    name="primerApellido"
+                                    class="form-control"
+                                    #primerApellido="ngModel"
+                                    [ngClass]="{'is-invalid animated shake': primerApellido?.errors && (primerApellido?.touched || primerApellido?.dirty), 'is-valid':primerApellido?.valid}"
+                                    (ngModelChange)="persona.primerApellido = $event.toUpperCase()"
+                                    required>
+
+                                    <div class="invalid-feedback">
+                                        <strong *ngIf="primerApellido?.errors?.required">
+                                            Campo requerido
+                                        </strong>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label class="font-weight-bold">
+                                        Fecha Nacimiento:
+                                    </label>
+                                    <input
+                                    type="date"
+                                    [(ngModel)]="persona.fechaNacimiento"
+                                    name="fechaNacimiento"
+                                    class="form-control">
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="font-weight-bold">
+                                        Segundo apellido:
+                                    </label>
+                                    <span
+                                    class="text-blue-lighter ml-2"
+                                    *ngIf="!verSubsidio">
+                                        Ingrese dato
+                                    </span>
+                                    <input
+                                    type="text"
+                                    [disabled]="verSubsidio"
+                                    [(ngModel)]="persona.segundoApellido"
+                                    name="segundoApellido"
+                                    class="form-control"
+                                    >
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="font-weight-bold">
+                                        Tercer apellido:
+                                    </label>
+                                    <span
+                                    class="text-blue-lighter ml-2"
+                                    *ngIf="!verSubsidio">
+                                        Ingrese dato
+                                    </span>
+                                    <input
+                                    type="text"
+                                    [(ngModel)]="persona.tercerApellido"
+                                    name="tercerApellido"
+                                    class="form-control"
+                                    [disabled]="verSubsidio"
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                    <div class="col-md-12">
+                        <div class="panel panel-info">
+                        <div class="panel-heading">
+                            <b>Datos Complementarios</b>
+                        </div>
+                        <div class="panel-body">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <label class="font-weight-bold">
+                                        <span class="text-danger">*</span>
+                                        Celular:
+                                    </label>
+                                    <span
+                                    class="text-blue-lighter ml-2"
+                                    *ngIf="!verSubsidio">
+                                        Ingresar dato
+                                    </span>
+                                    <input
+                                    type="number"
+                                    [disabled]="verSubsidio"
+                                    [(ngModel)]="persona.celular"
+                                    name="celular"
+                                    class="form-control"
+                                    #celular="ngModel"
+                                    [ngClass]="{'is-invalid animated shake': celular?.errors && (celular?.touched || celular?.dirty), 'is-valid':celular?.valid}"
+                                    autocomplete="off"
+                                    required>
+
+                                    <div class="invalid-feedback">
+                                        <strong *ngIf="celular?.errors?.required">
+                                            Campo requerido
+                                        </strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="modal-footer">
+        <button
+        *ngIf="!verSubsidio"
+        class="btn btn-warning"
+        (click)="update()"
+        [hidden]="nuevo"
+        [disabled]="myForm.invalid">
+        <i class="fas fa-save"></i>
+            Guardar Cambios
+        </button>
+
+        <button
+            class="btn btn-danger"
+            (click)="close()">
+            <i class="fas fa-times"></i>
+            Cerrar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin Datos Benecificiaria -->
+

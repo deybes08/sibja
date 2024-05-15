@@ -10,4 +10,6 @@ public interface IPersonaBjaService {
     public Persona findByPersonaBja(String busqueda);
 
     public List<SintesisTitularesModificadosDTO> datosModificadosSintesis();
+
+    public List<SintesisTitularesModificadosDTO> datosModificadosByUsuario(String usuario);
 }
