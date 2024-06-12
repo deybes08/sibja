@@ -35,5 +35,5 @@ public class ParametrosReporte{
     private List<String> dhealthSector;
     private List<String> dhealthLevel;
     private List<String> dhealthCenter;
-
+    private Integer dtypeReport;
 }

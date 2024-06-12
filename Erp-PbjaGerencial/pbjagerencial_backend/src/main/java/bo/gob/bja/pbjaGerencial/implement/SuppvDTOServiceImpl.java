@@ -29,7 +29,7 @@ public class SuppvDTOServiceImpl implements ISuppvDTOService{
 
     		GestionSuppvDTO gestionSuppv = new GestionSuppvDTO();
     		gestionSuppv.setNroformulario(Long.parseLong(gestion[0].toString()));
-    		gestionSuppv.setGestion(gestion[1].toString());
+    		gestionSuppv.setGestion(gestion[1].toString().substring(0,4));
 			
     		gestionSuppvDTO.add(gestionSuppv);			
 	

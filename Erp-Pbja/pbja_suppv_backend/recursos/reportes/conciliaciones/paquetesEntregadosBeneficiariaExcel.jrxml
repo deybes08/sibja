@@ -2,7 +2,7 @@
 <!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="paquetesEntregadosBeneficiariaExcel" pageWidth="792" pageHeight="612" orientation="Landscape" columnWidth="736" leftMargin="28" rightMargin="28" topMargin="28" bottomMargin="28" isIgnorePagination="true" uuid="96c6c665-4bf6-447a-8308-e0ceedd853bc">
 	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="localhost-PG"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="DataAdapter.jrdax"/>
 	<property name="com.jaspersoft.studio.report.description" value=""/>
 	<property name="com.jaspersoft.studio.unit.topMargin" value="cm"/>
 	<property name="com.jaspersoft.studio.unit.bottomMargin" value="cm"/>
@@ -49,7 +49,8 @@ pds.nombre as punto_Sedem, case when ph.id_parametrica = 24 then 'RURAL' when ph
 case when cs.primera_habilitacion = true then 'NUEVA' when cs.primera_habilitacion = false then 'ANTIGUA' end as  consulta,
 case when ep.entregado_brigada  = true then 'SI' when ep.entregado_brigada  = false then '' end as  brigada,
 pe.primer_apellido, pe.segundo_apellido, pe.tercer_apellido, pe.nombres,pe.nro_documento, ph.numero_paquete, 
-cast(pe.fecha_nacimiento as date) as fecha_nacimiento
+cast(pe.fecha_nacimiento as date) as fecha_nacimiento,
+case when pe.complemento=null or pe.complemento='' then '' else concat('-',pe.complemento) end as complemento
 from   nucleo_bono.embarazo e 
     inner join nucleo_bono.beneficiario_condicion bc on e.id_beneficiario_condicion = bc.id_beneficiario_condicion 
     inner join nucleo.persona pe on bc.idpersona = pe.idpersona
@@ -62,7 +63,7 @@ from   nucleo_bono.embarazo e
     inner join nucleo.municipio m on pds.id_municipio = m.id_municipio
     inner join nucleo.provincia p on m.id_provincia = p.id_provincia 
     inner join nucleo.departamento d on p.id_departamento = d.id_departamento     
-where not ep.fecha_entrega is null and ep.fecha_entrega between $P{fechaInicio} and $P{fechaFin} and ep.estado_registro 
+where not ep.fecha_entrega is null and ep.fecha_entrega between $P{fechaInicio} and $P{fechaFin} and ep.estado_registro and ph.estado_registro 
 and d.codigo ilike LTRIM($P{departamento})
 group by d.codigo, d.descripcion, m.codigo, m.descripcion,
 ep.fecha_entrega, pds.codigo, pds.nombre, ph.id_parametrica, cs.primera_habilitacion, ep.entregado_brigada, pe.nombres, 
@@ -146,6 +147,10 @@ order by ep.fecha_entrega,brigada, pe.primer_apellido asc]]>
 		<property name="com.jaspersoft.studio.field.name" value="fecha_nacimiento"/>
 		<property name="com.jaspersoft.studio.field.label" value="fecha_nacimiento"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+	</field>
+	<field name="complemento" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="complemento"/>
+		<property name="com.jaspersoft.studio.field.label" value="complemento"/>
 	</field>
 	<variable name="contador" class="java.lang.Integer" calculation="Count">
 		<variableExpression><![CDATA[$V{contador}+1]]></variableExpression>
@@ -431,7 +436,7 @@ order by ep.fecha_entrega,brigada, pe.primer_apellido asc]]>
 					<font size="6" isBold="false"/>
 					<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{primer_apellido} == null ? "" : $F{primer_apellido} ]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{primer_apellido} == null ? "" : $F{primer_apellido}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
 				<reportElement stretchType="ElementGroupHeight" x="0" y="0" width="18" height="10" uuid="448e40ce-4524-42d7-ae69-a361555b2e78">
@@ -467,7 +472,7 @@ order by ep.fecha_entrega,brigada, pe.primer_apellido asc]]>
 					<font size="6" isBold="false"/>
 					<paragraph firstLineIndent="0" leftIndent="0" rightIndent="2"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{brigada} == null ? "" : $F{brigada} ]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{brigada} == null ? "" : $F{brigada}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="yyyy/MM/dd">
 				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="18" y="0" width="36" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="3e440f88-4140-4ddd-a40c-1645ae6d82ba">
@@ -582,7 +587,7 @@ order by ep.fecha_entrega,brigada, pe.primer_apellido asc]]>
 					<font size="6" isBold="false"/>
 					<paragraph firstLineIndent="0" leftIndent="0" rightIndent="2"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{nro_documento}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{nro_documento}+$F{complemento}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,##0">
 				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="692" y="0" width="45" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="f459fa9f-3bac-4d52-850e-3a11b545cff8">
@@ -640,7 +645,7 @@ order by ep.fecha_entrega,brigada, pe.primer_apellido asc]]>
 					<font size="6" isBold="false"/>
 					<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{segundo_apellido}  == null ? "" : $F{segundo_apellido} ]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{segundo_apellido}  == null ? "" : $F{segundo_apellido}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,##0">
 				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="624" y="0" width="68" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="36bbb8e8-8de8-4ba0-8784-d4cb4eac11cc">
@@ -660,7 +665,7 @@ order by ep.fecha_entrega,brigada, pe.primer_apellido asc]]>
 					<font size="6" isBold="false"/>
 					<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{nombres}   == null ? "" : $F{nombres} ]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{nombres}   == null ? "" : $F{nombres}]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>
