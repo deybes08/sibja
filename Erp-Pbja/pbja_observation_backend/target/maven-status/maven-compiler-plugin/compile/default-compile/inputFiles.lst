@@ -3,5 +3,7 @@
 /home/id/ssd/Desarrollo/bjasso/Erp-Pbja/pbja_observation_backend/src/main/java/bo/gob/bja/observation/configuration/SecondaryConfig.java
 /home/id/ssd/Desarrollo/bjasso/Erp-Pbja/pbja_observation_backend/src/main/java/bo/gob/bja/observation/entities/Persona.java
 /home/id/ssd/Desarrollo/bjasso/Erp-Pbja/pbja_observation_backend/src/main/java/bo/gob/bja/observation/configuration/ResourceServerConfig.java
+/home/id/ssd/Desarrollo/bjasso/Erp-Pbja/pbja_observation_backend/src/main/java/bo/gob/bja/observation/entitiesSecondary/Holder.java
 /home/id/ssd/Desarrollo/bjasso/Erp-Pbja/pbja_observation_backend/src/main/java/bo/gob/bja/observation/entitiesDtos/BeneficiariosDtos.java
+/home/id/ssd/Desarrollo/bjasso/Erp-Pbja/pbja_observation_backend/src/main/java/bo/gob/bja/observation/entitiesSecondary/Payments.java
 /home/id/ssd/Desarrollo/bjasso/Erp-Pbja/pbja_observation_backend/src/main/java/bo/gob/bja/observation/ObservationApplication.java

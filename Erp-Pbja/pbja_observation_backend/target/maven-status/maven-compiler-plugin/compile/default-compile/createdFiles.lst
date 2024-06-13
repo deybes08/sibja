@@ -2,7 +2,9 @@ bo/gob/bja/observation/entities/Persona.class
 bo/gob/bja/observation/configuration/PrimaryConfig.class
 META-INF/spring-configuration-metadata.json
 bo/gob/bja/observation/configuration/ResourceServerConfig.class
+bo/gob/bja/observation/entitiesSecondary/Holder.class
 bo/gob/bja/observation/configuration/SecondaryConfig.class
 bo/gob/bja/observation/entitiesDtos/BeneficiariosDtos.class
 bo/gob/bja/observation/ObservationApplication.class
+bo/gob/bja/observation/entitiesSecondary/Payments.class
 bo/gob/bja/observation/configuration/DataSourceConfig.class
