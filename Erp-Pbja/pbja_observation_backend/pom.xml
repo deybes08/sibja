@@ -10,9 +10,9 @@
 		<relativePath /> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>bo.gob.bja</groupId>
-	<artifactId>app-observation</artifactId>
+	<artifactId>app-observations</artifactId>
 	<version>1</version>
-	<name>app-observation</name>
+	<name>app-observations</name>
 	<description>Verification and Correction of observations of PBJA beneficiaries</description>
 
 	<properties>
