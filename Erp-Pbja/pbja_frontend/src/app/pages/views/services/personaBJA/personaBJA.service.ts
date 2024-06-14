@@ -1,38 +1,41 @@
-
-import { environment } from './../../../../../environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
-import swal from 'sweetalert2';
-import { formatdatepicker } from '../../../../config/constantes';
+import Swal from 'sweetalert2';
+import { environment } from '../../../../../environments/environment';
 @Injectable({
     providedIn: 'root'
   })
 export class PersonaBJAService {
 
-    private host = `${environment.host}/api/personaBja`;
+  private host = `${environment.host}/api/persona`;
+  
+  constructor(private http: HttpClient) { }
 
-    constructor(private http: HttpClient) { }
-    //revisar busqueda de personas DTO mal formado reestructurar
-/*
-    formatdatepicker = formatdatepicker;
+  getPersonasSinAbonoCuentaDepartamento(page:number,buscar:string,estado:string,departamento:string): Observable<any> {
+    return this.http.get<any>(`${this.host}/PersonasSinAbonoCuentaDepartamento/${page}/${buscar}/${estado}/${departamento}`);
+  }
 
-    getBuscarPersonaBja(buscarBeneficiario: BuscarBeneficiario): Observable<PersonaBJA[]> {
-      return this.http.post<PersonaBJA[]>(`${this.host}/buscar`, buscarBeneficiario);
-    }
+  getPersonasSinAbonoCuentaEstado(page:number,buscar:string,estado:string): Observable<any> {
+    return this.http.get<any>(`${this.host}/PersonasSinAbonoCuentaEstado/${page}/${buscar}/${estado}`);
+  }
 
-    getBuscarPersonaPorParametros(buscarBeneficiario: BuscarBeneficiario): Observable<any> {
-      var documento = buscarBeneficiario.nroDocumento;
-      if(buscarBeneficiario.complemento != undefined && buscarBeneficiario.complemento != '') {
-        documento = buscarBeneficiario.nroDocumento + '-' + buscarBeneficiario.complemento;
-      }
-      return this.http.get<any>(`${this.host}/buscar/${documento}/${formatdatepicker(buscarBeneficiario.fechaNacimiento)}`).pipe(
-        catchError(e => {
-          console.log(e.error.mensaje);
-          swal.fire('Cuidado', e.error.mensaje, 'warning');
-          return throwError(e);
-        })
+  getPersonasObservaciones(carnet:string,codigoUnico:number): Observable<any> {
+    return this.http.get<any>(`${this.host}/PersonasObservaciones/${carnet}/${codigoUnico}`);
+  }
+
+  getPersonaBja(busqueda:string): Observable<any> {
+    return this.http.get<any>(`${this.host}/${busqueda}`).pipe(
+      catchError((e) => {
+        console.error(e.error.mensaje);
+        Swal.fire("Error",`${e.error.mensaje} `,"warning");
+        return throwError(e);
+      })
       );
-    }*/
+  }
+
+  getAllPersonasBja(page:number,buscar:string): Observable<any> {
+    return this.http.get<any>(`${this.host}/PersonasBja/${page}/${buscar}`);
+  }
 }

@@ -56,6 +56,7 @@ import { PaqueteBeneficiariaComponent } from './pages/views/suupv/paqueteBenefic
 import { PaquetesEntregadosBeneficiariaComponent } from './pages/views/suupv/reportes/paquetesEntregadosBeneficiaria/paquetesEntregadosBeneficiaria.component';
 import { PaquetesHabilitadosBeneficiariaComponent } from './pages/views/suupv/reportes/paquetesHabilitadosBeneficiaria/paquetesHabilitadosBeneficiaria.component';
 import { SintesisComponent } from './pages/views/sistesis/titulares/sintesis.component';
+import { BeneficiaryComponent } from './pages/views/observations/beneficiary/beneficiary.component';
 
 
 
@@ -134,6 +135,10 @@ const routes: Routes = [
   //reporteDetallado beneficiaria
   { path: 'paquetesEntregadosBeneficiaria', component: PaquetesEntregadosBeneficiariaComponent, canActivate: [AuthGuard], data: { title: 'Paquetes Entregados' } },
   { path: 'paquetesHabilitadosBeneficiaria', component: PaquetesHabilitadosBeneficiariaComponent, canActivate: [AuthGuard], data: { title: 'Paquetes Habilitados' } },
+
+  ///module observations
+  { path: 'observacionBeneficiarios', component: BeneficiaryComponent, canActivate: [AuthGuard], data: { title: 'Observacion Beneficiarios'} },
+  
 ];
 
 @NgModule({
