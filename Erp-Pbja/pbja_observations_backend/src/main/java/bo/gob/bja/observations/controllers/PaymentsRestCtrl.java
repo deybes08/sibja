@@ -19,7 +19,7 @@ public class PaymentsRestCtrl {
 	@Autowired
 	private IPaymentsService paymentsService ;
 	
-    @GetMapping("/payments/listObservationBeneficiaryHistoryIEC/{ci}")
+    @GetMapping("/payments/listBeneficiaryPayments/{ci}")
     public List<PaymentsDto> listBeneficiaryPayments(@PathVariable String ci){
         return paymentsService.listBeneficiaryPayments(ci);
     }

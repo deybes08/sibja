@@ -27,7 +27,7 @@ export class BeneficiaryComponent implements OnInit {
   mostrar: Boolean = false;
   mostrarlista: Boolean = false;
   carga: boolean = false;
-  cargacorres: boolean = false;
+
   buscar:string;
 
   /*******imagen******/
@@ -73,10 +73,8 @@ export class BeneficiaryComponent implements OnInit {
       if(this.dpersonasBJA.length == 1){
         this.mostrarlista = false;
         this.dpersonaBJA = this.dpersonasBJA[0];
-       // this.getfindAllCorresponsabilidadBeneficiario(this.dpersonaBJA.id); modificar
       }else{
         this.mostrarlista = true;
-
         this.itemsPage = response.pageable.pageSize;
         this.currenPage = response.pageable.pageNumber+1;
         this.totalElements = response.totalElements;
@@ -95,18 +93,7 @@ export class BeneficiaryComponent implements OnInit {
   getElegirPersonaBja(personabja){
     this.mostrarlista = false;
     this.dpersonaBJA = personabja;
-    //this.getfindAllCorresponsabilidadBeneficiario(this.dpersonaBJA.id); modificar
   }
-
- /* getfindAllCorresponsabilidadBeneficiario(idbeneficiario){ //modificar
-    this.cargacorres = true;
-    this.kardexbeneficiarioService.getfindAllCorresponsabilidadBeneficiario(idbeneficiario)
-    .subscribe((response) => {
-      this.cargacorres = false;
-      // this.dcorresponsabilidadesMadresDTO = response.Corresponsabilidad.filter((dat) => dat.tipo !== 'menor');
-      // this.dcorresponsabilidadesMenoresDTO = response.Corresponsabilidad.filter((dat) => dat.tipo !== 'madre');
-    });
-  }*/
 
   cambioPagina(event) {
     this.pagina = event-1; 

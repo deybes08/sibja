@@ -16,33 +16,41 @@ export class DoublePaymentsComponent implements OnInit {
   dPaymentsDto: PaymentsDto[];
   dDoublePaymentsDto: DoublePaymentsDto[];
   dHolderDto: HolderDto[];
+  loadPayments: boolean = false;
+  loadDoublePayments: boolean = false;
+  loadObservationIEC: boolean = false;
   
   constructor(private paymentsService: PaymentsService, private holderService: HolderService) { }
 
   ngOnInit() {
-    console.log(this.identityDocument);
     this.getlistBeneficiaryPayments(this.identityDocument);
     this.getlistDoubleBeneficiaryPayments(this.identityDocument);
     this.getlistObservationBeneficiaryHistoryIEC(this.identityDocument);
   }
 
   getlistBeneficiaryPayments(ci:string){
+    this.loadPayments = true;
     this.paymentsService.getlistBeneficiaryPayments(ci)
     .subscribe((response) => {
+      this.loadPayments = false;
       this.dPaymentsDto = response;
     });
   }
 
   getlistDoubleBeneficiaryPayments(ci:string){
+    this.loadDoublePayments = true;
     this.paymentsService.getlistDoubleBeneficiaryPayments(ci)
     .subscribe((response) => {
+      this.loadDoublePayments = false;
       this.dDoublePaymentsDto = response;
     });
   }
 
   getlistObservationBeneficiaryHistoryIEC(ci:string){
+    this.loadObservationIEC = true;
     this.holderService.getlistObservationBeneficiaryHistoryIEC(ci)
     .subscribe((response) => {
+      this.loadObservationIEC = false;
       this.dHolderDto = response;
     });
   }

@@ -1,45 +1,42 @@
-<panel title="OBSERVACION PAGOS DOBLES BENEFICIARIA" panelClass="m-0 m-t-5" bodyClass="p-5" *ngIf="mostrar && !mostrarlista">
+<panel title="OBSERVACION PAGOS DOBLES BENEFICIARIA" panelClass="m-0 m-t-5" bodyClass="p-5">
 
   <div class="row">
 
-    <div class="col-md-6 p-r-5">
-      <panel title="PAGOS BENEFICIARIA" noButton="true" variant="primary" panelClass="m-0" bodyClass="p-5" noDate="true">
+    <div class="col-md-12 p-r-5">
+      <panel title="PAGOS BENEFICIARIA" noButton="true" variant="success" panelClass="m-0" bodyClass="p-5" noDate="true">
         <!-- begin #accordion -->
-        <div class="alert alert-info m-t-10 text-center" *ngIf="cargacorres">
+        <div class="alert alert-info m-t-10 text-center" *ngIf="loadPayments">
           <span class="align-bottom"><i class="fa-pulse fa-spinner fas fa-2x"></i> <b>  CARGANDO INFORMACION ...</b> </span>          
         </div>   
 
-        <div data-scrollbar="true" data-height="280px">
-          <div class="table-responsive">              
-              <div class="alert alert-info" *ngIf="corresponsabilidad.controlesBeneficiario?.length == 0">
+        <div data-scrollbar="true" data-height="280px" *ngIf="!loadPayments">
+          <div class="table-responsive overflow-auto" [ngClass]="{'height-sm': dPaymentsDto?.length>6}">              
+              <div class="alert alert-info" *ngIf="dPaymentsDto?.length == 0">
                   <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
               </div>
-              <table class="table table-hover table-stripet" *ngIf="corresponsabilidad.controlesBeneficiario?.length>0">
+              <table class="table table-hover table-stripet" *ngIf="dPaymentsDto?.length>0">
                   <thead>
                       <tr>
                           <th class="text-center">Nro.</th>
-                          <th class="text-center">Control</th>                        
-                          <th class="text-center">Fecha Activado</th>
-                          <th class="text-center">Fecha Pago</th>
-                          <th class="text-center">Activacion</th>
-                          <th class="text-center">Via Pago</th>
-                          <th class="text-center">Monto</th>  
+                          <th class="text-center">Codigo Transferencia</th>                        
+                          <th class="text-center">Codigo Unico</th>
+                          <th class="text-center">Documento Identidad</th>
+                          <th class="text-center">Nombre Completo</th>
+                          <th class="text-center">Observacion</th>
+                          <th class="text-center">Codigo Control</th>
+                          <th class="text-center">Fecha Pago</th>  
                       </tr>
                   </thead>
                   <tbody>
-                      <tr *ngFor="let control of corresponsabilidad.controlesBeneficiario; let i = index">
+                      <tr *ngFor="let payments of dPaymentsDto; let i = index">
                           <td class="text-center">{{i + 1}}</td>
-                          <td class="text-center">{{control.codigoControl}}</td>                                            
-                          <td class="text-center" *ngIf="control.fechaSolicitud != '1970-01-01'">{{control.fechaSolicitud}}</td> 
-                          <td class="text-center" *ngIf="control.fechaSolicitud == '1970-01-01'"> - </td>   
-                          <td class="text-center" *ngIf="control.fechaPago != '1970-01-01'">{{control.fechaPago}}</td> 
-                          <td class="text-center" *ngIf="control.fechaPago == '1970-01-01'"> - </td>   
-                          <td class="text-center" *ngIf="control.idActivacion != 0">{{control.idActivacion}}</td> 
-                          <td class="text-center" *ngIf="control.idActivacion == 0"> - </td>   
-                          <td class="text-center" *ngIf="control.tipoPago != ' '">{{control.tipoPago}}</td> 
-                          <td class="text-center" *ngIf="control.tipoPago == ' '"> - </td>   
-                          <td class="text-center" *ngIf="control.monto != 0">{{control.monto}}</td> 
-                          <td class="text-center" *ngIf="control.monto == 0"> - </td>   
+                          <td class="text-center">{{payments.codigoTransferencia}}</td>
+                          <td class="text-center">{{payments.codigoUnico}}</td> 
+                          <td class="text-center">{{payments.codigoDocumento}}</td> 
+                          <td class="text-center">{{payments.nombreCompleto}}</td> 
+                          <td class="text-center">{{payments.codigoObservacion}}</td> 
+                          <td class="text-center">{{payments.codigoControl}}</td> 
+                          <td class="text-center">{{payments.fechaPago}}</td>  
                       </tr>  
                   </tbody>
               </table>
@@ -49,44 +46,42 @@
       </panel> 
     </div>
 
-    <div class="col-md-6 p-r-5">
-      <panel title="PAGOS DOBLES BENEFICIARIA" noButton="true" variant="primary" panelClass="m-0" bodyClass="p-5" noDate="true">
+    <div class="col-md-12 p-r-5">
+      <panel title="PAGOS DOBLES BENEFICIARIA" noButton="true" variant="warning" panelClass="m-0" bodyClass="p-5" noDate="true">
         <!-- begin #accordion -->
-        <div class="alert alert-info m-t-10 text-center" *ngIf="cargacorres">
+        <div class="alert alert-info m-t-10 text-center" *ngIf="loadDoublePayments">
           <span class="align-bottom"><i class="fa-pulse fa-spinner fas fa-2x"></i> <b>  CARGANDO INFORMACION ...</b> </span>          
         </div>   
 
-        <div data-scrollbar="true" data-height="280px">
-          <div class="table-responsive">              
-              <div class="alert alert-info" *ngIf="corresponsabilidad.controlesBeneficiario?.length == 0">
+        <div data-scrollbar="true" data-height="280px" *ngIf="!loadDoublePayments">
+          <div class="table-responsive overflow-auto" [ngClass]="{'height-sm': dDoublePaymentsDto?.length>6}">              
+              <div class="alert alert-info" *ngIf="dDoublePaymentsDto?.length == 0">
                   <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
               </div>
-              <table class="table table-hover table-stripet" *ngIf="corresponsabilidad.controlesBeneficiario?.length>0">
+              <table class="table table-hover table-stripet" *ngIf="dDoublePaymentsDto?.length>0">
                   <thead>
                       <tr>
-                          <th class="text-center">Nro.</th>
-                          <th class="text-center">Control</th>                        
-                          <th class="text-center">Fecha Activado</th>
-                          <th class="text-center">Fecha Pago</th>
-                          <th class="text-center">Activacion</th>
-                          <th class="text-center">Via Pago</th>
-                          <th class="text-center">Monto</th>  
+                        <th class="text-center">Nro.</th>
+                        <th class="text-center">Codigo Transferencia</th>                        
+                        <th class="text-center">Codigo Unico</th>
+                        <th class="text-center">Documento Identidad</th>
+                        <th class="text-center">Nombre Completo</th>
+                        <th class="text-center">Observacion</th>
+                        <th class="text-center">Codigo Control</th>
+                        <th class="text-center">Fecha Pago</th>  
                       </tr>
                   </thead>
                   <tbody>
-                      <tr *ngFor="let control of corresponsabilidad.controlesBeneficiario; let i = index">
+                      <tr *ngFor="let doublePayments of dDoublePaymentsDto; let i = index">
                           <td class="text-center">{{i + 1}}</td>
-                          <td class="text-center">{{control.codigoControl}}</td>                                            
-                          <td class="text-center" *ngIf="control.fechaSolicitud != '1970-01-01'">{{control.fechaSolicitud}}</td> 
-                          <td class="text-center" *ngIf="control.fechaSolicitud == '1970-01-01'"> - </td>   
-                          <td class="text-center" *ngIf="control.fechaPago != '1970-01-01'">{{control.fechaPago}}</td> 
-                          <td class="text-center" *ngIf="control.fechaPago == '1970-01-01'"> - </td>   
-                          <td class="text-center" *ngIf="control.idActivacion != 0">{{control.idActivacion}}</td> 
-                          <td class="text-center" *ngIf="control.idActivacion == 0"> - </td>   
-                          <td class="text-center" *ngIf="control.tipoPago != ' '">{{control.tipoPago}}</td> 
-                          <td class="text-center" *ngIf="control.tipoPago == ' '"> - </td>   
-                          <td class="text-center" *ngIf="control.monto != 0">{{control.monto}}</td> 
-                          <td class="text-center" *ngIf="control.monto == 0"> - </td>   
+                          <td class="text-center">{{doublePayments.codigoTransferencia}}</td>
+                          <td class="text-center">{{doublePayments.codigoUnico}}</td> 
+                          <td class="text-center">{{doublePayments.codigoDocumento}}</td> 
+                          <td class="text-center">{{doublePayments.nombreCompleto}}</td> 
+                          <td class="text-center">{{doublePayments.codigoObservacion}}</td> 
+                          <td class="text-center">{{doublePayments.codigoControl}}</td> 
+                          <td class="text-center">{{doublePayments.fechaPago}}</td>                                             
+
                       </tr>  
                   </tbody>
               </table>
@@ -97,43 +92,46 @@
     </div>
 
     <div class="col-md-12 p-r-5 p-l-5">
-      <panel title="OBSERVACIONES IEC BENEFICIARIA" noButton="true" variant="primary" panelClass="m-0" bodyClass="p-5" noDate="true">
+      <panel title="OBSERVACIONES IEC BENEFICIARIA" noButton="true" variant="info" panelClass="m-0" bodyClass="p-5" noDate="true">
         <!-- begin #accordion -->
-        <div class="alert alert-info m-t-10 text-center" *ngIf="cargacorres">
+        <div class="alert alert-info m-t-10 text-center" *ngIf="loadObservationIEC">
           <span class="align-bottom"><i class="fa-pulse fa-spinner fas fa-2x"></i> <b>  CARGANDO INFORMACION ...</b> </span>          
         </div>   
 
-        <div data-scrollbar="true" data-height="280px">
-          <div class="table-responsive">              
-              <div class="alert alert-info" *ngIf="corresponsabilidad.controlesBeneficiario?.length == 0">
+        <div data-scrollbar="true" data-height="280px" *ngIf="!loadObservationIEC">
+          <div class="table-responsive overflow-auto" [ngClass]="{'height-sm': dHolderDto?.length>6}">              
+              <div class="alert alert-info" *ngIf="dHolderDto?.length == 0">
                   <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
               </div>
-              <table class="table table-hover table-stripet" *ngIf="corresponsabilidad.controlesBeneficiario?.length>0">
+              <table class="table table-hover table-stripet" *ngIf="dHolderDto?.length>0">
                   <thead>
                       <tr>
                           <th class="text-center">Nro.</th>
-                          <th class="text-center">Control</th>                        
-                          <th class="text-center">Fecha Activado</th>
-                          <th class="text-center">Fecha Pago</th>
-                          <th class="text-center">Activacion</th>
-                          <th class="text-center">Via Pago</th>
-                          <th class="text-center">Monto</th>  
+                          <th class="text-center">Codigo Unico</th>                        
+                          <th class="text-center">Documento Identidad</th>
+                          <th class="text-center">Nombre Completo</th>
+                          <th class="text-center">Fecha Nacimiento</th>
+                          <th class="text-center">Codigo Observacion</th>
+                          <th class="text-center">Mensaje</th>  
+                          <th class="text-center">Campo 00</th>  
+                          <th class="text-center">Campo 00</th>  
+                          <th class="text-center">Campo 00</th>  
+                          <th class="text-center">Gestion</th>  
                       </tr>
                   </thead>
                   <tbody>
-                      <tr *ngFor="let control of corresponsabilidad.controlesBeneficiario; let i = index">
+                      <tr *ngFor="let holder of dHolderDto; let i = index">
                           <td class="text-center">{{i + 1}}</td>
-                          <td class="text-center">{{control.codigoControl}}</td>                                            
-                          <td class="text-center" *ngIf="control.fechaSolicitud != '1970-01-01'">{{control.fechaSolicitud}}</td> 
-                          <td class="text-center" *ngIf="control.fechaSolicitud == '1970-01-01'"> - </td>   
-                          <td class="text-center" *ngIf="control.fechaPago != '1970-01-01'">{{control.fechaPago}}</td> 
-                          <td class="text-center" *ngIf="control.fechaPago == '1970-01-01'"> - </td>   
-                          <td class="text-center" *ngIf="control.idActivacion != 0">{{control.idActivacion}}</td> 
-                          <td class="text-center" *ngIf="control.idActivacion == 0"> - </td>   
-                          <td class="text-center" *ngIf="control.tipoPago != ' '">{{control.tipoPago}}</td> 
-                          <td class="text-center" *ngIf="control.tipoPago == ' '"> - </td>   
-                          <td class="text-center" *ngIf="control.monto != 0">{{control.monto}}</td> 
-                          <td class="text-center" *ngIf="control.monto == 0"> - </td>   
+                          <td class="text-center">{{holder.codigoUnico}}</td>                                            
+                          <td class="text-center">{{holder.codigoDocumento}}</td>
+                          <td class="text-center">{{holder.primerApellido}} {{holder.segundoApellido}} {{holder.tercerApellido}} {{holder.nombres}}</td> 
+                          <td class="text-center">{{holder.fechaNacimiento}}</td> 
+                          <td class="text-center">{{holder.codigoObservacion}}</td> 
+                          <td class="text-center">{{holder.mensaje}}</td> 
+                          <td class="text-center">{{holder.campo00}}</td> 
+                          <td class="text-center">{{holder.campo01}}</td>      
+                          <td class="text-center">{{holder.campo02}}</td> 
+                          <td class="text-center"><b>{{holder.gestion}}</b></td>   
                       </tr>  
                   </tbody>
               </table>

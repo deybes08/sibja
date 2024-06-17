@@ -76,12 +76,12 @@ public class PaymentsServiceImpl implements IPaymentsService{
 		   doublePayment.setNumeroTransaccion(Integer.parseInt(listDoublePayments[12].toString()));    
 		    doublePayment.setTransaccion(listDoublePayments[13].toString());          
 		    doublePayment.setCodben(listDoublePayments[14].toString());               
-		    doublePayment.setTipoValidacion(listDoublePayments[15].toString());       
+		    /*doublePayment.setTipoValidacion(listDoublePayments[15].toString());       
 		    doublePayment.setF2Isallavi1(listDoublePayments[16].toString());          
 		    doublePayment.setF4Devoluciones(listDoublePayments[17].toString());       
 		    doublePayment.setF3Sibja(listDoublePayments[18].toString());              
 		    doublePayment.setIdfamilia(Integer.parseInt(listDoublePayments[19].toString()));            
-		    doublePayment.setTipoValidacionInicial(listDoublePayments[20].toString());			
+		    doublePayment.setTipoValidacionInicial(listDoublePayments[20].toString());			*/
 			doublePaymentsDto.add(doublePayment);
 		}
 		return doublePaymentsDto;		
