@@ -71,6 +71,7 @@ export class BeneficiarioService {
           console.log('Error 400: petición incorrecta');
           return throwError(e.error.mensaje);
         } else if (e.status === 500) {
+          console.log('Error', e.error);
           console.log('Error 500: Ocurrio un error interno');
           return throwError(e.error.mensaje);
         } else {

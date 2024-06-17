@@ -54,6 +54,8 @@ public class DesbancarizarRestCtrl {
 
         Beneficiario beneficiario = beneficiarioService.findBeneficiaria(data.getNroDocumento());
         LocalDate fechaSistema = LocalDate.now();
+
+        System.out.println("Dataaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: " + data.getMotivo());
         
         Map<String, Object> response = new HashMap<>();        
         

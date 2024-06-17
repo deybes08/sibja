@@ -81,7 +81,6 @@ export class DesbancarizacionComponent implements OnInit {
   desbancarizar(): void {
     this.data.nroDocumento = this.persona.documentoIdentidad;
     this.data.tipo = this.persona.tipo;
-
     this.desbancarizacionService.desbancarizar(this.data)
       .subscribe((response) => {
 
