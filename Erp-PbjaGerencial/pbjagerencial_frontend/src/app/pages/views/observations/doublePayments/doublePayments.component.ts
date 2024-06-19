@@ -1,9 +1,9 @@
-import { DoublePaymentsDto } from './../../../../entities/Dto/doublePaymentsDto';
 import { Component, OnInit, Input } from '@angular/core';
 import { PaymentsService } from '../../services/payments/payments.service';
 import { HolderService } from '../../services/holder/holder.service';
-import { PaymentsDto } from '../../../../entities/Dto/paymentsDto';
-import { HolderDto } from '../../../../entities/Dto/holderDto';
+import { PaymentsDto } from '../../../../entities/dto/paymentsDto';
+import { HolderDto } from '../../../../entities/dto/holderDto';
+import { DoublePaymentsDto } from '../../../../entities/dto/doublePaymentsDto';
 
 @Component({
   selector: 'app-doublePayments',

@@ -8,7 +8,6 @@ export const environment = {
     hostServicioSedem: `${serverHost}:8800/app-servicios`,
     host_bancarizacion: `${serverHost}:8785/app-bancarizacion`,
     host_gerencial: `${serverHost}:8786/app-pbjaGerencial`,
-    host_observations: `${serverHost}:8787/app-observations`,
     recurso: 'assets/',
     entorno: 'test'
 };

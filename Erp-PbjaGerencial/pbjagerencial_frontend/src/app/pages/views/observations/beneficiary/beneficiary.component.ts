@@ -1,11 +1,11 @@
 import { Component, OnInit} from '@angular/core';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { environment } from '../../../../../environments/environment';
-import { Beneficiario } from '../../../../entities/observations/beneficiario';
-import { PersonaBJA } from '../../../../entities/observations/personaBJA';
-import { Seguimiento } from '../../../../entities/observations/seguimiento';
-import { PersonaBJAService } from './../../services/personaBJA/personaBJA.service';
-import { BeneficiarioService } from './../../services/beneficiario/beneficiario.service';
+import { Beneficiario } from '../../../../entities/beneficiario';
+import { PersonaBJA } from '../../../../entities/personaBJA';
+import { Seguimiento } from '../../../../entities/seguimiento'; 
+import { PersonaBJAService } from '../../services/personaBJA/personaBJA.service';
+import { BeneficiarioService } from '../../services/beneficiario/beneficiario.service';
 import { BeneficiaryService } from './beneficiary.service';
 
 

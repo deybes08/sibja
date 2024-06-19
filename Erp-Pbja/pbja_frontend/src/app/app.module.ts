@@ -106,8 +106,6 @@ import { ActualizarDatosComponent } from './pages/views/suupv/actualizar-datos/a
 import { PaquetesEntregadosBeneficiariaComponent } from './pages/views/suupv/reportes/paquetesEntregadosBeneficiaria/paquetesEntregadosBeneficiaria.component';
 import { PaquetesHabilitadosBeneficiariaComponent } from './pages/views/suupv/reportes/paquetesHabilitadosBeneficiaria/paquetesHabilitadosBeneficiaria.component';
 import { SintesisComponent } from './pages/views/sistesis/titulares/sintesis.component';
-import { BeneficiaryComponent } from './pages/views/observations/beneficiary/beneficiary.component';
-import { DoublePaymentsComponent } from './pages/views/observations/doublePayments/doublePayments.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -172,9 +170,7 @@ import { DoublePaymentsComponent } from './pages/views/observations/doublePaymen
     ActualizarDatosComponent,
     SintesisComponent,
     PaquetesEntregadosBeneficiariaComponent,
-    PaquetesHabilitadosBeneficiariaComponent,
-    BeneficiaryComponent,
-    DoublePaymentsComponent
+    PaquetesHabilitadosBeneficiariaComponent
   ],
   imports: [
     AppRoutingModule,

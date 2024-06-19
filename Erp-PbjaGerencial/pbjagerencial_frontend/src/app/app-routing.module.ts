@@ -40,6 +40,7 @@ import { PaquetesEntregadosComponent } from './pages/views/suppv/paquetesEntrega
 import { PaquetesHabilitadosComponent } from './pages/views/suppv/paquetesHabilitados/paquetesHabilitados.component';
 import { MujeresGestantesHabilitadasComponent } from './pages/views/suppv/mujeresGestantesHabilitadas/mujeresGestantesHabilitadas.component';
 import { SeguimientoPaquetesHabilitadosEntregadosComponent } from './pages/views/suppv/seguimiento-paquetes-habilitados-entregados/seguimiento-paquetes-habilitados-entregados.component';
+import { BeneficiaryComponent } from './pages/views/observations/beneficiary/beneficiary.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -77,7 +78,6 @@ const routes: Routes = [
   { path: 'tableroControlDepartamento', component: TableroDepartamentoComponent, canActivate:[AuthGuard], data: { title: 'Deuda Establecimiento Red Salud' } },
   { path: 'seguimientoObservacionAct', component: SeguimientoObservacionActComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento Observacion Activacion' } },
   { path: 'detalleActivacionBeneficiario', component: DetalleActivacionBeneficiarioComponent, canActivate:[AuthGuard], data: { title: 'Detalle Activacion Beneficiario' } },
-  //suppv
 
   { path: 'nuevosPaquetesHabilitados', component: NuevosPaquetesHabilitadosComponent, canActivate:[AuthGuard], data: { title: 'Nuevos Paquetes Habilitados Suppv' } },
   { path: 'seguimientoPaquetesHabilitados', component: SeguimientoPaquetesHabilitadosComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento Paquetes Habilitados Suppv' } },
@@ -87,6 +87,8 @@ const routes: Routes = [
   { path: 'montoInversionPaquetesHabilitadosEntregados', component: MontoInversionPaquetesHabilitadosEntregadosComponent, canActivate:[AuthGuard], data: { title: 'Monto Inversion Paquetes Habilitados - Entregados SUPPV' } },
   { path: 'seguimientoPaquetesHabilitadosEntregados', component: SeguimientoPaquetesHabilitadosEntregadosComponent, canActivate:[AuthGuard], data: { title: 'Cobertura Paquetes Entregados - Habilitados SUPPV' } },
 
+  ///module observations
+  { path: 'observacionBeneficiarios', component: BeneficiaryComponent, canActivate: [AuthGuard], data: { title: 'Observacion Beneficiarios'} },
   
 ];
 
