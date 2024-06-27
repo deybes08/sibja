@@ -106,6 +106,7 @@ import { ActualizarDatosComponent } from './pages/views/suupv/actualizar-datos/a
 import { PaquetesEntregadosBeneficiariaComponent } from './pages/views/suupv/reportes/paquetesEntregadosBeneficiaria/paquetesEntregadosBeneficiaria.component';
 import { PaquetesHabilitadosBeneficiariaComponent } from './pages/views/suupv/reportes/paquetesHabilitadosBeneficiaria/paquetesHabilitadosBeneficiaria.component';
 import { SintesisComponent } from './pages/views/sistesis/titulares/sintesis.component';
+import { FormsManagementComponent } from './pages/views/suupv/formsManagement/formsManagement.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -170,7 +171,8 @@ import { SintesisComponent } from './pages/views/sistesis/titulares/sintesis.com
     ActualizarDatosComponent,
     SintesisComponent,
     PaquetesEntregadosBeneficiariaComponent,
-    PaquetesHabilitadosBeneficiariaComponent
+    PaquetesHabilitadosBeneficiariaComponent,
+    FormsManagementComponent
   ],
   imports: [
     AppRoutingModule,

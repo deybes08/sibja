@@ -56,9 +56,7 @@ import { PaqueteBeneficiariaComponent } from './pages/views/suupv/paqueteBenefic
 import { PaquetesEntregadosBeneficiariaComponent } from './pages/views/suupv/reportes/paquetesEntregadosBeneficiaria/paquetesEntregadosBeneficiaria.component';
 import { PaquetesHabilitadosBeneficiariaComponent } from './pages/views/suupv/reportes/paquetesHabilitadosBeneficiaria/paquetesHabilitadosBeneficiaria.component';
 import { SintesisComponent } from './pages/views/sistesis/titulares/sintesis.component';
-
-
-
+import { FormsManagementComponent } from './pages/views/suupv/formsManagement/formsManagement.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -81,7 +79,7 @@ const routes: Routes = [
   { path: 'tipoArea', component: TipoAreaComponent, canActivate: [AuthGuard], data: { title: 'Tipo de Área' } },
   { path: 'causaAutorizacionSubsidio', component: CausaAutorizacionSubsidioComponent, canActivate: [AuthGuard], data: { title: 'Causa Autorizacion Subsidio' } },
   { path: 'detalleSubsidio/:idpersona/:idSubsidio', component: DetalleSubsidioComponent, canActivate: [AuthGuard], data: { title: 'Detalle Subsidio' } },
-  { path: 'administradorSuppv/:idpersona', component: AdministradorSuppvComponent, canActivate: [AuthGuard], data: { title: 'Administrador SUPPV' } },
+  { path: 'administradorSuppv/:idpersona/:formManagement', component: AdministradorSuppvComponent, canActivate: [AuthGuard], data: { title: 'Administrador SUPPV' } },
   { path: 'inscripcionEmbarazo/:idpersona', component: InscripcionEmbarazoComponent, canActivate: [AuthGuard], data: { title: 'Inscripción Embarazo' } },
   { path: 'registroControlPaquete/:idpersona/:idSubsidio/:idControlSubsidio', component: RegistroControlPaqueteComponent, canActivate: [AuthGuard], data: { title: 'Registro de Control y Paquete' } },
   { path: 'personaAutorizada/:idpersona/:idSubsidio', component: PersonaAutorizadaComponent, canActivate: [AuthGuard], data: { title: 'Persona Autorizada' } },
@@ -128,13 +126,15 @@ const routes: Routes = [
   //elimarPaquete
   { path: 'paqueteBeneficiaria', component: PaqueteBeneficiariaComponent, canActivate: [AuthGuard], data: { title: 'Test SEDEM' } },
 
-
   // Servicios sedem
   { path: 'actualizarDatos', component: ActualizarDatosComponent, canActivate: [AuthGuard], data: { title: 'Actualizar datos' } },
 
   //reporteDetallado beneficiaria
   { path: 'paquetesEntregadosBeneficiaria', component: PaquetesEntregadosBeneficiariaComponent, canActivate: [AuthGuard], data: { title: 'Paquetes Entregados' } },
   { path: 'paquetesHabilitadosBeneficiaria', component: PaquetesHabilitadosBeneficiariaComponent, canActivate: [AuthGuard], data: { title: 'Paquetes Habilitados' } },
+
+  { path: 'gestionFormularioSubsidio', component: FormsManagementComponent, canActivate: [AuthGuard], data: { title: 'Gestion Formulario'} },
+
 
 ];
 

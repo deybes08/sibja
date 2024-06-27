@@ -35,6 +35,8 @@ export class AdministradorSuppvComponent implements OnInit {
   tituloReporte: string = 'DATOS DE LA BENEFICIARIA';
   cargando:boolean=false;
 
+  formManagement:string=this.route.snapshot.paramMap.get("formManagement");
+
   constructor(
     private ngModal: NgbModal,
     private route: ActivatedRoute,
@@ -62,6 +64,7 @@ export class AdministradorSuppvComponent implements OnInit {
     this.getBeneficiario();
     this.verificarSubsidioActivo();
     this.listarSubsidiosAsignados();
+    console.log(this.formManagement)
   }
 
   getBeneficiario() {

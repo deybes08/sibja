@@ -460,7 +460,7 @@ export class DetalleSubsidioComponent implements OnInit {
       this.close();
       swal.fire('Finalizado', `El subsidio actual fue finalizado correctamente`, 'success');
       this.router.navigate(
-        [`/administradorSuppv/${this.idpersona}`]
+        [`/administradorSuppv/${this.idpersona}/''`]
       );
     });
   }
@@ -470,7 +470,7 @@ export class DetalleSubsidioComponent implements OnInit {
       this.close();
       swal.fire('Suspendido', `El subsidio actual fue suspendido correctamente`, 'success');
       this.router.navigate(
-        [`/administradorSuppv/${this.idpersona}`]
+        [`/administradorSuppv/${this.idpersona}/''`]
       );
     });
   }
