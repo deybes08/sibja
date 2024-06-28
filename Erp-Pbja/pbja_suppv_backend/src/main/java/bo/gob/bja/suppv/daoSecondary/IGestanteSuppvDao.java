@@ -198,7 +198,8 @@ public interface IGestanteSuppvDao extends JpaRepository<GestanteSuppv, Long> {
                         + "    FechaNacimiento = :fechaNacimiento, \n"
                         + "    TipoDocumentoIdentidad = :tipoDocumentoIdentidad, \n"
                         + "    IdLugarExpedido = :idLugarExpedido, \n"
-                        + "    Celular = :celular \n"
+                        + "    Celular = :celular, \n"
+                        + "    IdEstadoCivil = :idEstadoCivil \n"
                         + "where \n"
                         + "    DocumentoIdentidad = :nroDocumento ; \n"
                         + "update \n"
@@ -216,13 +217,14 @@ public interface IGestanteSuppvDao extends JpaRepository<GestanteSuppv, Long> {
                         + "    TipoDocumentoIdentidad = :tipoDocumentoIdentidad, \n"
                         + "    IdLugarExpedido = :idLugarExpedido, \n"
                         + "    Sexo = :sexo, \n"
-                        + "    Celular = :celular \n"
+                        + "    Celular = :celular, \n"
+                        + "    IdEstadoCivil = :idEstadoCivil \n"
                         + "where \n"
                         + "    DocumentoIdentidad = :nroDocumento ;", nativeQuery = true)
         void updateDataBeneficiariaBJA(String primerNombre, String segundoNombre, String tercerNombre,
                         String primerApellido, String segundoApellido, String tercerApellido, LocalDate fechaNacimiento,
                         String nroDocumento, Long tipoDocumentoIdentidad, Long idLugarExpedido, String sexo,
-                        String celular);
+                        String celular, Integer idEstadoCivil);
 
         @Modifying
         @Transactional

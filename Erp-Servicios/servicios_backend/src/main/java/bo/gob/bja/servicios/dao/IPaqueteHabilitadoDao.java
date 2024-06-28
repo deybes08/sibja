@@ -2,6 +2,7 @@ package bo.gob.bja.servicios.dao;
 
 import bo.gob.bja.servicios.entities.PaqueteHabilitado;
 import java.sql.Date;
+import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -199,6 +200,6 @@ public interface IPaqueteHabilitadoDao extends JpaRepository<PaqueteHabilitado, 
 				"and ph.estado_registro and ph.estado = 'ACTIVO'\n" + 
 				"and cs.estado_registro and s.estado_registro \n" + 
 				"and bc.estado_registro and ab.estado_registro \n" +
-				"and current_date between a.desde and a.hasta ", nativeQuery = true)
-    public List<PaqueteHabilitado> verificarBrigadaActualParaEntrega(Long idPaquete);
+				"and :fechaEntrega between a.desde and a.hasta ", nativeQuery = true)
+    public List<PaqueteHabilitado> verificarBrigadaActualParaEntrega(LocalDate fechaEntrega, Long idPaquete);
 }

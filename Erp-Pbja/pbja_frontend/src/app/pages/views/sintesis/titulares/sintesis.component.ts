@@ -34,6 +34,7 @@ export class SintesisComponent implements OnInit {
   beneficiario: Beneficiario = new Beneficiario();
   tituloModal: String = 'Actualización de datos';
   sintesisMofificados: SintesisTitularesModificadosDTO[];
+  verTercerApellido: boolean = false;
 
   modalOptions: NgbModalOptions;
 
@@ -65,6 +66,7 @@ export class SintesisComponent implements OnInit {
     this.sintesisService.getSearchPersonaBja(this.nroDocumento).subscribe((response) => {
 
       this.persona = response.persona;
+      this.validarEstadoCivil();
 
       if(this.persona != null) {
         this.mostrarTabla = true;
@@ -145,6 +147,19 @@ export class SintesisComponent implements OnInit {
     window.URL.revokeObjectURL(url);
 
     this.getAllBeneficiariosModificados();
+  }
+
+  validarEstadoCivil() {
+    if (this.persona.idEstadoCivil == 2 || this.persona.idEstadoCivil == 3) {
+      this.verTercerApellido = false;
+    } else {
+      this.verTercerApellido = true;
+      this.persona.tercerApellido = "";
+    }
+
+    if (this.persona.idEstadoCivil==0){
+      this.persona.idEstadoCivil = null;
+    }
   }
 
   close() {

@@ -44,12 +44,14 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import bo.gob.bja.suppv.entities.Beneficiario;
 import bo.gob.bja.suppv.entities.Persona;
+import bo.gob.bja.suppv.entities.TipoDocumento;
 import bo.gob.bja.suppv.entitiesDtos.PersonaSedemDto;
 import bo.gob.bja.suppv.entitiesDtos.ResponseSedemPersonaDTO;
 import bo.gob.bja.suppv.entitiesSecondary.UpdateSintesis;
 import bo.gob.bja.suppv.services.IBeneficiarioService;
 import bo.gob.bja.suppv.services.IGestanteSuppvService;
 import bo.gob.bja.suppv.services.IPersonaService;
+import bo.gob.bja.suppv.services.ITipoDocumentoService;
 import bo.gob.bja.suppv.services.IUpdateSintesisService;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperCompileManager;
@@ -83,6 +85,9 @@ public class BeneficiarioRestCtrl {
 
     @Autowired
     private IGestanteSuppvService gestanteService;
+
+    @Autowired
+    private ITipoDocumentoService tipoDocumentoService;
 
     @Value("${url.restTemplatePersona}")
     private String urlSedem;
@@ -560,7 +565,7 @@ public class BeneficiarioRestCtrl {
                         persona.getPrimerApellido(), persona.getSegundoApellido(), persona.getTercerApellido(),
                         persona.getFechaNacimiento(), persona.getDocumentoIdentidad(),
                         Long.parseLong(persona.getTipoDocumentoIdentidad()),
-                        persona.getExpedido(), persona.getSexo(), persona.getCelular().toString());
+                        persona.getExpedido(), persona.getSexo(), persona.getCelular().toString(), persona.getIdEstadoCivil());
 
                 UpdateSintesis sintesis = new UpdateSintesis();
 
@@ -570,20 +575,79 @@ public class BeneficiarioRestCtrl {
                 sintesis = sintesisService.save(sintesis);
 
                 // Logica para actualizar en sibja
-                // Beneficiario beneficiario;
-                // String nroDocumento = persona.getTipoDocumentoIdentidad().replace("-", "");
-                // beneficiario = beneficiarioService.findPersonaBeneficiaria(nroDocumento);
+                Beneficiario beneficiario;
+                Beneficiario beneficiarioNew;
+                String nroDocumento = persona.getDocumentoIdentidad().replace("-", "");
+                beneficiario = beneficiarioService.findPersonaBeneficiaria(nroDocumento);
 
-                // if ( beneficiario != null ) {
-                // String nombres = persona.getPrimerNombre() + persona.getSegundoNombre() +
-                // persona.getTercerNombre();
-                // beneficiario.setNombres(nombres.trim());
-                // beneficiario.setPrimerApellido(beneficiario.getPrimerApellido());
-                // beneficiario.setSegundoApellido(beneficiario.getSegundoApellido());
-                // beneficiario.setTercerApellido(beneficiario.getTercerApellido());
-                // beneficiario.setFechaNacimiento(beneficiario.getFechaNacimiento());
-                // beneficiario.setCelular(beneficiario.getCelular());
-                // }
+                if ( beneficiario != null ) {
+                    String nombres = persona.getPrimerNombre() + " " + persona.getSegundoNombre() + " " + persona.getTercerNombre();
+
+                    beneficiario.setNombres(nombres.trim());
+                    beneficiario.setPrimerApellido(persona.getPrimerApellido().trim());
+                    beneficiario.setSegundoApellido(persona.getSegundoApellido().trim());
+                    beneficiario.setTercerApellido(persona.getTercerApellido().trim());
+                    beneficiario.setFechaNacimiento(persona.getFechaNacimiento());
+                    beneficiario.setCelular(persona.getCelular());
+
+                    if(persona.getTipoDocumentoIdentidad() == "0"){
+                        TipoDocumento tipoDocumento = tipoDocumentoService.findById(1L);
+                        beneficiario.setTipoDocumento(tipoDocumento);
+
+                        switch (persona.getExpedido().toString()) {
+
+                            case "1670488456229000000":
+                                beneficiario.setExtension("CH");
+                                break;
+
+                            case "1670488456865000000":
+                                beneficiario.setExtension("LP");
+                                break;
+
+                            case "1670488458262000000":
+                                beneficiario.setExtension("CB");
+                                break;
+
+                            case "1670488459936000000":
+                                beneficiario.setExtension("PT");
+                                break;
+
+                            case "1670488460804000000":
+                                beneficiario.setExtension("TJ");
+                                break;
+
+                            case "1670488461084000000":
+                                beneficiario.setExtension("SC");
+                                break;
+
+                            case "1670488462270000000":
+                                beneficiario.setExtension("BE");
+                                break;
+
+                            case "1670488462734000000":
+                                beneficiario.setExtension("PD");
+                                break;
+                            
+                            case "1670488459166000000":
+                                beneficiario.setExtension("OR");
+                                break;
+                        }
+                    }
+
+                    if(persona.getTipoDocumentoIdentidad() == "1") {
+                        TipoDocumento tipoDocumento = tipoDocumentoService.findById(3L);
+                        beneficiario.setTipoDocumento(tipoDocumento);
+                        beneficiario.setExtension("");
+                    }
+
+                    if(persona.getTipoDocumentoIdentidad() == "2") {
+                        TipoDocumento tipoDocumento = tipoDocumentoService.findById(5L);
+                        beneficiario.setTipoDocumento(tipoDocumento);
+                        beneficiario.setExtension("");
+                    }
+
+                    beneficiarioNew = beneficiarioService.save(beneficiario);
+                }
             }
 
         } catch (DataAccessException e) {

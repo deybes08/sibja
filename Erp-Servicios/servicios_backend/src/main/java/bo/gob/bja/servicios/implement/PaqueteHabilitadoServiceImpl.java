@@ -5,6 +5,7 @@ import bo.gob.bja.servicios.entities.PaqueteHabilitado;
 import bo.gob.bja.servicios.entitiesDtos.PaqueteHabilitadosDTO;
 import bo.gob.bja.servicios.services.IPaqueteHabilitadoService;
 import java.sql.Date;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -149,8 +150,8 @@ public class PaqueteHabilitadoServiceImpl implements IPaqueteHabilitadoService {
     }
 
     @Override
-    public List<PaqueteHabilitado> verificarBrigadaActualParaEntrega(Long idPaquete) {
-        return paqueteHabilitadoDao.verificarBrigadaActualParaEntrega(idPaquete);
+    public List<PaqueteHabilitado> verificarBrigadaActualParaEntrega(LocalDate fechaEntrega, Long idPaquete) {
+        return paqueteHabilitadoDao.verificarBrigadaActualParaEntrega(fechaEntrega, idPaquete);
     }
 
 }

@@ -63,4 +63,5 @@ public class Persona implements Serializable{
     private String tipo;
     private String sexo;
     private String TipoDocumentoIdentidad;
+    private Integer IdEstadoCivil;
 }

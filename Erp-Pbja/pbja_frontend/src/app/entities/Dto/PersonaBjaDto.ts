@@ -25,4 +25,5 @@ export class PersonaBjaDto {
     tipo: String;
     sexo: String;
     tipoDocumentoIdentidad: String;
+    idEstadoCivil: number;
 }

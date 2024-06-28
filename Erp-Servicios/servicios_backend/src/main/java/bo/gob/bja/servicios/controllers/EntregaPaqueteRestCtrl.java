@@ -156,12 +156,12 @@ public class EntregaPaqueteRestCtrl {
 
         //Verificar si existe una brigada llevandose en la fecha de la que se quiere realizar la entrega del paquete
         if (entregaPaquete.getEntregadoBrigada()
-                && (paqueteHabilitadoService.verificarBrigadaActualParaEntrega(entregaPaquete.getIdPaqueteHabilitado()))
+                && (paqueteHabilitadoService.verificarBrigadaActualParaEntrega(entregaPaquete.getFechaEntrega(), entregaPaquete.getIdPaqueteHabilitado()))
                         .isEmpty()) {
             LocalDate fechaActual = LocalDate.now();
 
             res.setCode("400");
-            res.setMessage("No existe una brigada que se este llevando en fecha: " + fechaActual
+            res.setMessage("No existe una brigada que se este llevando en fecha: " + entregaPaquete.getFechaEntrega()
                     + ", por lo cual no es posible hacer la entrega del paquete con ID: "
                     + entregaPaquete.getIdPaqueteHabilitado());
             res.setState("WARNING");

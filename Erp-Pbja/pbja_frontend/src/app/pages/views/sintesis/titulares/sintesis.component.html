@@ -178,7 +178,7 @@
                                     <label class="font-weight-bold">
                                         <span class="text-danger">*</span>
                                         Tipo Documento:
-                                    </label>{{persona.tipoDocumentoIdentidad}}
+                                    </label>
                                     <span
                                     class="text-blue-lighter ml-2"
                                     *ngIf="!verSubsidio">
@@ -260,6 +260,34 @@
                                         </strong>
                                     </div>
                                 </div>
+
+                                <div class="col-md-12">
+                                    <label class="font-weight-bold">
+                                        <span class="text-danger">*</span> Estado civil:
+                                    </label>
+                                    <select 
+                                    name="estadoCivil"
+                                    class="form-control"
+                                    [(ngModel)]="persona.idEstadoCivil"
+                                    #estadoCivil="ngModel"
+                                    [ngClass]="{'is-invalid animated shake': estadoCivil.errors && (estadoCivil.touched || estadoCivil.dirty), 'is-valid':estadoCivilvalid}"
+                                    [value]="persona.idEstadoCivil"
+                                    (ngModelChange)="(validarEstadoCivil())"
+                                    required>
+                                        <option value="">Seleccione . . .</option>
+                                        <option value="1">Soltera(o)</option>
+                                        <option value="2">Casada(o)</option>
+                                        <option value="3">Viuda(o)</option>
+                                        <option value="4">Divorciada(o)</option>
+                                        <option value="5">Concubina(o)</option>
+                                    </select>
+
+                                    <div class="invalid-feedback">
+                                        <strong *ngIf="estadoCivil.errors?.required">
+                                            Campo requerido
+                                        </strong>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -288,19 +316,24 @@
                                     name="nombres"
                                     class="form-control"
                                     #nombres="ngModel"
+                                    pattern="^[a-zA-Z']+$"
                                     [ngClass]="{'is-invalid animated shake': nombres?.errors && (nombres?.touched || nombres?.dirty), 'is-valid':nombres?.valid}"
+                                    (ngModelChange)="persona.primerNombre = $event.toUpperCase()"
                                     required>
 
                                     <div class="invalid-feedback">
                                         <strong *ngIf="nombres?.errors?.required">
                                             Campo requerido
                                         </strong>
+                                        <strong *ngIf="nombres?.errors?.pattern">
+                                            Ingrese un nombre válido.
+                                        </strong>
                                     </div>
                                 </div>
 
                                 <div class="col-md-6 mb-3">
                                     <label class="font-weight-bold">
-                                        <span class="text-danger">*</span> Segundo nombre:
+                                        Segundo nombre:
                                     </label>
                                     <span
                                     class="text-blue-lighter ml-2"
@@ -308,16 +341,27 @@
                                         Ingresar dato
                                     </span>
                                     <input
-                                    type="text"
-                                    [disabled]="verSubsidio"
-                                    [(ngModel)]="persona.segundoNombre"
-                                    name="segundoNombre"
-                                    class="form-control">
+                                        type="text"
+                                        [disabled]="verSubsidio"
+                                        [(ngModel)]="persona.segundoNombre"
+                                        name="segundoNombre"
+                                        #segundoNombreInput="ngModel"
+                                        pattern="^[a-zA-Z']*[a-zA-Z][a-zA-Z']*"
+                                        [ngClass]="{'is-invalid animated shake': segundoNombreInput?.errors && (segundoNombreInput?.touched || segundoNombreInput?.dirty), 'is-valid':segundoNombreInput?.valid}"
+                                        (ngModelChange)="persona.segundoNombre = $event ? $event.toUpperCase() : ''"
+                                        class="form-control"
+                                    >
+
+                                    <div class="invalid-feedback">
+                                        <strong *ngIf="segundoNombreInput.errors?.pattern">
+                                            Ingrese un nombre válido (solo letras y ').
+                                        </strong>
+                                    </div>
                                 </div>
 
                                 <div class="col-md-6 mb-3">
                                     <label class="font-weight-bold">
-                                        <span class="text-danger">*</span> Tercer nombre:
+                                        Tercer nombre:
                                     </label>
                                     <span
                                     class="text-blue-lighter ml-2"
@@ -329,7 +373,17 @@
                                     [disabled]="verSubsidio"
                                     [(ngModel)]="persona.tercerNombre"
                                     name="terceroNombre"
+                                    (ngModelChange)="persona.tercerNombre = $event.toUpperCase()"
+                                    #tercerNombreInput="ngModel"
+                                    pattern="^[a-zA-Z']*[a-zA-Z][a-zA-Z']*"
+                                    [ngClass]="{'is-invalid animated shake': tercerNombreInput?.errors && (tercerNombreInput?.touched || tercerNombreInput?.dirty), 'is-valid':tercerNombreInput?.valid}"
                                     class="form-control">
+
+                                    <div class="invalid-feedback">
+                                        <strong *ngIf="tercerNombreInput.errors?.pattern">
+                                            Ingrese un nombre válido (solo letras y ').
+                                        </strong>
+                                    </div>
                                 </div>
 
                                 <div class="col-md-6 mb-3">
@@ -375,6 +429,7 @@
                                     name="primerApellido"
                                     class="form-control"
                                     #primerApellido="ngModel"
+                                    pattern="^[a-zA-Z']*[a-zA-Z][a-zA-Z']*"
                                     [ngClass]="{'is-invalid animated shake': primerApellido?.errors && (primerApellido?.touched || primerApellido?.dirty), 'is-valid':primerApellido?.valid}"
                                     (ngModelChange)="persona.primerApellido = $event.toUpperCase()"
                                     required>
@@ -382,6 +437,9 @@
                                     <div class="invalid-feedback">
                                         <strong *ngIf="primerApellido?.errors?.required">
                                             Campo requerido
+                                        </strong>
+                                        <strong *ngIf="primerApellido.errors?.pattern">
+                                            Ingrese un nombre válido (solo letras y ').
                                         </strong>
                                     </div>
                                 </div>
@@ -411,8 +469,17 @@
                                     [disabled]="verSubsidio"
                                     [(ngModel)]="persona.segundoApellido"
                                     name="segundoApellido"
+                                    #segundoApellido="ngModel"
+                                    pattern="^[a-zA-Z']*[a-zA-Z][a-zA-Z']*"
+                                    [ngClass]="{'is-invalid animated shake': segundoApellido?.errors && (segundoApellido?.touched || segundoApellido?.dirty), 'is-valid':segundoApellido?.valid}"
+                                    (ngModelChange)="persona.segundoApellido = $event.toUpperCase()"
                                     class="form-control"
                                     >
+                                    <div class="invalid-feedback">
+                                        <strong *ngIf="segundoApellido.errors?.pattern">
+                                            Ingrese un nombre válido (solo letras y ').
+                                        </strong>
+                                    </div>
                                 </div>
 
                                 <div class="col-md-6">
@@ -428,9 +495,19 @@
                                     type="text"
                                     [(ngModel)]="persona.tercerApellido"
                                     name="tercerApellido"
+                                    #tercerApellido="ngModel"
                                     class="form-control"
-                                    [disabled]="verSubsidio"
+                                    pattern="^[a-zA-Z']*[a-zA-Z][a-zA-Z']*"
+                                    [ngClass]="{'is-invalid animated shake': tercerApellido?.errors && (tercerApellido?.touched || tercerApellido?.dirty), 'is-valid':tercerApellido?.valid}"
+                                    (ngModelChange)="persona.tercerApellido = $event.toUpperCase()"
+                                    [disabled]="verSubsidio || verTercerApellido"
                                     >
+
+                                    <div class="invalid-feedback">
+                                        <strong *ngIf="tercerApellido.errors?.pattern">
+                                            Ingrese un nombre válido (solo letras y ').
+                                        </strong>
+                                    </div>
                                 </div>
                             </div>
                         </div>

@@ -25,7 +25,7 @@ public class PersonaBjaRestCtrl {
     @GetMapping("/persona/busqueda/{busqueda}")
     public ResponseEntity<?> show(@PathVariable String busqueda){
         
-    	Persona persona = null;
+        Persona persona = null;
         Map<String, Object> response = new HashMap<>();
 
         try {
@@ -38,11 +38,11 @@ public class PersonaBjaRestCtrl {
         }
         if (persona == null) {
             response.put("status", 404);
-            response.put("mensaje", "La beneficiaria con número de documento: ".concat(busqueda).concat(" no existe en la Base de Datos"));
+            response.put("mensaje", "La beneficiaria(o) con número de documento: ".concat(busqueda).concat(" no existe en la Base de Datos"));
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
         } 
         response.put("status", 200);
-        response.put("mensaje", "Se ha encontro al Beneficiario");
+        response.put("mensaje", "Se ha encontro a la Beneficiaria(o)");
         response.put("persona", persona);
 
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);

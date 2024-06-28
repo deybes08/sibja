@@ -23,11 +23,11 @@ public interface IPersonaBjaDao extends JpaRepository<Persona, Long> {
                         + "cast(coalesce(DepartamentoBancarizacion,null,'') as text) as DepartamentoBancarizacion, \n"
                         + "cast(coalesce(TipoCuenta,null,'') as text) TipoCuenta,cast(coalesce(Email,null,'') as text) Email, \n"
                         + "            CASE WHEN rtrim(ltrim(t.CuentaBancariaUsuario))='' then '0' when CuentaBancariaUsuario is null then '0' else CuentaBancariaUsuario END AS CuentaBancariaUsuario, \n"
-                        + " gf.TitularPagoVigente, 0 as paraPodado, 'MADRE' as tipo, d.Id as expedido, 'F' as sexo, t.TipoDocumentoIdentidad \n"
+                        + " gf.TitularPagoVigente, 0 as paraPodado, 'MADRE' as tipo, d.Id as expedido, 'F' as sexo, t.TipoDocumentoIdentidad, t.IdEstadoCivil \n"
                         + "from BJACENTRAL.dbo.Madres t \n"
                         + "inner join BJACENTRAL.dbo.GruposFamiliares gf on gf.IdMadre = t.Id \n"
                         + "inner join BJACENTRAL.dbo.Departamentos d on d.Id = t.IdLugarExpedido \n"
-                        + "where concat(replace(NombreCompleto, ' ', '%'),'*', DocumentoIdentidad)  like concat('%',replace(:busqueda, ' ', '%'),'%') \n"
+                        + "where DocumentoIdentidad like concat('%',replace(:busqueda, ' ', '%'),'%') \n"
                         + "and t.EstadoRegistro !=2 and not t.CodigoUnico is null \n"
                         + "union all \n"
                         + "select cast(coalesce(t.Id,null,0) as bigint) as Id, cast(coalesce(t.NombreCompleto,null,'') as text) as NombreCompleto, cast(coalesce(t.DocumentoIdentidad,null,'') as text) as DocumentoIdentidad, \n"
@@ -44,11 +44,11 @@ public interface IPersonaBjaDao extends JpaRepository<Persona, Long> {
                         + "cast(coalesce(DepartamentoBancarizacion,null,'') as text) as DepartamentoBancarizacion, \n"
                         + "cast(coalesce(TipoCuenta,null,'') as text) TipoCuenta,cast(coalesce(Email,null,'') as text) Email, \n"
                         + "            CASE WHEN rtrim(ltrim(t.CuentaBancariaUsuario))='' then '0' when CuentaBancariaUsuario is null then '0' else CuentaBancariaUsuario END AS CuentaBancariaUsuario, \n"
-                        + " gf.TitularPagoVigente, 0 as paraPodado, 'TUTOR' as tipo, d.Id as expedido, t.sexo, t.TipoDocumentoIdentidad \n"
+                        + " gf.TitularPagoVigente, 0 as paraPodado, 'TUTOR' as tipo, d.Id as expedido, t.sexo, t.TipoDocumentoIdentidad, t.IdEstadoCivil \n"
                         + "from BJACENTRAL.dbo.Tutores t \n"
                         + "inner join BJACENTRAL.dbo.GruposFamiliares gf on gf.IdTutor = t.id \n"
                         + "inner join BJACENTRAL.dbo.Departamentos d on d.Id = t.IdLugarExpedido \n"
-                        + "where concat(replace(t.NombreCompleto, ' ', '%'),'*', t.DocumentoIdentidad)  like concat('%',replace(:busqueda, ' ', '%'),'%') \n"
+                        + "where t.DocumentoIdentidad  like concat('%',replace(:busqueda, ' ', '%'),'%') \n"
                         + "and t.EstadoRegistro !=2 and not t.CodigoUnico is null", nativeQuery = true)
         Persona findByPersonaBja(String busqueda);
 

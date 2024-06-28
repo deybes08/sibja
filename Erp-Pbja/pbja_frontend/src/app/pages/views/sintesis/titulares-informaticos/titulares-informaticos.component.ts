@@ -33,6 +33,7 @@ export class TitularesInformaticosComponent implements OnInit {
   beneficiario: Beneficiario = new Beneficiario();
   tituloModal: String = 'Actualización de datos';
   sintesisMofificados: SintesisTitularesModificadosDTO[];
+  verTercerApellido: boolean = false;
 
   modalOptions: NgbModalOptions;
   
@@ -64,6 +65,7 @@ export class TitularesInformaticosComponent implements OnInit {
     this.titularesInformaticosService.getSearchPersonaBja(this.nroDocumento).subscribe((response) => {
 
       this.persona = response.persona;
+      this.validarEstadoCivil();
 
       if(this.persona != null) {
         this.mostrarTabla = true;
@@ -126,6 +128,19 @@ export class TitularesInformaticosComponent implements OnInit {
     .subscribe((response) => {
       this.paises = response;
     });
+  }
+
+  validarEstadoCivil() {
+    if (this.persona.idEstadoCivil == 2 || this.persona.idEstadoCivil == 3) {
+      this.verTercerApellido = false;
+    } else {
+      this.verTercerApellido = true;
+      this.persona.tercerApellido = "";
+    }
+
+    if (this.persona.idEstadoCivil==0){
+      this.persona.idEstadoCivil = null;
+    }
   }
 
   close() {

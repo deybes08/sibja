@@ -24,7 +24,7 @@ public interface IGestanteSuppvService {
 
     void updateDataBeneficiariaBJA(String primerNombre, String segundoNombre, String tercerNombre,
             String primerApellido, String segundoApellido, String tercerApellido, LocalDate fechaNacimiento,
-            String nroDocumento, Long tipoDocumentoIdentidad, Long idLugarExpedido, String sexo, String celular);
+            String nroDocumento, Long tipoDocumentoIdentidad, Long idLugarExpedido, String sexo, String celular, Integer idEstadoCivil);
 
     public void updateDataBeneficiaria(String primerNombre, String segundoNombre, String tercerNombre,
             String primerApellido, String segundoApellido, String tercerApellido, LocalDate fechaNacimiento,

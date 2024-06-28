@@ -61,11 +61,11 @@ public class GestanteSuppvServiceImpl implements IGestanteSuppvService {
 	@Override
 	public void updateDataBeneficiariaBJA(String primerNombre, String segundoNombre, String tercerNombre,
 			String primerApellido, String segundoApellido, String tercerApellido, LocalDate fechaNacimiento,
-			String nroDocumento, Long tipoDocumentoIdentidad, Long idLugarExpedido, String sexo, String celular) {
+			String nroDocumento, Long tipoDocumentoIdentidad, Long idLugarExpedido, String sexo, String celular, Integer idEstadoCivil) {
 
 		gestanteSuppvDao.updateDataBeneficiariaBJA(primerNombre, segundoNombre, tercerNombre, primerApellido,
 				segundoApellido, tercerApellido, fechaNacimiento, nroDocumento, tipoDocumentoIdentidad, idLugarExpedido,
-				sexo, celular);
+				sexo, celular, idEstadoCivil);
 	}
 
 	public void updateDataBeneficiaria(String primerNombre, String segundoNombre, String tercerNombre,
