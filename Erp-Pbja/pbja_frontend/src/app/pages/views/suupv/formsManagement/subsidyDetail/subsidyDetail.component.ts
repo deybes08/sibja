@@ -191,11 +191,11 @@ export class SubsidyDetailComponent implements OnInit {
     let fControl  = new Date(fechaControl);
     let fDesde = new Date(this.paquete.fechaDesde);
     let fHasta = new Date(this.paquete.fechaHasta);
-    if((fControl.getTime() == fDesde.getTime() || fControl > fDesde ) && (fControl.getTime() == fHasta.getTime() || fControl < fHasta)) {
+    //if((fControl.getTime() == fDesde.getTime() || fControl > fDesde ) && (fControl.getTime() == fHasta.getTime() || fControl < fHasta)) {
       this.fechaControlCorrecta = true;
-    } else {
-      this.fechaControlCorrecta = false;
-    }
+    //} else {
+      //this.fechaControlCorrecta = false;
+    //}
     if(id!=undefined && fechaControl!=undefined){
       this.paqueteHabilitadoService.calcularFechaVigencia(id, fechaControl).subscribe((response) => {
         this.paquete.fechaVigente = response.fechaVigente;
@@ -267,7 +267,7 @@ export class SubsidyDetailComponent implements OnInit {
 
   listarEstablecimientos(){
     this.establecimientos = [];
-    this.centroSaludService.getCentrosSaludAsignadosMedico().subscribe((response)=>{
+    this.centroSaludService.getCentrosSaludAll().subscribe((response)=>{
       this.establecimientos = response;
     });
   }
@@ -288,7 +288,7 @@ export class SubsidyDetailComponent implements OnInit {
 
     if (!this.formularioEnviado) {
       if(this.firmaHabilitada==0){
-        this.paqueteHabilitadoService.createPaqueteHabilitadoDetalle(this.paqueteHabilitadoDTO).subscribe((response)=>{
+        this.paqueteHabilitadoService.createPaqueteHabilitadoDetalleValidacion(this.paqueteHabilitadoDTO).subscribe((response)=>{
           this.close();
           this.obtenerPaquete();
           Swal.fire('Correcto', 'Se registró correctamente', 'success');
@@ -368,7 +368,7 @@ export class SubsidyDetailComponent implements OnInit {
       this.paqueteHabilitadoDTO.idCentroSaludExterno=0;
     }
 
-    this.paqueteHabilitadoService.updatePaqueteHabilitado(this.paqueteHabilitadoDTO).subscribe((response)=>{
+    this.paqueteHabilitadoService.updatePaqueteHabilitadoValidacion(this.paqueteHabilitadoDTO).subscribe((response)=>{
       this.close();
       this.obtenerPaquete();
       Swal.fire('Correcto', 'Se actualizó correctamente', 'success');

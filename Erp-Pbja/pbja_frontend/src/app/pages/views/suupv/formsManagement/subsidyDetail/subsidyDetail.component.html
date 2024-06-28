@@ -276,7 +276,7 @@
                                 <i class="fa fa-print"></i>
                             </button>
                             <button
-                                *ngIf="!item.controlSubsidio.primeraHabilitacion && !item.firmado && subsidio.estadoSubsidio=='ACTIVO'"
+                                *ngIf="subsidio.estadoSubsidio == 'FINALIZADO' || !item.firmado && subsidio.estadoSubsidio=='ACTIVO'"
                                 class="btn btn-default mr-1"
                                 title="Editar"
                                 (click)="editarPaquete(item, mPaquete)"
