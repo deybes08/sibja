@@ -107,6 +107,11 @@ import { PaquetesEntregadosBeneficiariaComponent } from './pages/views/suupv/rep
 import { PaquetesHabilitadosBeneficiariaComponent } from './pages/views/suupv/reportes/paquetesHabilitadosBeneficiaria/paquetesHabilitadosBeneficiaria.component';
 import { SintesisComponent } from './pages/views/sistesis/titulares/sintesis.component';
 import { FormsManagementComponent } from './pages/views/suupv/formsManagement/formsManagement.component';
+import { InscriptionPregnancyComponent } from './pages/views/suupv/formsManagement/inscriptionPregnancy/inscriptionPregnancy.component';
+import { RegistrationControlPackageComponent } from './pages/views/suupv/formsManagement/inscriptionPregnancy/registrationControlPackage.component';
+import { AuthorizedPersonComponent } from './pages/views/suupv/formsManagement/inscriptionPregnancy/authorizedPerson.component';
+import { CompletedComponent } from './pages/views/suupv/formsManagement/inscriptionPregnancy/completed.component';
+import { SubsidyDetailComponent } from './pages/views/suupv/formsManagement/subsidyDetail/subsidyDetail.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -172,7 +177,12 @@ import { FormsManagementComponent } from './pages/views/suupv/formsManagement/fo
     SintesisComponent,
     PaquetesEntregadosBeneficiariaComponent,
     PaquetesHabilitadosBeneficiariaComponent,
-    FormsManagementComponent
+    FormsManagementComponent,
+    InscriptionPregnancyComponent,
+    RegistrationControlPackageComponent,
+    AuthorizedPersonComponent,
+    CompletedComponent,
+    SubsidyDetailComponent,
   ],
   imports: [
     AppRoutingModule,

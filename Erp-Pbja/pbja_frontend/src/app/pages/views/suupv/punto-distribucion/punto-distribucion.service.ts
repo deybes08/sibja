@@ -82,4 +82,8 @@ export class PuntoDistribucionService {
       })
     );
   }
+
+  getAllPuntosDistribucion(): Observable<PuntoDistribucionSedem[]> {
+    return this.http.get<PuntoDistribucionSedem[]>(this.host);
+  }
 }
