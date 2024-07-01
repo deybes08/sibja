@@ -222,6 +222,7 @@ public class ActividadRestCtrl {
         actividadActual.setHasta(actividad.getHasta());
         actividadActual.setMes(actividad.getMes());
         actividadActual.setLugar(actividad.getLugar());
+        actividadActual.setNombreBrigada(actividad.getNombreBrigada());
 
         try {
 
