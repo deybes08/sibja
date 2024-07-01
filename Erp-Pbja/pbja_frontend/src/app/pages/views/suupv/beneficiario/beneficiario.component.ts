@@ -68,11 +68,8 @@ export class BeneficiarioComponent implements OnInit {
   modalOptionsPdf: NgbModalOptions;
   tituloReporte: string = 'DATOS DE LA BENEFICIARIA';
 
-<<<<<<< HEAD
   formularioEnviado = false;
-=======
   @Input() formManagement: string;
->>>>>>> ernesto
   
   constructor(
     private ngModal: NgbModal,
