@@ -396,7 +396,7 @@
                                 <option disabled value="0">Seleccione</option>
                                 <nz-option
                                     *ngFor="let item of establecimientos"
-                                    [nzLabel]="item.nombreCentroSalud"
+                                    [nzLabel]="item.nombreCentroSalud + ' [' + item.municipio.descripcion+']'"
                                     [nzValue]="item.idCentroSalud"
                                 ></nz-option>
                             </nz-select>
@@ -666,7 +666,7 @@
                                 <option disabled value="0">Seleccione</option>
                                     <nz-option
                                     *ngFor="let item of establecimientos"
-                                    [nzLabel]="item.nombreCentroSalud"
+                                    [nzLabel]="item.nombreCentroSalud + ' [' + item.municipio.descripcion+']'"
                                     [nzValue]="item.idCentroSalud"
                                     ></nz-option>
                             </nz-select>
