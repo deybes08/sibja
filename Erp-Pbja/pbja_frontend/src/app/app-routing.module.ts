@@ -55,7 +55,12 @@ import { PaquetesEntregadosBeneficiariaComponent } from './pages/views/suupv/rep
 import { PaquetesHabilitadosBeneficiariaComponent } from './pages/views/suupv/reportes/paquetesHabilitadosBeneficiaria/paquetesHabilitadosBeneficiaria.component';
 import { TitularesInformaticosComponent } from './pages/views/sintesis/titulares-informaticos/titulares-informaticos.component';
 
-
+import { FormsManagementComponent } from './pages/views/suupv/formsManagement/formsManagement.component';
+import { InscriptionPregnancyComponent } from './pages/views/suupv/formsManagement/inscriptionPregnancy/inscriptionPregnancy.component';
+import { RegistrationControlPackageComponent } from './pages/views/suupv/formsManagement/inscriptionPregnancy/registrationControlPackage.component';
+import { AuthorizedPersonComponent } from './pages/views/suupv/formsManagement/inscriptionPregnancy/authorizedPerson.component';
+import { CompletedComponent } from './pages/views/suupv/formsManagement/inscriptionPregnancy/completed.component';
+import { SubsidyDetailComponent } from './pages/views/suupv/formsManagement/subsidyDetail/subsidyDetail.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -78,7 +83,7 @@ const routes: Routes = [
   { path: 'tipoArea', component: TipoAreaComponent, canActivate: [AuthGuard], data: { title: 'Tipo de Área' } },
   { path: 'causaAutorizacionSubsidio', component: CausaAutorizacionSubsidioComponent, canActivate: [AuthGuard], data: { title: 'Causa Autorizacion Subsidio' } },
   { path: 'detalleSubsidio/:idpersona/:idSubsidio', component: DetalleSubsidioComponent, canActivate: [AuthGuard], data: { title: 'Detalle Subsidio' } },
-  { path: 'administradorSuppv/:idpersona', component: AdministradorSuppvComponent, canActivate: [AuthGuard], data: { title: 'Administrador SUPPV' } },
+  { path: 'administradorSuppv/:idpersona/:formManagement', component: AdministradorSuppvComponent, canActivate: [AuthGuard], data: { title: 'Administrador SUPPV' } },
   { path: 'inscripcionEmbarazo/:idpersona', component: InscripcionEmbarazoComponent, canActivate: [AuthGuard], data: { title: 'Inscripción Embarazo' } },
   { path: 'registroControlPaquete/:idpersona/:idSubsidio/:idControlSubsidio', component: RegistroControlPaqueteComponent, canActivate: [AuthGuard], data: { title: 'Registro de Control y Paquete' } },
   { path: 'personaAutorizada/:idpersona/:idSubsidio', component: PersonaAutorizadaComponent, canActivate: [AuthGuard], data: { title: 'Persona Autorizada' } },
@@ -126,13 +131,21 @@ const routes: Routes = [
   //elimarPaquete
   { path: 'paqueteBeneficiaria', component: PaqueteBeneficiariaComponent, canActivate: [AuthGuard], data: { title: 'Test SEDEM' } },
 
-
   // Servicios sedem
   { path: 'actualizarDatos', component: ActualizarDatosComponent, canActivate: [AuthGuard], data: { title: 'Actualizar datos' } },
 
   //reporteDetallado beneficiaria
   { path: 'paquetesEntregadosBeneficiaria', component: PaquetesEntregadosBeneficiariaComponent, canActivate: [AuthGuard], data: { title: 'Paquetes Entregados' } },
   { path: 'paquetesHabilitadosBeneficiaria', component: PaquetesHabilitadosBeneficiariaComponent, canActivate: [AuthGuard], data: { title: 'Paquetes Habilitados' } },
+
+  { path: 'gestionFormularioSubsidio', component: FormsManagementComponent, canActivate: [AuthGuard], data: { title: 'Gestion Formulario'} },
+  { path: 'gestionFormularioSubsidio/inscripcionEmbarazo/:idpersona', component: InscriptionPregnancyComponent, canActivate: [AuthGuard], data: { title: 'Inscripción Embarazo' } },
+  { path: 'gestionFormularioSubsidio/registroControlPaquete/:idpersona/:idSubsidio/:idControlSubsidio', component: RegistrationControlPackageComponent, canActivate: [AuthGuard], data: { title: 'Registro de Control y Paquete' } },
+  { path: 'gestionFormularioSubsidio/personaAutorizada/:idpersona/:idSubsidio', component: AuthorizedPersonComponent, canActivate: [AuthGuard], data: { title: 'Persona Autorizada' } },
+  { path: 'gestionFormularioSubsidio/finalizado/:idpersona/:idSubsidio', component: CompletedComponent, canActivate: [AuthGuard], data: { title: 'Finalizado' } },
+  { path: 'gestionFormularioSubsidio/detalleSubsidio/:idpersona/:idSubsidio', component: SubsidyDetailComponent, canActivate: [AuthGuard], data: { title: 'Detalle Subsidio' } },
+  
+
 ];
 
 @NgModule({

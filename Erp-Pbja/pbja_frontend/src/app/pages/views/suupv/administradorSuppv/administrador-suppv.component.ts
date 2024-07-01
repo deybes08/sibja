@@ -35,6 +35,11 @@ export class AdministradorSuppvComponent implements OnInit {
   tituloReporte: string = 'DATOS DE LA BENEFICIARIA';
   cargando:boolean=false;
 
+  formManagement:string=this.route.snapshot.paramMap.get("formManagement");
+  urlFormsManagementReturn: string='/gestionFormularioSubsidio';
+  urlFormsManagementSubsidyDetail: string='/gestionFormularioSubsidio/detalleSubsidio'; 
+  urlFormsManagementInscriptionPregnancy: string = "/gestionFormularioSubsidio/inscripcionEmbarazo";
+
   constructor(
     private ngModal: NgbModal,
     private route: ActivatedRoute,
@@ -69,7 +74,6 @@ export class AdministradorSuppvComponent implements OnInit {
       this.beneficiario = response.beneficiario;  
       this.beneficiario.menorDeEdadMensaje = response.menorDeEdadMensaje;
       this.beneficiario.edadPersona = response.edadPersona;
-      //console.log(this.beneficiario);
     });
   }  
 
@@ -87,7 +91,6 @@ export class AdministradorSuppvComponent implements OnInit {
   listarSubsidiosAsignados() {
     this.subsidioService.subsidiosAsignados(this.idPersona).subscribe((response) => {
       this.subsidios= response;
-      //console.log(this.subsidios);
     });
   } 
   

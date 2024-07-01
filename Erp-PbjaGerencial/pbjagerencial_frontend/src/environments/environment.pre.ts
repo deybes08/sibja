@@ -6,6 +6,7 @@ export const environment = {
   host_registrarSistema: `${serverHost}:8781/app-registrarSistema`,
   host_bancarizacion: `${serverHost}:8785/app-bancarizacion`,
   host: `${serverHost}:8786/app-pbjaGerencial`, 
+  host_observations: `${serverHost}:8787/app-observations`,
   recurso: 'assets/',
   entorno: 'pre'
 };

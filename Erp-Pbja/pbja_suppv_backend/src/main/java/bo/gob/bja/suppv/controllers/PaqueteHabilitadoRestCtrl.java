@@ -488,6 +488,58 @@ public class PaqueteHabilitadoRestCtrl {
             return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
         }
     }
+    
+    @PutMapping("/paqueteHabilitado/validacion/{id}")
+    public ResponseEntity<?> updatePaqueteSaneamiento(@RequestBody PaqueteHabilitadoDTO paqueteHabilitado, @PathVariable Long id) {
+
+        Map<String, Object> response = new HashMap<>();
+
+        if (verificarPaqueteEntregado(paqueteHabilitado.getIdPaqueteHabilitado())) {
+            response.put("mensaje", "La actualización no es permitida, el paquete ya fue entregado por SEDEM");
+            response.put("codigo", 0);
+            return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+        }
+        if (cambiosPermitidos(paqueteHabilitado.getIdSubsidio())) {
+            Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+            Usuario usuario = usuarioService.findByUsuario(auth.getName());
+
+            PaqueteHabilitado paqueteHabilitadoActual = paquetehabilitadoService.findByid(id);
+            ControlSubsidio controlSubsidio = controlSubsidioService.findById(paqueteHabilitadoActual.getControlSubsidio().getIdControlSubsidio());
+            AsignacionCentroSalud asignacionCentrosalud = asignacionCentroSaludService.findAsignacionIdCentroSaludValidacion(paqueteHabilitado.getIdCentroSalud());
+            TipoArea tipoArea = tipoAreaService.findById(paqueteHabilitado.getIdParametrica());
+
+            PaqueteHabilitado paqueteHabilitadoUpdate = null;
+
+            if (paqueteHabilitadoActual == null) {
+                response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString())
+                        .concat(" no existe en la Base de Datos"));
+                return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
+            }
+            System.out.println("paqueteHabilitado "+ paqueteHabilitado);
+            try {
+                paqueteHabilitadoActual.setFechaVigente(paqueteHabilitado.getFechaVigente());
+                paqueteHabilitadoActual.setAsignacionCentroSalud(asignacionCentrosalud);
+                paqueteHabilitadoActual.setTipoArea(tipoArea);
+                paqueteHabilitadoActual.setIdCentroSaludExterno(paqueteHabilitado.getIdCentroSaludExterno());
+
+                controlSubsidio.setFechaControl(paqueteHabilitado.getFechaControl());
+                controlSubsidioService.save(controlSubsidio);
+
+                paqueteHabilitadoUpdate = paquetehabilitadoService.save(paqueteHabilitadoActual);
+            } catch (DataAccessException e) {
+                response.put("mensaje", "Error al actualizar en la base de datos");
+                response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+                return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+            }
+
+            response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
+            response.put("causa", paqueteHabilitadoUpdate);
+            return new ResponseEntity<>(response, HttpStatus.CREATED);
+        } else {
+            response.put("mensaje", "La actualización no es permitida");
+            return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+        }
+    }
 
     public Boolean cambiosPermitidos(Long id) {
         if (subsidioService.findByIdSubsidioAndEstadoSubsidio(id, "ACTIVO") == null) {

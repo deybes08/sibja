@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, Input } from "@angular/core";
 import { NgbDateStruct, NgbModal, NgbModalOptions, NgbDatepickerI18n, NgbDateParserFormatter } from "@ng-bootstrap/ng-bootstrap";
 import swal from "sweetalert2";
 import { Beneficiario } from "../../../../entities/bja/beneficiario";
@@ -68,7 +68,11 @@ export class BeneficiarioComponent implements OnInit {
   modalOptionsPdf: NgbModalOptions;
   tituloReporte: string = 'DATOS DE LA BENEFICIARIA';
 
+<<<<<<< HEAD
   formularioEnviado = false;
+=======
+  @Input() formManagement: string;
+>>>>>>> ernesto
   
   constructor(
     private ngModal: NgbModal,
@@ -92,6 +96,7 @@ export class BeneficiarioComponent implements OnInit {
 
   ngOnInit() {
     this.estadoBoton = true;
+    if(this.formManagement == undefined) this.formManagement='';
   }
 
   getBeneficiario() {
