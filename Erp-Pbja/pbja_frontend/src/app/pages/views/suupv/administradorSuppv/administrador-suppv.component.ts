@@ -36,6 +36,7 @@ export class AdministradorSuppvComponent implements OnInit {
   cargando:boolean=false;
 
   formManagement:string=this.route.snapshot.paramMap.get("formManagement");
+  
   urlFormsManagementReturn: string='/gestionFormularioSubsidio';
   urlFormsManagementSubsidyDetail: string='/gestionFormularioSubsidio/detalleSubsidio'; 
   urlFormsManagementInscriptionPregnancy: string = "/gestionFormularioSubsidio/inscripcionEmbarazo";

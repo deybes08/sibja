@@ -84,7 +84,8 @@
                                             <span class="badge bg-danger" *ngIf="item.estadoSubsidio=='SUSPENDIDO'">SUSPENDIDO</span>
                                         </td>
                                         <td>
-                                            <a class="btn btn-default btn-sm" [routerLink]="[urlFormsManagementSubsidyDetail, beneficiario.idpersona, item.idSubsidio]"><i class="fa fa-search"></i></a> 
+                                            <a class="btn btn-default btn-sm" *ngIf="formManagement!='FM'" [routerLink]="[urlDetalle, beneficiario.idpersona, item.idSubsidio]"><i class="fa fa-search"></i></a> 
+                                            <a class="btn btn-default btn-sm" *ngIf="formManagement=='FM'" [routerLink]="[urlFormsManagementSubsidyDetail, beneficiario.idpersona, item.idSubsidio]"><i class="fa fa-search"></i></a> 
                                             <a class="btn btn-info btn-sm text-white ml-2" (click)="getDetalleSubsidioReporte(detallePdf, item.idSubsidio)"><i class="fa fa-print"></i></a>                                                                                       
                                         </td>
                                     </tr>

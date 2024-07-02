@@ -93,7 +93,8 @@ export class BeneficiarioComponent implements OnInit {
 
   ngOnInit() {
     this.estadoBoton = true;
-    if(this.formManagement == undefined) this.formManagement='';
+    if(this.formManagement == undefined) this.formManagement = '';
+    
   }
 
   getBeneficiario() {
