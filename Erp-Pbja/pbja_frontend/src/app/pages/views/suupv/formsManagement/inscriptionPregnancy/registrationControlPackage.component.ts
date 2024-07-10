@@ -20,6 +20,8 @@ import { TipoAreaService } from '../../tipo-area/tipo-area.service';
 import { TipoArea } from '../../../../../entities/suppv/TipoArea';
 import { bloquearRetrocesoNavegador } from '../../../../../config/constantes';
 import { NgForm } from '@angular/forms';
+import { PaqueteMigrado } from '../../../../../entities/suppv/paqueteMigrado';
+import { PaqueteMigradoService } from '../../../services/paqueteMigrado/paqueteMigrado.service';
 
 @Component({
   selector: 'app-registrationControlPackage',
@@ -64,6 +66,8 @@ export class RegistrationControlPackageComponent implements OnInit {
   
   formularioEnviado = false;
 
+  dpaqueteMigrado: PaqueteMigrado = new PaqueteMigrado();
+
   constructor(
     private ngModal: NgbModal,
     private route: ActivatedRoute,
@@ -75,7 +79,8 @@ export class RegistrationControlPackageComponent implements OnInit {
     private subsidioService: SubsidioService,
     private paqueteHabilitadoService: PaqueteHabilitadoService,
     private cronogramaService: CronograGestacionalService,
-    private tipoAreaService: TipoAreaService
+    private tipoAreaService: TipoAreaService,
+    private paqueteMigradoService: PaqueteMigradoService
   ) {
     this.modalOptions = {
       backdrop: "static",
@@ -132,7 +137,7 @@ export class RegistrationControlPackageComponent implements OnInit {
   }
 
   listarEstablecimientos(){
-    this.centroSaludService.getCentrosSaludAsignadosMedico().subscribe((response)=>{   
+    this.centroSaludService.getCentrosSaludAll().subscribe((response)=>{   
       this.establecimientos = response;
     });
   }
@@ -150,7 +155,7 @@ export class RegistrationControlPackageComponent implements OnInit {
     this.subsidioService.anularSubsidio(this.subsidio).subscribe((response) => {
       this.close();
       this.router.navigate(
-        [`/beneficiario`]      
+        [`/gestionFormularioSubsidio`]      
       );
       Swal.fire('Correcto', 'Se anuló el registro', 'success');
     });
@@ -217,14 +222,27 @@ export class RegistrationControlPackageComponent implements OnInit {
     }
 
     if (!this.formularioEnviado) {
-      this.paqueteHabilitadoService.createPaqueteHabilitado(this.paqueteHabilitadoDTO).subscribe((response) => {
-        this.router.navigate(
-          [`/personaAutorizada/${this.idpersona}/${this.idSubsidio}`]      
-        );
+      this.paqueteHabilitadoService.createPaqueteHabilitadoValidacion(this.paqueteHabilitadoDTO).subscribe((response) => {
+        console.log('create Paquete',response)
+        //this.registrarPaqueteMigrado(response.paqueteHabilitado.controlSubsidio,this.dpaquete);
       });
       this.formularioEnviado = true;
     }
     
+  }
+
+  registrarPaqueteMigrado(controlSubisidio, paquete){
+    this.dpaqueteMigrado = new PaqueteMigrado();
+    this.dpaqueteMigrado.controlSubsidio =  controlSubisidio;
+   // const datoMigracion = this.ddatosMigracions.find(data => data.nroPaq == paquete.nroPaq);
+   // this.dpaqueteMigrado.datosMigracion = JSON.stringify(datoMigracion);
+    this.paqueteHabilitadoDTO.idPersona= this.beneficiario.idpersona;
+
+    this.paqueteMigradoService.createPaqueteMigrado(this.dpaqueteMigrado).subscribe((response)=>{
+    /*  this.router.navigate(
+        [`/gestionFormularioSubsidio/personaAutorizada/${this.idpersona}/${this.idSubsidio}`]      
+      );*/
+    });
   }
   
   getTipoAreaActivos() {
