@@ -223,7 +223,8 @@
                     </label>
                     <input
                     type="date"
-                    [(ngModel)]="fecha"
+                    [value]="data.fechaSolicitud ? (data.fechaSolicitud | date:'yyyy-MM-dd') : null"
+                    (change)="data.fechaSolicitud = $event.target.value"
                     [(ngModel)]="data.fechaSolicitud"
                     name="fechaSolicitud"
                     class="form-control"

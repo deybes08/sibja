@@ -54,8 +54,6 @@ public class DesbancarizarRestCtrl {
 
         Beneficiario beneficiario = beneficiarioService.findBeneficiaria(data.getNroDocumento());
         LocalDate fechaSistema = LocalDate.now();
-
-        System.out.println("Dataaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: " + data.getMotivo());
         
         Map<String, Object> response = new HashMap<>();        
         
@@ -81,7 +79,7 @@ public class DesbancarizarRestCtrl {
                 beneficiario.setSeguimientos(seguimientoList);
                 beneficiarioService.save(beneficiario);
 
-                Seguimiento seguimiento = seguimientoService.findByObservacion(seguimientoNew.getObservacion());
+                Seguimiento seguimiento = seguimientoService.findByObservacion(beneficiario.getDocumentoIdentidad(), seguimientoNew.getObservacion());
 
                 DetalleDesbancarizacion detalleDesbancarizacion = new DetalleDesbancarizacion();
 
