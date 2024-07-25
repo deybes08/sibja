@@ -17,5 +17,5 @@ public interface ISeguimientoService {
 
 	public List<DataDesbancarizadosDTO> desbancarizados(String usuario);
 
-	public Seguimiento findByObservacion(String observacion);
+	public Seguimiento findByObservacion(String nroDocumento, String observacion);
 }

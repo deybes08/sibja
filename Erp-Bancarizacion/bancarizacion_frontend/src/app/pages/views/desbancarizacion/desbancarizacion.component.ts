@@ -81,22 +81,31 @@ export class DesbancarizacionComponent implements OnInit {
   desbancarizar(): void {
     this.data.nroDocumento = this.persona.documentoIdentidad;
     this.data.tipo = this.persona.tipo;
-    this.desbancarizacionService.desbancarizar(this.data)
-      .subscribe((response) => {
 
-        this.ngModal.dismissAll();
-        
-        swal.fire('Exitoso!', response.mensaje, 'success');
-        this.getAllDesbacarizadosToDay();
-        this.getSearchPersonaBja();
-      }, (e) => {
-        this.mensajeBusqueda = e;
-        swal.fire('Atención!', e, 'warning');
-      });
+    if(this.data.hojaDeRuta != null && this.data.departamento != null && this.data.motivo != null && this.data.fechaSolicitud != null) {
+
+      this.desbancarizacionService.desbancarizar(this.data)
+        .subscribe((response) => {
+  
+          this.ngModal.dismissAll();
+          
+          swal.fire('Exitoso!', response.mensaje, 'success');
+          this.getAllDesbacarizadosToDay();
+          this.getSearchPersonaBja();
+        }, (e) => {
+          this.mensajeBusqueda = e;
+          swal.fire('Atención!', e, 'warning');
+        });
+    } else {
+      swal.fire('Atención!', 'Debe proporcionar todos los datos requeridos', 'warning');
+    }
+
   }
 
   abrirModal(mDesbancarizar) {
     this.data = new DataDesbancarizacionDto();
+    
+    this.resetCampos();
     this.ngModal.open(mDesbancarizar, this.modalOptions);
   }
 
@@ -121,6 +130,17 @@ export class DesbancarizacionComponent implements OnInit {
       .subscribe((response) => {
         this.motivos = response;
       });
+  }
+
+  resetCampos() {
+    this.data = {
+      departamento: null,
+      fechaSolicitud: null,
+      hojaDeRuta: null,
+      motivo: null,
+      nroDocumento: null,
+      tipo: null
+    }
   }
 
   close() {

@@ -16,7 +16,6 @@ export class DesbancarizacionService {
   constructor(private http: HttpClient) { }
 
   getSearchPersonaBja(busqueda: String): Observable<any> {
-    console.log('Ingreso la servicio');
     return this.http.get<any>(`${this.host}/persona/bancarizacion/${busqueda}`).pipe(
       catchError((e: HttpErrorResponse) => {
         if(e.status === 404) {

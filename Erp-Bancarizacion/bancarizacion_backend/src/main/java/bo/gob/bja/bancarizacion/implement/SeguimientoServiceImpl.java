@@ -69,7 +69,7 @@ public class SeguimientoServiceImpl implements ISeguimientoService{
     }
 
     @Override
-    public Seguimiento findByObservacion(String observacion) {
-        return seguimientoDao.findByObservacion(observacion);
+    public Seguimiento findByObservacion(String nroDocumento, String observacion) {
+        return seguimientoDao.findByObservacion(nroDocumento, observacion);
     }
 }
