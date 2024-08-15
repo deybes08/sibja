@@ -224,24 +224,27 @@ export class RegistrationControlPackageComponent implements OnInit {
     if (!this.formularioEnviado) {
       this.paqueteHabilitadoService.createPaqueteHabilitadoValidacion(this.paqueteHabilitadoDTO).subscribe((response) => {
         console.log('create Paquete',response)
-        //this.registrarPaqueteMigrado(response.paqueteHabilitado.controlSubsidio,this.dpaquete);
+        this.registrarPaqueteMigrado(response.paqueteHabilitado);
       });
       this.formularioEnviado = true;
     }
     
   }
 
-  registrarPaqueteMigrado(controlSubisidio, paquete){
+  registrarPaqueteMigrado(paqueteHabilitado){
     this.dpaqueteMigrado = new PaqueteMigrado();
-    this.dpaqueteMigrado.controlSubsidio =  controlSubisidio;
-   // const datoMigracion = this.ddatosMigracions.find(data => data.nroPaq == paquete.nroPaq);
-   // this.dpaqueteMigrado.datosMigracion = JSON.stringify(datoMigracion);
+    this.dpaqueteMigrado.controlSubsidio =  paqueteHabilitado.controlSubsidio;
+    const datoMigracion = ({idmadre: paqueteHabilitado.controlSubsidio.subsidio.embarazo.beneficiarioCondicion.beneficiario.idpersona, fum: paqueteHabilitado.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion, idsub: paqueteHabilitado.controlSubsidio.subsidio.idSubsidio, 
+      nropaquete: paqueteHabilitado.numeroPaquete, idestablecimientosalud:this.paqueteHabilitadoDTO.idCentroSalud, idmadresuppv: paqueteHabilitado.controlSubsidio.subsidio.idMadreSuppvMigrado, fechacontrol: paqueteHabilitado.controlSubsidio.fechaControl,
+      nroformulario: paqueteHabilitado.controlSubsidio.subsidio.numeroFormularioSuppv, usuarioregistro: paqueteHabilitado.usuarioCreacion, fecharegistro: paqueteHabilitado.fechaCreacion, aro: paqueteHabilitado.controlSubsidio.subsidio.embarazo.aro,
+      codigo: this.paqueteHabilitadoDTO.idCentroSalud, tipoarea: paqueteHabilitado.tipoArea.idParametrica, id_paquetes_habilitados: paqueteHabilitado.idPaqueteHabilitado, id_control_subsidio: paqueteHabilitado.controlSubsidio.idControlSubsidio});
+    this.dpaqueteMigrado.datosMigracion = JSON.stringify(datoMigracion);
     this.paqueteHabilitadoDTO.idPersona= this.beneficiario.idpersona;
 
     this.paqueteMigradoService.createPaqueteMigrado(this.dpaqueteMigrado).subscribe((response)=>{
-    /*  this.router.navigate(
+      this.router.navigate(
         [`/gestionFormularioSubsidio/personaAutorizada/${this.idpersona}/${this.idSubsidio}`]      
-      );*/
+      );
     });
   }
   
