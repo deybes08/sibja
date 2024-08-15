@@ -20,9 +20,9 @@ import { ReporteResumenSubsidioService } from '../../reporte/reporte-resumen-sub
 export class CompletedComponent implements OnInit {
 
   tituloPanel: string = "Finalizado";
-  urlNuevoRegistro: string = "/inscripcionEmbarazo";
-  urlVolver: string='/personaAutorizada'; 
-  urlDetalle: string='/detalleSubsidio'; 
+  urlNuevoRegistro: string = "/gestionFormularioSubsidio/inscripcionEmbarazo";
+  urlVolver: string='/gestionFormularioSubsidio/personaAutorizada'; 
+  urlDetalle: string='/gestionFormularioSubsidio/detalleSubsidio'; 
   beneficiario:any;
   modalOptions: NgbModalOptions;
   modalOptionsMd: NgbModalOptions;
@@ -114,7 +114,7 @@ export class CompletedComponent implements OnInit {
     this.subsidioService.anularSubsidio(this.subsidio).subscribe((response) => {
       this.close();
       this.router.navigate(
-        [`/beneficiario`]      
+        [`/gestionFormularioSubsidio`]      
       );
       Swal.fire('Correcto', 'Se anuló el registro', 'success');
     });

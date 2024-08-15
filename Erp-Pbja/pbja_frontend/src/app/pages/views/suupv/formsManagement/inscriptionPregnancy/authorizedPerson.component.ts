@@ -213,7 +213,7 @@ export class AuthorizedPersonComponent implements OnInit {
         this.asignacionTitularSuppvService.createPersonaAutorizada(this.nuevaPersona, this.idSubsidio).subscribe((response) => {  
           this.close();
           this.router.navigate(
-            [`/finalizado/${this.idpersona}/${this.idSubsidio}`]      
+            [`/gestionFormularioSubsidio/finalizado/${this.idpersona}/${this.idSubsidio}`]      
           );
         });
         this.formularioEnviado = true;
@@ -228,7 +228,7 @@ export class AuthorizedPersonComponent implements OnInit {
       this.asignacionTitularSuppvService.createAsignacionTitularSuppv(this.asignacionTitularSuppvDTO).subscribe((response) => {    
         this.close();
         this.router.navigate(
-          [`/finalizado/${this.idpersona}/${this.idSubsidio}`]      
+          [`/gestionFormularioSubsidio/finalizado/${this.idpersona}/${this.idSubsidio}`]      
         );
       });
       this.formularioEnviado = true;
@@ -245,7 +245,7 @@ export class AuthorizedPersonComponent implements OnInit {
     this.subsidioService.anularSubsidio(this.subsidio).subscribe((response) => {
       this.close();
       this.router.navigate(
-        [`/beneficiario`]      
+        [`/gestionFormularioSubsidio`]      
       );
       Swal.fire('Correcto', 'Se anuló el registro', 'success');
     });

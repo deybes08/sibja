@@ -134,7 +134,7 @@
                                                                 >
                                                                     <nz-option
                                                                     *ngFor="let item of establecimientos"
-                                                                    [nzLabel]="item.nombreCentroSalud"
+                                                                    [nzLabel]="item.nombreCentroSalud + ' [' + item.municipio.descripcion+']'"
                                                                     [nzValue]="item.idCentroSalud"
                                                                     ></nz-option>
                                                             </nz-select>
@@ -161,7 +161,7 @@
                                                 </div>
 
                                                 <div class="row">
-                                                    <div class="col-md-2">                                                        
+                                                    <div class="col-md-2" [hidden] = "true">                                                        
                                                         <label>Control Externo:</label><br>
                                                         <label class="switch">
                                                             <input type="checkbox" [(ngModel)]="externo">

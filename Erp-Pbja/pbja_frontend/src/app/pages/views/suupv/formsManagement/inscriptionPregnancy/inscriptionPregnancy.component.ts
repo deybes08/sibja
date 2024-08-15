@@ -21,7 +21,6 @@ import { NgForm } from '@angular/forms';
 export class InscriptionPregnancyComponent implements OnInit {
 
   tituloPanel: string = "Habilitación Embarazo";
-  url: string = "/registroControlPaquete";
   urlVolver: any = '/administradorSuppv';
   embarazo: EmbarazoDTO = new EmbarazoDTO();
   verCronograma: boolean = false;
@@ -40,6 +39,7 @@ export class InscriptionPregnancyComponent implements OnInit {
   tiposEmbarazos: TipoEmbarazo[] = [];
   formHabilitacionActivo=true;
   tituloReporte: string = 'DATOS DE LA BENEFICIARIA';
+  nroPaq: number = 0;
 
   formularioEnviado = false;
 
@@ -131,6 +131,29 @@ export class InscriptionPregnancyComponent implements OnInit {
     });    
   }
 
+  agregarCrononogramaPaqueteWARA(){
+    this.cronograma = [];
+
+    this.cronogramaGestacionalService.getCronogramaxTipo(this.fechaControl, this.embarazo.fechaUltimaMenstruacion, 'SEMANAL').subscribe((response) => {
+      if(response.codigo==1){
+        for (let p = 0; p < response.cronogramaGestacional.length; p++) {
+          if(Number(this.nroPaq) === response.cronogramaGestacional[p].nroPaquete){
+            response.cronogramaGestacional[p].fechaControl = this.fechaControl;
+          }else{
+            response.cronogramaGestacional[p].fechaControl = null;
+          }
+        }
+        this.cronograma = response.cronogramaGestacional; 
+        this.embarazo.idTipoEdadGestacional=response.tipoEdadGestacional;
+        this.verCronograma = true;
+        this.formHabilitacionActivo=false;
+      }else{
+        Swal.fire('Alerta!', response.mensaje, 'warning');
+      }
+
+    });
+  }
+
   elegirEmbarazo(item) {
     this.embarazo = item;
     this.embarazo.idCorresponsabilidad = item.id;
@@ -189,7 +212,8 @@ export class InscriptionPregnancyComponent implements OnInit {
       if(!this.verificaFechas()){
         Swal.fire('Atención', 'La fecha de último parto no puede ser mayor a la fecha de última menstruación', 'warning');
       }else{
-        this.generarCronograma();  
+        //this.generarCronograma();  
+        this.agregarCrononogramaPaqueteWARA();
       }
     }
   }
@@ -212,7 +236,7 @@ export class InscriptionPregnancyComponent implements OnInit {
             } 
             if(i==(this.cronograma.length-1)){
               this.router.navigate(
-                [`/registroControlPaquete/${this.idpersona}/${response.subsidio.idSubsidio}/${response.controlSubsidio.idControlSubsidio}`]
+                [`/gestionFormularioSubsidio/registroControlPaquete/${this.idpersona}/${response.subsidio.idSubsidio}/${response.controlSubsidio.idControlSubsidio}`]
               );  
             }
           }

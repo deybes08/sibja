@@ -191,7 +191,8 @@
                                                 
                                                 <div class="row">
                                                     <div class="col-md-4">
-                                                        <div class="form-group">                                                    
+                                                        <div class="form-group">   
+                                                            <label for="genero">Fecha de Control:</label>                                                 
                                                             <input 
                                                                 type="date" 
                                                                 [(ngModel)]="fechaControl" 
@@ -199,6 +200,21 @@
                                                                 class="form-control"
                                                                 [disabled]="!formHabilitacionActivo"  
                                                             >
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="form-group">   
+                                                            <label for="genero">Nro Paquete:</label>                                                 
+                                                            <select 
+                                                            class="form-control" 
+                                                            name="nroPaq"                                                             
+                                                            [(ngModel)]="nroPaq"                                                                                                       
+                                                            required>
+                                                                <option value="1">1er Paq</option>
+                                                                <option value="2">2do Paq</option>
+                                                                <option value="3">3er Paq</option>
+                                                                <option value="4">4to Paq</option>
+                                                            </select>
                                                         </div>
                                                     </div>
                                                     <div class="col-md-8 text-right">
