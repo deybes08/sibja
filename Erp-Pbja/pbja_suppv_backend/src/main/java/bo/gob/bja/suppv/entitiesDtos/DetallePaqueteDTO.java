@@ -15,4 +15,5 @@ public class DetallePaqueteDTO {
     private String puntoDistribucion;
     private String fechaEntrega;
     private String horaEntrega;
+    private Boolean entregaBrigada;
 }

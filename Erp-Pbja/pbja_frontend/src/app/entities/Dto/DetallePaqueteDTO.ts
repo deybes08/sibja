@@ -8,4 +8,5 @@ export class DetallePaqueteDTO {
     puntoDistribucion: string;
     fechaEntrega: string;
     horaEntrega: string;
+    entregaBrigada: boolean;
 }

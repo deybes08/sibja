@@ -1148,9 +1148,14 @@
                         <td>{{item.horaEntrega}}</td>
                         <td>{{item.puntoDistribucion}}</td>
                         <td
-                        *ngIf="item.estado === 'ENTREGADO'"
+                        *ngIf="item.estado === 'ENTREGADO' && item.entregaBrigada"
                         class="text-center align-middle font-weight-bold text-white bg-lime">
-                            {{item.estado}}
+                            {{item.estado + ' EN BRIGADA'}}
+                        </td>
+                        <td
+                        *ngIf="item.estado === 'ENTREGADO' && !item.entregaBrigada"
+                        class="text-center align-middle font-weight-bold text-white bg-lime">
+                            {{item.estado + ' EN DESPACHO'}}
                         </td>
                         <td
                         *ngIf="item.estado === 'ACTIVO'"

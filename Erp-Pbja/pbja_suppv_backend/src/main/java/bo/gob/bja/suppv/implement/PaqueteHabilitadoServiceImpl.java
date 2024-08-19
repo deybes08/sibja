@@ -95,6 +95,7 @@ public class PaqueteHabilitadoServiceImpl implements IPaqueteHabilitadoService {
             paqueteHabilitado.setPuntoDistribucion(objeto[5].toString());
             paqueteHabilitado.setFechaEntrega(objeto[6].toString());
             paqueteHabilitado.setHoraEntrega(objeto[7].toString());
+            paqueteHabilitado.setEntregaBrigada(Boolean.parseBoolean(objeto[8].toString()));
 
             paquetesHabilitados.add(paqueteHabilitado);
         }
