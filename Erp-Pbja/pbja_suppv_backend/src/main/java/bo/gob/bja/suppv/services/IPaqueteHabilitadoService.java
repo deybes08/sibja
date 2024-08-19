@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 import bo.gob.bja.suppv.entities.PaqueteHabilitado;
+import bo.gob.bja.suppv.entitiesDtos.DetallePaqueteDTO;
 import bo.gob.bja.suppv.entitiesDtos.PackageToActivateDTO;
 
 public interface IPaqueteHabilitadoService {
@@ -23,4 +24,8 @@ public interface IPaqueteHabilitadoService {
     public List<PackageToActivateDTO> getAllPackageToActive(LocalDate fechaInicial, LocalDate fechaFinal);
 
     public PaqueteHabilitado getFechaUltimoPaquete(Long idSubsidio);
+
+    public List<DetallePaqueteDTO> getDetallePaquetesHabilitados(Long idSubsidio);
+
+    public List<PaqueteHabilitado> verificarPaqueteHabilitado(Long idSubsidio, Integer nroPaquete);
 }
