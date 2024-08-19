@@ -29,6 +29,7 @@ import { ReporteTicketService } from '../reporte/reporte-ticket.service';
 import { TipoAreaService } from '../tipo-area/tipo-area.service';
 import { JacobitusDTO } from '../../../../entities/suppv/jacobitusDTO';
 import { NgForm } from '@angular/forms';
+import { DetallePaqueteDTO } from '../../../../entities/Dto/DetallePaqueteDTO';
 
 @Component({
   selector: 'app-detalle-subsidio',
@@ -85,6 +86,7 @@ export class DetalleSubsidioComponent implements OnInit {
   cargandoDataBeneficiario:boolean=false;
   cargandoDataSubsidio:boolean=false;
   paqueteMigradoData:any={};
+  paquetesHabilitados: DetallePaqueteDTO[];
 
   /*firma digital */
   firmaHabilitada:number;
@@ -542,4 +544,16 @@ export class DetalleSubsidioComponent implements OnInit {
     }
   }
 
+  getDetallePaquetes() {
+    this.cargandoReporte = true;
+    this.paqueteHabilitadoService.getDetallePaqueteHabilitado(this.idSubsidio).subscribe((response) => {
+      this.paquetesHabilitados = response;
+      this.cargandoReporte = false;
+    });
+  }
+
+  openModalDetalle(dataSubsidio) {
+      this.ngModal.open(dataSubsidio, this.modalOptionsPdf);
+      this.getDetallePaquetes();
+  }
 }

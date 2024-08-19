@@ -7,6 +7,7 @@ import { environment } from './../../../../../environments/environment';
 import { PaqueteHabilitado } from '../../../../entities/suppv/paqueteHabilitado';
 import { PaqueteHabilitadoDTO } from '../../../../entities/suppv/paqueteHabilitadoDTO';
 import { Router } from '@angular/router';
+import { DetallePaqueteDTO } from '../../../../entities/Dto/DetallePaqueteDTO';
 
 @Injectable({
   providedIn: 'root'
@@ -17,6 +18,10 @@ export class PaqueteHabilitadoService {
   private hostServicioSedem = `${environment.hostServicioSedem}/api/v1/paqueteHabilitado`;
 
   constructor(private http: HttpClient, private router: Router) { }
+
+  getDetallePaqueteHabilitado(idSubsidio: number): Observable<DetallePaqueteDTO[]> {
+    return this.http.get<DetallePaqueteDTO[]>(`${this.host}/detalle/${idSubsidio}`);
+  }
 
   getAllPaqueteHabilitado(): Observable<PaqueteHabilitado[]> {
     return this.http.get<PaqueteHabilitado[]>(this.host);
