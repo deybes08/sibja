@@ -53,4 +53,19 @@ public interface IAsignacionTitularSuppvDao extends JpaRepository<AsignacionTitu
                         + "	and ats.estado", nativeQuery = true)
         AsignacionTitularSuppv findTitularAsignadoRegistrado(Long idPersona, Long idSubsidio);
 
+        @Query(value = "select \n"
+                        + "	ats.*, concat(p.nro_documento, p.complemento) \n"
+                        + "from \n"
+                        + "	subsidio.asignacion_titular_suppv ats \n"
+                        + "inner join nucleo_bono.titular t on \n"
+                        + "	t.id_titular = ats.id_titular \n"
+                        + "inner join nucleo.persona p on \n"
+                        + "	p.idpersona = t.idpersona \n"
+                        + "inner join subsidio.subsidio s on \n"
+                        + "	s.id_subsidio = ats.id_subsidio \n"
+                        + "where \n"
+                        + "	concat(p.nro_documento, p.complemento) = :nroDocumento \n"
+                        + "	and ats.id_subsidio = :idSubsidio \n"
+                        + "	and ats.estado", nativeQuery = true)
+        AsignacionTitularSuppv findNuevaTitularAsignadoRegistrado(String nroDocumento, Long idSubsidio);
 }

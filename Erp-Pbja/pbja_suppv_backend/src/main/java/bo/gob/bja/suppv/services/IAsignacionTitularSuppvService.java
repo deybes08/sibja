@@ -13,4 +13,6 @@ public interface IAsignacionTitularSuppvService {
     public List<AsignacionTitularSuppv> listarAnterioresTitulares(Long id);
 
     public AsignacionTitularSuppv findTitularAsignadoRegistrado(Long idPersona, Long idSubsidio);
+
+    public AsignacionTitularSuppv findNuevaTitularAsignadoRegistrado(String nroDocumento, Long idSubsidio);
 }

@@ -36,4 +36,9 @@ public class AsignacionTitularSuppvServiceImpl implements IAsignacionTitularSupp
     public AsignacionTitularSuppv findTitularAsignadoRegistrado(Long idPersona, Long idSubsidio) {
         return asignacionTitularSuppvDao.findTitularAsignadoRegistrado(idPersona, idSubsidio);
     }
+
+    @Override
+    public AsignacionTitularSuppv findNuevaTitularAsignadoRegistrado(String nroDocumento, Long idSubsidio) {
+        return asignacionTitularSuppvDao.findNuevaTitularAsignadoRegistrado(nroDocumento, idSubsidio);
+    }
 }
