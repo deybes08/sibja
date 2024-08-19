@@ -49,44 +49,55 @@ public class AsignacionTitularSuppvRestCtrl {
 
         Map<String, Object> response = new HashMap<>();
         if (cambiosPermitidos(asignacionTitularSuppvDTO.getIdSubsidio())) {
-            AsignacionTitularSuppv asignacionTitularSuppvNew = null;
-            try {
-                Subsidio subsidio = subsidioService.findById(asignacionTitularSuppvDTO.getIdSubsidio());
 
-                Titular titularNew = null;
-                Titular titularRegistered = titularService.findTitularAssigned(asignacionTitularSuppvDTO.getIdPersona());
+            AsignacionTitularSuppv asignacionTitularRegistrado = asignacionTitularSuppvService.findTitularAsignadoRegistrado(asignacionTitularSuppvDTO.getIdPersona(), asignacionTitularSuppvDTO.getIdSubsidio());
 
-                AsignacionTitularSuppv asignacionTitularSuppv = new AsignacionTitularSuppv();
+            if(asignacionTitularRegistrado==null) {
 
-                if (titularRegistered == null) {
-                    Persona persona = personaService.findById(asignacionTitularSuppvDTO.getIdPersona());
-                    Titular titular = new Titular();
-                    titular.setPersona(persona);
-                    titularNew = titularService.save(titular);
-                    asignacionTitularSuppv.setTitular(titularNew);
-                } else {
-                    asignacionTitularSuppv.setTitular(titularRegistered);
+                AsignacionTitularSuppv asignacionTitularSuppvNew = null;
+                try {
+                    Subsidio subsidio = subsidioService.findById(asignacionTitularSuppvDTO.getIdSubsidio());
+    
+                    Titular titularNew = null;
+                    Titular titularRegistered = titularService.findTitularAssigned(asignacionTitularSuppvDTO.getIdPersona());
+    
+                    AsignacionTitularSuppv asignacionTitularSuppv = new AsignacionTitularSuppv();
+    
+                    if (titularRegistered == null) {
+                        Persona persona = personaService.findById(asignacionTitularSuppvDTO.getIdPersona());
+                        Titular titular = new Titular();
+                        titular.setPersona(persona);
+    
+                        titularNew = titularService.save(titular);
+                        asignacionTitularSuppv.setTitular(titularNew);
+                    } else {
+                        asignacionTitularSuppv.setTitular(titularRegistered);
+                    }
+    
+                    AsignacionTitularSuppv titulares = asignacionTitularSuppvService.findAsignacionTitularSuppvByIdSubsidio(asignacionTitularSuppvDTO.getIdSubsidio());
+                    if (titulares != null) {
+                        titulares.setEstado(Boolean.FALSE);
+                        asignacionTitularSuppvService.save(titulares);
+                    }
+    
+                    asignacionTitularSuppv.setEstado(Boolean.TRUE);
+                    asignacionTitularSuppv.setSubsidio(subsidio);
+    
+                    asignacionTitularSuppvNew = asignacionTitularSuppvService.save(asignacionTitularSuppv);
+    
+                } catch (DataAccessException e) {
+                    response.put("mensaje", "Error al realizar la consulta en la base de datos ");
+                    response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+                    return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
                 }
-
-                AsignacionTitularSuppv titulares = asignacionTitularSuppvService.findAsignacionTitularSuppvByIdSubsidio(asignacionTitularSuppvDTO.getIdSubsidio());
-                if (titulares != null) {
-                    titulares.setEstado(Boolean.FALSE);
-                    asignacionTitularSuppvService.save(titulares);
-                }
-
-                asignacionTitularSuppv.setEstado(Boolean.TRUE);
-                asignacionTitularSuppv.setSubsidio(subsidio);
-
-                asignacionTitularSuppvNew = asignacionTitularSuppvService.save(asignacionTitularSuppv);
-
-            } catch (DataAccessException e) {
-                response.put("mensaje", "Error al realizar la consulta en la base de datos ");
-                response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-                return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+                response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
+                response.put("asignacionTitularSuppv", asignacionTitularSuppvNew);
+                return new ResponseEntity<>(response, HttpStatus.CREATED);
+            } else {
+                response.put("mensaje", "La persona ya se encuentra registrado como su persona autorizado");
+                response.put("asignacionTitularSuppv", asignacionTitularRegistrado);
+                return new ResponseEntity<>(response, HttpStatus.CREATED);
             }
-            response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
-            response.put("asignacionTitularSuppv", asignacionTitularSuppvNew);
-            return new ResponseEntity<>(response, HttpStatus.CREATED);
         } else {
             response.put("mensaje", "La consulta no es permitida");
             return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);

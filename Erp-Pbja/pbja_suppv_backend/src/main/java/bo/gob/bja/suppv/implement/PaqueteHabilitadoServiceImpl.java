@@ -10,6 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import bo.gob.bja.suppv.dao.IPaqueteHabilitadoDao;
 import bo.gob.bja.suppv.entities.PaqueteHabilitado;
+import bo.gob.bja.suppv.entitiesDtos.DetallePaqueteDTO;
 import bo.gob.bja.suppv.entitiesDtos.PackageToActivateDTO;
 import bo.gob.bja.suppv.services.IPaqueteHabilitadoService;
 
@@ -77,4 +78,31 @@ public class PaqueteHabilitadoServiceImpl implements IPaqueteHabilitadoService {
         return paqueteHabilitadoDao.getFechaUltimoPaquete(idSubsidio);
     }
 
+    @Override
+    public List<DetallePaqueteDTO> getDetallePaquetesHabilitados(Long idSubsidio) {
+
+        List<Object[]> datos = paqueteHabilitadoDao.getDetallePaquetesHabilitados(idSubsidio);
+        List<DetallePaqueteDTO> paquetesHabilitados = new ArrayList<DetallePaqueteDTO>();
+
+        for (Object[] objeto : datos) {
+            DetallePaqueteDTO paqueteHabilitado = new DetallePaqueteDTO();
+
+            paqueteHabilitado.setEstado(objeto[0].toString());
+            paqueteHabilitado.setIdPaqueteHabilitado(Long.parseLong(objeto[1].toString()));
+            paqueteHabilitado.setArea(objeto[2].toString());
+            paqueteHabilitado.setNumeroPaquete(Integer.parseInt(objeto[3].toString()));
+            paqueteHabilitado.setFechaVigente(LocalDate.parse(objeto[4].toString()));
+            paqueteHabilitado.setPuntoDistribucion(objeto[5].toString());
+            paqueteHabilitado.setFechaEntrega(objeto[6].toString());
+            paqueteHabilitado.setHoraEntrega(objeto[7].toString());
+
+            paquetesHabilitados.add(paqueteHabilitado);
+        }
+        return paquetesHabilitados;
+    }
+
+    @Override
+    public List<PaqueteHabilitado> verificarPaqueteHabilitado(Long idSubsidio, Integer nroPaquete) {
+        return paqueteHabilitadoDao.verificarPaqueteHabilitado(idSubsidio, nroPaquete);
+    }
 }
