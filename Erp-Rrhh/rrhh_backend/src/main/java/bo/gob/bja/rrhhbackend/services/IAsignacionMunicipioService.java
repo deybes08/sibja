@@ -2,6 +2,8 @@ package bo.gob.bja.rrhhbackend.services;
 
 import java.util.List;
 
+import bo.gob.bja.rrhhbackend.dto.BirtDayEmpleadoDTO;
+import bo.gob.bja.rrhhbackend.dto.MunicipioAsignadoDTO;
 import bo.gob.bja.rrhhbackend.entities.AsignacionMunicipio;
 
 public interface IAsignacionMunicipioService {
@@ -15,4 +17,6 @@ public interface IAsignacionMunicipioService {
     public void actulaizarItemMunicipio(Long idMunicipio, Long idMemorandum, Long idDetalleOrganigrama);
 
     public List<AsignacionMunicipio> getMunicipiosActivos(Long idMemorandum);
+
+    public List<MunicipioAsignadoDTO> findMunicipiosAsignados(Long idMemorandum);
 }

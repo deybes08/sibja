@@ -36,5 +36,15 @@ public interface IAsignacionMunicipioDao extends JpaRepository<AsignacionMunicip
                         + "where \n"
                         + "am.activo = true \n"
                         + "and am.id_memorandum = :idMemorandum", nativeQuery = true)
-        List<AsignacionMunicipio> getMunicipiosActivos(Long idMemorandum);
+        public List<AsignacionMunicipio> getMunicipiosActivos(Long idMemorandum);
+
+        @Query(value = "select \n"
+                        + "	am.id_memorandum, \n"
+                        + "	am.id_municipio \n"
+                        + "from \n"
+                        + "	rrhh.asignacion_municipio am \n"
+                        + "where \n"
+                        + "	am.activo = true \n"
+                        + "	and am.id_memorandum = :idMemorandum", nativeQuery = true)
+        public List<Object[]> findMunicipiosAsignados(Long idMemorandum);
 }

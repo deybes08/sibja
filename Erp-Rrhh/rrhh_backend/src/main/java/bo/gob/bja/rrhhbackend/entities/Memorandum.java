@@ -19,6 +19,9 @@ import javax.persistence.PreUpdate;
 import javax.persistence.Table;
 import javax.servlet.http.HttpServletRequest;
 
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.web.authentication.WebAuthenticationDetails;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
@@ -27,11 +30,11 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.Data;
 
 @Entity
-@Table(name ="memorandum", schema = "rrhh")
+@Table(name = "memorandum", schema = "rrhh")
 @Data
 @Inheritance(strategy = InheritanceType.JOINED)
-public class Memorandum implements Serializable{
-    
+public class Memorandum implements Serializable {
+
     private static final long serialVersionUID = 1L;
 
     @Id
@@ -53,26 +56,26 @@ public class Memorandum implements Serializable{
     @Column(name = "motivo_finalizacion")
     private String motivoFinalizacion;
 
-    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_tipo_memorandum")
     private TipoMemorandum tipoMemorandum;
 
-    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idpersona")
     private Empleado empleado;
 
-    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_condicion_laboral")
     private CondicionLaboral condicionLaboral;
-    
+
     private Boolean memorandumActivo;
-    
+
     private Boolean cerrado = false;
 
-    /********************AUDITORIA********************************/
+    /******************** AUDITORIA ********************************/
     @Column(columnDefinition = "boolean default true", nullable = false, name = "estado_registro")
     private Boolean estadoRegistro;
     @Column(length = 25, name = "usuario_creacion")
@@ -86,7 +89,7 @@ public class Memorandum implements Serializable{
     private String usuarioModificacion;
     @Column(name = "fecha_modificacion")
     private LocalDateTime fechaModificacion;
-    @Column( length = 40, name = "host_modificacion")
+    @Column(length = 40, name = "host_modificacion")
     private String hostModificacion;
 
     @PrePersist
@@ -101,11 +104,38 @@ public class Memorandum implements Serializable{
     }
 
     @PreUpdate
-    public void preUpdate(){
-        HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.currentRequestAttributes())
-                .getRequest();
+    public void preUpdate() {
         fechaModificacion = LocalDateTime.now();
-        hostModificacion = request.getRemoteHost();
-        usuarioModificacion = request.getUserPrincipal().getName();
+        hostModificacion = obtenerHostRemoto();
+        usuarioModificacion = obtenerUsuarioActual();
+    }
+
+    private String obtenerHostRemoto() {
+
+        // Obtener el contexto de la solicitud actual
+        ServletRequestAttributes attributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
+        if (attributes == null) {
+            return "IP del servidor no disponible";
+        }
+
+        // Obtener los detalles de autenticación desde SecurityContextHolder
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication == null || !(authentication.getDetails() instanceof WebAuthenticationDetails)) {
+            return "IP del servidor no disponible";
+        }
+
+        // Obtener los detalles específicos de la autenticación web
+        WebAuthenticationDetails details = (WebAuthenticationDetails) authentication.getDetails();
+
+        // Obtener la dirección IP del cliente desde los detalles de autenticación
+        return details.getRemoteAddress();
+    }
+
+    private String obtenerUsuarioActual() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication != null) {
+            return authentication.getName(); // Nombre de usuario actual
+        }
+        return "usuario_anonimo"; // Opción por defecto si no se encuentra el usuario actual
     }
 }

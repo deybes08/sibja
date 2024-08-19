@@ -1,5 +1,6 @@
 package bo.gob.bja.rrhhbackend.implement;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -61,5 +62,10 @@ public class MemorandumDesignacionServiceImpl implements IMemorandumDesignacionS
     @Override
     public void actulaizarBaja(Long IdMemorandum) {
         memorandumDesignacionDao.actulaizarBaja(IdMemorandum);
+    }
+
+    @Override
+    public List<MemorandumDesignacion> memorandumsComision(LocalDate fechaFin) {
+        return memorandumDesignacionDao.memorandumsComision(fechaFin);
     }
 }
