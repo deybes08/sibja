@@ -4,7 +4,7 @@ import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { BehaviorSubject, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { default as Swal, default as swal } from 'sweetalert2';
-import { bloquearRetrocesoNavegador } from '../../../../config/constantes';
+import { bloquearRetrocesoNavegador, fecha } from '../../../../config/constantes';
 import { Embarazo } from '../../../../entities/bja/embarazo';
 import { Titular } from '../../../../entities/bja/titular';
 import { Departamento } from '../../../../entities/departamento';
@@ -267,32 +267,38 @@ export class DetalleSubsidioComponent implements OnInit {
 
   guardar(form: NgForm){
     this.paqueteHabilitadoDTO.fechaVigente=this.nuevoPaqueteForm.fechaVigente;
-    this.paqueteHabilitadoDTO.idCentroSalud= this.nuevoPaqueteForm.idCentroSalud;
-    this.paqueteHabilitadoDTO.idPersona=this.idpersona;
-    this.paqueteHabilitadoDTO.idSubsidio= this.idSubsidio;
-    this.paqueteHabilitadoDTO.idParametrica=this.nuevoPaqueteForm.idParametrica;
-    this.paqueteHabilitadoDTO.numeroPaquete= this.paquete.numeroPaquete;
-    this.paqueteHabilitadoDTO.fechaControl= this.nuevoPaqueteForm.fechaControl;
-
-    this.paqueteHabilitadoDTO.idCentroSaludExterno=this.nuevoPaqueteForm.idCentroSaludExterno;
-    if(!this.externo_nuevo){
-      this.paqueteHabilitadoDTO.idCentroSaludExterno=0;
-    }
-
-    if (!this.formularioEnviado) {
-      if(this.firmaHabilitada==0){
-        this.paqueteHabilitadoService.createPaqueteHabilitadoDetalle(this.paqueteHabilitadoDTO).subscribe((response)=>{
-          this.close();
-          this.obtenerPaquete();
-          Swal.fire('Correcto', 'Se registró correctamente', 'success');
-        });
-      }else{
-          this.firmando=true;
-          this.procesoFirma=2;   
+      this.paqueteHabilitadoDTO.idCentroSalud= this.nuevoPaqueteForm.idCentroSalud;
+      this.paqueteHabilitadoDTO.idPersona=this.idpersona;
+      this.paqueteHabilitadoDTO.idSubsidio= this.idSubsidio;
+      this.paqueteHabilitadoDTO.idParametrica=this.nuevoPaqueteForm.idParametrica;
+      this.paqueteHabilitadoDTO.numeroPaquete= this.paquete.numeroPaquete;
+      this.paqueteHabilitadoDTO.fechaControl= this.nuevoPaqueteForm.fechaControl;
+  
+      this.paqueteHabilitadoDTO.idCentroSaludExterno=this.nuevoPaqueteForm.idCentroSaludExterno;
+      if(!this.externo_nuevo){
+        this.paqueteHabilitadoDTO.idCentroSaludExterno=0;
       }
-      this.formularioEnviado = true;
-    }
+  
+      if (!this.formularioEnviado) {
+        if(this.firmaHabilitada==0){
+          this.paqueteHabilitadoService.createPaqueteHabilitadoDetalle(this.paqueteHabilitadoDTO).subscribe((response)=>{
 
+            if(response.codigo == 1) {
+              Swal.fire('Correcto', 'Se registró correctamente', 'success');
+              this.close();
+              this.obtenerPaquete();
+            }
+          },(err) => {
+            Swal.fire('Atención!', err.error.mensaje, 'warning');
+            this.aceptar = true;
+            this.formularioEnviado = false;
+          });
+        }else{
+            this.firmando=true;
+            this.procesoFirma=2;   
+        }
+        this.formularioEnviado = true;
+      }
   }
 
   firmar(){
@@ -347,25 +353,30 @@ export class DetalleSubsidioComponent implements OnInit {
   }
 
   guardarCambios(){
-    this.paqueteHabilitadoDTO.idPaqueteHabilitado= this.paquete.idPaqueteHabilitado;
-    this.paqueteHabilitadoDTO.fechaVigente=this.paquete.fechaVigente;
-    this.paqueteHabilitadoDTO.idCentroSalud= this.paquete.asignacionCentroSalud.centroSalud.idCentroSalud;
-    this.paqueteHabilitadoDTO.idPersona=this.idpersona;
-    this.paqueteHabilitadoDTO.idSubsidio= this.idSubsidio;
-    this.paqueteHabilitadoDTO.idParametrica = this.paquete.tipoArea.idParametrica;
-    this.paqueteHabilitadoDTO.numeroPaquete= this.paquete.numeroPaquete;
-    this.paqueteHabilitadoDTO.fechaControl= this.paquete.controlSubsidio.fechaControl;
+    const fechaActual = new Date();
+    if(this.paqueteHabilitado.fechaControl > fechaActual) {
+      Swal.fire('Alerta!', 'La fecha de control no es válido, ya que es superior a la fecha actual', 'success');
+    } else {
 
-    this.paqueteHabilitadoDTO.idCentroSaludExterno=this.paquete.idCentroSaludExterno;
-    if(!this.externo_editar){
-      this.paqueteHabilitadoDTO.idCentroSaludExterno=0;
+      this.paqueteHabilitadoDTO.idCentroSaludExterno=this.paquete.idCentroSaludExterno;
+      if(!this.externo_editar){
+        this.paqueteHabilitadoDTO.idCentroSaludExterno=0;
+      }
+      this.paqueteHabilitadoDTO.idPaqueteHabilitado= this.paquete.idPaqueteHabilitado;
+      this.paqueteHabilitadoDTO.fechaVigente=this.paquete.fechaVigente;
+      this.paqueteHabilitadoDTO.idCentroSalud= this.paquete.asignacionCentroSalud.centroSalud.idCentroSalud;
+      this.paqueteHabilitadoDTO.idPersona=this.idpersona;
+      this.paqueteHabilitadoDTO.idSubsidio= this.idSubsidio;
+      this.paqueteHabilitadoDTO.idParametrica = this.paquete.tipoArea.idParametrica;
+      this.paqueteHabilitadoDTO.numeroPaquete= this.paquete.numeroPaquete;
+      this.paqueteHabilitadoDTO.fechaControl= this.paquete.controlSubsidio.fechaControl;
+      
+      this.paqueteHabilitadoService.updatePaqueteHabilitado(this.paqueteHabilitadoDTO).subscribe((response)=>{
+        this.close();
+        this.obtenerPaquete();
+        Swal.fire('Correcto', 'Se actualizó correctamente', 'success');
+      });
     }
-
-    this.paqueteHabilitadoService.updatePaqueteHabilitado(this.paqueteHabilitadoDTO).subscribe((response)=>{
-      this.close();
-      this.obtenerPaquete();
-      Swal.fire('Correcto', 'Se actualizó correctamente', 'success');
-    });
   }
 
   getCargarReporte(mPdf,item) {

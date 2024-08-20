@@ -55,7 +55,6 @@ export class PaqueteHabilitadoService {
     return this.http.post<any>(`${this.host}/detalleSubsidio`, paqueteHabilitado).pipe(
       catchError(e => {
         console.log(e.error.mensaje);
-        swal.fire('Error al Crear', e.error.mensaje, 'error');
         return throwError(e);
       })
     );

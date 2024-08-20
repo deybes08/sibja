@@ -1,30 +1,14 @@
 package bo.gob.bja.suppv.controllers;
 
-import bo.gob.bja.suppv.entities.Beneficiario;
-import bo.gob.bja.suppv.entities.Causa;
-import bo.gob.bja.suppv.entities.PaqueteHabilitado;
-import bo.gob.bja.suppv.entities.Subsidio;
-import bo.gob.bja.suppv.entities.SuspencionSubsidio;
-import bo.gob.bja.suppv.entitiesDtos.FormularioDTO;
-import bo.gob.bja.suppv.entitiesDtos.PersonaSedemDto;
-import bo.gob.bja.suppv.entitiesDtos.ResponseSedemPersonaDTO;
-import bo.gob.bja.suppv.services.ICausaService;
-
-import bo.gob.bja.suppv.services.IPaqueteHabilitadoService;
-import bo.gob.bja.suppv.services.ISubsidioService;
-import bo.gob.bja.suppv.services.ISuspencionSubsidioService;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -33,8 +17,15 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import bo.gob.bja.suppv.entities.Causa;
+import bo.gob.bja.suppv.entities.PaqueteHabilitado;
+import bo.gob.bja.suppv.entities.Subsidio;
+import bo.gob.bja.suppv.entities.SuspencionSubsidio;
+import bo.gob.bja.suppv.entitiesDtos.FormularioDTO;
+import bo.gob.bja.suppv.services.ICausaService;
+import bo.gob.bja.suppv.services.IPaqueteHabilitadoService;
+import bo.gob.bja.suppv.services.ISubsidioService;
+import bo.gob.bja.suppv.services.ISuspencionSubsidioService;
 
 @RestController
 @RequestMapping("/api")

@@ -367,56 +367,66 @@ public class PaqueteHabilitadoRestCtrl {
             ControlSubsidio controlSubsidio = new ControlSubsidio();
             PaqueteHabilitado paqueteHabilitado = new PaqueteHabilitado();
 
+            LocalDate fechaSistema = LocalDate.now();
+
             try {
 
-                List<PaqueteHabilitado> paquetesHabilitados = paquetehabilitadoService.verificarPaqueteHabilitado(
-                    paquetehabilitadoDTO.getIdSubsidio(), paquetehabilitadoDTO.getNumeroPaquete());
-                
-                if (paquetesHabilitados.isEmpty()) { 
-
-                    TipoArea tipoArea = tipoAreaService.findById(paquetehabilitadoDTO.getIdParametrica());
-                    Subsidio subsidio = subsidioService.findById(paquetehabilitadoDTO.getIdSubsidio());
-                    AsignacionCentroSalud asignacionCentroSalud = asignacionCentroSaludService.findAsignacionCentroSalud(
-                            usuario.getPersona().getIdpersona(), paquetehabilitadoDTO.getIdCentroSalud());
-    
-                    controlSubsidio.setEstadoRegistro(true);
-                    controlSubsidio.setEstadoControlSubsidio("HABILITADO");
-                    controlSubsidio.setFechaControl(paquetehabilitadoDTO.getFechaControl());
-                    controlSubsidio.setPrimeraHabilitacion(false);
-                    controlSubsidio.setSubsidio(subsidio);
-                    controlSubsidioNew = controlSubsidioService.save(controlSubsidio);
-    
-                    CronogramaGestacional cronogramaGestacional = cronogramaGestacionalService
-                            .findBySubsidioAndNroPaquete(subsidio, paquetehabilitadoDTO.getNumeroPaquete());
-    
-                    paqueteHabilitado.setControlSubsidio(controlSubsidioNew);
-                    paqueteHabilitado.setEstado("ACTIVO");
-                    paqueteHabilitado.setFechaVigente(paquetehabilitadoDTO.getFechaVigente());
-                    paqueteHabilitado.setNumeroPaquete(paquetehabilitadoDTO.getNumeroPaquete());
-                    paqueteHabilitado.setTipoArea(tipoArea);
-                    paqueteHabilitado.setMesGestacion(cronogramaGestacional.getMesGestacion());
-                    paqueteHabilitado.setFechaDesde(cronogramaGestacional.getDesde());
-                    paqueteHabilitado.setFechaHasta(cronogramaGestacional.getHasta());
-                    paqueteHabilitado.setAsignacionCentroSalud(asignacionCentroSalud);
-                    paqueteHabilitado.setIdCentroSaludExterno(paquetehabilitadoDTO.getIdCentroSaludExterno());
-                    paqueteHabilitado.setFirmado(paquetehabilitadoDTO.getFirmado());
-    
-                    paqueteNew = paquetehabilitadoService.save(paqueteHabilitado);
-    
-                    response.put("codigo", 1);
-                    response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
+                if(paquetehabilitadoDTO.getFechaControl().compareTo(fechaSistema) > 0) {
+                    response.put("codigo", 0);
+                    response.put("mensaje", "La fecha de control no puede ser superior a la fecha Actual");
                     response.put("paqueteHabilitado", paqueteNew);
-                    return new ResponseEntity<>(response, HttpStatus.CREATED);
+                    return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
                 } else {
 
-                    PaqueteHabilitado paqueteHabilitadoActual = paquetesHabilitados.get(0);
-
-                    response.put("mensaje", "El pauquete número: " + paqueteHabilitadoActual.getNumeroPaquete()
-                            + " ya se encuentra registrado");
-                    response.put("paqueteHabilitado", paqueteHabilitadoActual);
-                    response.put("codigo", 1);
-                    return new ResponseEntity<>(response, HttpStatus.OK);
-                } 
+                    List<PaqueteHabilitado> paquetesHabilitados = paquetehabilitadoService.verificarPaqueteHabilitado(
+                        paquetehabilitadoDTO.getIdSubsidio(), paquetehabilitadoDTO.getNumeroPaquete());
+                    
+                    if (paquetesHabilitados.isEmpty()) { 
+    
+                        TipoArea tipoArea = tipoAreaService.findById(paquetehabilitadoDTO.getIdParametrica());
+                        Subsidio subsidio = subsidioService.findById(paquetehabilitadoDTO.getIdSubsidio());
+                        AsignacionCentroSalud asignacionCentroSalud = asignacionCentroSaludService.findAsignacionCentroSalud(
+                                usuario.getPersona().getIdpersona(), paquetehabilitadoDTO.getIdCentroSalud());
+        
+                        controlSubsidio.setEstadoRegistro(true);
+                        controlSubsidio.setEstadoControlSubsidio("HABILITADO");
+                        controlSubsidio.setFechaControl(paquetehabilitadoDTO.getFechaControl());
+                        controlSubsidio.setPrimeraHabilitacion(false);
+                        controlSubsidio.setSubsidio(subsidio);
+                        controlSubsidioNew = controlSubsidioService.save(controlSubsidio);
+        
+                        CronogramaGestacional cronogramaGestacional = cronogramaGestacionalService
+                                .findBySubsidioAndNroPaquete(subsidio, paquetehabilitadoDTO.getNumeroPaquete());
+        
+                        paqueteHabilitado.setControlSubsidio(controlSubsidioNew);
+                        paqueteHabilitado.setEstado("ACTIVO");
+                        paqueteHabilitado.setFechaVigente(paquetehabilitadoDTO.getFechaVigente());
+                        paqueteHabilitado.setNumeroPaquete(paquetehabilitadoDTO.getNumeroPaquete());
+                        paqueteHabilitado.setTipoArea(tipoArea);
+                        paqueteHabilitado.setMesGestacion(cronogramaGestacional.getMesGestacion());
+                        paqueteHabilitado.setFechaDesde(cronogramaGestacional.getDesde());
+                        paqueteHabilitado.setFechaHasta(cronogramaGestacional.getHasta());
+                        paqueteHabilitado.setAsignacionCentroSalud(asignacionCentroSalud);
+                        paqueteHabilitado.setIdCentroSaludExterno(paquetehabilitadoDTO.getIdCentroSaludExterno());
+                        paqueteHabilitado.setFirmado(paquetehabilitadoDTO.getFirmado());
+        
+                        paqueteNew = paquetehabilitadoService.save(paqueteHabilitado);
+        
+                        response.put("codigo", 1);
+                        response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
+                        response.put("paqueteHabilitado", paqueteNew);
+                        return new ResponseEntity<>(response, HttpStatus.CREATED);
+                    } else {
+    
+                        PaqueteHabilitado paqueteHabilitadoActual = paquetesHabilitados.get(0);
+    
+                        response.put("mensaje", "El pauquete número: " + paqueteHabilitadoActual.getNumeroPaquete()
+                                + " ya se encuentra registrado");
+                        response.put("paqueteHabilitado", paqueteHabilitadoActual);
+                        response.put("codigo", 1);
+                        return new ResponseEntity<>(response, HttpStatus.OK);
+                    } 
+                }
 
             } catch (DataAccessException e) {
                 response.put("codigo", 0);
