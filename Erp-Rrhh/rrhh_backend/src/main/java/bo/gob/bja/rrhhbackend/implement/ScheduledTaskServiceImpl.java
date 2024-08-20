@@ -8,8 +8,8 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
-import bo.gob.bja.rrhhbackend.dao.IAsignacionMunicipioDao;
 import bo.gob.bja.rrhhbackend.dao.IDocumentoAsignacionDao;
 import bo.gob.bja.rrhhbackend.dao.IItemMunicipioDao;
 import bo.gob.bja.rrhhbackend.dao.IMemorandumDao;
@@ -18,17 +18,13 @@ import bo.gob.bja.rrhhbackend.dao.IOrganigramaDetalleDao;
 import bo.gob.bja.rrhhbackend.dao.IScheduledTaskDao;
 import bo.gob.bja.rrhhbackend.dao.IUnidadOrganizacionalDao;
 import bo.gob.bja.rrhhbackend.dto.MunicipioAsignadoDTO;
-import bo.gob.bja.rrhhbackend.entities.AsignacionMunicipio;
 import bo.gob.bja.rrhhbackend.entities.DocumentoAsignacion;
 import bo.gob.bja.rrhhbackend.entities.Memorandum;
 import bo.gob.bja.rrhhbackend.entities.MemorandumDesignacion;
 import bo.gob.bja.rrhhbackend.entities.OrganigramaDetalle;
-import bo.gob.bja.rrhhbackend.entities.Persona;
 import bo.gob.bja.rrhhbackend.entities.ScheduledTask;
 import bo.gob.bja.rrhhbackend.entities.UnidadOrganizacional;
 import bo.gob.bja.rrhhbackend.services.IAsignacionMunicipioService;
-
-import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class ScheduledTaskServiceImpl {
@@ -46,9 +42,6 @@ public class ScheduledTaskServiceImpl {
     private IDocumentoAsignacionDao documentoAsignacionDao;
 
     @Autowired
-    private IAsignacionMunicipioDao asignacionMunicipiosDao;
-
-    @Autowired
     private IItemMunicipioDao itemMunicipioDao;
 
     @Autowired
@@ -60,9 +53,9 @@ public class ScheduledTaskServiceImpl {
     @Autowired
     private IAsignacionMunicipioService asignacionMunicipiosService;
 
-    //@Scheduled(cron = "0 0 0 * * ?") // Se ejecuta todos los días a la medianoche
+    @Scheduled(cron = "0 0 0 * * ?") // Se ejecuta todos los días a la medianoche
     //@Scheduled(cron = "0 * * * * *") // cada minuto
-    @Scheduled(cron = "0 */2 * * * *") // cada 2 minutos
+    //@Scheduled(cron = "0 */2 * * * *") // cada 2 minutos
     //@Scheduled(cron = "0 */5 * * * *") // cada 5 minutos
     @Transactional
     public void updateScheduledTasks() {
