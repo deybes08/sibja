@@ -1,7 +1,8 @@
 package bo.gob.bja.suppv.services;
 
-import bo.gob.bja.suppv.entities.AsignacionTitularSuppv;
 import java.util.List;
+
+import bo.gob.bja.suppv.entities.AsignacionTitularSuppv;
 
 public interface IAsignacionTitularSuppvService {
 
@@ -11,4 +12,7 @@ public interface IAsignacionTitularSuppvService {
 
     public List<AsignacionTitularSuppv> listarAnterioresTitulares(Long id);
 
+    public AsignacionTitularSuppv findTitularAsignadoRegistrado(Long idPersona, Long idSubsidio);
+
+    public AsignacionTitularSuppv findNuevaTitularAsignadoRegistrado(String nroDocumento, Long idSubsidio);
 }

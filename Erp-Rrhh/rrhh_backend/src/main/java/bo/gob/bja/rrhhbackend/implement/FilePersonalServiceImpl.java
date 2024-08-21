@@ -1,8 +1,6 @@
 package bo.gob.bja.rrhhbackend.implement;
 
 import java.util.List;
-import java.time.LocalDate;
-import java.time.LocalTime;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

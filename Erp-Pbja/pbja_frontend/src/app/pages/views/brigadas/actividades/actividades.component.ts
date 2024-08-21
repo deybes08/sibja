@@ -64,7 +64,7 @@ export class ActividadesComponent implements OnInit {
   reporteUrl:string;
   cargando:boolean;
 
-  /*******Para paginador*******/
+  /*TODO Para paginador*******/
   itemsPage: number;
   currenPage: number;
   totalElements: number;
@@ -77,7 +77,7 @@ export class ActividadesComponent implements OnInit {
   estado: string;
   pageSize: number;
   total: number = 0;
-  /*****************************/
+  /* Fin paginador */
 
   constructor(
     private ngModal: NgbModal,
@@ -113,7 +113,6 @@ export class ActividadesComponent implements OnInit {
     this.getAllTipoActivityEnable();
     this.getAllTipoActivityEnableEdith();
     this.parameterBrigade.mes = '*';
-    this.listarActividades();
   }
 
   getAllGestion() {
@@ -169,20 +168,10 @@ export class ActividadesComponent implements OnInit {
       this.departamentos = data.departamentos;
       if (this.departamentos.length != 0) {
         this.parameterBrigade.departamento = this.departamentos[0];
+        this.listarActividades();
       }
     });
   }
-  
-  /*async getAllDepartamento() {
-    await this.departamentoServices
-      .getAllDepartamentosActivosReporte()
-      .subscribe((response) => {
-        this.departamentos = response;
-        if (this.departamentos.length != 0) {
-          this.parameterBrigade.departamento = this.departamentos[0];
-        }
-      });
-  }*/
 
   getAllMunicipios(id: number) {
     this.municipiosServices

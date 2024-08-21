@@ -85,6 +85,11 @@ public class MemorandumDesignacionRestCtrl {
         return memorandumDesignacionService.findAll();
     }
 
+    @GetMapping("/memorandumDesignacion/comisiones/{fechaFin}")
+    public List<MemorandumDesignacion> listComisionesActivos(@PathVariable String fechaFin) {
+        return memorandumDesignacionService.memorandumsComision(LocalDate.parse(fechaFin));
+    }
+
     @GetMapping("/memorandumDesignacion/municipiosActivos/{idMemorandum}")
     public List<AsignacionMunicipio> findMunicipiosActivos(@PathVariable Long idMemorandum) {
         return asignacionMunicipioService.getMunicipiosActivos(idMemorandum);

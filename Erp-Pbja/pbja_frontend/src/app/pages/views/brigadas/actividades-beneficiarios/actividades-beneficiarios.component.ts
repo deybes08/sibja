@@ -107,7 +107,7 @@ export class ActividadesBeneficiariosComponent implements OnInit {
       } else if( response.status == 406) {
         Swal.fire('Alerta', response.mensaje, 'warning');
       } else {
-        Swal.fire('Ocurrio un error', `<b>Contrato</b> : ${response.mensaje}`, 'error');
+        Swal.fire('Ocurrio un error', `: ${response.mensaje}`, 'error');
       }
     },(err) => {
       Swal.fire('Atención!', err.error.mensaje, 'warning');

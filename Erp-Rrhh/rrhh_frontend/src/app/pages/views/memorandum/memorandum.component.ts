@@ -736,7 +736,7 @@ export class MemorandumComponent implements OnInit {
               });
             });
           } else {
-            swal.fire('La baja fue exitosa!', `${response.mensaje}`, 'success');
+            swal.fire('La baja fue exitosa!', `${response.error}`, 'success');
             this.getMemorandumsDesignacion(this.filePersonal.idFilePersonal);
             this.close();
           }
