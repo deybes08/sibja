@@ -464,7 +464,7 @@ public interface IPersonaDao extends JpaRepository<Persona, Long> {
 			+ "inner join BJACENTRAL.dbo.Municipios mun on es.IdMunicipio = mun.Id and mun.EstadoRegistro !=2 \n"
 			+ "inner join BJACENTRAL.dbo.Provincias prov on mun.IdProvincia = prov.Id and prov.EstadoRegistro !=2 \n"
 			+ "inner join BJACENTRAL.dbo.Departamentos dep on prov.IdDepartamento = dep.Id and dep.EstadoRegistro !=2 \n"
-			+ "where m.DocumentoIdentidad  like concat('%',replace(:busqueda, ' ', '%'),'%') \n"
+			+ "where m.DocumentoIdentidad  = :busqueda \n"
 			+ "and m.EstadoRegistro !=2 and not m.CodigoUnico is null \n"
 			+ "union all \n"
 			+ "select cast(coalesce(t.Id,null,0) as bigint) as Id, cast(coalesce(t.NombreCompleto,null,'') as text) as NombreCompleto, cast(coalesce(t.DocumentoIdentidad,null,'') as text) as DocumentoIdentidad, \n"
@@ -493,7 +493,7 @@ public interface IPersonaDao extends JpaRepository<Persona, Long> {
 			+ "inner join BJACENTRAL.dbo.Municipios mun on es.IdMunicipio = mun.Id and mun.EstadoRegistro !=2 \n"
 			+ "inner join BJACENTRAL.dbo.Provincias prov on mun.IdProvincia = prov.Id and prov.EstadoRegistro !=2 \n"
 			+ "inner join BJACENTRAL.dbo.Departamentos dep on prov.IdDepartamento = dep.Id and dep.EstadoRegistro !=2 \n"
-			+ "where t.DocumentoIdentidad  like concat('%',replace(:busqueda, ' ', '%'),'%') \n"
+			+ "where t.DocumentoIdentidad  = :busqueda \n"
 			+ "and t.EstadoRegistro !=2 and not t.CodigoUnico is null and t.Sexo = 'F'", nativeQuery = true)
 	Persona findByPersonaBancarizacion(String busqueda);
 
