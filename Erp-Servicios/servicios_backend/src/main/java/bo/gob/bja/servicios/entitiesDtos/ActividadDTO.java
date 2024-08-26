@@ -17,4 +17,5 @@ public class ActividadDTO implements Serializable {
     private String codigo_municipio;
     private LocalDate fecha_brigada;
     private Integer total_beneficiarias;
+    private String tipo_brigada;
 }

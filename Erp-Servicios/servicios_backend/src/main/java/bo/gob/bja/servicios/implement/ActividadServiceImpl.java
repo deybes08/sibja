@@ -40,6 +40,7 @@ public class ActividadServiceImpl implements IActividadService {
             actividad.setCodigo_municipio(objeto[8].toString());
 
             actividad.setTotal_beneficiarias(Integer.valueOf(objeto[9].toString()));
+            actividad.setTipo_brigada(objeto[10].toString());
 
             actividades.add(actividad);
         }
