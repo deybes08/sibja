@@ -81,6 +81,7 @@
                         <th>Desde</th>
                         <th>Hasta</th>
                         <th>Estado</th>
+                        <th>Tipo brigada</th>
                         <th>Opciones</th>
                     </tr>
                 </thead>
@@ -98,6 +99,16 @@
                             <span class="badge badge-warning" *ngIf="item.estadoActividad=='PENDIENTE'">{{item.estadoActividad}}</span>
                             <span class="badge badge-success" *ngIf="item.estadoActividad=='FINALIZADO'">{{item.estadoActividad}}</span>
                             <span class="badge badge-danger" *ngIf="item.estadoActividad=='ANULADO'">{{item.estadoActividad}}</span>
+                        </td>
+                        <td
+                        *ngIf="item.tipoArea.descripcion === 'URBANO'"
+                        class="text-center align-middle font-weight-bold text-white bg-lime">
+                            {{item.tipoArea.descripcion}}
+                        </td>
+                        <td
+                        *ngIf="item.tipoArea.descripcion === 'RURAL'"
+                        class="text-center align-middle font-weight-bold text-white bg-purple">
+                            {{item.tipoArea.descripcion}}
                         </td>
                         <td class="text-center">
                             <a 
@@ -329,7 +340,30 @@
                             Campo requerido
                             </strong>
                         </div>
-                    </div>                     
+                    </div>  
+                    <div class="form-group">
+                        <label>Tipo Paquete:</label>
+                        <select 
+                            [compareWith]="compararTipoArea" 
+                            class="form-control small p-l-5 p-r-5" 
+                            name="tipoArea"
+                            [(ngModel)]="actividad.tipoArea" 
+                            #tArea="ngModel"
+                            [ngClass]="{'is-invalid animated shake': tArea?.errors && (tArea?.touched || tArea?.dirty), 'is-valid':tArea?.valid}"
+                            required>
+                                <option 
+                                *ngFor="let item of tipoAreas" 
+                                [ngValue]="item">
+                                    {{item.descripcion}}
+                                </option>
+                        </select>
+
+                        <div class="invalid-feedback">
+                            <strong *ngIf="tArea?.errors?.required">
+                            Campo requerido
+                            </strong>
+                        </div>
+                    </div>                   
                 </div>
             </div>
         </form>

@@ -15,6 +15,8 @@ import { ParameterBrigade } from "../../../../entities/Parametros/ParameterBriga
 import { TipoActividadService } from "../../services/tipo-actividad/tipo-actividad.service";
 import { TipoActividad } from "../../../../entities/brigadas/TipoActividad";
 import { UsuarioService } from "../../usuario/usuario.service";
+import { TipoAreaService } from "../../suupv/tipo-area/tipo-area.service";
+import { TipoArea } from "../../../../entities/suppv/TipoArea";
 
 @Component({
   selector: "app-actividades",
@@ -63,6 +65,7 @@ export class ActividadesComponent implements OnInit {
   tipo:string;
   reporteUrl:string;
   cargando:boolean;
+  tipoAreas: TipoArea[];
 
   /*TODO Para paginador*******/
   itemsPage: number;
@@ -85,7 +88,8 @@ export class ActividadesComponent implements OnInit {
     private usuarioService: UsuarioService,
     private actividadService: ActividadService,
     private gestionService: GestionService,
-    private tipoActividadService: TipoActividadService
+    private tipoActividadService: TipoActividadService,
+    private tipoAreaService: TipoAreaService
   ) {
     this.modalOptionsPDF = {
       backdrop: "static",
@@ -112,6 +116,7 @@ export class ActividadesComponent implements OnInit {
     this.getAllGestion();
     this.getAllTipoActivityEnable();
     this.getAllTipoActivityEnableEdith();
+    this.getTipoAreaActivos();
     this.parameterBrigade.mes = '*';
   }
 
@@ -194,6 +199,12 @@ export class ActividadesComponent implements OnInit {
   }
 
   compararTipoActividad(o1: TipoActividad, o2: TipoActividad): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idParametrica === o2.idParametrica;
+  }
+
+  compararTipoArea(o1: TipoArea, o2: TipoArea): boolean {
     return o1 === null || o2 === null || o1 === undefined || o2 === undefined
       ? false
       : o1.idParametrica === o2.idParametrica;
@@ -300,6 +311,13 @@ export class ActividadesComponent implements OnInit {
   verActividad(mActividad, item) {
     this.actividad = item;
     this.ngModal.open(mActividad, this.modalOptions);
+  }
+
+  getTipoAreaActivos() {
+    this.tipoAreas = [];
+    this.tipoAreaService.getAllTipoAreaActivos().subscribe((response) => {
+      this.tipoAreas = response;
+    });
   }
 
   getCargarReporte(mPdf, item, tipo:string){

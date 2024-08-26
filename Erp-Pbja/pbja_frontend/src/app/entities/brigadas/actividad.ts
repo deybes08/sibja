@@ -1,5 +1,6 @@
 import { Gestion } from "../bja/Gestion";
 import { Municipio } from "../municipio";
+import { TipoArea } from "../suppv/TipoArea";
 
 export class Actividad {
   idActividad: number;
@@ -13,5 +14,6 @@ export class Actividad {
   observacion:string;
   estadoActividad: string;
   gestion: Gestion;
+  tipoArea: TipoArea;
 }
   

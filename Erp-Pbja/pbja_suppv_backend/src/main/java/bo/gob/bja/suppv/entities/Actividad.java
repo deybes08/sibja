@@ -57,6 +57,11 @@ public class Actividad implements Serializable{
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_parametrica")
     private TipoActividad tipoActividad; 
+
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_parametrica_area")
+    private TipoArea tipoArea; 
     
     /**
      * ******************AUDITORIA*******************************

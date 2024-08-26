@@ -49,8 +49,6 @@ public class ActividadBeneficiariaRestCtrl {
 
         ActividadBeneficiaria actividadBeneficiariaExist = actividadBeneficiariaService.findByPersonaIdpersonaAndActividadIdActividad(actividadBeneficiaria.getIdPersona(), actividadBeneficiaria.getActividad().getIdActividad());
         
-        
-        
         if(actividadBeneficiariaExist == null) {
             nuevoActividadBeneficiaria.setActividad(actividadBeneficiaria.getActividad());
             nuevoActividadBeneficiaria.setPersona(persona);
