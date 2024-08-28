@@ -35,21 +35,21 @@
                                     <button
                                         *ngIf="subsidio.estadoSubsidio=='ACTIVO'"
                                         class="btn btn-default mr-1"
-                                        title="Finalizar"
+                                        title="Graduación"
                                         (click)="finalizarSubsidio(mFinalizar)"
                                         >
                                         <i class="fa fa-stop-circle"> 
-                                            <span class="d-none d-lg-inline ml-1">Graduación</span>
+                                            <span class="d-none d-lg-inline ml-1"></span>
                                         </i>
                                     </button>
                                     <button
                                         *ngIf="subsidio.estadoSubsidio=='ACTIVO'"
                                         class="btn btn-default mr-1"
-                                        title="Suspender"
+                                        title="Causales de Bja"
                                         (click)="suspenderSubsidio(mSuspender)"
                                         >
                                         <i class="fa fa-power-off"> 
-                                            <span class="d-none d-lg-inline ml-1">Causales de Baja</span>
+                                            <span class="d-none d-lg-inline ml-1"></span>
                                         </i>
                                     </button>
                                     <button
@@ -58,7 +58,7 @@
                                         (click)="openModalDetalle(dataSubsidio)"
                                         >
                                         <i class="fa fa-address-card"> 
-                                            <span class="d-none d-lg-inline ml-1">Detalle de subsidio</span>
+                                            <span class="d-none d-lg-inline ml-1"></span>
                                         </i>
                                     </button>
                                     <button
@@ -67,7 +67,7 @@
                                         (click)="getDetalleSubsidioReporte(detallePdf, subsidio.idSubsidio)"
                                         >
                                         <i class="fa fa-print"> 
-                                            <span class="d-none d-lg-inline ml-1">Imprimir</span>
+                                            <span class="d-none d-lg-inline ml-1"></span>
                                         </i>
                                     </button>
                                 </div>
