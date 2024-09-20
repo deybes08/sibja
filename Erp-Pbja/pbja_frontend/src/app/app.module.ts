@@ -113,6 +113,7 @@ import { RegistrationControlPackageComponent } from './pages/views/suupv/formsMa
 import { AuthorizedPersonComponent } from './pages/views/suupv/formsManagement/inscriptionPregnancy/authorizedPerson.component';
 import { CompletedComponent } from './pages/views/suupv/formsManagement/inscriptionPregnancy/completed.component';
 import { SubsidyDetailComponent } from './pages/views/suupv/formsManagement/subsidyDetail/subsidyDetail.component';
+import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
 @NgModule({
   declarations: [
     AppComponent,
@@ -215,7 +216,8 @@ import { SubsidyDetailComponent } from './pages/views/suupv/formsManagement/subs
       provide: DateAdapter,
       useFactory: adapterFactory
     }),
-    FullCalendarModule
+    FullCalendarModule,
+    NgMultiSelectDropDownModule.forRoot()
   ],
   providers: [
     Title,

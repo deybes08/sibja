@@ -4,14 +4,15 @@ import { danio, ddia, dfechafin, dfechainicio, dmes, formatdatepicker, verificad
 import { ParametrosReporte } from './../../../../../entities/parametrosReporte';
 import { LoginService } from '../../../login/login.service';
 import { Departamento } from '../../../../../entities/departamento';
-import { CentroSalud } from '../../../../../entities/centroSalud';
 import { Usuario } from '../../../../../entities/usuario';
 import { CentroSaludService } from '../../../services/centro-salud/centro-salud.service';
 import { UsuarioService } from '../../../usuario/usuario.service';
 import { ReportesService } from './../reportes.service';
 import { CustomDatepickerI18nService, I18n} from '../../../../../config/datepicker-i18n.module';
-import { RedSalud } from '../../../../../entities/red-salud';
-import { RedSaludService } from '../../../services/red-salud/red-salud.service';
+import { PuntoDistribucionSedem } from '../../../../../entities/suppv/puntoDistribucionSedem';
+import { PuntoDistribucionService } from '../../punto-distribucion/punto-distribucion.service';
+import { IDropdownSettings } from 'ng-multiselect-dropdown';
+
 
 @Component({
   selector: 'app-paquetesEntregadosBeneficiaria',
@@ -31,17 +32,18 @@ export class PaquetesEntregadosBeneficiariaComponent implements OnInit {
   reporteURL: string;
   nombreReporte: string = 'PaquetesEntregadosSUPPV';
   formatdatepicker = formatdatepicker;
-
+  dropdownSettings:IDropdownSettings = {};
   dparametrosReporte: ParametrosReporte = new ParametrosReporte(); 
   deshabilitar: Boolean = false;
   carga: boolean = false;
 
   ddepartamentos: Departamento[];
-  dredSaluds: RedSalud[];
-  dcentroSaluds: CentroSalud[];
+  puntoSedem: PuntoDistribucionSedem[];
+  puntosSedem:PuntoDistribucionSedem[];
   ddepartamento: Departamento;
-  dredSalud: RedSalud;
-  dcentroSalud: CentroSalud;
+
+  dropdownSettingsPoints:IDropdownSettings = {};
+  mostrar: Boolean = false;
 
   progreso: number = 0;
   /*Usuario*/
@@ -49,7 +51,7 @@ export class PaquetesEntregadosBeneficiariaComponent implements OnInit {
 
 
   constructor(private reportesService: ReportesService, private loginService : LoginService,
-    private redSaludService: RedSaludService, private centroSaludService: CentroSaludService, private calendar: NgbCalendar,
+    private puntoSedemService: PuntoDistribucionService, private centroSaludService: CentroSaludService, private calendar: NgbCalendar,
     private ngModal:NgbModal,private usuarioService: UsuarioService) {
       this.modalOptions = {
         backdrop: 'static',
@@ -60,7 +62,18 @@ export class PaquetesEntregadosBeneficiariaComponent implements OnInit {
 
       this.fechainicio = { year: danio, month: 1, day: 1 };
       this.fechafin = { year: danio, month: dmes, day: ddia };
-    }
+      
+      this.dropdownSettings = {
+        singleSelection: false,
+        selectAllText: 'Seleccionar Todo',
+        unSelectAllText: 'DeSeleccionar Todo',
+        searchPlaceholderText: 'Buscar',
+        itemsShowLimit: 3,
+        allowSearchFilter: true
+      };
+
+  this.dropdownSettingsPoints = {...this.dropdownSettings, idField:'idPuntoDistribucionSedem', textField:'nombre'};  
+  }
 
   ngOnInit() {   
     this.dparametrosReporte.fechaInicio =  dfechainicio;
@@ -69,6 +82,16 @@ export class PaquetesEntregadosBeneficiariaComponent implements OnInit {
     this.getDepartamentosUsuario(this.dusuario);
   }
 
+
+  showDetails(){
+    this.puntoSedem = [];
+    
+    if(this.mostrar == false){
+      this.mostrar = true;
+    }else{
+      this.mostrar = false;
+    }
+  }
   getDepartamentosUsuario(dusuario) { 
     this.usuarioService.getAllDepartamentosUsuario(dusuario.idusuario)
     .subscribe((response) => {
@@ -76,29 +99,13 @@ export class PaquetesEntregadosBeneficiariaComponent implements OnInit {
     });
   }
 
-  getAllRedSaluds(departamento) {
-    this.dparametrosReporte.redSalud = "undefined";
-    this.dparametrosReporte.centroSalud = "undefined";
-
-    if(departamento === undefined || departamento === "undefined"){
-      this.dredSaluds = [];
-      this.dcentroSaluds = [];
-    }else{
-      this.redSaludService.getAllHealthRedAssignedDepartamento(departamento)
+  getAllPuntoSedem(departamento) {
+     if(departamento === undefined || departamento === "undefined"){
+      this.puntoSedem = [];
+     }else{
+      this.puntoSedemService.getAllPuntoSedemDistribucion(departamento)
       .subscribe((response) => {
-        this.dredSaluds = response;
-      });
-    }
-  }
-
-  getAllCentroSaluds(redSalud) {
-    this.dparametrosReporte.centroSalud = "undefined";
-    if(redSalud === undefined || redSalud === "undefined"){
-      this.dcentroSaluds = [];
-    }else{
-      this.centroSaludService.getAllHealthCenterAssignedRedHealth(redSalud)
-      .subscribe((response) => {
-        this.dcentroSaluds = response;
+        this.puntoSedem = response;
       });
     }
   }
@@ -106,8 +113,9 @@ export class PaquetesEntregadosBeneficiariaComponent implements OnInit {
   getCargarReporte(tipo:string){
     this.dparametrosReporte.tipo = tipo;
     this.dparametrosReporte.usuario = this.loginService.usuario.usuario;
+    console.log("aqui esta los pparametros",this.dparametrosReporte);
     this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);
-    this.carga = true;
+     this.carga = true;
     if(tipo === 'pdf'){
       this.deletehijo();
     }
@@ -138,6 +146,12 @@ export class PaquetesEntregadosBeneficiariaComponent implements OnInit {
     this.getPaquetesEntregadosBeneficiariaExcel();
   }
 
+
+  selectPuntos(puntosSedem) {
+    if(puntosSedem && Array.isArray(puntosSedem)){
+      this.dparametrosReporte.puntoSedem = puntosSedem.map(data => data.idPuntoDistribucionSedem);
+    }
+  }
   getPaquetesEntregadosBeneficiariaExcel(){
     this.reportesService.getPaquetesEntregadosBeneficiariaExcel(this.dparametrosReporte).subscribe( data=> {
       const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });

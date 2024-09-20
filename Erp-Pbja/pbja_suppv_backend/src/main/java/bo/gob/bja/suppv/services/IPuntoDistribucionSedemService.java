@@ -21,5 +21,6 @@ public interface IPuntoDistribucionSedemService {
 
     public PuntoDistribucionSedem findByCodigoPuntoDistribucion(String codigo);
 
+    public List<PuntoDistribucionSedem> findAllPuntoDistribucion(Long idDepartamento);
 
 }

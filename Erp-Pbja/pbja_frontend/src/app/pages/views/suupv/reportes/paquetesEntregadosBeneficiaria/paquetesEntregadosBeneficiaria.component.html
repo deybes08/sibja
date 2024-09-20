@@ -32,52 +32,48 @@
 
       </div>
 
-      <div class="row p-b-5">    
+      <div class="row p-b-5"> 
 
         <div class="col-md-3"> 
-          <div class="input-group">
+          <div class="form-group">
             <label class="col-form-label text-right p-r-5">Departamento : </label>
             <select class="form-control" [(ngModel)]="ddepartamento" name="departamento" 
-            (ngModelChange)="getAllRedSaluds(ddepartamento); dparametrosReporte.departamento = ddepartamento.codigo">
+            (ngModelChange)="getAllPuntoSedem(ddepartamento); dparametrosReporte.departamento = ddepartamento.codigo">
               <option value="undefined" selected>Todos</option>
               <option *ngFor="let dato of ddepartamentos" [ngValue]="dato">{{dato.descripcion}}</option>
             </select>
           </div>
         </div>
 
-        <div class="col-md-3"> 
-          <div class="input-group">
-            <label class="col-form-label text-right p-r-5">Red de Salud : </label>
-            <select class="form-control" [(ngModel)]="dredSalud" name="redSalud" 
-            (ngModelChange)="getAllCentroSaluds(dredSalud); dparametrosReporte.redSalud = dredSalud.codigo">
-              <option value="undefined" selected>Todos</option>
-              <option *ngFor="let dato of dredSaluds" [ngValue]="dato">{{dato.nombreRedSalud}}</option>
-            </select>
+       <div class="col-md-5"> 
+          <div class="form-group">
+            <label class="col-form-label font-bold text-right p-r-5">Punto Sedem : </label>
+            <ng-multiselect-dropdown [placeholder]="'Seleccione Punto Sedem'" [settings]="dropdownSettingsPoints" [data]="puntoSedem"
+            [(ngModel)]="puntosSedem" name="puntosSedem"  (ngModelChange)="selectPuntos(puntosSedem);">
+            </ng-multiselect-dropdown>
           </div>
         </div>
 
-        <div class="col-md-5 "> 
-          <div class="input-group">
-            <label class="col-form-label text-right p-r-5">Centro de Salud : </label>
-            <nz-select nzShowSearch nzPlaceHolder="Seleccione un Centro de Salud" name="centroSalud" [(ngModel)]="dcentroSalud" 
-            (ngModelChange)="dparametrosReporte.centroSalud = dcentroSalud.codigo">
-            <nz-option *ngFor="let dato of dcentroSaluds" [nzLabel]="dato.nombreCentroSalud" [nzValue]="dato"> </nz-option>
-            </nz-select>
+      <div class="col-md-3"> 
+        <div class="form-group">
+          <label class="col-form-label text-right p-r-5">Ordenar Por : </label>
+            <select class="form-control" [(ngModel)]="dparametrosReporte.orderByField" name="orderByField">
+            <option value="undefined" selected>Ordenar por:</option>
+            <option value="codDep">COD.DEPARTAMENTO</option>
+            <option value="fechaEntrega">FECHA DE ENTREGA</option>
+            <option value="nombreSedem">PUNTO DE DISTRIBUCION</option>
+            </select>
           </div>
-        </div> 
-
       </div>
 
-      <hr class="m-5"/>
-
+      </div>
+    <hr class="m-5"/>
       <div class="row-fluid p-t-10" data-scrollbar="true" data-height="280px">
         <div class="alert alert-info m-t-10 text-center" *ngIf="carga">
           <span class="align-bottom"><i class="fa-pulse fa-spinner fas fa-2x"></i> <b>  CARGANDO INFORMACION ...</b> </span>   
         </div> 
         <div id="pdfvizualizador"></div>
-
-      </div>
-
+    </div>
 </div> 
           
 </panel>

@@ -1,10 +1,13 @@
 package bo.gob.bja.suppv.dao;
 
+import java.util.List;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
+import bo.gob.bja.suppv.entities.PuntoDistribucionSedem;
 import bo.gob.bja.suppv.entities.TipoPuntoDistribucion;
 
 public interface ITipoPuntoDistribucionDao extends JpaRepository<TipoPuntoDistribucion, Long>{
@@ -20,4 +23,9 @@ public interface ITipoPuntoDistribucionDao extends JpaRepository<TipoPuntoDistri
     + "group by id_tipo_punto_distribucion \n" 
     + "order by (descripcion_tipo_punto_distribucion)",nativeQuery = true)
     Page<TipoPuntoDistribucion> findTipoPuntosDistribucion(String descripcion,Pageable pageable); 
+
+
+   
+    
+    
 }

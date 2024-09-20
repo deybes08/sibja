@@ -1,6 +1,7 @@
 package bo.gob.bja.suppv.entities;
 
 import lombok.Data;
+import java.util.List;
 
 @Data
 public class ParametrosReporte{
@@ -9,9 +10,6 @@ public class ParametrosReporte{
     private String mes;
     private String departamento;
     private String provincia;
-    private String municipio;
-    private String redSalud;
-    private String centroSalud;
     private String tipo;
     private String fechaInicio;
     private String fechaFin;
@@ -22,5 +20,9 @@ public class ParametrosReporte{
     private String obsTitular;    
     private String tipoActivacion;
     private String activacion;
+
+    private List<Integer> puntoSedem;
+    private String orderByField;
+
 
 }

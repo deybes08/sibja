@@ -2,7 +2,7 @@
 <!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="paquetesEntregadosBeneficiariaExcel" pageWidth="792" pageHeight="612" orientation="Landscape" columnWidth="736" leftMargin="28" rightMargin="28" topMargin="28" bottomMargin="28" isIgnorePagination="true" uuid="96c6c665-4bf6-447a-8308-e0ceedd853bc">
 	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="DataAdapter.jrdax"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="conciliaciones\DataAdapter.jrdax"/>
 	<property name="com.jaspersoft.studio.report.description" value=""/>
 	<property name="com.jaspersoft.studio.unit.topMargin" value="cm"/>
 	<property name="com.jaspersoft.studio.unit.bottomMargin" value="cm"/>
@@ -10,6 +10,10 @@
 	<property name="com.jaspersoft.studio.unit.rightMargin" value="cm"/>
 	<property name="com.jaspersoft.studio.unit.columnWidth" value="cm"/>
 	<property name="com.jaspersoft.studio.unit.columnSpacing" value="cm"/>
+	<property name="com.jaspersoft.studio.property.dataset.dialog.DatasetDialog.sash.w1" value="593"/>
+	<property name="com.jaspersoft.studio.property.dataset.dialog.DatasetDialog.sash.w2" value="393"/>
+	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w1" value="290"/>
+	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w2" value="703"/>
 	<style name="SEMAFORO">
 		<conditionalStyle>
 			<conditionExpression><![CDATA[$F{porcentajeSintesis} <= 50.99]]></conditionExpression>
@@ -43,14 +47,17 @@
 	<parameter name="departamento" class="java.lang.String">
 		<defaultValueExpression><![CDATA['9']]></defaultValueExpression>
 	</parameter>
+	<parameter name="puntoSedem" class="java.util.List" nestedType="java.lang.Integer"/>
+	<parameter name="orderByField" class="java.lang.String"/>
+	<parameter name="orderByType" class="java.lang.String"/>
 	<queryString language="SQL">
-		<![CDATA[select d.codigo as cod_Dep, d.descripcion as departamento, m.codigo as cod_Mun, m.descripcion as municipio, ep.fecha_entrega,
-pds.nombre as punto_Sedem, case when ph.id_parametrica = 24 then 'RURAL' when ph.id_parametrica = 25 then 'URBANO' end as  area,
+		<![CDATA[select d.codigo as codDep, d.descripcion as departamento, m.codigo as cod_Mun, m.descripcion as municipio, ep.fecha_entrega as fechaEntrega,
+pds.nombre as nombreSedem, case when ph.id_parametrica = 24 then 'RURAL' when ph.id_parametrica = 25 then 'URBANO' end as  area,
 case when cs.primera_habilitacion = true then 'NUEVA' when cs.primera_habilitacion = false then 'ANTIGUA' end as  consulta,
 case when ep.entregado_brigada  = true then 'SI' when ep.entregado_brigada  = false then '' end as  brigada,
-pe.primer_apellido, pe.segundo_apellido, pe.tercer_apellido, pe.nombres,pe.nro_documento, ph.numero_paquete, 
-cast(pe.fecha_nacimiento as date) as fecha_nacimiento,
-case when pe.complemento=null or pe.complemento='' then '' else concat('-',pe.complemento) end as complemento
+pe.primer_apellido, pe.segundo_apellido, pe.tercer_apellido, pe.nombres,pe.nro_documento,case when pe.complemento=null or pe.complemento='' then '' else concat('-',pe.complemento) end as complemento,
+ ph.numero_paquete, 
+cast(pe.fecha_nacimiento as date) as fecha_nacimiento
 from   nucleo_bono.embarazo e 
     inner join nucleo_bono.beneficiario_condicion bc on e.id_beneficiario_condicion = bc.id_beneficiario_condicion 
     inner join nucleo.persona pe on bc.idpersona = pe.idpersona
@@ -64,14 +71,14 @@ from   nucleo_bono.embarazo e
     inner join nucleo.provincia p on m.id_provincia = p.id_provincia 
     inner join nucleo.departamento d on p.id_departamento = d.id_departamento     
 where not ep.fecha_entrega is null and ep.fecha_entrega between $P{fechaInicio} and $P{fechaFin} and ep.estado_registro and ph.estado_registro 
-and d.codigo ilike LTRIM($P{departamento})
+and d.codigo ilike LTRIM($P{departamento}) AND $X{IN,pds.id_punto_distribucion_sedem,puntoSedem}  
 group by d.codigo, d.descripcion, m.codigo, m.descripcion,
 ep.fecha_entrega, pds.codigo, pds.nombre, ph.id_parametrica, cs.primera_habilitacion, ep.entregado_brigada, pe.nombres, 
 pe.primer_apellido, pe.segundo_apellido, pe.tercer_apellido, pe.nro_documento, ph.numero_paquete, pe.fecha_nacimiento,
-pe.idpersona
-order by ep.fecha_entrega,brigada, pe.primer_apellido asc]]>
+pe.idpersona,pds.id_punto_distribucion_sedem
+order by  $P!{orderByField}  $P!{orderByType}]]>
 	</queryString>
-	<field name="cod_dep" class="java.lang.String">
+	<field name="codDep" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="cod_dep"/>
 		<property name="com.jaspersoft.studio.field.label" value="cod_dep"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="departamento"/>
@@ -91,12 +98,12 @@ order by ep.fecha_entrega,brigada, pe.primer_apellido asc]]>
 		<property name="com.jaspersoft.studio.field.label" value="municipio"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="municipio"/>
 	</field>
-	<field name="fecha_entrega" class="java.sql.Date">
+	<field name="fechaEntrega" class="java.sql.Date">
 		<property name="com.jaspersoft.studio.field.name" value="fecha_entrega"/>
 		<property name="com.jaspersoft.studio.field.label" value="fecha_entrega"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="entrega_paquete"/>
 	</field>
-	<field name="punto_sedem" class="java.lang.String">
+	<field name="nombreSedem" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="punto_sedem"/>
 		<property name="com.jaspersoft.studio.field.label" value="punto_sedem"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="punto_distribucion_sedem"/>
@@ -138,6 +145,10 @@ order by ep.fecha_entrega,brigada, pe.primer_apellido asc]]>
 		<property name="com.jaspersoft.studio.field.label" value="nro_documento"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
 	</field>
+	<field name="complemento" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="complemento"/>
+		<property name="com.jaspersoft.studio.field.label" value="complemento"/>
+	</field>
 	<field name="numero_paquete" class="java.lang.Integer">
 		<property name="com.jaspersoft.studio.field.name" value="numero_paquete"/>
 		<property name="com.jaspersoft.studio.field.label" value="numero_paquete"/>
@@ -147,10 +158,6 @@ order by ep.fecha_entrega,brigada, pe.primer_apellido asc]]>
 		<property name="com.jaspersoft.studio.field.name" value="fecha_nacimiento"/>
 		<property name="com.jaspersoft.studio.field.label" value="fecha_nacimiento"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
-	</field>
-	<field name="complemento" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="complemento"/>
-		<property name="com.jaspersoft.studio.field.label" value="complemento"/>
 	</field>
 	<variable name="contador" class="java.lang.Integer" calculation="Count">
 		<variableExpression><![CDATA[$V{contador}+1]]></variableExpression>
@@ -493,7 +500,7 @@ order by ep.fecha_entrega,brigada, pe.primer_apellido asc]]>
 					<font size="6" isBold="false"/>
 					<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{fecha_entrega}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{fechaEntrega}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,##0">
 				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="110" y="0" width="108" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="029c3fad-c0c0-4ad2-98b6-e04004f49550">
@@ -515,7 +522,7 @@ order by ep.fecha_entrega,brigada, pe.primer_apellido asc]]>
 					<font size="6" isBold="false"/>
 					<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{punto_sedem}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{nombreSedem}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,##0">
 				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="218" y="0" width="45" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="70d0de5e-d5cc-419e-a38b-14d1772a7310">

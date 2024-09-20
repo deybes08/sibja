@@ -82,6 +82,9 @@ export const verificadorFiltroReporte = function(parametrosReporte:ParametrosRep
     }else{
         nuevoParametroReporte.fechaInicio = parametrosReporte.fechaInicio;
     }
+    if (parametrosReporte.redSalud === undefined || parametrosReporte.redSalud === "undefined"){nuevoParametroReporte.redSalud = '%';}else{nuevoParametroReporte.redSalud = parametrosReporte.redSalud;}
+
+    if (parametrosReporte.centroSalud === undefined || parametrosReporte.centroSalud === "undefined"){nuevoParametroReporte.centroSalud = '%';}else{nuevoParametroReporte.centroSalud = parametrosReporte.centroSalud;}    
 
     if (parametrosReporte.fechaFin === undefined || parametrosReporte.fechaFin === "undefined"){
         nuevoParametroReporte.fechaFin = (new Date().toISOString().split('T')[0]).toString();
@@ -101,30 +104,18 @@ export const verificadorFiltroReporte = function(parametrosReporte:ParametrosRep
         nuevoParametroReporte.mes = parametrosReporte.mes;        
     }
 
-    if (parametrosReporte.departamento === undefined || parametrosReporte.departamento === "undefined"){
-        nuevoParametroReporte.departamento = '%';
+    if (parametrosReporte.departamento === undefined || parametrosReporte.departamento === "undefined"){nuevoParametroReporte.departamento = '%';
     }else{
         nuevoParametroReporte.departamento = parametrosReporte.departamento;
     }
 
-    if (parametrosReporte.municipio === undefined || parametrosReporte.municipio === "undefined"){
-        nuevoParametroReporte.municipio = '%';
+    if (parametrosReporte.puntoSedem && Array.isArray(parametrosReporte.puntoSedem)){nuevoParametroReporte.puntoSedem = parametrosReporte.puntoSedem;}else{nuevoParametroReporte.puntoSedem = []}
+
+    if (parametrosReporte.orderByField === undefined || parametrosReporte.orderByField === "undefined"){
+        nuevoParametroReporte.orderByField = 'fechaEntrega';
     }else{
-        nuevoParametroReporte.municipio = parametrosReporte.municipio;
+        nuevoParametroReporte.orderByField = parametrosReporte.orderByField;        
     }
-
-    if (parametrosReporte.redSalud === undefined || parametrosReporte.redSalud === "undefined"){
-        nuevoParametroReporte.redSalud = '%';
-    }else{
-        nuevoParametroReporte.redSalud = parametrosReporte.redSalud;
-    }
-
-    if (parametrosReporte.centroSalud === undefined || parametrosReporte.centroSalud === "undefined"){
-        nuevoParametroReporte.centroSalud = '%';
-    }else{
-        nuevoParametroReporte.centroSalud = parametrosReporte.centroSalud;
-    }    
-
     return nuevoParametroReporte;
 };
 
