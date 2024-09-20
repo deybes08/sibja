@@ -113,7 +113,6 @@ public class ReportePaquetesSuppvRestCtrl {
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
         Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
         Path reporte = Paths.get(rutareporte+"/conciliaciones").resolve("paquetesEntregadosBeneficiaria.jrxml").toAbsolutePath();
-        System.out.println("los parametros "+parametrosReporte);
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
 
