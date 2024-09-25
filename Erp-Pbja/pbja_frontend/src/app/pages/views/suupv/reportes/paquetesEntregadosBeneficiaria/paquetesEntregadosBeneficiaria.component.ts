@@ -113,7 +113,6 @@ export class PaquetesEntregadosBeneficiariaComponent implements OnInit {
   getCargarReporte(tipo:string){
     this.dparametrosReporte.tipo = tipo;
     this.dparametrosReporte.usuario = this.loginService.usuario.usuario;
-    console.log("aqui esta los pparametros",this.dparametrosReporte);
     this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);
      this.carga = true;
     if(tipo === 'pdf'){
@@ -157,14 +156,15 @@ export class PaquetesEntregadosBeneficiariaComponent implements OnInit {
       const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });
       this.reporteURL = window.URL.createObjectURL(file);
       this.carga = false;
-      this.visualizarReporte();
+      //this.visualizarReporte();
     })
   }
 
   visualizarReporte(){
-    if(this.dparametrosReporte.tipo == 'pdf'){
+   if(this.dparametrosReporte.tipo == 'pdf'){
 
       const reporte = document.createElement("embed");
+      
       reporte.setAttribute("style", "display:block;");
       reporte.src = this.reporteURL;
       reporte.type = "application/pdf"
