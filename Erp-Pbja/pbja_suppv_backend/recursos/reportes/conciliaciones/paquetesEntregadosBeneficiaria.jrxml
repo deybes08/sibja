@@ -266,7 +266,7 @@ order by  $P!{orderByField}  $P!{orderByType}]]>
 	<columnHeader>
 		<band height="32" splitType="Stretch">
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="114" y="14" width="136" height="18" forecolor="#000000" backcolor="#BBDEFB" uuid="f115e744-cda6-4ce2-a5be-df561f6eb3d2">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="120" y="14" width="130" height="18" forecolor="#000000" backcolor="#BBDEFB" uuid="f115e744-cda6-4ce2-a5be-df561f6eb3d2">
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="cm"/>
 					<property name="com.jaspersoft.studio.unit.spacingBefore" value="cm"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -302,7 +302,7 @@ order by  $P!{orderByField}  $P!{orderByType}]]>
 				<text><![CDATA[BRIGADA BJA]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="58" y="14" width="56" height="18" forecolor="#000000" backcolor="#BBDEFB" uuid="1f2dc358-a36b-41f4-929c-cd247087ad18">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="64" y="14" width="56" height="18" forecolor="#000000" backcolor="#BBDEFB" uuid="1f2dc358-a36b-41f4-929c-cd247087ad18">
 					<property name="com.jaspersoft.studio.unit.y" value="cm"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -337,7 +337,7 @@ order by  $P!{orderByField}  $P!{orderByType}]]>
 				<text><![CDATA[Nro]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="18" y="14" width="40" height="18" forecolor="#000000" backcolor="#BBDEFB" uuid="0b486df3-4c51-4c6d-838b-330158c0e988">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="18" y="14" width="46" height="18" forecolor="#000000" backcolor="#BBDEFB" uuid="0b486df3-4c51-4c6d-838b-330158c0e988">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="cm"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -535,7 +535,7 @@ order by  $P!{orderByField}  $P!{orderByType}]]>
 				<textFieldExpression><![CDATA[$F{brigada} == null ? "" : $F{brigada}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="yyyy/MM/dd">
-				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="18" y="0" width="40" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="3e440f88-4140-4ddd-a40c-1645ae6d82ba">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="18" y="0" width="46" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="3e440f88-4140-4ddd-a40c-1645ae6d82ba">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.spacingBefore" value="pixel"/>
@@ -556,7 +556,7 @@ order by  $P!{orderByField}  $P!{orderByType}]]>
 				<textFieldExpression><![CDATA[$F{fechaEntrega}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,##0">
-				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="114" y="0" width="136" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="029c3fad-c0c0-4ad2-98b6-e04004f49550">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="120" y="0" width="130" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="029c3fad-c0c0-4ad2-98b6-e04004f49550">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.spacingBefore" value="pixel"/>
@@ -578,7 +578,7 @@ order by  $P!{orderByField}  $P!{orderByType}]]>
 				<textFieldExpression><![CDATA[$F{nombreSedem}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,##0.##">
-				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="58" y="0" width="56" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="d568218e-b82c-45b2-a91e-dad1d0dc2c04">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="64" y="0" width="56" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="d568218e-b82c-45b2-a91e-dad1d0dc2c04">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
