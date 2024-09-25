@@ -19,6 +19,7 @@ export class ReportesService {
     getPaquetesHabilitadosBeneficiaria(parametrosReporte:ParametrosReporte): Observable<any> {
       return this.http.post<any>(`${this.host}/PaquetesHabilitadosBeneficiaria`,parametrosReporte,httpOptionsPDF).pipe(
         catchError(e=>{
+          console.log(e.error.get)
           console.log(e.error.mensaje);
           Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
           return throwError(e);
@@ -27,9 +28,7 @@ export class ReportesService {
     }
 
     getPaquetesEntregadosBeneficiaria(parametrosReporte:ParametrosReporte): Observable<any> {
-      console.log("parametros",parametrosReporte)
-      return this.http.post<any>(`${this.host}/PaquetesEntregadosBeneficiaria`,parametrosReporte,httpOptionsPDF).pipe(
-
+        return this.http.post<any>(`${this.host}/PaquetesEntregadosBeneficiaria`,parametrosReporte,httpOptionsPDF).pipe(
         catchError(e=>{
           console.log(e.error.mensaje);
           Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');

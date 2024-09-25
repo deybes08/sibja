@@ -108,12 +108,11 @@ public class ReportePaquetesSuppvRestCtrl {
     };
     
     @PostMapping("/reportePaquetesSuppv/PaquetesEntregadosBeneficiaria")
-    public void PaquetesEntregadosBeneficiaria(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
+    public void PaquetesEntregadosBeneficiaria(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws Exception {
         
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
         Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
         Path reporte = Paths.get(rutareporte+"/conciliaciones").resolve("paquetesEntregadosBeneficiaria.jrxml").toAbsolutePath();
-        System.out.println("los parametros "+parametrosReporte);
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
 
@@ -132,13 +131,18 @@ public class ReportePaquetesSuppvRestCtrl {
 
             try (Connection conexion = primaryDataSource.getConnection();){        	
         	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);    
-        
-	        if(parametrosReporte.getTipo().equals("pdf")){
+			
+			if(jasperPrint.getPages().isEmpty()){
+				throw new JRException("No existen datos de las fechas seleccionadas");
+			}
+ 
+     	     if(parametrosReporte.getTipo().equals("pdf")){
 	            response.setContentType("application/x-pdf");
 	        }else{
 	            response.setContentType("application/vnd.ms-excel");
 	        }
-	
+	         
+		
 	        response.setHeader("Content-disposition", "inline; filename=PaquetesEntregadosBeneficiaria."+parametrosReporte.getTipo());
 	
 	        OutputStream outStream = response.getOutputStream();
@@ -158,9 +162,11 @@ public class ReportePaquetesSuppvRestCtrl {
 	        }     
 	        
 		} catch (JRException| SQLException  e) {
+            
 			e.printStackTrace();
 			logger.error("Error");
 			logger.error(e.toString());
+			
 		}
     };
     
