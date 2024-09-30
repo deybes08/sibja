@@ -677,6 +677,6 @@ order by  $P!{orderByField}  $P!{orderByType}]]>
 		</band>
 	</detail>
 	<summary>
-		<band height="45"/>
+		<band height="10"/>
 	</summary>
 </jasperReport>
