@@ -154,9 +154,11 @@ export class PaquetesEntregadosBeneficiariaComponent implements OnInit {
   getPaquetesEntregadosBeneficiariaExcel(){
     this.reportesService.getPaquetesEntregadosBeneficiariaExcel(this.dparametrosReporte).subscribe( data=> {
       const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });
+
+      console.log('la extension es',this.dparametrosReporte.tipo);
       this.reporteURL = window.URL.createObjectURL(file);
       this.carga = false;
-      //this.visualizarReporte();
+      this.visualizarReporte();
     })
   }
 
