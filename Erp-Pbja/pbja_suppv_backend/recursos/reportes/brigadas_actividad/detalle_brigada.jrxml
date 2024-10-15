@@ -6,7 +6,7 @@
 	<property name="com.jaspersoft.studio.unit." value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="DataAdapter.jrdax"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="paquetesSedem\DataAdapter.jrdax"/>
 	<style name="colorNegativo">
 		<conditionalStyle>
 			<conditionExpression><![CDATA[$F{observacion} == "Vencido"]]></conditionExpression>
@@ -32,7 +32,7 @@ inner join nucleo_bono.embarazo e on bc.id_beneficiario_condicion =e.id_benefici
 inner join subsidio.subsidio s  on e.id_inscripcion= s.idinscripcion  
 inner join subsidio.control_subsidio cs on s.id_subsidio = cs.idsubsidio 
 inner join subsidio.paquete_habilitado ph on cs.id_control_subsidio = ph.idcontrolsubsidio 
-where a.id_actividad =$P{id} and s.estado_subsidio ='ACTIVO' and s.estado_registro and ph.estado in ('ACTIVO')  and  a.desde between ph.fecha_desde and ph.fecha_vigente  
+where a.id_actividad =$P{id} and s.estado_subsidio ='ACTIVO' and s.estado_registro and ph.estado in ('ACTIVO')  and (a.desde between ph.fecha_desde and ph.fecha_vigente  or  a.hasta between ph.fecha_desde and ph.fecha_vigente) 
 group  by  np.idpersona,np.nro_documento,np.primer_apellido,np.segundo_apellido,np.nombres,np.fecha_nacimiento,ph.numero_paquete,
 cs.fecha_control,a.desde,ph.fecha_vigente,s.id_subsidio, cs.id_control_subsidio,np.tercer_apellido,ph.id_paquete_habilitado,ph.fecha_vigente
 
