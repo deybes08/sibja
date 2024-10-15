@@ -17,7 +17,7 @@ public interface IActividadDao extends JpaRepository<Actividad, Long> {
             + "	d.descripcion as departamento, \n"
             + "	p.descripcion as provincia, \n"
             + "	m.descripcion as municipio, \n"
-            + "	a.desde, \n"
+            + "	a.hasta, \n"
             + "	d.codigo as codigo_departamento, \n"
             + "	p.codigo as codigo_provincia, \n"
             + "	m.codigo as codigo_municipio, \n"
