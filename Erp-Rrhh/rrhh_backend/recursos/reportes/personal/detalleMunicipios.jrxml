@@ -2,7 +2,7 @@
 <!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="detalleMunicipios" pageWidth="330" pageHeight="100" orientation="Landscape" columnWidth="330" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="2c36357f-c5a5-4a0a-a491-26ea72505ac7">
 	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="LOCAL"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="personal\DataAdapter.jrdax"/>
 	<parameter name="idpersona" class="java.lang.Long"/>
 	<queryString language="SQL">
 		<![CDATA[SELECT m.id_memorandum,
@@ -21,7 +21,7 @@ FROM rrhh.memorandum m
 	join nucleo.departamento d USING(id_departamento) 
 WHERE 
 	 m.idpersona = $P{idpersona}
-	 and am.activo and m2.estado and p.estado and d.estado and md.activo ]]>
+	 and am.activo and m2.estado and p.estado and d.estado and md.activo and m.memorandum_activo]]>
 	</queryString>
 	<field name="id_memorandum" class="java.lang.Long">
 		<property name="com.jaspersoft.studio.field.name" value="id_memorandum"/>
