@@ -288,6 +288,18 @@
                                         </i>
                                     </button>
 
+                                    <button
+                                    class="btn btn-sm btn-info ml-1"
+                                    title="DAR DE ALTA LA ASIGNACION"
+                                    [hidden]="documentoAsignacion.activo"
+                                    (click)="darAltaDocumentoAsignacion(documentoAsignacion); editar = [false]">
+                                        <i class="fa fa-trash">
+                                            <span class="d-none d-lg-inline ml-1">
+                                                Dar de alta la asignación
+                                            </span>
+                                        </i>
+                                    </button>
+
                                     <button 
                                     *ngIf="!editar[i]" 
                                     [disabled]="!documentoAsignacion.activo" 
