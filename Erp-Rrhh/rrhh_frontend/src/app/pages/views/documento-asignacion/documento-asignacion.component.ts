@@ -370,10 +370,15 @@ export class DocumentoAsignacionComponent implements OnInit {
     .then((result) => {
       if (result.value) {
         documentoAsignacion.activo = true;
-        this.documentoAsignacionService.updateDocumentacionAsignacion(documentoAsignacion)
+        this.documentoAsignacionService.altaDocumentacionAsignacion(documentoAsignacion)
         .subscribe((response) => {
-          swal.fire('Dar de Alta!', `${response.mensaje}`, 'success');
-          this.getBuscarDocumentacionAsignacion();
+          if(response.status == 1) {
+            swal.fire('Alta!', `${response.mensaje}`, 'success');
+            this.getBuscarDocumentacionAsignacion();
+          } else {
+            swal.fire('Alerta!', `${response.mensaje}`, 'warning');
+            this.getBuscarDocumentacionAsignacion();
+          }
         });
       }
     });
