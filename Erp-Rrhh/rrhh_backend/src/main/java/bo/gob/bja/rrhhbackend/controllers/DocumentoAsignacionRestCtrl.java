@@ -135,6 +135,47 @@ public class DocumentoAsignacionRestCtrl {
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
 
+    @PutMapping("/documentoAsignacion/alta/{id}")
+    public ResponseEntity<?> altaDocumentoAsignacion(@RequestBody DocumentoAsignacion asignacionCentroSalud, @PathVariable Long id) {
+        
+        DocumentoAsignacion documentoAsignacionActual = documentoAsignacionService.findById(id);
+        DocumentoAsignacion documentoAsignacionActivo = documentoAsignacionService.findByActivoTrueAndMedico(asignacionCentroSalud.getMedico());
+        DocumentoAsignacion documentoAsignacionUpdate = null;
+        Map<String, Object> response = new HashMap<>();
+        
+        if (documentoAsignacionActual==null) {
+            response.put("status", 0);
+            response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+        } 
+
+        if (documentoAsignacionActivo!=null) {
+            response.put("status", 0);
+            response.put("mensaje", "Error: no se pudo dar de alta por que ya existe otro documento activo");
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
+        }
+
+        try {
+            
+            documentoAsignacionActual.setActivo(asignacionCentroSalud.getActivo());
+            documentoAsignacionActual.setEstadoRegistro(asignacionCentroSalud.getEstadoRegistro());
+            documentoAsignacionActual.setMedico(asignacionCentroSalud.getMedico());
+            documentoAsignacionActual.setNroDocumentoAsignacion(asignacionCentroSalud.getNroDocumentoAsignacion());
+            documentoAsignacionActual.setFechaAsignacion(asignacionCentroSalud.getFechaAsignacion());
+            documentoAsignacionUpdate = documentoAsignacionService.save(documentoAsignacionActual);
+        } catch (DataAccessException e) {
+            response.put("status", 0);
+            response.put("mensaje", "Error al actualizar en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
+        response.put("status", 1);
+        response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
+        response.put("documentoAsignacion", documentoAsignacionUpdate);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+    }
+
     @DeleteMapping("/documentoAsignacion/{id}")
     public ResponseEntity<?> delete(@PathVariable Long id) {
         Map<String, Object> response = new HashMap<>();

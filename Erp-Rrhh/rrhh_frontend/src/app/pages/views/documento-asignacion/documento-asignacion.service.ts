@@ -54,6 +54,16 @@ export class DocumentoAsignacionService {
     );
   }
 
+  altaDocumentacionAsignacion(documentoAsignacion: DocumentoAsignacion): Observable<any> {
+    return this.http.put<any>(`${this.host}/alta/${documentoAsignacion.idDocumentoAsignacion}`, documentoAsignacion).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Editar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
   getDocumentoAsignacionActiva(medico: Medico): Observable<any> {
     return this.http.get<any>(`${this.host}/activo/${medico.idpersona}`).pipe(
       catchError(e => {
