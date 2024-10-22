@@ -10,11 +10,16 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.suppv.entities.Usuario;
+import bo.gob.bja.suppv.entitiesDtos.PersonaTitularDto;
 import bo.gob.bja.suppv.entitiesDtos.SintesisTitularesModificadosDTO;
+import bo.gob.bja.suppv.entitiesSecondary.Persona;
 import bo.gob.bja.suppv.services.IPersonaBjaService;
 import bo.gob.bja.suppv.services.IUpdateSintesisService;
 import bo.gob.bja.suppv.services.IUsuarioService;
@@ -77,6 +82,57 @@ public class ArchivoTxtRestCtrl {
             }
 
             updateSintesisService.updateGenerate();
+        }
+    }
+
+    @PostMapping("/export-txt/titular")
+    public void exportTxtBeneficioTitular(HttpServletResponse response, 
+    @RequestBody PersonaTitularDto persona) throws IOException {
+        response.setContentType("text/plain");
+        response.setHeader("Content-Disposition", "attachment; filename=data.txt");
+
+        String tipoDocumento = "CI";
+        String expedido = "0";
+
+        try (PrintWriter writer = response.getWriter()) {
+            String fechaNacimiento = null;
+
+            String[] fn = persona.getFechaNacimiento().toString().split("-");
+            String anioFn = fn[2]; // anio
+            String mesFn = fn[1]; // mes
+            String diaFn = fn[0]; // dia
+
+            fechaNacimiento = diaFn + "/" + mesFn + "/" + anioFn;
+            
+            if(persona.getTipoDocumentoIdentidad()=="0") { tipoDocumento = "CI"; }
+            if(persona.getTipoDocumentoIdentidad()=="1") { tipoDocumento = "CIE"; }
+
+            expedido = obtenerCodigo(persona.getExpedido().toString());
+            String nombres = ""; 
+
+            if(persona.getTercerNombre() != "") {
+                nombres = persona.getPrimerNombre() + " " + persona.getSegundoNombre() + " " + persona.getTercerNombre();
+            }
+
+            if(persona.getSegundoNombre() != "" && persona.getTercerNombre() == "") {
+                nombres = persona.getPrimerNombre() + " " + persona.getSegundoNombre();
+            }
+
+            writer.println(" ".repeat(10 - persona.getCodigoUnico().toString().length()) + persona.getCodigoUnico() + "|"
+            + persona.getCodigoMunicipio() + "|"
+            + persona.getPrimerApellido() + " ".repeat(30 - persona.getPrimerApellido().length()) + "|"
+            + persona.getSegundoApellido() + " ".repeat(30 - persona.getSegundoApellido().length()) + "|"
+            + persona.getTercerApellido() + " ".repeat(30 - persona.getTercerApellido().length()) + "|" 
+            + nombres + " ".repeat(35 - nombres.length()) + "|" 
+            + tipoDocumento + " ".repeat(3 - tipoDocumento.length()) + "|"
+            + persona.getDocumentoIdentidad() + " ".repeat(25 - persona.getDocumentoIdentidad().length()) + "|"
+            + expedido + "|"
+            + fechaNacimiento + "|"
+            + persona.getSexo() + "|"
+            + persona.getCelular() + " ".repeat(60 - persona.getCelular().toString().length()) + "|"
+            + "0".repeat(3) + "|"
+            + " ".repeat(4) + "|"
+            + persona.getEstado() + "|");
         }
     }
 

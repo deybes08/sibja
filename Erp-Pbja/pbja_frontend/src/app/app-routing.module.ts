@@ -54,6 +54,7 @@ import { PaqueteBeneficiariaComponent } from './pages/views/suupv/paqueteBenefic
 import { PaquetesEntregadosBeneficiariaComponent } from './pages/views/suupv/reportes/paquetesEntregadosBeneficiaria/paquetesEntregadosBeneficiaria.component';
 import { PaquetesHabilitadosBeneficiariaComponent } from './pages/views/suupv/reportes/paquetesHabilitadosBeneficiaria/paquetesHabilitadosBeneficiaria.component';
 import { TitularesInformaticosComponent } from './pages/views/sintesis/titulares-informaticos/titulares-informaticos.component';
+import { BeneficiosComponent } from './pages/views/beneficios/beneficios.component';
 
 
 
@@ -107,25 +108,27 @@ const routes: Routes = [
  // { path: 'validacion', component: ValidacionComponent, canActivate: [AuthGuard], data: { title: 'Validacion' } },
  // { path: 'correcionFormulario', component: CorrecionFormularioComponent, canActivate: [AuthGuard], data: { title: 'Correccion de Formulario' } },
   
-  //Generar archivos sintesis
+  // TODO Generar archivos sintesis
   { path: 'sintesis', component: SintesisComponent, canActivate: [AuthGuard], data: { title: 'Sintesis' } },
   { path: 'sintesis-informaticos', component: TitularesInformaticosComponent, canActivate: [AuthGuard], data: { title: 'Sintesis informaticos' } },
+  { path: 'beneficios', component: BeneficiosComponent, canActivate: [AuthGuard], data: { title: 'Beneficios' } },
   
-  //brigadas
+  // TODO brigadas
   { path: 'actividades', component: ActividadesComponent, canActivate: [AuthGuard], data: { title: 'Actividades' } },
   { path: 'actividadesBeneficiarios/:idActividad', component: ActividadesBeneficiariosComponent, canActivate: [AuthGuard], data: { title: 'Actividades Beneficiarios' } },
   { path: 'testSedemBrigadas', component: TestSedemBrigadasComponent, canActivate: [AuthGuard], data: { title: 'Test SEDEM Brigadas' } },
   { path: 'entregaBrigadas', component: EntregaBrigadasComponent, canActivate: [AuthGuard], data: { title: 'Entrega brigadas' } },
 
-  //calculadora gestacional
+  // TODO calculadora gestacional
   { path: 'listadoCalculos', component: ListadoCalculosComponent, canActivate: [AuthGuard], data: { title: 'Listado Cálculos' } },
   { path: 'calculadora', component: CalculadoraGestacionalComponent, canActivate: [AuthGuard], data: { title: 'Calculadora Gestacional' } },
+
   //validarSubsidios
   { path: 'validacionSubsidio', component: ValidacionSubsidioComponent, canActivate: [AuthGuard], data: { title: 'Activacion Validacion' } },
   { path: 'validacionFormularioSubsidio', component: ValidacionFormularioSubsidioComponent, canActivate: [AuthGuard], data: { title: 'Validacion Formulario' } },
+  
   //elimarPaquete
   { path: 'paqueteBeneficiaria', component: PaqueteBeneficiariaComponent, canActivate: [AuthGuard], data: { title: 'Test SEDEM' } },
-
 
   // Servicios sedem
   { path: 'actualizarDatos', component: ActualizarDatosComponent, canActivate: [AuthGuard], data: { title: 'Actualizar datos' } },

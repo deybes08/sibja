@@ -1,12 +1,14 @@
 package bo.gob.bja.suppv.implement;
 
-import bo.gob.bja.suppv.dao.IPersonaDao;
-import bo.gob.bja.suppv.entities.Persona;
-import bo.gob.bja.suppv.services.IPersonaService;
 import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import bo.gob.bja.suppv.dao.IPersonaDao;
+import bo.gob.bja.suppv.entities.Persona;
+import bo.gob.bja.suppv.services.IPersonaService;
 
 @Service
 public class PersonaServiceImpl implements IPersonaService {

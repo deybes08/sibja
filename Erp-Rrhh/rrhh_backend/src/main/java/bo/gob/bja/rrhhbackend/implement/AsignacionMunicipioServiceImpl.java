@@ -8,7 +8,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import bo.gob.bja.rrhhbackend.dao.IAsignacionMunicipioDao;
-import bo.gob.bja.rrhhbackend.dto.BirtDayEmpleadoDTO;
 import bo.gob.bja.rrhhbackend.dto.MunicipioAsignadoDTO;
 import bo.gob.bja.rrhhbackend.entities.AsignacionMunicipio;
 import bo.gob.bja.rrhhbackend.services.IAsignacionMunicipioService;
