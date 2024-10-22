@@ -1,0 +1,112 @@
+<panel title="{{tituloPanel}}" >
+    <div class="panel-body">
+        <div class="row">
+            <div class="row col-md-12">
+                <div class="col-md-12">
+                    <div class="col-md-12 mb-2">
+                        <b>Búsqueda Lista de Beneficiaria</b>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="input-group">
+                            <input
+                            type="text"
+                            [(ngModel)]="nroDocumento"
+                            name="nroDocumento"
+                            class="form-control"
+                            placeholder="Ej.: 8643549"
+                            >
+                            <span class="input-group-append">
+                                <button
+                                class="btn btn-info"
+                                type="button"
+                                (click)="getSearchPersonaBja()"
+                                [disabled]="!nroDocumento">
+                                    <i class="fa fa-search"> Buscar</i>
+                                </button>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="alert m-t-10 text-center mt-3" *ngIf="!cargando">
+                            <span class="text-primary">
+                                <i class="fa-pulse fa-spinner fas fa-2x"></i>
+                                <b class="ml-2">Buscando. . .</b>
+                            </span>
+                        </div>
+                        <div class="alert alert-info mt-3" *ngIf="mostrarMensaje">
+                            <p class="text text-center"><b>{{mensajeBusqueda}}</b></p>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <table class="table table-hover mt-3" *ngIf="mostrarTabla">
+                            <thead class="table-secondary">
+                                <tr>
+                                    <th>Codigo único</th>
+                                    <th>Titular</th>
+                                    <th>Sexo</th>
+                                    <th>Tipo</th>
+                                    <th>Estado Titular</th>
+                                    <th>Familia</th>
+                                    <th>Estado</th>
+                                    <th>Opciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let persona of personas; let i = index ">
+                                    <td class="offset-3">
+                                        <h3 class="mt-2">{{ persona.codigoUnico }}</h3>
+                                    </td>
+                                    <td>
+                                        <div class="font-weight-bold text-blue">
+                                            {{ persona.primerNombre }}
+                                        </div>
+                                        <div class="mb-2px text-gray-500">
+                                            <span class="text-aqua">Nro. Documento:</span>
+                                            {{ persona.documentoIdentidad }}
+                                        </div>
+                                        <div class="mb-2px text-gray-500">
+                                            <span class="text-aqua">Fecha nacimiento:</span>
+                                            {{  persona.fechaNacimiento }}
+                                        </div>
+                                    </td>
+                                    <td>{{persona.sexo}}</td>
+                                    <td>
+                                        <span class="badge badge-green" *ngIf="persona.tipo=='MADRE'">{{persona.tipo}}</span>
+                                        <span class="badge badge-yellow" *ngIf="persona.tipo=='TUTOR'">{{persona.tipo}}</span>
+                                        <br>
+                                        <span class="badge badge-danger" *ngIf="persona.titularPagoVigente==0">NO ES TITULAR</span>
+                                        <span class="badge badge-success" *ngIf="persona.titularPagoVigente==1">ES TITULAR</span>
+                                    </td>
+                                    <td>
+                                        <span class="badge badge-green" *ngIf="persona.titularPago=='Actual'">{{persona.titularPago}}</span>
+                                        <span class="badge badge-red" *ngIf="persona.titularPago=='Historico'">{{persona.titularPago}}</span>
+                                    </td>
+                                    <td>
+                                        {{persona.familia}}
+                                    </td>
+                                    <td>
+                                        <select 
+                                        name="estado"
+                                        class="form form-control"
+                                        [(ngModel)]="persona.estado">
+                                            <option value="A">Nuevo (A)</option>
+                                            <option value="M">Modificado (M)    </option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <button
+                                        href="javascript:void(0)" class="btn btn-sm btn-info mr-1"
+                                        title="GENERAR .TXT"
+                                        (click)="downloadTxtFileTitular(persona)">
+                                            <i class="fa fa-file"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</panel>

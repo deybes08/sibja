@@ -113,6 +113,7 @@ import { RegistrationControlPackageComponent } from './pages/views/suupv/formsMa
 import { AuthorizedPersonComponent } from './pages/views/suupv/formsManagement/inscriptionPregnancy/authorizedPerson.component';
 import { CompletedComponent } from './pages/views/suupv/formsManagement/inscriptionPregnancy/completed.component';
 import { SubsidyDetailComponent } from './pages/views/suupv/formsManagement/subsidyDetail/subsidyDetail.component';
+import { BeneficiosComponent } from './pages/views/beneficios/beneficios.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -185,6 +186,7 @@ import { SubsidyDetailComponent } from './pages/views/suupv/formsManagement/subs
     AuthorizedPersonComponent,
     CompletedComponent,
     SubsidyDetailComponent,
+    BeneficiosComponent
   ],
   imports: [
     AppRoutingModule,
