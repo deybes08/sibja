@@ -114,6 +114,7 @@ import { AuthorizedPersonComponent } from './pages/views/suupv/formsManagement/i
 import { CompletedComponent } from './pages/views/suupv/formsManagement/inscriptionPregnancy/completed.component';
 import { SubsidyDetailComponent } from './pages/views/suupv/formsManagement/subsidyDetail/subsidyDetail.component';
 import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
+import { BeneficiosComponent } from './pages/views/beneficios/beneficios.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -186,6 +187,7 @@ import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
     AuthorizedPersonComponent,
     CompletedComponent,
     SubsidyDetailComponent,
+    BeneficiosComponent
   ],
   imports: [
     AppRoutingModule,

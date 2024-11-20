@@ -2,7 +2,9 @@ package bo.gob.bja.suppv.implement;
 
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,6 +12,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import bo.gob.bja.suppv.daoSecondary.IPersonaBjaDao;
+import bo.gob.bja.suppv.entitiesDtos.PersonaTitularDto;
 import bo.gob.bja.suppv.entitiesDtos.SintesisTitularesModificadosDTO;
 import bo.gob.bja.suppv.entitiesSecondary.Persona;
 import bo.gob.bja.suppv.services.IPersonaBjaService;
@@ -20,6 +23,9 @@ public class PersonaBjaServiceImpl implements IPersonaBjaService{
     
     @Autowired
 	private IPersonaBjaDao personaDao;
+
+    @Autowired
+	private IPersonaBjaDao personaTitularDao;
 	
     @Override
     @Transactional(readOnly = true)
@@ -85,5 +91,40 @@ public class PersonaBjaServiceImpl implements IPersonaBjaService{
         }
 
         return dataSintesis;
+    }
+
+    @Override
+    public List<PersonaTitularDto> findPersonaDto(String busqueda) {
+
+        List<Object[]> personas = personaTitularDao.findPersonaDto(busqueda);
+        List<PersonaTitularDto> personasBja = new ArrayList<>();
+
+        for (Object[] item : personas) {
+            PersonaTitularDto persona = new PersonaTitularDto();
+
+            persona.setId(item[0] != null ? Long.parseLong(item[0].toString()) : null);
+            persona.setDocumentoIdentidad(item[1] != null ? item[1].toString() : "");
+            persona.setCodigoUnico(item[2] != null ? Long.parseLong(item[2].toString()) : null);
+            persona.setPrimerNombre(item[3] != null ? item[3].toString() : "");
+            persona.setSegundoNombre(item[4] != null ? item[4].toString() : "");
+            persona.setTercerNombre(item[5] != null ? item[5].toString() : "");
+            persona.setPrimerApellido(item[6] != null ? item[6].toString() : "");
+            persona.setSegundoApellido(item[7] != null ? item[7].toString() : "");
+            persona.setTercerApellido(item[8] != null ? item[8].toString() : "");
+            persona.setFechaNacimiento(item[9] != null ? LocalDate.parse(item[9].toString()) : null);
+            persona.setCelular(item[10] != null ? Integer.parseInt(item[10].toString()) : 0);
+            persona.setTipo(item[11] != null ? item[11].toString() : "");
+            persona.setExpedido(item[12] != null ? Long.parseLong(item[12].toString()) : null);
+            persona.setSexo(item[13] != null ? item[13].toString() : "");
+            persona.setTipoDocumentoIdentidad(item[14] != null ? item[14].toString() : "");
+            persona.setEstado(item[15] != null ? item[15].toString() : "");
+            persona.setCodigoMunicipio(item[16] != null ? item[16].toString() : "");
+            persona.setTitularPago(item[17] != null ? item[17].toString() : "");
+            persona.setFamilia(item[18] != null ? item[18].toString() : "");
+
+            personasBja.add(persona);
+        }
+    
+        return personasBja;
     }
 }

@@ -8,6 +8,10 @@ import { MarcadorComponent } from './pages/views/marcador/marcador.component';
 import { FacialComponent } from './pages/views/faciales/faciales.component';
 import { PerfilusuarioComponent } from './pages/views/usuario/perfilusuario.component';
 import { MarcadosComponent } from './pages/views/marcados/marcados.component';
+import { MarcadosSpComponent } from './pages/views/marcados-sp/marcados-sp.component';
+import { MarcadosScpComponent } from './pages/views/marcados-scp/marcados-scp.component';
+import { MarcadosCbComponent } from './pages/views/marcados-cb/marcados-cb.component';
+import { MarcadosToComponent } from './pages/views/marcados-to/marcados-to.component';
 // Home
 
 const routes: Routes = [
@@ -16,8 +20,14 @@ const routes: Routes = [
   { path: 'marcadores', component: MarcadorComponent, canActivate: [AuthGuard], data: { title: 'Marcadores' } },
   { path: 'faciales', component: FacialComponent, canActivate: [AuthGuard], data: { title: 'Faciales' } },
   { path: 'perfil', component: PerfilusuarioComponent, canActivate: [AuthGuard], data: { title: 'Faciales' } },
-  { path: 'marcados', component: MarcadosComponent, canActivate: [AuthGuard], data: { title: 'Marcados' } },
   { path: 'marcados/page/:page/:idmarcador', component: MarcadosComponent, data: { title: 'Empleado' } },
+  
+  // TODO Marcados
+  { path: 'marcados', component: MarcadosComponent, canActivate: [AuthGuard], data: { title: 'Nacional y Departamental La Paz' } },
+  { path: 'marcadosSp', component: MarcadosSpComponent, data: { title: 'Marcados Sucre y Potosí' } },
+  { path: 'marcadosScp', component: MarcadosScpComponent, data: { title: 'Marcados Santa Cruz y Sucre' } },
+  { path: 'marcadosCb', component: MarcadosCbComponent, data: { title: 'Marcados Cochabamba y Beni' } },
+  { path: 'marcadosTo', component: MarcadosToComponent, data: { title: 'Marcados Tarija y Oruro' } },
 ];
 
 @NgModule({
