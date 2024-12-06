@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import bo.gob.bja.suppv.dao.ITipoPuntoDistribucionDao;
+
 import bo.gob.bja.suppv.entities.TipoPuntoDistribucion;
 import bo.gob.bja.suppv.services.ITipoPuntoDistribucionService;
 
@@ -47,4 +48,5 @@ public class TipoPuntoDistribucionServiceImpl implements ITipoPuntoDistribucionS
     public Page<TipoPuntoDistribucion> findTipoPuntosDistribucion(String descripcion,Pageable pageable) {
         return tipoPuntoDistribucionDao.findTipoPuntosDistribucion(descripcion,pageable);
     }
+   
 }

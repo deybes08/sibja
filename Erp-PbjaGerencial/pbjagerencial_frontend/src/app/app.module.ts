@@ -89,6 +89,8 @@ import { MujeresGestantesHabilitadasComponent } from './pages/views/suppv/mujere
 import { PaquetesHabilitadosComponent } from './pages/views/suppv/paquetesHabilitados/paquetesHabilitados.component';
 import { PaquetesEntregadosComponent } from './pages/views/suppv/paquetesEntregados/paquetesEntregados.component';
 import { SeguimientoPaquetesHabilitadosEntregadosComponent  } from './pages/views/suppv/seguimiento-paquetes-habilitados-entregados/seguimiento-paquetes-habilitados-entregados.component';
+import { BeneficiaryComponent } from './pages/views/observations/beneficiary/beneficiary.component';
+import { DoublePaymentsComponent } from './pages/views/observations/doublePayments/doublePayments.component';
 
 @NgModule({
   declarations: [
@@ -136,8 +138,8 @@ import { SeguimientoPaquetesHabilitadosEntregadosComponent  } from './pages/view
     MujeresGestantesHabilitadasComponent,
     MontoInversionPaquetesHabilitadosEntregadosComponent,
     SeguimientoPaquetesHabilitadosEntregadosComponent,
-
-
+    BeneficiaryComponent,
+    DoublePaymentsComponent
   ],
   imports: [
     AppRoutingModule,

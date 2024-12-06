@@ -7,6 +7,8 @@ export const environment = {
   host: `${serverHost}:8789/app-suppv`,
   hostServicioSedem: `${serverHost}:8788/app-servicios`,
   hostJacobitus: `https://localhost:9000/api`,
+  host_bancarizacion: `${serverHost}:8785/app-bancarizacion`,
+  host_gerencial: `${serverHost}:8786/app-pbjaGerencial`,
   recurso: 'assets/',
   entorno: 'prod'
 };

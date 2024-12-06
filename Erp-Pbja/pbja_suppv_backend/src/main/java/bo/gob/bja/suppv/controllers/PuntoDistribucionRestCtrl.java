@@ -181,4 +181,12 @@ public class PuntoDistribucionRestCtrl {
         response.put("puntoDistribucionSedem", puntoDistribucionSedem);
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
     }
+
+    @GetMapping("/puntoDistribucionSedem/puntoSedem/{idDepartamento}")
+    public List<PuntoDistribucionSedem> findAllPuntoDistribucion(@PathVariable Long idDepartamento){
+        return puntoDistribucionSedemService.findAllPuntoDistribucion(idDepartamento);
+    }
+
+
+
 }

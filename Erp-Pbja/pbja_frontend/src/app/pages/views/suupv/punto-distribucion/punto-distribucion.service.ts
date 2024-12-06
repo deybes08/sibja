@@ -6,6 +6,7 @@ import { catchError, map, tap } from 'rxjs/operators';
 import { Municipio } from '../../../../entities/municipio';
 import { PuntoDistribucionSedem } from '../../../../entities/suppv/puntoDistribucionSedem';
 import { TipoPuntoDistribucion } from '../../../../entities/suppv/tipo-punto-distribucion';
+import { Departamento } from '../../../../entities/departamento';
 
 @Injectable({
   providedIn: 'root'
@@ -13,6 +14,7 @@ import { TipoPuntoDistribucion } from '../../../../entities/suppv/tipo-punto-dis
 export class PuntoDistribucionService {
 
   private host=`${environment.host}/api/puntoDistribucionSedem`;
+  private host2 = `${environment.host}/api`;
 
   constructor(private http: HttpClient) { }
 
@@ -82,4 +84,15 @@ export class PuntoDistribucionService {
       })
     );
   }
+
+  getAllPuntosDistribucion(): Observable<PuntoDistribucionSedem[]> {
+    return this.http.get<PuntoDistribucionSedem[]>(this.host);
+  }
+  
+  getAllPuntoSedemDistribucion(departamento: Departamento): Observable<PuntoDistribucionSedem[]> {
+  
+  return this.http.get<PuntoDistribucionSedem[]>(`${this.host2}/puntoDistribucionSedem/puntoSedem/${departamento.idDepartamento}`);
+  }
+
+
 }

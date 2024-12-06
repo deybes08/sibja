@@ -10,7 +10,7 @@
 	<property name="com.jaspersoft.studio.unit." value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="LOCAL"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="personal\DataAdapter.jrdax"/>
 	<subDataset name="Dataset1" uuid="09f4c048-f929-43da-919a-e336938a14d4">
 		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
 		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Desarrollo"/>

@@ -1,0 +1,220 @@
+<!-- begin panel -->
+<panel title="DATOS BENEFICIARIO" panelClass="m-0" bodyClass="p-5">
+  <div class="row">
+      <div class="col-md-3 text-left" > 
+        <label class="col-form-label label p-l-10 p-b-5 f-s-15" [ngClass]="{'label-success': dpersonaBJA.titularPagoVigente == 1,'label-danger': dpersonaBJA.titularPagoVigente == 0}" *ngIf="mostrar  && !mostrarlista">
+          <b class="text-white" *ngIf="dpersonaBJA.titularPagoVigente == 1"> Es Titular de Pago </b> 
+          <b class="text-white" *ngIf="dpersonaBJA.titularPagoVigente == 0"> No es Titular de Pago </b> 
+        </label>
+      </div>
+
+      <div class="col-md-5">
+          <div class="input-group">
+              <label class="col-form-label text-right p-r-10">Beneficiario(a) :  </label>
+              <input type="text" class="form-control" name="buscar" [(ngModel)]="buscar" (keyup.enter)="this.pagina = 0 ; getPersonaBja(buscar)" placeholder="Ingrese Ci. o Nombre Completo">
+              <span class="input-group-append">
+                  <button class="btn btn-info" type="button" (click)="this.pagina = 0 ; getPersonaBja(buscar)"><i class="fa fa-search"></i></button>
+              </span>
+          </div>
+      </div>
+      <div class="col-md-4 text-right m-t-5">
+        <a href="javascript:void(0)" class="btn btn-sm btn-warning m-r-5" (click)="getAllPersonasBja(); mostrarlista=true" title="Volver" *ngIf="mostrar && !mostrarlista">
+          <i class="fa fa-arrow-circle-left"></i> 
+        </a>
+        <div *ngIf="mostrar && dpersonaBJA.abonoCuenta != 'NO' && !mostrarlista">
+          <a href="javascript:void(0)" class="btn btn-sm btn-info m-r-5 m-l-5" (click)="amDocumentos(dpersonaBJA, amdocumentos)" title="Ver Documentos"><i class="fa fa-file-lines"></i> Documentos</a>
+          <a href="javascript:void(0)" class="btn btn-sm btn-warning m-l-5" (click)="obsBeneficiario(dpersonaBJA, obs)" title="Observacion Beneficiario"><i class="fa fa-question-circle"></i> Observacion</a>
+        </div>
+      </div>
+  </div>
+
+  <div class="alert alert-info m-t-10 text-center" *ngIf="carga">
+    <span class="align-bottom"><i class="fa-pulse fa-spinner fas fa-2x"></i> <b>  CARGANDO INFORMACION ...</b> </span>          
+  </div>               
+
+
+  <div class="row-fluid p-t-10 p-l-10 p-r-10" *ngIf="mostrar && mostrarlista">
+    <div data-scrollbar="true" data-height="280px">
+      <div class="table-responsive">
+          <div class="alert alert-info" *ngIf="dpersonasBJA?.length == 0">
+              <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+          </div>
+          <table class="table table-hover table-stripet" *ngIf="dpersonasBJA?.length>0">
+              <thead>
+                  <tr>
+                      <th>Nro.</th> 
+                      <th>Id Beneficiario(a)</th> 
+                      <th>Nombre Completo</th>                        
+                      <th>Documento Identidad</th>       
+                      <th>Establecimiento</th> 
+                      <th>Tipo</th> 
+                      <th>Opciones</th>
+                  </tr>
+              </thead>
+              <tbody>
+                  <tr *ngFor="let personabja of dpersonasBJA| slice: pageSize| slice: 0:itemsPage; let i = index">
+                      <td>{{i + 1}}</td>
+                      <td> <span class="label label-success f-s-10"> {{personabja.id}}</span></td> 
+                      <td> <b class="text-info"> {{personabja.nombreCompleto}} </b> <br>
+                        <b>Fecha Nacimiento: </b> {{personabja.fechaNacimiento}}
+                      </td>  
+                      <td>{{personabja.documentoIdentidad}} <b>{{personabja.expedido}}</b></td>                             
+                      <td>{{personabja.establecimiento}}</td>  
+                      <td>
+                        <span class="f-s-10 label " [ngClass]="{'label-info': personabja.tipo == 'Madre', 'label-warning': personabja.tipo == 'Tutor'}"> {{personabja.tipo}}</span>                     
+                      </td>  
+                      <td> 
+                        <a href="javascript:void(0)" class="btn btn-sm btn-success" (click)="getElegirPersonaBja(personabja)" title="Elegir beneficiario"><i class="fa fa-check-circle"> Elegir</i></a>
+                      </td>   
+                  </tr>  
+              </tbody>
+          </table>
+          <ngb-pagination id="listado" class="d-flex justify-content-center table-responsive" *ngIf="dpersonasBJA?.length>0" 
+            (pageChange)="cambioPagina($event)" [collectionSize]="totalElements" [(page)]="currenPage"
+            [pageSize]="itemsPage" [maxSize]="15" [rotate]="true" [boundaryLinks]="true">
+            <ng-template ngbPaginationPrevious>Anterior</ng-template>
+            <ng-template ngbPaginationNext>Siguiente</ng-template>
+            </ngb-pagination>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="row p-t-10 p-l-10 p-r-10" *ngIf="mostrar  && !mostrarlista">
+    <div class="col-md-9 p-r-5">
+      <div class="form-group row m-b-0">
+        <label class="col-form-label col-xs-12 col-lg-8 p-b-5"><b>Apellidos y Nombres : </b>  {{dpersonaBJA.primerApellido}} {{dpersonaBJA.segundoApellido}} {{dpersonaBJA.tercerApellido}} {{dpersonaBJA.primerNombre}} {{dpersonaBJA.segundoNombre}} {{dpersonaBJA.tercerNombre}}</label>
+        <label class="col-form-label col-xs-4 col-lg-4 p-b-5"><b>Carnet : </b>  {{dpersonaBJA.documentoIdentidad}} <b> {{dpersonaBJA.expedido}} </b> </label>
+
+        <label class="col-form-label col-xs-7 col-lg-3 p-b-5"><b>Fecha Nacimiento : </b>  {{dpersonaBJA.fechaNacimiento}}</label>
+        <label class="col-form-label col-xs-4 col-lg-2 p-b-5"><b>Celular : </b>  {{dpersonaBJA.celular}}</label>
+        <!--label class="col-form-label col-xs-7 col-lg-6 p-b-5"><b>Correo Electronico : </b>  {{dpersonaBJA.email}}</label-->
+        <label class="col-form-label col-xs-12 col-lg-4 p-b-5" *ngIf="dpersonaBJA.cuentaBancariaUsuario == '0'"><b>Cuenta Banco : </b>  Sin Cuenta Bancaria</label>
+        <label class="col-form-label col-xs-12 col-lg-4 p-b-5" *ngIf="dpersonaBJA.cuentaBancariaUsuario != '0' && dpersonaBJA.abonoCuenta == 'NO'"><b>Cuenta Banco : </b>  {{dpersonaBJA.cuentaBancariaUsuario}}</label>
+        <label class="col-form-label col-xs-12 col-lg-4 p-b-5" *ngIf="dpersonaBJA.cuentaBancariaUsuario != '0' && dpersonaBJA.abonoCuenta != 'NO'"><b>Cuenta Banco : </b>  {{dpersonaBJA.cuentaBancaria}}</label>
+
+        <label class="col-form-label col-xs-6 col-lg-2 p-b-5"><b > Tipo : </b> 
+          <b class="text-success" *ngIf="dpersonaBJA.paraPodado == 0 || dpersonaBJA.paraPodado == 1"> Familia </b>
+          <b class="text-primary" *ngIf="dpersonaBJA.paraPodado == 2"> Casa Hogar </b>
+          <b class="text-info" *ngIf="dpersonaBJA.paraPodado == 3"> Centro de Acogida </b>
+          <b class="text-warning" *ngIf="dpersonaBJA.paraPodado == 4"> Casa Cuna </b>
+          <b class="text-warning" *ngIf="dpersonaBJA.paraPodado == 5"> Centro Penitenciario </b>
+        </label>
+
+        <label class="col-form-label col-xs-12 col-lg-3 p-b-5" ><b>Departamento : </b>  {{dpersonaBJA.departamento}}</label>
+
+        <label class="col-form-label col-xs-12 col-lg-4 p-b-5" ><b>Establecimiento : </b>  {{dpersonaBJA.establecimiento}}</label>
+
+        <label class="col-form-label col-xs-12 col-lg-4 p-b-5" *ngIf="dpersonaBJA.tipoCuenta == '1'" ><b>Tipo Cuenta : </b> Caja Ahorro Banco Union  </label>
+        <label class="col-form-label col-xs-12 col-lg-4 p-b-5" *ngIf="dpersonaBJA.tipoCuenta == '2'" ><b>Tipo Cuenta : </b> Banca Bono Juana Azurduy </label>
+        
+      </div>
+    </div>
+
+    <div class="col-md-3 p-l-5">
+      <div class="widget widget-stats m-b-0 text-center" 
+      [ngClass]="{'bg-gradient-orange-red-to-right': dpersonaBJA.abonoCuenta == 'NO','bg-gradient-yellow-orange-to-right': dpersonaBJA.abonoCuenta == 'EP',
+      'bg-gradient-teal-green-to-right': dpersonaBJA.abonoCuenta == 'SI','bg-gradient-yellow-red-to-right': dpersonaBJA.abonoCuenta == 'OBS',
+      'bg-silver-darker': dpersonaBJA.abonoCuenta == 'DB'}">
+
+        <div class="stats-icon stats-icon-lg"><i class="fa fa-fw" 
+          [ngClass]="{'fa-times-circle': dpersonaBJA.abonoCuenta == 'NO','fa-upload': dpersonaBJA.abonoCuenta == 'EP',
+          'fa-thumbs-up': dpersonaBJA.abonoCuenta == 'SI','fa-question-circle': dpersonaBJA.abonoCuenta == 'OBS',
+          'fa-lock': dpersonaBJA.abonoCuenta == 'DB'}"></i></div>
+        <div class="stats-content">
+          <div class="stats-title text-white-lighter"><b>ESTADO BENEFICIARIO </b></div>
+          <div class="stats-number m-b-5" *ngIf="dpersonaBJA.abonoCuenta == 'NO'" >NO BANCARIZADO</div>
+          <div class="stats-number m-b-5" *ngIf="dpersonaBJA.abonoCuenta == 'EP'" >EN PROCESO</div>
+          <div class="stats-number m-b-5" *ngIf="dpersonaBJA.abonoCuenta == 'SI'" >BANCARIZADO</div>
+          <div class="stats-number m-b-5" *ngIf="dpersonaBJA.abonoCuenta == 'OBS'" >OBSERVADO</div>
+          <div class="stats-number m-b-5" *ngIf="dpersonaBJA.abonoCuenta == 'DB'" >DES-BANCARIZADO</div>
+          <div class="stats-desc text-white-lighter f-s-10" *ngIf="dpersonaBJA.abonoCuenta != 'NO'"><b class="f-s-10"> Cuenta Bancaria {{dpersonaBJA.cuentaBancaria}}</b></div>
+          <div class="stats-desc text-white-lighter f-s-10 m-t-10" *ngIf="dpersonaBJA.abonoCuenta != 'NO' && dpersonaBJA.fechaBancarizacion != '1970-01-01'"><b class="f-s-10"> Fecha Bancarizacion {{dpersonaBJA.fechaBancarizacion}}</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+          
+</panel>
+
+<app-doublePayments *ngIf="mostrar  && !mostrarlista" [identityDocument]=dpersonaBJA.documentoIdentidad></app-doublePayments>
+
+<!-- end panel --> 
+
+<!-- begin modal -->  
+<ng-template #obs let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <h4 class="modal-title">{{ titulo }}</h4>
+  </div>
+  <div class="modal-body">
+
+    <form class="form-horizontal form-bordered" name="observacion" #observacionForm="ngForm">
+    
+      <div data-scrollbar="true" data-height="280px" class="form-group row">
+        <div class="table-responsive">
+            <div class="alert alert-info" *ngIf="dbeneficiario.seguimientos?.length == 0">
+                <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+            </div>
+            <table class="table table-hover table-stripet" *ngIf="dbeneficiario.seguimientos?.length>0">
+                <thead>
+                    <tr>
+                        <th>Nro.</th>
+                        <th>Usuario</th>
+                        <th>Fecha Creacion</th>            
+                        <th>Observacion</th>   
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let observacion of dbeneficiario.seguimientos; let i = index">
+                        <td>{{i + 1}}</td>
+                        <td>{{observacion.usuario}}</td>
+                        <td>{{observacion.fechaRegistro}}</td>
+                        <td>{{observacion.observacion}}</td>    
+                    </tr>  
+                </tbody>
+            </table>
+        </div>
+      </div>              
+    </form>
+    
+  </div>
+  <div class="modal-footer">
+      <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+  </div>
+</ng-template>
+
+<ng-template #amdocumentos let-c="close" let-d="dismiss">
+  <div class="modal-header">
+  <h4 class="modal-title">{{titulo}}</h4>
+  </div>
+  <div class="modal-body">
+  <form class="form-horizontal form-bordered" name="posteo" #beneficiarioForm="ngForm">
+
+      <div class="form-group row">
+        <label class="col-form-label p-l-5 p-r-5 text-center" [hidden]="imagen1" [ngClass]="{'col-md-6':imagen2==false,'col-md-12':imagen2==true}"> <h4><b>Extracto Bancario</b> <b class="text-red">(*)</b></h4></label>
+
+        <label class="col-form-label p-l-5 p-r-5 text-center" [hidden]="imagen2" [ngClass]="{'col-md-6':imagen1==false,'col-md-12':imagen1==true}"> <h4><b>Carta de Solicitud</b> <b class="text-red">(*)</b></h4></label>
+
+      </div>      
+      
+      <div class="form-group row">
+        <div class=" p-l-5 p-r-5" [hidden]="imagen1" [ngClass]="{'col-md-6':imagen2==false,'col-md-12':imagen2==true}">
+          <img *ngIf="dbeneficiario.extractoBancario" [src]="host+dbeneficiario.extractoBancario" alt="{{dbeneficiario.extractoBancario}}"
+            class="img-thumbnail rounded" (click)="normal()" (dblclick)="ampliar('img1')" [ngStyle]="{'max-width':imagen2==false?'100%':'300%'}">
+        </div>
+
+        <div class="p-l-5 p-r-5"  [hidden]="imagen2" [ngClass]="{'col-md-6':imagen1==false,'col-md-12':imagen1==true}">
+          <img *ngIf="dbeneficiario.cartaSolicitud" [src]="host+dbeneficiario.cartaSolicitud" alt="{{dbeneficiario.cartaSolicitud}}"
+            class="img-thumbnail rounded" (click)="normal()" (dblclick)="ampliar('img2')" [ngStyle]="{'max-width':imagen1==false?'100%':'300%'}">
+        </div>              
+
+      </div>        
+
+  </form>
+  </div>
+  <div class="modal-footer">
+  <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+  </div>
+</ng-template>
+  <!-- end modal -->
+<!-- end modal --> 

@@ -232,9 +232,6 @@
 		</profile>
 		<profile>
 			<id>test</id>
-			<activation>
-				<activeByDefault>true</activeByDefault>
-			</activation>
 			<properties>
 				<spring.profiles.active>test</spring.profiles.active>
 			</properties>

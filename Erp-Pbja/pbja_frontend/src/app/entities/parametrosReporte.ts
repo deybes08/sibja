@@ -5,7 +5,7 @@ export class ParametrosReporte {
     departamento: string;
     provincia: string;
     municipio: string;
-    redSalud: string;
+    puntoSedem: number[];
     centroSalud: string;
     tipo: string;
     fechaInicio: string;
@@ -17,5 +17,11 @@ export class ParametrosReporte {
     obsTitular: string;    
     tipoActivacion: string;
     activacion: string;
+    redSalud:string;
 
+    orderByField:string;
+
+
+
+    
 }

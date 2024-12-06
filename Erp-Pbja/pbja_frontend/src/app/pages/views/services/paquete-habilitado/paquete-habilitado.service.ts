@@ -148,4 +148,14 @@ export class PaqueteHabilitadoService {
     );
   }
 
+  updatePaqueteHabilitadoValidacion(paqueteHabilitado: PaqueteHabilitadoDTO): Observable<any> {
+    return this.http.put<any>(`${this.host}/validacion/${paqueteHabilitado.idPaqueteHabilitado}`, paqueteHabilitado).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Editar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
 }

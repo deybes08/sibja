@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import bo.gob.bja.suppv.entities.PuntoDistribucionSedem;
 import bo.gob.bja.suppv.entities.TipoPuntoDistribucion;
 import bo.gob.bja.suppv.services.ITipoPuntoDistribucionService;
 
@@ -124,4 +125,9 @@ public class TipoPuntoDistribucionRestCtrl {
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
         
     }
+
+
+
+
+
 }

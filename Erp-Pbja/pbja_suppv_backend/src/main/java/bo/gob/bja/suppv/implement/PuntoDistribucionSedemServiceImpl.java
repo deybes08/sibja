@@ -52,4 +52,11 @@ public class PuntoDistribucionSedemServiceImpl implements IPuntoDistribucionSede
     public PuntoDistribucionSedem findByCodigoPuntoDistribucion(String codigo) {
         return puntoDistribucionSedemDao.findByCodigoPuntoDistribucion(codigo);
     }
+
+    @Override
+	public List<PuntoDistribucionSedem> findAllPuntoDistribucion(Long idDepartamento) {
+		return puntoDistribucionSedemDao.findAllPuntoDistribucion(idDepartamento);
+	}
+
+
 }

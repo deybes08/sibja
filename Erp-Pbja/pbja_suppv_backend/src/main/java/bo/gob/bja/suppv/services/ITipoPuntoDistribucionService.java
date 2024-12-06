@@ -18,4 +18,7 @@ public interface ITipoPuntoDistribucionService {
     public void delete(Long id);
 
     public Page<TipoPuntoDistribucion> findTipoPuntosDistribucion(String descripcion,Pageable pageable);
+
+
+    
 }
