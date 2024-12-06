@@ -27,12 +27,6 @@ public class DataSourceConfig {
 	        return DataSourceBuilder.create().build();
 	    }
 
-	    /*@Bean(name = "secondaryDataSource")
-	    @ConfigurationProperties(prefix = "spring.datasource.secondary")
-	    public DataSource secondDataSource(){
-	        return DataSourceBuilder.create().build();
-	    }*/
-
 	    @Bean(name = "vendorProperties")
 	    public Map<String, Object> getVendorProperties() {
 	        return hibernateProperties.determineHibernateProperties(

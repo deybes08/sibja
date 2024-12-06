@@ -24,4 +24,9 @@ public class PersonnelEmployeeSixthServiceImp implements IPersonnelEmployeeSixth
     public PersonnelEmployeeSixth save(PersonnelEmployeeSixth personnelEmployeeSixth) {
         return personnelEmployeeSixthDao.save(personnelEmployeeSixth);
     }
+
+    @Override
+    public List<PersonnelEmployeeSixth> findAll() {
+        return personnelEmployeeSixthDao.findAll();
+    }
 }

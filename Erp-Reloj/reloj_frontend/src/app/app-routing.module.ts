@@ -12,6 +12,9 @@ import { MarcadosSpComponent } from './pages/views/marcados-sp/marcados-sp.compo
 import { MarcadosScpComponent } from './pages/views/marcados-scp/marcados-scp.component';
 import { MarcadosCbComponent } from './pages/views/marcados-cb/marcados-cb.component';
 import { MarcadosToComponent } from './pages/views/marcados-to/marcados-to.component';
+import { HoraIngresoComponent } from './pages/views/hora-ingreso/hora-ingreso.component';
+import { DetalleHoraComponent } from './pages/views/detalle-hora/detalle-hora.component';
+import { AsignacionHorasComponent } from './pages/views/asignacion-horas/asignacion-horas.component';
 // Home
 
 const routes: Routes = [
@@ -28,6 +31,9 @@ const routes: Routes = [
   { path: 'marcadosScp', component: MarcadosScpComponent, data: { title: 'Marcados Santa Cruz y Sucre' } },
   { path: 'marcadosCb', component: MarcadosCbComponent, data: { title: 'Marcados Cochabamba y Beni' } },
   { path: 'marcadosTo', component: MarcadosToComponent, data: { title: 'Marcados Tarija y Oruro' } },
+  { path: 'horaIngreso', component: HoraIngresoComponent, data: { title: 'Hora Ingreso' } },
+  { path: 'detalleHora', component: DetalleHoraComponent, data: { title: 'Detalle Hora' } },
+  { path: 'asignacionHora', component: AsignacionHorasComponent, data: { title: 'Asignación de hora' } },
 ];
 
 @NgModule({

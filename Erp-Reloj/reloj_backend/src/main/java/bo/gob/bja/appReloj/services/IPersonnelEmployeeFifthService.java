@@ -5,6 +5,8 @@ import java.util.List;
 import bo.gob.bja.appReloj.entitiesFifth.PersonnelEmployeeFifth;
 
 public interface IPersonnelEmployeeFifthService {
+
+    public List<PersonnelEmployeeFifth> findAll();
     
     public List<PersonnelEmployeeFifth> listaPersonalSinValidar();
 

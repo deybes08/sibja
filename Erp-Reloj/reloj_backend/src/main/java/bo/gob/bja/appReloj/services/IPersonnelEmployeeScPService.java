@@ -13,4 +13,6 @@ public interface IPersonnelEmployeeScPService {
     public PersonnelEmployeeScP save(PersonnelEmployeeScP personnelEmployeeScP);
 
     public void delete(Long id);
+
+    public List<PersonnelEmployeeScP> personasDisponiblesAsignacionScPs();
 } 

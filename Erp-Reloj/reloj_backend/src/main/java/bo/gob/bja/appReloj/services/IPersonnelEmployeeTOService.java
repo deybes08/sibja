@@ -13,4 +13,6 @@ public interface IPersonnelEmployeeTOService {
     public PersonnelEmployeeTO save(PersonnelEmployeeTO personnelEmployeeTO);
 
     public void delete(Long id);
+
+    public List<PersonnelEmployeeTO> personasDisponiblesAsignacionTO();
 }

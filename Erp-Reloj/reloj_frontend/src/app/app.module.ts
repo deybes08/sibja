@@ -51,6 +51,9 @@ import { MarcadosSpComponent } from './pages/views/marcados-sp/marcados-sp.compo
 import { MarcadosScpComponent } from './pages/views/marcados-scp/marcados-scp.component';
 import { MarcadosCbComponent } from './pages/views/marcados-cb/marcados-cb.component';
 import { MarcadosToComponent } from './pages/views/marcados-to/marcados-to.component';
+import { HoraIngresoComponent } from './pages/views/hora-ingreso/hora-ingreso.component';
+import { DetalleHoraComponent } from './pages/views/detalle-hora/detalle-hora.component';
+import { AsignacionHorasComponent } from './pages/views/asignacion-horas/asignacion-horas.component';
 
 
 @NgModule({
@@ -74,7 +77,10 @@ import { MarcadosToComponent } from './pages/views/marcados-to/marcados-to.compo
     MarcadosSpComponent,
     MarcadosScpComponent,
     MarcadosCbComponent,
-    MarcadosToComponent
+    MarcadosToComponent,
+    HoraIngresoComponent,
+    DetalleHoraComponent,
+    AsignacionHorasComponent
   ],
   imports: [
     AppRoutingModule,

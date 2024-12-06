@@ -39,4 +39,9 @@ public class PersonnelEmployeeScPServiceImpl implements IPersonnelEmployeeScPSer
     public void delete(Long id) {
         personnelEmployeeScpDao.deleteById(id);
     }
+
+    @Override
+    public List<PersonnelEmployeeScP> personasDisponiblesAsignacionScPs() {
+        return personnelEmployeeScpDao.personasDisponiblesAsignacionScPs();
+    }
 }

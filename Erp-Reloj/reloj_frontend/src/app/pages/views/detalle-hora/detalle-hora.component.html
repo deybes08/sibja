@@ -1,0 +1,304 @@
+<panel title="{{tituloPanel}}">
+    <div class="panel-body">
+        <div class="row p-b-5">
+            <div class="col-md-4 text-left"></div>
+            <div class="col-md-4">
+                <div class="input-group">
+                    <select
+                    class="form-control small p-l-5 p-r-5"
+                    name="tipoHorario"
+                    [(ngModel)]="tipoHorario"
+                    (ngModelChange)="(getAllDetalleHoraByHoraIngreso())">
+                        <option
+                        *ngFor="let tipoHorario of tipoHorarios"
+                        [ngValue]="tipoHorario">
+                            {{tipoHorario.descripcion}}
+                        </option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-4 text-right">
+                <a 
+                href="javascript:void(0)" 
+                title="NUEVO REGISTRO" 
+                class="btn btn-md btn-primary" 
+                [hidden]="!tipoHorario"
+                (click)="amDetalleHora(undefined,am)">
+                    <i class="fa fa-plus"> 
+                        <span class="d-none d-lg-inline ml-1">Nuevo</span>
+                    </i>
+                </a>
+            </div>
+        </div>
+
+        <div data-scrollbar="true" data-height="280px">
+            <div class="table-responsive">
+                <div class="alert alert-info" *ngIf="detallesHoras?.length == 0">
+                    <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+                </div>
+                <table class="table table-hover table-stripet" *ngIf="detallesHoras?.length>0">
+                    <thead class="bg-light text-black">
+                    <tr>
+                        <th>NRO.</th>
+                        <th>TIPO</th>
+                        <th>HORA ENTRADA</th>
+                        <th>HORA SALIDA</th>
+                        <th>HORA INICIO ENTRADA</th>
+                        <th>HORA FIN ENTRADA</th>
+                        <th>HORA INCIO SALIDA</th>
+                        <th>HORA FIN SALIDA</th>
+                        <th>TOLERANCIA</th>
+                        <th class="text-center">OPCIONES</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr *ngFor="let item of detallesHoras; let i = index " >
+                        <td>{{i + 1}}</td>
+                        <td>
+                            <b class="text-info">{{item.tipo}}</b>
+                        </td>
+                        <td>{{item.horaEntrada}}</td>
+                        <td>{{item.horaSalida}}</td>
+                        <td>{{item.horaInicioEntrada}}</td>
+                        <td>{{item.horaFinEntrada}}</td>
+                        <td>{{item.horaInicioSalida}}</td>
+                        <td>{{item.horaFinSalida}}</td>
+                        <td>{{item.tolerancia}}</td>
+                        <td class="text-center">
+                            <a 
+                            href="javascript:void(0)" 
+                            class="btn btn-sm btn-warning mr-1" 
+                            title="EDITAR REGISTRO" 
+                            (click)="amDetalleHora(item,am)">
+                                <i class="fa fa-edit"> 
+                                <span class="d-none d-lg-inline ml-1">Editar</span>
+                                </i>
+                            </a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</panel>
+
+<ng-template #am let-c="close" let-d="dismiss" >
+    <div class="modal-header bg-info text-white">
+        <h4 class="modal-title">{{ titulo }}</h4>
+    </div>
+    <div class="modal-body">
+    <div class="row">
+        <p class="text text-danger">(*) Campos Obligatorios</p>
+    </div>
+    <form #myForm="ngForm">
+        <div class="form-row">
+            <div class="form-group col-md-3">
+                <b class="text-danger">*</b>
+                <label for="descripcion">Descripción</label>
+                <input 
+                type="text" 
+                [(ngModel)]="detalleHora.tipo" 
+                name="tipo" 
+                class="form-control" 
+                placeholder="Ej.: MAÑANA"
+                #tipo="ngModel"
+                [ngClass]="{'is-invalid': tipo?.errors && (tipo?.touched || tipo?.dirty), 'is-valid':tipo?.valid}" 
+                (ngModelChange)="detalleHora.tipo = $event.toUpperCase()"
+                required>
+                <div class="invalid-feedback">
+                    <strong *ngIf="tipo?.errors?.required">
+                        Campo requerido
+                    </strong>
+                </div>
+            </div>
+            <div class="form-group col-md-3">
+                <b class="text-danger">*</b>
+                <label for="descripcion">Tolerancia</label>
+                <input 
+                type="number" 
+                [(ngModel)]="detalleHora.tolerancia" 
+                name="tolerancia" 
+                class="form-control" 
+                min="0"
+                placeholder="Ej.: 10" 
+                #tolerancia="ngModel"
+                [ngClass]="{'is-invalid': tolerancia?.errors && (tolerancia?.touched || tolerancia?.dirty), 'is-valid':tolerancia?.valid}" 
+                [pattern]="'^(?:[0-9]|[1-2][0-9]|30)$'"
+                required>
+                <div class="invalid-feedback">
+                    <strong *ngIf="tolerancia?.errors?.required">
+                        Campo requerido
+                    </strong>
+                    <strong *ngIf="tolerancia?.errors?.pattern">
+                        Valor incorrecto debe estar entre 1 - 30.
+                    </strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group col-md-3">
+                <b class="text-danger">*</b>
+                <label for="descripcion">Hora Entrada</label>
+                <input 
+                type="text" 
+                [(ngModel)]="detalleHora.horaEntrada" 
+                name="horaEntrada" 
+                class="form-control" 
+                placeholder="Ej.: 08:00" 
+                [pattern]="'^([01]?[0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9])$'"
+                #horaEntrada="ngModel"
+                [ngClass]="{'is-invalid': horaEntrada?.errors && (horaEntrada?.touched || horaEntrada?.dirty), 'is-valid':horaEntrada?.valid}" 
+                required>
+                <div class="invalid-feedback">
+                    <strong *ngIf="horaEntrada?.errors?.required">
+                        Campo requerido
+                    </strong>
+                    <strong *ngIf="horaEntrada?.errors?.pattern">
+                        El formato debe ser HH:mm en formato de 24 horas.
+                    </strong>
+                </div>
+            </div>
+            <div class="form-group col-md-3">
+                <b class="text-danger">*</b>
+                <label for="descripcion">Hora Salida</label>
+                <input 
+                type="text" 
+                [(ngModel)]="detalleHora.horaSalida" 
+                name="horaSalida" 
+                class="form-control" 
+                placeholder="Ej.: 12:30" 
+                [pattern]="'^([01]?[0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9])$'"
+                #horaSalida="ngModel"
+                [ngClass]="{'is-invalid': horaSalida?.errors && (horaSalida?.touched || horaSalida?.dirty), 'is-valid':horaSalida?.valid}" 
+                required>
+                <div class="invalid-feedback">
+                    <strong *ngIf="horaSalida?.errors?.required">
+                        Campo requerido
+                    </strong>
+                    <strong *ngIf="horaSalida?.errors?.pattern">
+                        Debe estar en formato 24 horas.
+                    </strong>
+                </div>
+            </div>
+            <div class="form-group col-md-3">
+                <b class="text-danger">*</b>
+                <label for="descripcion">Hora Inicio Entrada</label>
+                <input 
+                type="text" 
+                [(ngModel)]="detalleHora.horaInicioEntrada" 
+                name="horaIinicioEntrada" 
+                class="form-control" 
+                placeholder="Ej.: 07:30" 
+                [pattern]="'^([01]?[0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9])$'"
+                #horaInicioEntrada="ngModel"
+                [ngClass]="{'is-invalid': horaInicioEntrada?.errors && (horaInicioEntrada?.touched || horaInicioEntrada?.dirty), 'is-valid':horaInicioEntrada?.valid}" 
+                required>
+                <div class="invalid-feedback">
+                    <strong *ngIf="horaInicioEntrada?.errors?.required">
+                        Campo requerido
+                    </strong>
+                    <strong *ngIf="horaInicioEntrada?.errors?.pattern">
+                        Debe estar en formato 24 horas.
+                    </strong>
+                </div>
+            </div>
+            <div class="form-group col-md-3">
+                <b class="text-danger">*</b>
+                <label for="descripcion">Hora Fin Entrada</label>
+                <input 
+                type="text" 
+                [(ngModel)]="detalleHora.horaFinEntrada" 
+                name="horaFinEntrada" 
+                class="form-control" 
+                placeholder="Ej.: 12:00" 
+                [pattern]="'^([01]?[0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9])$'"
+                #horaFinEntrada="ngModel"
+                [ngClass]="{'is-invalid': horaFinEntrada?.errors && (horaFinEntrada?.touched || horaFinEntrada?.dirty), 'is-valid':horaFinEntrada?.valid}" 
+                required>
+                <div class="invalid-feedback">
+                    <strong *ngIf="horaFinEntrada?.errors?.required">
+                        Campo requerido
+                    </strong>
+                    <strong *ngIf="horaFinEntrada?.errors?.pattern">
+                        Debe estar en formato 24 horas.
+                    </strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group col-md-3">
+                <b class="text-danger">*</b>
+                <label for="descripcion">Hora Inicio Salida</label>
+                <input 
+                type="text" 
+                [(ngModel)]="detalleHora.horaInicioSalida" 
+                name="horaInicioSalida" 
+                class="form-control" 
+                placeholder="Ej.: 12:30" 
+                [pattern]="'^([01]?[0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9])$'"
+                #horaInicioSalida="ngModel"
+                [ngClass]="{'is-invalid': horaInicioSalida?.errors && (horaInicioSalida?.touched || horaInicioSalida?.dirty), 'is-valid':horaInicioSalida?.valid}" 
+                required>
+                <div class="invalid-feedback">
+                    <strong *ngIf="horaInicioSalida?.errors?.required">
+                        Campo requerido
+                    </strong>
+                    <strong *ngIf="horaInicioSalida?.errors?.pattern">
+                        Debe estar en formato 24 horas.
+                    </strong>
+                </div>
+            </div>
+            <div class="form-group col-md-3">
+                <b class="text-danger">*</b>
+                <label for="descripcion">Hora Fin Salida</label>
+                <input 
+                type="text" 
+                [(ngModel)]="detalleHora.horaFinSalida" 
+                name="horaFinSalida" 
+                class="form-control" 
+                placeholder="Ej.: 13:30" 
+                [pattern]="'^([01]?[0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9])$'"
+                #horaFinSalida="ngModel"
+                [ngClass]="{'is-invalid': horaFinSalida?.errors && (horaFinSalida?.touched || horaFinSalida?.dirty), 'is-valid':horaFinSalida?.valid}" 
+                required>
+                <div class="invalid-feedback">
+                    <strong *ngIf="horaFinSalida?.errors?.required">
+                        Campo requerido
+                    </strong>
+                    <strong *ngIf="horaFinSalida?.errors?.pattern">
+                        Debe estar en formato 24 horas.
+                    </strong>
+                </div>
+            </div>
+        </div>
+    </form>
+    </div>
+    <div class="modal-footer">
+        <button 
+        class="btn btn-warning" 
+        (click)="create()" 
+        [hidden]="!nuevo" 
+        [disabled]="myForm.invalid">
+            <i class="fas fa-save"></i> 
+            Guardar
+        </button>
+        <button 
+        class="btn btn-warning" 
+        (click)="update()" 
+        [hidden]="nuevo" 
+        [disabled]="myForm.invalid"> 
+            <i class="fas fa-save"></i>
+            Guardar Cambios
+        </button>
+        <button 
+        class="btn btn-danger" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cerrar
+        </button>
+    </div>
+</ng-template>
+

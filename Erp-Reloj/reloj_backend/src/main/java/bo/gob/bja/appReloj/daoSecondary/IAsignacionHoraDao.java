@@ -1,0 +1,17 @@
+package bo.gob.bja.appReloj.daoSecondary;
+
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+
+import bo.gob.bja.appReloj.entitiesSecondary.AsignacionHora;
+
+public interface IAsignacionHoraDao extends JpaRepository<AsignacionHora, Long> {
+
+    @Query(value = "select ah.* \n"
+            + "from public.personnel_employee pe \n"
+            + "inner join public.asignacion_hora ah on ah.emp_id = pe.id \n"
+            + "where CURRENT_DATE <= ah.fecha_fin", nativeQuery = true)
+    List<AsignacionHora> findAsignacionVigentes();
+}

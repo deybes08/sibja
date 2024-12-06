@@ -200,6 +200,7 @@ export class InscripcionEmbarazoComponent implements OnInit {
   }
 
   registrarEmbarazo(form: NgForm) {
+    console.log('Ingreso al metodo deybes');
     this.embarazo.fechaControl = this.fechaControl;
     this.embarazo.idPersona = this.idpersona;
 

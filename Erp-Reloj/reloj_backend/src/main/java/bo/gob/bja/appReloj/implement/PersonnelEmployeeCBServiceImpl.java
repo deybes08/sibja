@@ -39,4 +39,9 @@ public class PersonnelEmployeeCBServiceImpl implements IPersonnelEmployeeCBServi
     public void delete(Long id) {
         personnelEmployeeCBDao.deleteById(id);
     }
+
+    @Override
+    public List<PersonnelEmployeeCB> personasDisponiblesAsignacionCB() {
+        return personnelEmployeeCBDao.personasDisponiblesAsignacionCB();
+    }
 }

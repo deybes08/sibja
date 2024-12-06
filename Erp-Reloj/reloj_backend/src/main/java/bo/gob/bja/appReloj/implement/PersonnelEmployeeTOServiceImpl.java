@@ -39,4 +39,9 @@ public class PersonnelEmployeeTOServiceImpl implements IPersonnelEmployeeTOServi
     public void delete(Long id) {
         personnelEmployeeTODao.deleteById(id);
     }
+
+    @Override
+    public List<PersonnelEmployeeTO> personasDisponiblesAsignacionTO() {
+        return personnelEmployeeTODao.personasDisponiblesAsignacionTO();
+    }
 }
