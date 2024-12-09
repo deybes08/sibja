@@ -1,19 +1,5 @@
 package bo.gob.bja.rrhhbackend.controllers;
 
-import bo.gob.bja.rrhhbackend.entities.ParametrosReporteRespaldo;
-import net.sf.jasperreports.engine.*;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.util.ResourceUtils;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
-import javax.servlet.http.HttpServletResponse;
-import javax.sql.DataSource;
 import java.io.File;
 import java.io.IOException;
 import java.io.OutputStream;
@@ -24,6 +10,26 @@ import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.Map;
 
+import javax.servlet.http.HttpServletResponse;
+import javax.sql.DataSource;
+
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.util.ResourceUtils;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import bo.gob.bja.rrhhbackend.entities.ParametrosReporteRespaldo;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JasperCompileManager;
+import net.sf.jasperreports.engine.JasperExportManager;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.JasperReport;
+
 @RestController
 @RequestMapping("/api")
 public class ReporteRespaldosRestCtrl {
@@ -31,8 +37,7 @@ public class ReporteRespaldosRestCtrl {
     private static org.slf4j.Logger logger = LoggerFactory.getLogger(ReporteRespaldosRestCtrl.class);
 
     @Autowired
-    @Qualifier("primaryDataSource")
-    private DataSource primaryDataSource;
+    DataSource localDataSource;
     @Value("uploads")
     String rutaarchivos;
 
@@ -52,7 +57,7 @@ public class ReporteRespaldosRestCtrl {
         datos.put("idFilePersonal", parametrosReporte.getIdFilePersonal());
         datos.put("format", parametrosReporte.getTipo());
 
-        try (Connection conexion = primaryDataSource.getConnection();) {
+        try (Connection conexion = localDataSource.getConnection();) {
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
             response.setContentType("application/x-pdf");
             response.setHeader("Content-disposition", "inline; filename=RespladosExperiencia." + parametrosReporte.getTipo());
@@ -78,7 +83,7 @@ public class ReporteRespaldosRestCtrl {
         datos.put("idFilePersonal", parametrosReporte.getIdFilePersonal());
         datos.put("format", parametrosReporte.getTipo());
 
-        try (Connection conexion = primaryDataSource.getConnection();) {
+        try (Connection conexion = localDataSource.getConnection();) {
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
             response.setContentType("application/x-pdf");
             response.setHeader("Content-disposition", "inline; filename=RespaldosCursos." + parametrosReporte.getTipo());
@@ -103,7 +108,7 @@ public class ReporteRespaldosRestCtrl {
         datos.put("idFilePersonal", parametrosReporte.getIdFilePersonal());
         datos.put("format", parametrosReporte.getTipo());
 
-        try (Connection conexion = primaryDataSource.getConnection();) {
+        try (Connection conexion = localDataSource.getConnection();) {
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
             response.setContentType("application/x-pdf");
             response.setHeader("Content-disposition", "inline; filename=RespaldosTitulos." + parametrosReporte.getTipo());

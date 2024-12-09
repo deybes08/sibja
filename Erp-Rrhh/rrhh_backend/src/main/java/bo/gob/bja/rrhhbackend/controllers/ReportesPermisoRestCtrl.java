@@ -1,24 +1,5 @@
 package bo.gob.bja.rrhhbackend.controllers;
 
-import bo.gob.bja.rrhhbackend.entities.ParametrosReporte;
-import bo.gob.bja.rrhhbackend.entities.ParametrosReporteListaSolicitudPermisos;
-import net.sf.jasperreports.engine.*;
-import net.sf.jasperreports.engine.export.ooxml.JRXlsxExporter;
-import net.sf.jasperreports.export.SimpleExporterInput;
-import net.sf.jasperreports.export.SimpleOutputStreamExporterOutput;
-import net.sf.jasperreports.export.SimpleXlsxReportConfiguration;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.util.ResourceUtils;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
-import javax.servlet.http.HttpServletResponse;
-import javax.sql.DataSource;
 import java.io.File;
 import java.io.IOException;
 import java.io.OutputStream;
@@ -29,13 +10,37 @@ import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.Map;
 
+import javax.servlet.http.HttpServletResponse;
+import javax.sql.DataSource;
+
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.util.ResourceUtils;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import bo.gob.bja.rrhhbackend.entities.ParametrosReporte;
+import bo.gob.bja.rrhhbackend.entities.ParametrosReporteListaSolicitudPermisos;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JasperCompileManager;
+import net.sf.jasperreports.engine.JasperExportManager;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.JasperReport;
+import net.sf.jasperreports.engine.export.ooxml.JRXlsxExporter;
+import net.sf.jasperreports.export.SimpleExporterInput;
+import net.sf.jasperreports.export.SimpleOutputStreamExporterOutput;
+import net.sf.jasperreports.export.SimpleXlsxReportConfiguration;
+
 @RestController
 @RequestMapping("/api")
 public class ReportesPermisoRestCtrl {
 
     @Autowired
-    @Qualifier("primaryDataSource")
-    private DataSource primaryDataSource;
+    DataSource localDataSource;
 
     @Value("${ruta.reporte}")
     private String rutareporte;
@@ -62,7 +67,7 @@ public class ReportesPermisoRestCtrl {
         datos.put("id_justificacion", parametrosReporte.getId_justificacion());
         datos.put("format", parametrosReporte.getTipo()); 
 
-        try (Connection conexion = primaryDataSource.getConnection();) {
+        try (Connection conexion = localDataSource.getConnection();) {
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
 
             if (parametrosReporte.getTipo().equals("pdf")) {
@@ -115,7 +120,7 @@ public class ReportesPermisoRestCtrl {
         datos.put("fecha_inicio", parametrosReporte.getFecha_inicio());
         datos.put("fecha_fin", parametrosReporte.getFecha_fin());
 
-        try (Connection conexion = primaryDataSource.getConnection();) {
+        try (Connection conexion = localDataSource.getConnection();) {
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
 
             if (parametrosReporte.getTipo().equals("pdf")) {
