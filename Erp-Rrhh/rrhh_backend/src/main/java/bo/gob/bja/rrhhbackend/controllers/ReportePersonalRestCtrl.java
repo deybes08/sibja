@@ -37,8 +37,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class ReportePersonalRestCtrl {
 
     @Autowired
-    @Qualifier("primaryDataSource")
-    private DataSource primaryDataSource;
+    DataSource localDataSource;
 
     @Value("${ruta.logo}")
     private String rutalogo;
@@ -79,7 +78,7 @@ public class ReportePersonalRestCtrl {
         datos.put("idInfraestructura", idInfraestructura);
         datos.put("tipo", parametrosReportePersonal.getTipo());
 
-        try ( Connection conexion = primaryDataSource.getConnection();) {
+        try ( Connection conexion = localDataSource.getConnection();) {
 
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
 
@@ -139,7 +138,7 @@ public class ReportePersonalRestCtrl {
         datos.put("iduo", iduo);
         datos.put("idInfraestructura", idInfraestructura);
         
-        try ( Connection conexion = primaryDataSource.getConnection();) {
+        try ( Connection conexion = localDataSource.getConnection();) {
 
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
 
@@ -195,7 +194,7 @@ public class ReportePersonalRestCtrl {
         datos.put("idInfraestructura", idInfraestructura);
         datos.put("tipo", parametrosReportePersonal.getTipo());
 
-        try ( Connection conexion = primaryDataSource.getConnection();) {
+        try ( Connection conexion = localDataSource.getConnection();) {
 
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
 
@@ -250,7 +249,7 @@ public class ReportePersonalRestCtrl {
         datos.put("usuario", parametrosReportePersonal.getUsuario());
         datos.put("iduo", iduo);
 
-        try ( Connection conexion = primaryDataSource.getConnection();) {
+        try ( Connection conexion = localDataSource.getConnection();) {
 
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
 
@@ -309,7 +308,7 @@ public class ReportePersonalRestCtrl {
         datos.put("idInfraestructura", idInfraestructura);
         datos.put("condicionLaboral", condicionLaboral);
 
-        try ( Connection conexion = primaryDataSource.getConnection();) {
+        try ( Connection conexion = localDataSource.getConnection();) {
 
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
 
@@ -375,7 +374,7 @@ public class ReportePersonalRestCtrl {
         datos.put("idInfraestructura", idInfraestructura);
         datos.put("condicionLaboral", condicionLaboral);
 
-        try ( Connection conexion = primaryDataSource.getConnection();) {
+        try ( Connection conexion = localDataSource.getConnection();) {
 
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
 
@@ -434,7 +433,7 @@ public class ReportePersonalRestCtrl {
         datos.put("idInfraestructura", idInfraestructura);
         datos.put("condicionLaboral", condicionLaboral);
 
-        try ( Connection conexion = primaryDataSource.getConnection();) {
+        try ( Connection conexion = localDataSource.getConnection();) {
 
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
 
@@ -500,7 +499,7 @@ public class ReportePersonalRestCtrl {
         datos.put("idInfraestructura", idInfraestructura);
         datos.put("condicionLaboral", condicionLaboral);
 
-        try ( Connection conexion = primaryDataSource.getConnection();) {
+        try ( Connection conexion = localDataSource.getConnection();) {
 
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
 
@@ -552,7 +551,7 @@ public class ReportePersonalRestCtrl {
         datos.put("iddepartamento", iddepartamento);
         datos.put("idmunicipio", parametrosReportePersonal.getIduo());
 
-        try ( Connection conexion = primaryDataSource.getConnection();) {
+        try ( Connection conexion = localDataSource.getConnection();) {
 
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
 
@@ -610,7 +609,7 @@ public class ReportePersonalRestCtrl {
         datos.put("tipo", parametrosReportePersonal.getTipo());
         datos.put("id_departamento", iddepartamento);
         
-        try ( Connection conexion = primaryDataSource.getConnection();) {
+        try ( Connection conexion = localDataSource.getConnection();) {
 
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
 
@@ -664,7 +663,7 @@ public class ReportePersonalRestCtrl {
         datos.put("idInfraestructura", idInfraestructura);
         datos.put("tipo", parametrosReportePersonal.getTipo());
 
-        try ( Connection conexion = primaryDataSource.getConnection();) {
+        try ( Connection conexion = localDataSource.getConnection();) {
 
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
 

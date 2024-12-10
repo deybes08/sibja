@@ -15,7 +15,6 @@ import javax.sql.DataSource;
 
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -41,8 +40,7 @@ import net.sf.jasperreports.engine.JasperReport;
 public class ReporteAsignacionEstablecimientoSaludCtrl {
     
     @Autowired
-    @Qualifier("primaryDataSource")
-    private DataSource primaryDataSource;
+    DataSource localDataSource;
 
     @Value("${ruta.reporte}")
     private String rutareporte;
@@ -85,7 +83,7 @@ public class ReporteAsignacionEstablecimientoSaludCtrl {
         datos.put("idpersona", idPersona);
         datos.put("dirmagua", dirMarcaAgua.toString());
 
-        try (Connection conexion = primaryDataSource.getConnection();) {
+        try (Connection conexion = localDataSource.getConnection();) {
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
 
             response.setContentType("application/x-pdf");

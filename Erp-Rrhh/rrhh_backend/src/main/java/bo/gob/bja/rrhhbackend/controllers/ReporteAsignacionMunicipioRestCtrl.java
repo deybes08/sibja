@@ -13,11 +13,8 @@ import java.util.Map;
 import javax.servlet.http.HttpServletResponse;
 import javax.sql.DataSource;
 
-import bo.gob.bja.rrhhbackend.entities.Usuario;
-import bo.gob.bja.rrhhbackend.services.IUsuarioService;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -28,7 +25,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.rrhhbackend.entities.Empleado;
+import bo.gob.bja.rrhhbackend.entities.Usuario;
 import bo.gob.bja.rrhhbackend.services.IEmpleadoService;
+import bo.gob.bja.rrhhbackend.services.IUsuarioService;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperCompileManager;
 import net.sf.jasperreports.engine.JasperExportManager;
@@ -41,8 +40,7 @@ import net.sf.jasperreports.engine.JasperReport;
 public class ReporteAsignacionMunicipioRestCtrl {
 
     @Autowired
-    @Qualifier("primaryDataSource")
-    private DataSource primaryDataSource;
+    DataSource localDataSource;
 
     @Autowired
     private IUsuarioService usuarioService;
@@ -84,7 +82,7 @@ public class ReporteAsignacionMunicipioRestCtrl {
         datos.put("format", "pdf");
         datos.put("idpersona", idPersona);
 
-        try (Connection conexion = primaryDataSource.getConnection();) {
+        try (Connection conexion = localDataSource.getConnection();) {
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
 
             response.setContentType("application/x-pdf");
