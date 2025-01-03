@@ -1,7 +1,8 @@
 package bo.gob.bja.suppv.services;
 
-import bo.gob.bja.suppv.entities.Persona;
 import java.util.List;
+
+import bo.gob.bja.suppv.entities.Persona;
 
 public interface IPersonaService {
 

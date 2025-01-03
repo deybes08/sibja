@@ -1,4 +1,4 @@
-let serverHost = 'https://consultomibono.bja.gob.bo'
+let serverHost = 'https://sibja.bja.gob.bo'
 export const environment = {
   production: true,
   host_login: `${serverHost}:4200`,

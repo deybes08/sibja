@@ -47,6 +47,10 @@ import { FacialComponent } from './pages/views/faciales/faciales.component';
 import { PerfilusuarioComponent } from './pages/views/usuario/perfilusuario.component';
 import { MarcadosComponent } from './pages/views/marcados/marcados.component';
 import { UsuarioComponent } from './pages/views/usuario/usuario.component';
+import { MarcadosSpComponent } from './pages/views/marcados-sp/marcados-sp.component';
+import { MarcadosScpComponent } from './pages/views/marcados-scp/marcados-scp.component';
+import { MarcadosCbComponent } from './pages/views/marcados-cb/marcados-cb.component';
+import { MarcadosToComponent } from './pages/views/marcados-to/marcados-to.component';
 
 
 @NgModule({
@@ -66,7 +70,11 @@ import { UsuarioComponent } from './pages/views/usuario/usuario.component';
     PerfilusuarioComponent,
     MarcadosComponent,
     PaginadorComponent,
-    UsuarioComponent
+    UsuarioComponent,
+    MarcadosSpComponent,
+    MarcadosScpComponent,
+    MarcadosCbComponent,
+    MarcadosToComponent
   ],
   imports: [
     AppRoutingModule,

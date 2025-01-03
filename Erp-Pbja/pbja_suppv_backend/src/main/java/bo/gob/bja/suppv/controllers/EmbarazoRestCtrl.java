@@ -90,7 +90,7 @@ public class EmbarazoRestCtrl {
         ControlSubsidio controlSubsidioNew = null;
 
         if (verificarSubsidioEnProceso(embarazoDTO.getIdPersona())==0) {
-            if (verificarNroEmbarazo(embarazoDTO.getIdPersona(), embarazoDTO.getNumeroEmbarazo())) {
+            //if (verificarNroEmbarazo(embarazoDTO.getIdPersona(), embarazoDTO.getNumeroEmbarazo())) {
                 try {
                     TipoBeneficiario tipoBeneficiario = tipoBeneficiarioService.findById(16L);
 
@@ -167,11 +167,11 @@ public class EmbarazoRestCtrl {
                 response.put("subsidio", subsidioNew);
                 response.put("controlSubsidio", controlSubsidioNew);
                 return new ResponseEntity<>(response, HttpStatus.CREATED);
-            } else {
-                response.put("mensaje", "El nro de embarazo no puede repetirse");
-                response.put("codigo", 0);
-                return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
-            }
+            // } else {
+            //     response.put("mensaje", "El nro de embarazo no puede repetirse");
+            //     response.put("codigo", 0);
+            //     return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+            // }
 
         } else {            
             response.put("mensaje", "Existe un registro de subsidio en proceso");

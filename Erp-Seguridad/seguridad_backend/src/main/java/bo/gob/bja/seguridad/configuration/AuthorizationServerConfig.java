@@ -43,8 +43,8 @@ public class AuthorizationServerConfig extends AuthorizationServerConfigurerAdap
         .secret(passwordEncoder.encode("n48oS94CbEt5cLdzjK3Bv52K"))
         .scopes("read", "write")
         .authorizedGrantTypes("password","refresh_token")
-        .accessTokenValiditySeconds(36000)
-        .refreshTokenValiditySeconds(36000);
+        .accessTokenValiditySeconds(7200)
+        .refreshTokenValiditySeconds(7200);
     }
 
     @Override

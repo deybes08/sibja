@@ -1,11 +1,5 @@
 package bo.gob.bja.rrhhbackend.controllers;
 
-import bo.gob.bja.rrhhbackend.entities.FilePersonal;
-import bo.gob.bja.rrhhbackend.entities.PermisoEspecial;
-import bo.gob.bja.rrhhbackend.entities.Usuario;
-import bo.gob.bja.rrhhbackend.services.IFilePersonalService;
-import bo.gob.bja.rrhhbackend.services.IPermisoEspecialService;
-import bo.gob.bja.rrhhbackend.services.IUsuarioService;
 import java.io.File;
 import java.io.IOException;
 import java.io.OutputStream;
@@ -17,17 +11,12 @@ import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
 import javax.servlet.http.HttpServletResponse;
 import javax.sql.DataSource;
-import net.sf.jasperreports.engine.JRException;
-import net.sf.jasperreports.engine.JasperCompileManager;
-import net.sf.jasperreports.engine.JasperExportManager;
-import net.sf.jasperreports.engine.JasperFillManager;
-import net.sf.jasperreports.engine.JasperPrint;
-import net.sf.jasperreports.engine.JasperReport;
+
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.dao.DataAccessException;
 import org.springframework.data.domain.Page;
@@ -46,6 +35,19 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import bo.gob.bja.rrhhbackend.entities.FilePersonal;
+import bo.gob.bja.rrhhbackend.entities.PermisoEspecial;
+import bo.gob.bja.rrhhbackend.entities.Usuario;
+import bo.gob.bja.rrhhbackend.services.IFilePersonalService;
+import bo.gob.bja.rrhhbackend.services.IPermisoEspecialService;
+import bo.gob.bja.rrhhbackend.services.IUsuarioService;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JasperCompileManager;
+import net.sf.jasperreports.engine.JasperExportManager;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.JasperReport;
+
 @RestController
 @RequestMapping("/api")
 public class PermisoEspecialRestCtrl {
@@ -60,8 +62,7 @@ public class PermisoEspecialRestCtrl {
     private IFilePersonalService fllePersonalService;
 
     @Autowired
-    @Qualifier("primaryDataSource")
-    private DataSource primaryDataSource;
+    DataSource primaryDataSource;
 
     @Value("${ruta.logo}")
     private String rutalogo;

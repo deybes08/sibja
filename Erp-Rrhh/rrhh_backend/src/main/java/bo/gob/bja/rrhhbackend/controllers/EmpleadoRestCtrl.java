@@ -1,18 +1,33 @@
 package bo.gob.bja.rrhhbackend.controllers;
 
+import java.io.File;
 import java.io.IOException;
+import java.io.OutputStream;
 import java.net.MalformedURLException;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.sql.Connection;
+import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import bo.gob.bja.rrhhbackend.entities.*;
+import javax.servlet.http.HttpServletResponse;
+import javax.sql.DataSource;
+
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.dao.DataAccessException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.util.ResourceUtils;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -20,26 +35,26 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 
 import bo.gob.bja.rrhhbackend.dto.AdministrativoDTO;
 import bo.gob.bja.rrhhbackend.dto.BirtDayEmpleadoDTO;
 import bo.gob.bja.rrhhbackend.dto.MedicoAsignacionDTO;
 import bo.gob.bja.rrhhbackend.dto.MedicoDTO;
+import bo.gob.bja.rrhhbackend.entities.Administrativo;
+import bo.gob.bja.rrhhbackend.entities.Empleado;
+import bo.gob.bja.rrhhbackend.entities.FilePersonal;
+import bo.gob.bja.rrhhbackend.entities.Medico;
+import bo.gob.bja.rrhhbackend.entities.ParametrosReporteEmpleados;
+import bo.gob.bja.rrhhbackend.entities.Usuario;
 import bo.gob.bja.rrhhbackend.services.IAdministrativoService;
 import bo.gob.bja.rrhhbackend.services.IEmpleadoService;
 import bo.gob.bja.rrhhbackend.services.IFilePersonalService;
 import bo.gob.bja.rrhhbackend.services.IMedicoService;
 import bo.gob.bja.rrhhbackend.services.IUploadFileService;
 import bo.gob.bja.rrhhbackend.services.IUsuarioService;
-import java.io.File;
-import java.io.OutputStream;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.sql.Connection;
-import java.sql.SQLException;
-import javax.servlet.http.HttpServletResponse;
-import javax.sql.DataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperCompileManager;
 import net.sf.jasperreports.engine.JasperExportManager;
@@ -50,18 +65,6 @@ import net.sf.jasperreports.engine.export.ooxml.JRXlsxExporter;
 import net.sf.jasperreports.export.SimpleExporterInput;
 import net.sf.jasperreports.export.SimpleOutputStreamExporterOutput;
 import net.sf.jasperreports.export.SimpleXlsxReportConfiguration;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.beans.factory.annotation.Value;
-
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.multipart.MultipartFile;
-
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.util.ResourceUtils;
 
 @RestController
 @RequestMapping("/api")
@@ -86,9 +89,8 @@ public class EmpleadoRestCtrl {
     private IUsuarioService usuarioService;
 
     @Autowired
-    @Qualifier("primaryDataSource")
-    private DataSource primaryDataSource;
-
+    DataSource localDataSource;
+    
     @Value("${ruta.logo}")
     private String rutalogo;
 
@@ -630,7 +632,7 @@ public class EmpleadoRestCtrl {
         datos.put("estado", estado);
         
 
-        try ( Connection conexion = primaryDataSource.getConnection();) {
+        try ( Connection conexion = localDataSource.getConnection();) {
 
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
 
@@ -690,7 +692,7 @@ public class EmpleadoRestCtrl {
         datos.put("format", parametrosReporteEmpleados.getFormato());
         datos.put("usuario", usuario.getUsuario());
 
-        try ( Connection conexion = primaryDataSource.getConnection();) {
+        try ( Connection conexion = localDataSource.getConnection();) {
 
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
 
@@ -770,7 +772,7 @@ public class EmpleadoRestCtrl {
         datos.put("usuario", usuario.getUsuario());
         datos.put("iduo", id);
 
-        try ( Connection conexion = primaryDataSource.getConnection();) {
+        try ( Connection conexion = localDataSource.getConnection();) {
 
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
 
@@ -841,7 +843,7 @@ public class EmpleadoRestCtrl {
         datos.put("usuario", usuario.getUsuario());
         datos.put("iduo", id);
 
-        try ( Connection conexion = primaryDataSource.getConnection();) {
+        try ( Connection conexion = localDataSource.getConnection();) {
 
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
 

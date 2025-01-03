@@ -6,41 +6,46 @@
             </div>
         </div>
         <div class="row container justify-content-center col-md-12">
-            <mat-form-field  class="mr-2" aparence="">
-                <mat-label>Marcador Biometrico</mat-label>
-                <mat-select [(ngModel)]="marcador" name="inputMarcador" (ngModelChange)="auxiliarBuscarMarcados('marcador', marcador, 'seleccion', 0, false)">
-                    <mat-option [value]="0">Todos</mat-option>                    
-                    <mat-option *ngFor="let marcador of marcadorBiometricos" [value]="marcador">
-                    {{marcador.modelo+"-"+marcador.ubicacion}}
-                    </mat-option>
-                </mat-select>
-            </mat-form-field> 
+            <div class="col-md-4">
+                <label>Nro. documento</label>
+                <input 
+                type="text"
+                name="empCode"
+                class="form form-control"
+                [(ngModel)]="empCode">
+            </div>
 
-            <mat-form-field  class="mr-2">
-                <mat-label>Codigo</mat-label>
-                <input matInput [(ngModel)]="codigo" (ngModelChange)="auxiliarBuscarMarcados('codigo', codigo, 'numerico', 0, false)">
-            </mat-form-field>
+            <div class="col-md-2">
+                <label>Fecha Inicio:</label>
+                <input 
+                type="date"
+                name="fechaInicio"
+                class="form form-control"
+                [(ngModel)]="fechaInicio">
+            </div>
 
-            <mat-form-field class="mr-2"> 
-                <input matInput [(ngModel)]="fechaInicio" type="date" placeholder="Fecha Inicio" name="inputFechaInicio" (ngModelChange)="auxiliarBuscarMarcados('fechaInicio', fechaInicio, 'fecha1', 0, false)">
-            </mat-form-field>
+            <div class="col-md-2">
+                <label>Fecha Fin:</label>
+                <input 
+                type="date"
+                name="fechaFin"
+                class="form form-control"
+                [(ngModel)]="fechaFin">
+            </div>
 
-            <mat-form-field class="mr-2"> 
-                <input matInput [(ngModel)]="fechaFin" type="date" placeholder="Fecha Fin" name="inputFechaFin" (ngModelChange)="auxiliarBuscarMarcados('fechaFin', fechaFin, 'fecha2', 0, false)">
-            </mat-form-field>
-
-            <mat-form-field class="mr-2"> 
-                <input matInput [(ngModel)]="horaInicio" type="time" placeholder="Hora Inicio" name="inputHoraInicio" (ngModelChange)="auxiliarBuscarMarcados('horaInicio', horaInicio, 'hora1', 0, false)">
-            </mat-form-field>
-
-            <mat-form-field>
-                <input matInput [(ngModel)]="horaFin" type="time" placeholder="Hora Fin" name="inputHoraFin" (ngModelChange)="auxiliarBuscarMarcados('horaFin', horaFin, 'hora2', 0, false)">
-            </mat-form-field>
-
-            <div>
-                <a href="javascript:void(0)" class="btn btn-md btn-info ml-3" (click)="buscarMarcados(marcador,fechaInicio,fechaFin,horaInicio,horaFin,codigo,0)" ><i class="fa fa-search"></i></a>
-                <a href="javascript:void(0)" class="btn btn-md btn-info ml-3" (click)="vaciarCampos()" >Limpiar</a>
-
+            <div class="col-md-4">
+                <a 
+                href="javascript:void(0)" 
+                class="btn btn-md btn-info mr-1 mt-4" 
+                (click)="getAllMarcadosProcesadosByPersona()" >
+                    <i class="fa fa-search"></i>
+                </a>
+                <a 
+                href="javascript:void(0)" 
+                class="btn btn-md btn-info mt-4" 
+                (click)="vaciarCampos()">
+                    Limpiar
+                </a>
             </div>
         </div>
         <div class="container text-center" [hidden]="!loading">
@@ -48,37 +53,71 @@
                 <span class="sr-only text-info ">Loading...</span>
             </div>
         </div>
-        <div class="alert alert-info" *ngIf="marcados?.length == 0">
+        <div class="alert alert-info mt-4" *ngIf="asistencias?.length == 0">
             <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
         </div>
         <div data-scrollbar="true" data-height="280px">
             <div class="table-responsive">
-                <table class="table table-hover xs" *ngIf="marcados?.length > 0">
+                <table class="table table-hover xs mt-4" *ngIf="asistencias?.length > 0">
                     <thead>
                         <tr>
                             <th>Nro.</th>
-                            <th>Codigo</th>
-                            <th>Fecha</th>
-                            <th>Hora</th>
+                            <th class="text-right"><b>FECHA</b></th>
+                            <th class="text-right"><b>TURNO</b></th>
+                            <th class="text-center"><b>ENTRADA</b></th>
+                            <th class="text-center"><b>SALIDA</b></th>
+                            <th class="text-right"><b>ATRASO</b></th>
+                            <th class="text-center"><b>OBSERVACION</b></th>
+                            <th class="text-right"><b>AUSENCIA</b></th>
+                            <th class="text-center"><b>JUSTIFICACION</b></th>
+                            <th class="text-right"><b>JORNADA</b></th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr *ngFor="let marcado of marcados; let i = index">
+                        <tr *ngFor="let asistencia of asistencias; let i = index">
                             <td>{{i + 1}}</td>
-                            <td>{{marcado.codigo}}</td>
-                            <td>{{marcado.fecha}}</td>
-                            <td>{{marcado.hora}}</td>
+                            <td class="text-right"><b>{{asistencia.fechaSerie}}</b></td>
+                            <td class="text-right"><b>{{asistencia.tipo}}</b></td>
+                            <td 
+                            *ngIf="asistencia.entrada != null"
+                            class="text-center align-middle font-weight-bold text-white bg-lime">
+                                {{asistencia.entrada}}
+                            </td>
+                            <td 
+                            *ngIf="asistencia.entrada == null"
+                            class="text-center align-middle font-weight-bold text-white bg-gray">
+                                {{asistencia.entrada}}
+                            </td>
+                            <td *ngIf="asistencia.salida != null"
+                            class="text-center align-middle font-weight-bold text-white bg-lime">
+                                {{asistencia.salida}}
+                            </td>
+                            <td *ngIf="asistencia.salida == null"
+                            class="text-center align-middle font-weight-bold text-white bg-gray">
+                                {{asistencia.salida}}
+                            </td>
+                            <td class="text-right"><b>{{asistencia.atraso}}</b></td>
+                            <td 
+                            *ngIf="asistencia.observacion == 'COMPLETO'"
+                            class="text-center align-middle font-weight-bold text-white bg-lime">
+                                {{asistencia.observacion}}
+                            </td>
+                            <td 
+                            *ngIf="asistencia.observacion == 'INCOMPLETO'"
+                            class="text-center align-middle font-weight-bold text-white bg-warning">
+                                {{asistencia.observacion}}
+                            </td>
+                            <td 
+                            *ngIf="asistencia.observacion == 'SIN MARCADO'"
+                            class="text-center align-middle font-weight-bold text-white bg-red">
+                                {{asistencia.observacion}}
+                            </td>
+                            <td class="text-right"><b>{{asistencia.ausencia}}</b></td>
+                            <td class="text-center">{{asistencia.justificacion}}</td>
+                            <td class="text-right"><b>{{asistencia.jornada}}</b></td>
                         </tr>
                     </tbody>
                 </table>
-
-                <!--Paginador--> 
-                <div class="paginador" *ngFor="let pagina of paginas;">
-                    <div [ngClass]="pagina == botonActivoPaginador ? 'paginaActiva': 'paginas'" (click)="buscarMarcados(marcador,fechaInicio,fechaFin,horaInicio,horaFin,codigo,pagina-1)">
-                        {{pagina}}
-                    </div>
-                </div>
-                <!--Fin paginador-->
             </div>
         </div>
     </div>

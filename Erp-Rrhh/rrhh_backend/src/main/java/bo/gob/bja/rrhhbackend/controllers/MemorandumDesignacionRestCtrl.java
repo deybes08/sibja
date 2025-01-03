@@ -17,7 +17,6 @@ import javax.sql.DataSource;
 
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.dao.DataAccessException;
 import org.springframework.data.domain.Page;
@@ -69,8 +68,7 @@ public class MemorandumDesignacionRestCtrl {
     private IMemorandumService memorandumService;
 
     @Autowired
-    @Qualifier("primaryDataSource")
-    private DataSource primaryDataSource;
+    DataSource localDataSource;
 
     @Value("${ruta.logo}")
     private String rutalogo;
@@ -339,7 +337,7 @@ public class MemorandumDesignacionRestCtrl {
         datos.put("idmemorandum", id);
         datos.put("tipo", "pdf");
 
-        try (Connection conexion = primaryDataSource.getConnection();) {
+        try (Connection conexion = localDataSource.getConnection();) {
 
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
             response.setContentType("application/x-pdf");

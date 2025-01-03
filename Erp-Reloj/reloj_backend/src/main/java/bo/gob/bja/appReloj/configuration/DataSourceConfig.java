@@ -1,4 +1,4 @@
-package bo.gob.bja.rrhhbackend.configuration;
+package bo.gob.bja.appReloj.configuration;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.orm.jpa.HibernateProperties;
@@ -15,6 +15,7 @@ import java.util.Map;
 
 @Configuration
 public class DataSourceConfig {
+	
 	 @Autowired
 	    private JpaProperties jpaProperties;
 	    @Autowired
@@ -27,11 +28,35 @@ public class DataSourceConfig {
 	        return DataSourceBuilder.create().build();
 	    }
 
-	    /*@Bean(name = "secondaryDataSource")
+	    @Bean(name = "secondaryDataSource")
 	    @ConfigurationProperties(prefix = "spring.datasource.secondary")
 	    public DataSource secondDataSource(){
 	        return DataSourceBuilder.create().build();
-	    }*/
+	    }
+
+		@Bean(name = "thirdDataSource")
+	    @ConfigurationProperties(prefix = "spring.datasource.third")
+	    public DataSource thirdDataSource(){
+	        return DataSourceBuilder.create().build();
+	    }
+
+		@Bean(name = "fourthDataSource")
+	    @ConfigurationProperties(prefix = "spring.datasource.fourth")
+	    public DataSource fourthDataSource(){
+	        return DataSourceBuilder.create().build();
+	    }
+
+		@Bean(name = "fifthDataSource")
+	    @ConfigurationProperties(prefix = "spring.datasource.fifth")
+	    public DataSource fifthDataSource(){
+	        return DataSourceBuilder.create().build();
+	    }
+
+		@Bean(name = "sixthDataSource")
+	    @ConfigurationProperties(prefix = "spring.datasource.sixth")
+	    public DataSource sixthDataSource(){
+	        return DataSourceBuilder.create().build();
+	    }
 
 	    @Bean(name = "vendorProperties")
 	    public Map<String, Object> getVendorProperties() {
