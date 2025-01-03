@@ -28,12 +28,17 @@
 
         <panel title="CONSULTA SI TIENES BENEFICIOS" panelClass="m-0" bodyClass="p-5 m-r-5 m-l-5" noDate="true">
           <div class="row p-b-10">
-            <div class="col-md-7 text-right p-r-0"> 
+            <div class="col-md-8 text-right p-r-0"> 
+              <span><h3>Descarga aqui la <b>DECLARACION JURADA: </b></h3></span> 
             </div>
-            <div class="col-md-5 text-right p-l-0" >              
-              <a [href]="this.recurso + '/pdf/declaracion jurada.pdf'" target="_blank" class="btn btn-danger start m-r-3" title="Declaracion Jurada">
+            <div class="col-md-4 text-right p-l-0">                     
+              <a [href]="this.recurso + '/pdf/declaracion_jurada_madre.pdf'" target="_blank" class="btn btn-danger start m-r-3" title="Declaracion Jurada Madre">
                 <i class="fa fa-file-pdf"></i> 
-                <span>  Descarga aqui la <b>DECLARACION JURADA</b></span>
+                <span><b> FORMULARIO (MADRE)</b></span>
+              </a>
+              <a [href]="this.recurso + '/pdf/declaracion_jurada_menor.pdf'" target="_blank" class="btn btn-info start m-r-3" title="Declaracion Jurada Menor">
+                <i class="fa fa-file-pdf"></i> 
+                <span><b> FORMULARIO (MENOR)</b></span>
               </a>
             </div>
           </div>
