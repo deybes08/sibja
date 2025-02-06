@@ -31,6 +31,7 @@ export class EmbarazoService {
           );
         }  
         return throwError(e);
+        console.log('Error: ', e);
       })
     );
   }

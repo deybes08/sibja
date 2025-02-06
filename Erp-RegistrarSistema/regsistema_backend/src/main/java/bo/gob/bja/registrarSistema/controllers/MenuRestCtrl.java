@@ -111,7 +111,7 @@ public class MenuRestCtrl {
             menuActual.setEstado(menu.getEstado());  
             menuUpdate = menuService.save(menuActual);
         } catch (DataAccessException e) {
-            response.put("mensaje", "Error al actualizar en la base de datos");
+            response.put("mensaje", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
             return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
         }

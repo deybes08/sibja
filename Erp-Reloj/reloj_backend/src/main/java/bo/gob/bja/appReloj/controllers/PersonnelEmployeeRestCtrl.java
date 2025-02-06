@@ -57,9 +57,93 @@ public class PersonnelEmployeeRestCtrl {
         return personnelEmployeeService.findAll();
     }
 
-    @GetMapping("/personnelEmployee/disponibles")
-    public List<PersonnelEmployee> personasDisponiblesAsignacion(){
-        return personnelEmployeeService.personasDisponiblesAsignacion();
+    @GetMapping("/personnelEmployee/{idBiometrico}")
+    public List<PersonnelEmployee> lsitPersonnelEmployeeByBiometrico(@PathVariable Integer idBiometrico){
+
+
+        return personnelEmployeeService.findAll();
+    }
+
+    @GetMapping("/personnelEmployee/biometrico/todos/{id}")
+    public ResponseEntity<?> lsitPersonnelByBiometrico(@PathVariable Integer id){
+        
+        Map<String, Object> response = new HashMap<>();
+
+        try {
+            // Obtener la lista completa de empleados Nacional y La Paz
+            if(id == 1) {
+                List<PersonnelEmployee> personasBiometrico = personnelEmployeeService.findAll();
+
+                if (personasBiometrico == null || personasBiometrico.isEmpty()) {
+                    response.put("mensaje", "No se encontraron empleados en la base de datos.");
+                    return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+                }
+
+                // Retornar la lista de empleados
+                return new ResponseEntity<List<PersonnelEmployee>>(personasBiometrico, HttpStatus.OK);
+            } 
+
+            // Obtener la lisa completa de empleados Sucre y Potosí
+            if(id == 2) {
+                List<PersonnelEmployeeSp> personasBiometricoPs = personnelEmployeeSpService.findAll();
+
+                if (personasBiometricoPs == null || personasBiometricoPs.isEmpty()) {
+                    response.put("mensaje", "No se encontraron empleados en la base de datos.");
+                    return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+                }
+
+                // Retornar la lista de empleados
+                return new ResponseEntity<List<PersonnelEmployeeSp>>(personasBiometricoPs, HttpStatus.OK);
+            }
+
+            // Obtener la lisa completa de empleados Santa Cruz y Pando
+            if(id == 3) {
+                List<PersonnelEmployeeScP> personasBiometricoScP = personnelEmployeeScPService.findAll();
+
+                if (personasBiometricoScP == null || personasBiometricoScP.isEmpty()) {
+                    response.put("mensaje", "No se encontraron empleados en la base de datos.");
+                    return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+                }
+
+                // Retornar la lista de empleados
+                return new ResponseEntity<List<PersonnelEmployeeScP>>(personasBiometricoScP, HttpStatus.OK);
+            }
+
+            // Obtener la lisa completa de empleados Cochabamba y Beni
+            if(id == 4) {
+                List<PersonnelEmployeeCB> personasBiometricoCB = personnelEmployeeCBService.findAll();
+
+                if (personasBiometricoCB == null || personasBiometricoCB.isEmpty()) {
+                    response.put("mensaje", "No se encontraron empleados en la base de datos.");
+                    return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+                }
+
+                // Retornar la lista de empleados
+                return new ResponseEntity<List<PersonnelEmployeeCB>>(personasBiometricoCB, HttpStatus.OK);
+            }
+
+            // Obtener la lisa completa de empleados Tarija y Oruro
+            if(id == 5) {
+                List<PersonnelEmployeeTO> personasBiometricoTO = personnelEmployeeTOService.findAll();
+
+                if (personasBiometricoTO == null || personasBiometricoTO.isEmpty()) {
+                    response.put("mensaje", "No se encontraron empleados en la base de datos.");
+                    return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+                }
+
+                // Retornar la lista de empleados
+                return new ResponseEntity<List<PersonnelEmployeeTO>>(personasBiometricoTO, HttpStatus.OK);
+            }
+
+            // Si el ID no es 1 ni 2, devolver un error
+            response.put("mensaje", "ID no válido.");
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.BAD_REQUEST);
+            
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
     }
 
     @GetMapping("/personnelEmployee/biometrico/{id}")
