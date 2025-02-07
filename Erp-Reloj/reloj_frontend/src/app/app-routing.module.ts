@@ -15,6 +15,7 @@ import { MarcadosToComponent } from './pages/views/marcados-to/marcados-to.compo
 import { HoraIngresoComponent } from './pages/views/hora-ingreso/hora-ingreso.component';
 import { DetalleHoraComponent } from './pages/views/detalle-hora/detalle-hora.component';
 import { AsignacionHorasComponent } from './pages/views/asignacion-horas/asignacion-horas.component';
+import { JustificativoComponent } from './pages/views/justificativo/justificativo.component';
 // Home
 
 const routes: Routes = [
@@ -27,13 +28,16 @@ const routes: Routes = [
   
   // TODO Marcados
   { path: 'marcados', component: MarcadosComponent, canActivate: [AuthGuard], data: { title: 'Nacional y Departamental La Paz' } },
-  { path: 'marcadosSp', component: MarcadosSpComponent, data: { title: 'Marcados Sucre y Potosí' } },
-  { path: 'marcadosScp', component: MarcadosScpComponent, data: { title: 'Marcados Santa Cruz y Sucre' } },
-  { path: 'marcadosCb', component: MarcadosCbComponent, data: { title: 'Marcados Cochabamba y Beni' } },
-  { path: 'marcadosTo', component: MarcadosToComponent, data: { title: 'Marcados Tarija y Oruro' } },
+  { path: 'marcadosSP', component: MarcadosSpComponent, data: { title: 'Marcados Sucre y Potosí' } },
+  { path: 'marcadosScP', component: MarcadosScpComponent, data: { title: 'Marcados Santa Cruz y Pando' } },
+  { path: 'marcadosCB', component: MarcadosCbComponent, data: { title: 'Marcados Cochabamba y Beni' } },
+  { path: 'marcadosTO', component: MarcadosToComponent, data: { title: 'Marcados Tarija y Oruro' } },
   { path: 'horaIngreso', component: HoraIngresoComponent, data: { title: 'Hora Ingreso' } },
   { path: 'detalleHora', component: DetalleHoraComponent, data: { title: 'Detalle Hora' } },
   { path: 'asignacionHora', component: AsignacionHorasComponent, data: { title: 'Asignación de hora' } },
+
+  // TODO Justificativo
+  { path: 'justificativo', component: JustificativoComponent, data: { title: 'Justificativo' } },
 ];
 
 @NgModule({

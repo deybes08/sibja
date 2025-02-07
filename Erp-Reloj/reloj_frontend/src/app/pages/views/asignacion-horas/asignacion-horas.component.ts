@@ -213,6 +213,15 @@ export class AsignacionHorasComponent implements OnInit {
     this.nuevo = false;
   }
 
+  update(): void {
+    this.asignacionHorasService.updateAsignacionHoraNacionalLaPaz(this.asignacion)
+    .subscribe((response) => {
+      this.close();
+      this.getAllPersonnelAsignadosByBiometricos();
+      swal.fire('Actualizacion: ', `${response.mensaje}`, 'success');
+    });
+  }
+
   close(): void {
     this.ngModal.dismissAll();
   }
