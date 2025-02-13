@@ -1,11 +1,11 @@
 package bo.gob.bja.appReloj.services;
 
-import bo.gob.bja.appReloj.entities.MarcadorBiometrico;
-import bo.gob.bja.appReloj.entities.Piso;
 import java.util.List;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+
+import bo.gob.bja.appReloj.entities.MarcadorBiometrico;
 
 public interface IMarcadorBiometricoService {
     
