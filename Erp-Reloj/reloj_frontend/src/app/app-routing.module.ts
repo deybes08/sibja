@@ -16,6 +16,7 @@ import { HoraIngresoComponent } from './pages/views/hora-ingreso/hora-ingreso.co
 import { DetalleHoraComponent } from './pages/views/detalle-hora/detalle-hora.component';
 import { AsignacionHorasComponent } from './pages/views/asignacion-horas/asignacion-horas.component';
 import { JustificativoComponent } from './pages/views/justificativo/justificativo.component';
+import { TipoBoletasComponent } from './pages/views/tipo-boletas/tipo-boletas.component';
 // Home
 
 const routes: Routes = [
@@ -38,6 +39,7 @@ const routes: Routes = [
 
   // TODO Justificativo
   { path: 'justificativo', component: JustificativoComponent, data: { title: 'Justificativo' } },
+  { path: 'tipoBoleta', component: TipoBoletasComponent, data: { title: 'Tipo Boletas' } },
 ];
 
 @NgModule({

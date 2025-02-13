@@ -54,6 +54,8 @@ import { MarcadosToComponent } from './pages/views/marcados-to/marcados-to.compo
 import { HoraIngresoComponent } from './pages/views/hora-ingreso/hora-ingreso.component';
 import { DetalleHoraComponent } from './pages/views/detalle-hora/detalle-hora.component';
 import { AsignacionHorasComponent } from './pages/views/asignacion-horas/asignacion-horas.component';
+import { JustificativoComponent } from './pages/views/justificativo/justificativo.component';
+import { TipoBoletasComponent } from './pages/views/tipo-boletas/tipo-boletas.component';
 
 
 @NgModule({
@@ -80,7 +82,9 @@ import { AsignacionHorasComponent } from './pages/views/asignacion-horas/asignac
     MarcadosToComponent,
     HoraIngresoComponent,
     DetalleHoraComponent,
-    AsignacionHorasComponent
+    AsignacionHorasComponent,
+    JustificativoComponent,
+    TipoBoletasComponent
   ],
   imports: [
     AppRoutingModule,

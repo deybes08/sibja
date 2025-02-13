@@ -1,0 +1,201 @@
+<panel title="{{tituloPanel}}">
+    <div class="panel-body">
+        <div class="row p-b-5">
+            <div class="col-md-4 text-left">Total {{total}}</div>
+            <div class="col-md-4">
+                <div class="input-group">
+                    <input 
+                    type="text" 
+                    class="form-control" 
+                    name="buscar" 
+                    (keyup.enter)="getAllTipoHorarios()" 
+                    [(ngModel)]="buscar" 
+                    (ngModelChange)="buscar = $event.toUpperCase()">
+                    <span class="input-group-append">
+                    <button 
+                    class="btn btn-info" 
+                    type="button" 
+                    title="BUSCAR" 
+                    (click)="getAllTipoHorarios()">
+                        <i class="fa fa-search"> 
+                        <span class="d-none d-lg-inline ml-1">Buscar</span>
+                        </i>
+                    </button>
+                    </span>
+                </div>
+            </div>
+            <div class="col-md-4 text-right">
+                <a 
+                href="javascript:void(0)" 
+                title="NUEVO REGISTRO" 
+                class="btn btn-md btn-primary" 
+                (click)="amTipoBoleta(undefined,amTB)">
+                <i class="fa fa-plus"> 
+                    <span class="d-none d-lg-inline ml-1">Nuevo</span>
+                </i>
+                </a>
+            </div>
+        </div>
+
+        <div data-scrollbar="true" data-height="280px">
+            <div class="table-responsive">
+                <div class="alert alert-info" *ngIf="tipoBoletas?.length == 0">
+                    <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+                </div>
+                <table class="table table-hover table-stripet" *ngIf="tipoBoletas?.length>0">
+                    <thead class="bg-light text-black">
+                    <tr>
+                        <th>NRO.</th>
+                        <th>TIPO BOLETA</th>
+                        <th class="text text-center">BOLETA POR FECHA</th>
+                        <th class="text text-center">CON GOSE HABER</th>
+                        <th class="text text-center">ESTADO</th>
+                        <th class="text-center">OPCIONES</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr *ngFor="let tipoBoleta of tipoBoletas; let i = index " >
+                        <td>{{i + 1}}</td>
+                        <td>
+                            <b class="text-info">{{tipoBoleta.descripcion}}</b>
+                        </td>
+                        <td class="text text-center">
+                            <i class="fa fa-check fa-2x text-green" *ngIf="tipoBoleta.dia"></i>
+                            <i class="fa fa-times fa-2x text-red" *ngIf="!tipoBoleta.dia"></i>
+                        </td>
+                        <td class="text text-center">
+                            <i class="fa fa-check fa-2x text-green" *ngIf="tipoBoleta.goseHaber"></i>
+                            <i class="fa fa-times fa-2x text-red" *ngIf="!tipoBoleta.goseHaber"></i>
+                        </td>
+                        <td class="text text-center">
+                            <span class="badge badge-green"
+                            *ngIf="tipoBoleta.estado">ACTIVO
+                            </span>
+                            <span class="badge badge-red"
+                                *ngIf="!tipoBoleta.estado">INACTIVO
+                            </span>
+                        </td>
+                        <td class="text-center">
+                            <a 
+                            href="javascript:void(0)" 
+                            class="btn btn-sm btn-warning mr-1" 
+                            title="EDITAR REGISTRO" 
+                            (click)="amTipoBoleta(tipoBoleta,amTB)">
+                                <i class="fa fa-edit"> 
+                                <span class="d-none d-lg-inline ml-1">Editar</span>
+                                </i>
+                            </a>
+                            <a 
+                            href="javascript:void(0)" 
+                            class="btn btn-sm btn-success" 
+                            title="Dar de baja" 
+                            [hidden]="tipoBoleta.estado"
+                            (click)="alta(tipoBoleta)">
+                                <i class="fa fa-thumbs-up"> 
+                                <span class="d-none d-lg-inline ml-1">Dar de Alta</span>
+                                </i>
+                            </a>
+                            <a 
+                            href="javascript:void(0)" 
+                            class="btn btn-sm btn-danger" 
+                            title="Dar de alta" 
+                            [hidden]="!tipoBoleta.estado"
+                            (click)="baja(tipoBoleta)">
+                                <i class="fa fa-thumbs-down"> 
+                                <span class="d-none d-lg-inline ml-1">Dar de baja</span>
+                                </i>
+                            </a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</panel>
+
+<ng-template #amTB let-c="close" let-d="dismiss" >
+    <div class="modal-header bg-info text-white">
+        <h4 class="modal-title">{{ titulo }}</h4>
+    </div>
+    <div class="modal-body">
+    <div class="row">
+        <p class="text text-danger">(*) Campos Obligatorios</p>
+    </div>
+    <form #myForm="ngForm">
+        <div class="form-row">
+            <div class="form-group col-md-12">
+                <b class="text-danger">*</b>
+                <label for="descripcion">Tipo Boleta</label>
+                <input 
+                type="text" 
+                [(ngModel)]="tipoBoleta.descripcion" 
+                name="descripcion" 
+                class="form-control" 
+                placeholder="Ej.: COMISIÓN VIAJE" 
+                #descripcion="ngModel"
+                [ngClass]="{'is-invalid': descripcion?.errors && (descripcion?.touched || descripcion?.dirty), 'is-valid':descripcion?.valid}" 
+                (ngModelChange)="tipoBoleta.descripcion = $event.toUpperCase()"  
+                required>
+                <div class="invalid-feedback">
+                <strong *ngIf="descripcion?.errors?.required">
+                    Campo requerido
+                </strong>
+                </div>
+            </div>
+            <div class="form-group col-md-12">
+                <div>
+                    <label>Control por Horas</label>
+                </div>
+                <div class="switcher">
+                    <input
+                    type="checkbox"
+                    name="dia"
+                    id="dia"
+                    [(ngModel)]="tipoBoleta.dia"
+                    [checked]="false">
+                    <label for="dia"></label>
+                </div>
+            </div>
+            <div class="form-group col-md-12">
+                <div>
+                    <label>Con gose de haber</label>
+                </div>
+                <div class="switcher">
+                    <input
+                    type="checkbox"
+                    name="gose"
+                    id="gose"
+                    [(ngModel)]="tipoBoleta.goseHaber"
+                    [checked]="false">
+                    <label for="gose"></label>
+                </div>
+            </div>
+        </div>
+    </form>
+    </div>
+    <div class="modal-footer">
+        <button 
+        class="btn btn-warning" 
+        (click)="create()" 
+        [hidden]="!nuevo" 
+        [disabled]="myForm.invalid">
+            <i class="fas fa-save"></i> 
+            Guardar
+        </button>
+        <button 
+        class="btn btn-warning" 
+        (click)="update()" 
+        [hidden]="nuevo" 
+        [disabled]="myForm.invalid"> 
+            <i class="fas fa-save"></i>
+            Guardar Cambios
+        </button>
+        <button 
+        class="btn btn-danger" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cerrar
+        </button>
+    </div>
+</ng-template>
