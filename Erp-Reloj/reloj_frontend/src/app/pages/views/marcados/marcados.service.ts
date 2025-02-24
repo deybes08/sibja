@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { IclockTransaction } from '../../../entitiesSecondary/IclockTransaction';
 import { AsistenciaDto } from '../../../entities/Dto/AsistenciaDto';
+import { SumatoriaDto } from '../../../entities/Dto/SumatoriaDto';
 
 @Injectable({
   providedIn: 'root'
@@ -20,5 +21,9 @@ export class MarcadosService {
 
   getAllMarcadosProcesadosByPersona(fechaInicio: Date, fechaFin: Date, empCode: string): Observable<AsistenciaDto[]> {
     return this.http.get<AsistenciaDto[]>(`${this.host_appReloj}/iclockTransaction/asistenciaProcesada/${fechaInicio}/${fechaFin}/${empCode}`);
+  }
+
+  getSumatoriaMarcaldoNLP(fechaInicio: Date, fechaFin: Date, empCode: string): Observable<SumatoriaDto> {
+      return this.http.get<SumatoriaDto>(`${this.host_appReloj}/sumatoria/nlp/${fechaInicio}/${fechaFin}/${empCode}`);
   }
 }

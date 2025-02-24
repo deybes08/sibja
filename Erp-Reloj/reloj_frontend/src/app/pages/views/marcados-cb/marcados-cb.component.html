@@ -5,9 +5,9 @@
                 Total: {{total}}
             </div>
         </div>
-        <div class="row container justify-content-center col-md-12">
-            <div class="col-md-4">
-                <label>Nro. documento</label>
+        <div class="row container col-md-12">
+            <div class="col-md-1">
+                <label class="mt-4">Nro. documento</label>
                 <input 
                 type="text"
                 name="empCode"
@@ -16,7 +16,7 @@
             </div>
 
             <div class="col-md-2">
-                <label>Fecha Inicio:</label>
+                <label class="mt-4">Fecha Inicio:</label>
                 <input 
                 type="date"
                 name="fechaInicio"
@@ -25,7 +25,7 @@
             </div>
 
             <div class="col-md-2">
-                <label>Fecha Fin:</label>
+                <label class="mt-4">Fecha Fin:</label>
                 <input 
                 type="date"
                 name="fechaFin"
@@ -33,20 +33,38 @@
                 [(ngModel)]="fechaFin">
             </div>
 
-            <div class="col-md-4">
+            <div class="col-md-2">
                 <a 
                 href="javascript:void(0)" 
-                class="btn btn-md btn-info mr-1 mt-4" 
+                class="btn btn-md btn-info mr-1 mt-5" 
                 (click)="getAllMarcadosProcesadosByPersona()" >
                     <i class="fa fa-search"></i>
                 </a>
                 <a 
                 href="javascript:void(0)" 
-                class="btn btn-md btn-purple mt-4" 
+                class="btn btn-md btn-purple mt-5" 
                 (click)="sincronizarDatos()">
                     <i class="fa fa-sync-alt"></i>
                     Sincronizar
                 </a>
+            </div>
+
+            <div class="col-md-1 panel panel-danger justify-content-center">
+                <div class="panel-heading justify-content-center">
+                    <span><b>ATRASO</b></span>
+                </div>
+                <div class="panel-body bg-red text-white text-center">
+                    <h3>{{sumatoria.atraso}}</h3>
+                </div>
+            </div>
+
+            <div class="col-md-1 panel panel-success">
+                <div class="panel-heading justify-content-center">
+                    <b>JORNADA</b>
+                </div>
+                <div class="panel-body bg-green text-white text-center">
+                    <H3>{{sumatoria.jornada}}</H3>
+                </div>
             </div>
         </div>
         <div class="container text-center" [hidden]="!loading">
@@ -63,6 +81,7 @@
                     <thead>
                         <tr>
                             <th>Nro.</th>
+                            <th class="text-center"><b>C.I.</b></th>
                             <th class="text-right"><b>FECHA</b></th>
                             <th class="text-right"><b>TURNO</b></th>
                             <th class="text-center"><b>ENTRADA</b></th>
@@ -77,6 +96,7 @@
                     <tbody>
                         <tr *ngFor="let asistencia of asistencias; let i = index">
                             <td>{{i + 1}}</td>
+                            <td class="text-center">{{asistencia.codEmp}}</td>
                             <td class="text-right"><b>{{asistencia.fechaSerie}}</b></td>
                             <td class="text-right"><b>{{asistencia.tipo}}</b></td>
                             <td 

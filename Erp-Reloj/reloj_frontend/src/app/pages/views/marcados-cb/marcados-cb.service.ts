@@ -3,6 +3,7 @@ import { environment } from '../../../../environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { AsistenciaDto } from '../../../entities/Dto/AsistenciaDto';
 import { Observable } from 'rxjs';
+import { SumatoriaDto } from '../../../entities/Dto/SumatoriaDto';
 
 @Injectable({
   providedIn: 'root'
@@ -19,5 +20,9 @@ export class MarcadosCbService {
 
   getSincronizarDatos(): Observable<any> {
     return this.http.get<any>(`${this.host_appReloj}/iclockTransaction/sincronizarCB`);
+  }
+
+  getSumatoriaMarcaldoCB(fechaInicio: Date, fechaFin: Date, empCode: string): Observable<SumatoriaDto> {
+    return this.http.get<SumatoriaDto>(`${this.host_appReloj}/sumatoria/cb/${fechaInicio}/${fechaFin}/${empCode}`);
   }
 }

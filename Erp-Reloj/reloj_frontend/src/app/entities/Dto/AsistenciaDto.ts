@@ -1,5 +1,6 @@
 export class AsistenciaDto {
     fechaSerie: Date;
+    codEmp: string;
     empCod: string;
     nombreCompleto: string;
     punchTime: Date;

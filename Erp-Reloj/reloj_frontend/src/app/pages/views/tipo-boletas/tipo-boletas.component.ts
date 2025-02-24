@@ -16,6 +16,7 @@ export class TipoBoletasComponent implements OnInit {
   nuevo: Boolean;
   titulo: string;
   estadoBoton: boolean;
+  buscar: string;
 
   tipoBoleta: TipoBoleta = new TipoBoleta();
   tipoBoletas: TipoBoleta[];

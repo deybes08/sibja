@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { AsistenciaDto } from '../../../entities/Dto/AsistenciaDto';
 import { IclockTransaction } from '../../../entitiesSecondary/IclockTransaction';
 import { MarcadosService } from './marcados.service';
+import { SumatoriaDto } from '../../../entities/Dto/SumatoriaDto';
 
 @Component({
   selector: 'app-marcados',
@@ -20,6 +21,7 @@ export class MarcadosComponent implements OnInit {
 
   marcados: IclockTransaction[];
   asistencias: AsistenciaDto[];
+  sumatoria: SumatoriaDto;
 
   constructor(
     private marcadosService: MarcadosService) { 
@@ -27,25 +29,36 @@ export class MarcadosComponent implements OnInit {
     }
 
   ngOnInit() {
+    this.sumatoria = new SumatoriaDto();
+    this.sumatoria.atraso = "00:00";
+    this.sumatoria.jornada = "00:00";
   }
 
   getAllMarcadosByPersona() {
+    this.asistencias = null;
+    this.sumatoria.atraso = "00:00";
+    this.sumatoria.jornada = "00:00";
     this.loading = true;
     this.marcadosService.getAllMarcadosByPersona(this.empCode, this.fechaInicio, this.fechaFin)
     .subscribe((response) => {
       this.marcados = response;
       this.total = this.marcados.length;
       this.loading = false;
+      this.getSumatoria();
     });
   }
 
   getAllMarcadosProcesadosByPersona() {
+    this.asistencias = null;
+    this.sumatoria.atraso = "00:00";
+    this.sumatoria.jornada = "00:00";
     this.loading = true;
     this.marcadosService.getAllMarcadosProcesadosByPersona(this.fechaInicio, this.fechaFin, this.empCode)
     .subscribe((response) => {
       this.asistencias = response;
       this.total = this.asistencias.length;
       this.loading = false;
+      this.getSumatoria();
     });
   }
 
@@ -53,5 +66,12 @@ export class MarcadosComponent implements OnInit {
     this.empCode = '';
     this.fechaInicio = null;
     this.fechaFin = null;
+  }
+
+  getSumatoria() {
+    this.marcadosService.getSumatoriaMarcaldoNLP(this.fechaInicio, this.fechaFin, this.empCode)
+    .subscribe((response) => {
+      this.sumatoria = response;
+    });
   }
 }

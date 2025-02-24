@@ -11,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import bo.gob.bja.appReloj.daoSecondary.IIclockTransactionSpDao;
 import bo.gob.bja.appReloj.dto.AsistenciaDto;
+import bo.gob.bja.appReloj.dto.SumatoriaDto;
 import bo.gob.bja.appReloj.entitiesSecondary.IclockTransactionSp;
 import bo.gob.bja.appReloj.services.IIclockTransactionSpService;
 
@@ -55,23 +56,48 @@ public class IclockTransactionSpServiceImpl implements IIclockTransactionSpServi
             AsistenciaDto asistencia = new AsistenciaDto();
             
             asistencia.setFechaSerie(LocalDate.parse(objeto[0].toString()));
-            asistencia.setEmpCod(objeto[1] != null ? objeto[1].toString(): null);
-            asistencia.setNombreCompleto(objeto[2] != null ? objeto[2].toString(): null);
-            asistencia.setPunchTime(objeto[3] != null ? LocalDate.parse(objeto[3].toString()): null);
-            asistencia.setTipo(objeto[4] != null ? objeto[4].toString(): null);
-            asistencia.setHoraEntrada(objeto[5] != null ? LocalTime.parse(objeto[5].toString()): null);
-            asistencia.setHoraSalida(objeto[6] != null ? LocalTime.parse(objeto[6].toString()): null);
-            asistencia.setTolerancia(objeto[7] != null ? Integer.parseInt(objeto[7].toString()): null);
-            asistencia.setEntrada(objeto[8] != null ? objeto[8].toString(): null);
-            asistencia.setSalida(objeto[9] != null ? objeto[9].toString(): null);
-            asistencia.setAtraso(objeto[10] != null ? LocalTime.parse(objeto[10].toString()): null);
-            asistencia.setObservacion(objeto[11] != null ? objeto[11].toString(): null);
-            asistencia.setAusencia(objeto[12] != null ? LocalTime.parse(objeto[12].toString()): null);
-            asistencia.setJustificacion(objeto[13] != null ? objeto[13].toString(): null);
-            asistencia.setJornada(objeto[14] != null ? LocalTime.parse(objeto[14].toString()): null);
+            asistencia.setCodEmp(objeto[1] != null ? objeto[1].toString(): null);
+            asistencia.setEmpCod(objeto[2] != null ? objeto[2].toString(): null);
+            asistencia.setNombreCompleto(objeto[3] != null ? objeto[3].toString(): null);
+            asistencia.setPunchTime(objeto[4] != null ? LocalDate.parse(objeto[4].toString()): null);
+            asistencia.setTipo(objeto[5] != null ? objeto[5].toString(): null);
+            asistencia.setHoraEntrada(objeto[6] != null ? LocalTime.parse(objeto[6].toString()): null);
+            asistencia.setHoraSalida(objeto[7] != null ? LocalTime.parse(objeto[7].toString()): null);
+            asistencia.setTolerancia(objeto[8] != null ? Integer.parseInt(objeto[8].toString()): null);
+            asistencia.setEntrada(objeto[9] != null ? objeto[9].toString(): null);
+            asistencia.setSalida(objeto[10] != null ? objeto[10].toString(): null);
+            asistencia.setAtraso(objeto[11] != null ? LocalTime.parse(objeto[11].toString()): null);
+            asistencia.setObservacion(objeto[12] != null ? objeto[12].toString(): null);
+            asistencia.setAusencia(objeto[13] != null ? LocalTime.parse(objeto[13].toString()): null);
+            asistencia.setJustificacion(objeto[14] != null ? objeto[14].toString(): null);
+            asistencia.setJornada(objeto[15] != null ? LocalTime.parse(objeto[15].toString()): null);
 
             asistencias.add(asistencia);
         }
         return asistencias;
+    }
+
+    @Override
+    public SumatoriaDto listSumatoriaSP(LocalDate fechaInicioParametro, LocalDate fechaFinParametro,
+            String codEmpParametro) {
+        
+        Object[] dato = (Object[]) iclockTransactionSpDao.listSumatoriaSP(fechaInicioParametro, fechaFinParametro, codEmpParametro);
+
+        SumatoriaDto sumatoria = new SumatoriaDto();
+
+        if(dato != null && dato.length == 1) {
+
+            // TODO Extrayendo un array del array dato
+            Object[] resultado = (Object[]) dato[0];
+
+            if(resultado != null && resultado.length == 3) {
+
+                sumatoria.setEmpCode(resultado[0].toString());
+                sumatoria.setAtraso(resultado[1].toString());
+                sumatoria.setJornada(resultado[2].toString());
+            }
+        }
+
+        return sumatoria;
     }
 }

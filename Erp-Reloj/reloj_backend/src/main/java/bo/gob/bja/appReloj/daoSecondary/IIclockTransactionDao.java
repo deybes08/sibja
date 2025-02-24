@@ -48,4 +48,23 @@ public interface IIclockTransactionDao extends JpaRepository<IclockTransaction, 
         public List<Object[]> listaAsistenciaByEmpleado(LocalDate fechaInicioParametro, LocalDate fechaFinParametro,
                         String codEmpParametro);
 
+        @Query(value = "select \n"
+                        + "	cod_emp, \n"
+                        + "	to_char(sum(case \n"
+                        + "        when entrada is not null then \n"
+                        + "            case \n"
+                        + "                when CAST(entrada AS time) <= hora_entrada + (tolerancia * INTERVAL '1 minute') then interval '0' \n"
+                        + "                else CAST(entrada AS time) - (CAST(hora_entrada AS time) + (tolerancia * INTERVAL '1 minute')) \n"
+                        + "            end \n"
+                        + "        else interval '0' \n"
+                        + "    end), 'HH24:MI') as atraso, \n"
+                        + "	to_char(sum(case \n"
+                        + "       when entrada is not null and salida is not null then (CAST(hora_salida AS time) - CAST(hora_entrada AS time)) - (CAST(entrada AS time) - (CAST(hora_entrada AS time) + (tolerancia * INTERVAL '1 minute'))) \n"
+                        + "        else interval '0' \n"
+                        + "    end), 'HH24:MI') as jornada \n"
+                        + "from public.asistencia_por_fechas(?1, ?2, ?3) \n"
+                        + "group by (cod_emp)", nativeQuery = true)
+        public Object[] listSumatoria(LocalDate fechaInicioParametro, LocalDate fechaFinParametro,
+                        String codEmpParametro);
+
 }
