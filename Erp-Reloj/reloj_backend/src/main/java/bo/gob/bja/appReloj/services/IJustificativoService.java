@@ -13,4 +13,6 @@ public interface IJustificativoService {
     public Justificativo save(Justificativo justificativo);
 
     public void delete(Long id);
+
+    public List<Justificativo> listJustificativoSolicitados(Long id);
 }

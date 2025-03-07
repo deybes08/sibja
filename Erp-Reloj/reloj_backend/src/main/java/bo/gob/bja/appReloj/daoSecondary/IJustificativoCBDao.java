@@ -1,0 +1,19 @@
+package bo.gob.bja.appReloj.daoSecondary;
+
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+
+import bo.gob.bja.appReloj.entitiesSecondary.JustificativoCB;
+
+public interface IJustificativoCBDao extends JpaRepository<JustificativoCB, Long>{
+    
+    @Query(value = "select * \n"
+            + "from public.justificativo_cb j \n"
+            + "inner join public.personnel_employee_cb pe on pe.Id = j.id \n"
+            + "inner join public.tipo_boleta tb on tb.id_tipo_boleta = j.id_tipo_boleta \n"
+            + "where j.id = :id \n"
+            + "order by j.id_justificativo desc", nativeQuery = true)
+    List<JustificativoCB> listJustificativoSolicitados(Long id);
+}

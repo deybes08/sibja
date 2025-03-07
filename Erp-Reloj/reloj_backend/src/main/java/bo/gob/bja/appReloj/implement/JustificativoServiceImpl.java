@@ -39,4 +39,9 @@ public class JustificativoServiceImpl implements IJustificativoService{
     public void delete(Long id) {
         justificativoDao.deleteById(id);
     }
+
+    @Override
+    public List<Justificativo> listJustificativoSolicitados(Long id) {
+        return justificativoDao.listJustificativoSolicitados(id);
+    }
 }

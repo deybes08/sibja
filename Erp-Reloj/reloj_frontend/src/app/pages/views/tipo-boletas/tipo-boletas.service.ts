@@ -18,6 +18,10 @@ private host = `${environment.host_appReloj}/api/tipoBoleta`;
     return this.http.get<TipoBoleta[]>(this.host);
   }
 
+  getAllTipoBoletaActivos(): Observable<TipoBoleta[]> {
+    return this.http.get<TipoBoleta[]>(`${this.host}/activos`);
+  }
+
   createTipoBoleta(tipoBoleta: TipoBoleta): Observable<any> {
     return this.http.post<any>(this.host, tipoBoleta).pipe(
       catchError(e => {

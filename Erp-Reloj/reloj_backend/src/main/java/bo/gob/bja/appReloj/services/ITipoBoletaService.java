@@ -13,4 +13,6 @@ public interface ITipoBoletaService {
     public TipoBoleta save(TipoBoleta tipoBoleta);
 
     public void delete(Long id);
+
+    public List<TipoBoleta> findByEstadoTrue();
 }

@@ -28,4 +28,6 @@ public class TipoBoleta implements Serializable{
     private Boolean goseHaber;
     @Column(name = "estado")
     private Boolean estado;
+    @Column(name = "reposicion")
+    private Boolean reposicion;
 }

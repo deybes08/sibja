@@ -2,7 +2,7 @@ package bo.gob.bja.appReloj.services;
 
 import java.util.List;
 
-import bo.gob.bja.appReloj.entitiesThird.JustificativoSP;
+import bo.gob.bja.appReloj.entitiesSecondary.JustificativoSP;
 
 public interface IJustificativoSPService {
     
@@ -13,4 +13,6 @@ public interface IJustificativoSPService {
     public JustificativoSP save(JustificativoSP justificativoSP);
 
     public void delete(Long id);
+
+    public List<JustificativoSP> listJustificativoSolicitados(Long id);
 }

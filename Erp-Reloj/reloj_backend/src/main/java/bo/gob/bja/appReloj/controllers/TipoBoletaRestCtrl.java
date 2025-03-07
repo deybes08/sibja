@@ -32,6 +32,11 @@ public class TipoBoletaRestCtrl {
         return tipoBoletaService.findAll();
     }
 
+    @GetMapping("/tipoBoleta/activos")
+    public List<TipoBoleta> listTipoBoletaActivos(){
+        return tipoBoletaService.findByEstadoTrue();
+    }
+
     @GetMapping("/tipoBoleta/{id}")
     public ResponseEntity<?> show(@PathVariable Long id){
         

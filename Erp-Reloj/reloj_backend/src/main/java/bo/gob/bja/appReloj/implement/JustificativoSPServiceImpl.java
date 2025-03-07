@@ -6,8 +6,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import bo.gob.bja.appReloj.daoThird.IJustificativoSPDao;
-import bo.gob.bja.appReloj.entitiesThird.JustificativoSP;
+import bo.gob.bja.appReloj.daoSecondary.IJustificativoSPDao;
+import bo.gob.bja.appReloj.entitiesSecondary.JustificativoSP;
 import bo.gob.bja.appReloj.services.IJustificativoSPService;
 
 @Service
@@ -39,5 +39,10 @@ public class JustificativoSPServiceImpl implements IJustificativoSPService{
     @Transactional
     public void delete(Long id) {
         justificativoSPDao.deleteById(id);
+    }
+
+    @Override
+    public List<JustificativoSP> listJustificativoSolicitados(Long id) {
+        return justificativoSPDao.listJustificativoSolicitados(id);
     }
 }

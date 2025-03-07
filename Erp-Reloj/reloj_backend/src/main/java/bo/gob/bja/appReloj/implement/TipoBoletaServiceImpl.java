@@ -39,4 +39,9 @@ public class TipoBoletaServiceImpl implements ITipoBoletaService{
     public void delete(Long id) {
         tipoBoletaDao.deleteById(id);
     }
+
+    @Override
+    public List<TipoBoleta> findByEstadoTrue() {
+        return tipoBoletaDao.findByEstadoTrue();
+    }
 }
