@@ -14,7 +14,7 @@ export class MarcadosToService {
   
   constructor(private http: HttpClient) { }
 
-  getAllMarcadosProcesadosByPersona(fechaInicio: Date, fechaFin: Date, empCode: string): Observable<AsistenciaDto[]> {
+  getAllMarcadosProcesadosByPersona(fechaInicio: string, fechaFin: string, empCode: string): Observable<AsistenciaDto[]> {
     return this.http.get<AsistenciaDto[]>(`${this.host_appReloj}/iclockTransaction/asistenciaProcesadaTO/${fechaInicio}/${fechaFin}/${empCode}`);
   }
 
@@ -22,7 +22,7 @@ export class MarcadosToService {
     return this.http.get<any>(`${this.host_appReloj}/iclockTransaction/sincronizarTO`);
   }
 
-  getSumatoriaMarcaldoTO(fechaInicio: Date, fechaFin: Date, empCode: string): Observable<SumatoriaDto> {
+  getSumatoriaMarcaldoTO(fechaInicio: string, fechaFin: string, empCode: string): Observable<SumatoriaDto> {
     return this.http.get<SumatoriaDto>(`${this.host_appReloj}/sumatoria/to/${fechaInicio}/${fechaFin}/${empCode}`);
   }
 }

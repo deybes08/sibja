@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Sumatoria" pageWidth="200" pageHeight="61" columnWidth="200" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="141f81d3-045e-4813-b381-1a0e1a507cb9">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="BioTime"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w1" value="133"/>
+	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w2" value="861"/>
+	<parameter name="fecha_inicio" class="java.util.Date" nestedType="java.util.Date"/>
+	<parameter name="fecha_fin" class="java.util.Date"/>
+	<parameter name="nro_documento" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[select 
+cod_emp, 
+to_char(sum(case 
+        when entrada is not null then 
+            case 
+                when CAST(entrada AS time) <= hora_entrada + (tolerancia * INTERVAL '1 minute') then interval '0' 
+                else CAST(entrada AS time) - (CAST(hora_entrada AS time) + (tolerancia * INTERVAL '1 minute')) 
+            end 
+        else interval '0' 
+        end), 'HH24:MI') as atraso, 
+to_char(sum(case 
+       when entrada is not null and salida is not null then (CAST(hora_salida AS time) - CAST(hora_entrada AS time)) - (CAST(entrada AS time) - (CAST(hora_entrada AS time) + (tolerancia * INTERVAL '1 minute'))) 
+    else interval '0' 
+    end), 'HH24:MI') as jornada 
+    from public.asistencia_por_fechas_scp( $P{fecha_inicio},  $P{fecha_fin},  $P{nro_documento} ) 
+    group by (cod_emp)]]>
+	</queryString>
+	<field name="cod_emp" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="cod_emp"/>
+		<property name="com.jaspersoft.studio.field.label" value="cod_emp"/>
+	</field>
+	<field name="atraso" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="atraso"/>
+		<property name="com.jaspersoft.studio.field.label" value="atraso"/>
+	</field>
+	<field name="jornada" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="jornada"/>
+		<property name="com.jaspersoft.studio.field.label" value="jornada"/>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<columnHeader>
+		<band height="30" splitType="Stretch">
+			<staticText>
+				<reportElement mode="Opaque" x="30" y="0" width="70" height="30" forecolor="#FCFAFA" backcolor="#EB4742" uuid="5aee40b9-706b-4a68-a2f3-7c99196efcad">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="e58f58ca-d81a-40eb-9e0c-d6a1660f786f"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid" lineColor="#B50C09"/>
+					<topPen lineColor="#9C0D0B"/>
+					<leftPen lineColor="#9C0D0B"/>
+					<bottomPen lineColor="#9C0D0B"/>
+					<rightPen lineColor="#9C0D0B"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Atraso]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="100" y="0" width="70" height="30" forecolor="#FFFFFF" backcolor="#16B528" uuid="d741aac8-27ba-49e2-822e-8035961b7f3b">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="56fba3c0-bf76-4b05-a747-5f3e64a0ba59"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#009900"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#009900"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#009900"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#009900"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Jornada]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="31" splitType="Stretch">
+			<textField>
+				<reportElement mode="Opaque" x="30" y="0" width="70" height="30" forecolor="#FCF7F7" backcolor="#FA6257" uuid="89152871-a0fe-4a1b-85a2-d00bcae1a929">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="e58f58ca-d81a-40eb-9e0c-d6a1660f786f"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid" lineColor="#B50C09"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{atraso}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement mode="Opaque" x="100" y="0" width="70" height="30" forecolor="#FCFCFC" backcolor="#18C741" uuid="7fb6e464-31ff-45ad-95e1-9d0cc872ade1">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="56fba3c0-bf76-4b05-a747-5f3e64a0ba59"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineColor="#FFFFFF"/>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#515658"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#515658"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#515658"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#515658"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{jornada}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

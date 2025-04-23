@@ -1,0 +1,517 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Asistencia" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="11aa8f95-7e9b-4448-a5b6-778c310a0099">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="BioTime"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w1" value="183"/>
+	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w2" value="812"/>
+	<property name="com.jaspersoft.studio.property.dataset.dialog.DatasetDialog.sash.w1" value="694"/>
+	<property name="com.jaspersoft.studio.property.dataset.dialog.DatasetDialog.sash.w2" value="296"/>
+	<parameter name="fecha_inicio" class="java.util.Date"/>
+	<parameter name="fecha_fin" class="java.util.Date"/>
+	<parameter name="nro_documento" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[SELECT 
+*, 
+TO_CHAR(
+    CAST(CASE 
+        WHEN entrada IS NOT NULL THEN 
+            CASE 
+                WHEN CAST(entrada AS TIME) <= hora_entrada + (tolerancia * INTERVAL '1 minute') THEN '00:00' 
+                ELSE DATE_TRUNC('minute', CAST(entrada AS TIME) - (CAST(hora_entrada AS TIME) + (tolerancia * INTERVAL '1 minute')))
+            END 
+        ELSE '00:00' 
+    END AS TIME), 'HH24:MI') AS atraso,
+cast(case 
+	when entrada is null and salida is null then 'SIN MARCADO' 
+	else 
+		case 
+			when entrada is null or salida is null then 'INCOMPLETO' 
+			else 'COMPLETO' 
+		end 
+end as varchar) observacion, 
+cast(case 
+	when entrada is null and salida is null then CAST(hora_salida AS time) - CAST(hora_entrada AS time) 
+	else '00:00:00' 
+end as varchar) ausencia, 
+cast('PENDIENTE'as varchar) justificacion, 
+to_char(
+  cast(
+    case 
+      when entrada is not null and salida is not null then 
+        (CAST(hora_salida AS time) - CAST(hora_entrada AS time)) - 
+        (CAST(entrada AS time) - (CAST(hora_entrada AS time) + (tolerancia * INTERVAL '1 minute')))
+      else 
+        '00:00'
+    end 
+    as time
+  ), 
+  'HH24:MI'
+) AS jornada 
+FROM asistencia_por_fechas( $P{fecha_inicio},   $P{fecha_fin},   $P{nro_documento} )  ;]]>
+	</queryString>
+	<field name="fecha_serie" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="fecha_serie"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecha_serie"/>
+	</field>
+	<field name="cod_emp" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="cod_emp"/>
+		<property name="com.jaspersoft.studio.field.label" value="cod_emp"/>
+	</field>
+	<field name="emp_cod" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="emp_cod"/>
+		<property name="com.jaspersoft.studio.field.label" value="emp_cod"/>
+	</field>
+	<field name="nombre_completo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nombre_completo"/>
+		<property name="com.jaspersoft.studio.field.label" value="nombre_completo"/>
+	</field>
+	<field name="punch_time" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="punch_time"/>
+		<property name="com.jaspersoft.studio.field.label" value="punch_time"/>
+	</field>
+	<field name="tipo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="tipo"/>
+		<property name="com.jaspersoft.studio.field.label" value="tipo"/>
+	</field>
+	<field name="hora_entrada" class="java.sql.Time">
+		<property name="com.jaspersoft.studio.field.name" value="hora_entrada"/>
+		<property name="com.jaspersoft.studio.field.label" value="hora_entrada"/>
+	</field>
+	<field name="hora_salida" class="java.sql.Time">
+		<property name="com.jaspersoft.studio.field.name" value="hora_salida"/>
+		<property name="com.jaspersoft.studio.field.label" value="hora_salida"/>
+	</field>
+	<field name="tolerancia" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="tolerancia"/>
+		<property name="com.jaspersoft.studio.field.label" value="tolerancia"/>
+	</field>
+	<field name="entrada" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="entrada"/>
+		<property name="com.jaspersoft.studio.field.label" value="entrada"/>
+	</field>
+	<field name="salida" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="salida"/>
+		<property name="com.jaspersoft.studio.field.label" value="salida"/>
+	</field>
+	<field name="atraso" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="atraso"/>
+		<property name="com.jaspersoft.studio.field.label" value="atraso"/>
+	</field>
+	<field name="observacion" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="observacion"/>
+		<property name="com.jaspersoft.studio.field.label" value="observacion"/>
+	</field>
+	<field name="ausencia" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="ausencia"/>
+		<property name="com.jaspersoft.studio.field.label" value="ausencia"/>
+	</field>
+	<field name="justificacion" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="justificacion"/>
+		<property name="com.jaspersoft.studio.field.label" value="justificacion"/>
+	</field>
+	<field name="jornada" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="jornada"/>
+		<property name="com.jaspersoft.studio.field.label" value="jornada"/>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="82" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="554" height="18" uuid="e63d053a-58c4-4a5f-a16b-fa8b58e905dc">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[DETALLE DE ASISTENCIA]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="0" y="18" width="554" height="12" uuid="14b5b3c0-3c8c-45c9-b576-b2fc07e9e8aa"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA["Del " + new SimpleDateFormat("dd-MM-yyyy").format($P{fecha_inicio})  + " al " + new SimpleDateFormat("dd-MM-yyyy").format($P{fecha_fin})]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement x="354" y="40" width="144" height="30" uuid="a513ffff-351a-40de-a55e-34a33dbbf4d6"/>
+				<subreportParameter name="fecha_inicio">
+					<subreportParameterExpression><![CDATA[$P{fecha_inicio}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="fecha_fin">
+					<subreportParameterExpression><![CDATA[$P{fecha_fin}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="nro_documento">
+					<subreportParameterExpression><![CDATA[$P{nro_documento}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["recursos/reportes/asistencia_nacional/Sumatoria.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="12" splitType="Stretch">
+			<staticText>
+				<reportElement x="46" y="0" width="56" height="12" uuid="e812ce2c-b511-4f93-9207-8d9d00527eb5">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="ee9d3804-a73f-431f-8a73-ca1cbfba5707"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.01"/>
+					<leftPen lineWidth="0.01"/>
+					<bottomPen lineWidth="0.01"/>
+					<rightPen lineWidth="0.01"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Fecha]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="0" width="46" height="12" uuid="1de39635-cbc6-4d32-8619-d224a71ab1ec">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="49011c24-5fac-4a86-becb-cc836ffe3f65"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box leftPadding="5">
+					<topPen lineWidth="0.01"/>
+					<leftPen lineWidth="0.01"/>
+					<bottomPen lineWidth="0.01"/>
+					<rightPen lineWidth="0.01"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[C.I.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="102" y="0" width="126" height="12" uuid="6adf9c29-4c53-4ab8-82d1-f12c828a6d38">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="aceff344-9bec-4e54-b8cc-9b235d74a1e9"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.01"/>
+					<leftPen lineWidth="0.01"/>
+					<bottomPen lineWidth="0.01"/>
+					<rightPen lineWidth="0.01"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Nombre Completo]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="228" y="0" width="37" height="12" uuid="6b3d6459-9e6f-455f-9ca0-8f007675b906">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="6211f8ba-a0aa-4afa-bef1-39fe77d3993f"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.01"/>
+					<leftPen lineWidth="0.01"/>
+					<bottomPen lineWidth="0.01"/>
+					<rightPen lineWidth="0.01"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Tipo]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="265" y="0" width="45" height="12" uuid="baf5c660-2671-4275-a9cc-84837c33f7d4">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="24f50ecd-4b47-438e-8511-06272805be3b"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.01"/>
+					<leftPen lineWidth="0.01"/>
+					<bottomPen lineWidth="0.01"/>
+					<rightPen lineWidth="0.01"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Entrada]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="310" y="0" width="40" height="12" uuid="3f6839f2-9569-4ca3-8c93-958fca832f3e">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c36a82f0-1a06-47f0-99dd-81933ee50670"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.01"/>
+					<leftPen lineWidth="0.01"/>
+					<bottomPen lineWidth="0.01"/>
+					<rightPen lineWidth="0.01"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Salida]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="350" y="0" width="40" height="12" uuid="b26eb6e2-0b9b-4c90-9c0c-11ad9912fba7">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="4abea82f-44eb-47ad-96dc-98a11d2b4384"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.01"/>
+					<leftPen lineWidth="0.01"/>
+					<bottomPen lineWidth="0.01"/>
+					<rightPen lineWidth="0.01"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Atraso]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="390" y="0" width="66" height="12" uuid="45318bdd-6b80-4142-838d-ebeec4002cd5">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="790dbde5-a80c-49c1-9681-f5dee3fd1c10"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.01"/>
+					<leftPen lineWidth="0.01"/>
+					<bottomPen lineWidth="0.01"/>
+					<rightPen lineWidth="0.01"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[observación]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="456" y="0" width="52" height="12" uuid="534d144a-408e-413a-a70c-c8f2fc9fea2a">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="70d29ae2-e907-4d81-9aa5-4ea9814d2fb1"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.01"/>
+					<leftPen lineWidth="0.01"/>
+					<bottomPen lineWidth="0.01"/>
+					<rightPen lineWidth="0.01"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Permiso]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="508" y="0" width="46" height="12" uuid="f9bceb54-df55-4d3a-9efe-c661205ffb91">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="69fd61f9-2a9c-463a-b255-98d47c87e66f"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.01" lineStyle="Solid"/>
+					<topPen lineWidth="0.01" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.01" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.01" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.01" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Jornada]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="12" splitType="Stretch">
+			<textField>
+				<reportElement x="46" y="0" width="56" height="12" uuid="9fd13a98-d07c-4d7c-9aee-a7514102016f">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="ee9d3804-a73f-431f-8a73-ca1cbfba5707"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.01"/>
+					<leftPen lineWidth="0.01"/>
+					<bottomPen lineWidth="0.01"/>
+					<rightPen lineWidth="0.01"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new SimpleDateFormat("dd-MM-yyyy").format($F{fecha_serie})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="0" width="46" height="12" uuid="7f423b2f-9bef-46c2-a071-ae534d152eb2">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="49011c24-5fac-4a86-becb-cc836ffe3f65"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<box leftPadding="5">
+					<topPen lineWidth="0.01"/>
+					<leftPen lineWidth="0.01"/>
+					<bottomPen lineWidth="0.01"/>
+					<rightPen lineWidth="0.01"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cod_emp}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="102" y="0" width="126" height="12" uuid="0e620e2d-c13b-40b9-b996-124f2dbda6d5">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="aceff344-9bec-4e54-b8cc-9b235d74a1e9"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.01"/>
+					<leftPen lineWidth="0.01"/>
+					<bottomPen lineWidth="0.01"/>
+					<rightPen lineWidth="0.01"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nombre_completo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="228" y="0" width="37" height="12" uuid="12946764-1f33-4e45-b34d-2fabe2a04b32">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="6211f8ba-a0aa-4afa-bef1-39fe77d3993f"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box leftPadding="5">
+					<topPen lineWidth="0.01"/>
+					<leftPen lineWidth="0.01"/>
+					<bottomPen lineWidth="0.01"/>
+					<rightPen lineWidth="0.01"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tipo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="265" y="0" width="45" height="12" uuid="0e6ebc79-a5ee-4d16-9640-b199ea304230">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="24f50ecd-4b47-438e-8511-06272805be3b"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<box rightPadding="5">
+					<topPen lineWidth="0.01"/>
+					<leftPen lineWidth="0.01"/>
+					<bottomPen lineWidth="0.01"/>
+					<rightPen lineWidth="0.01"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{entrada}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="310" y="0" width="40" height="12" uuid="5771e06c-8aaa-4d1f-8959-1afc24b56ff7">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c36a82f0-1a06-47f0-99dd-81933ee50670"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<box rightPadding="5">
+					<topPen lineWidth="0.01"/>
+					<leftPen lineWidth="0.01"/>
+					<bottomPen lineWidth="0.01"/>
+					<rightPen lineWidth="0.01"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{salida}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="350" y="0" width="40" height="12" uuid="cd6afc04-b2f3-42bc-9270-d01ac5587133">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="4abea82f-44eb-47ad-96dc-98a11d2b4384"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<box rightPadding="5">
+					<topPen lineWidth="0.01"/>
+					<leftPen lineWidth="0.01"/>
+					<bottomPen lineWidth="0.01"/>
+					<rightPen lineWidth="0.01"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{atraso}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="390" y="0" width="66" height="12" uuid="c2516200-392d-4fa3-8b5b-0a8368608b4e">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="790dbde5-a80c-49c1-9681-f5dee3fd1c10"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.01"/>
+					<leftPen lineWidth="0.01"/>
+					<bottomPen lineWidth="0.01"/>
+					<rightPen lineWidth="0.01"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{observacion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="456" y="0" width="52" height="12" uuid="d19a5e61-7efd-44a3-b03f-b9a61a6558ef">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="70d29ae2-e907-4d81-9aa5-4ea9814d2fb1"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.01"/>
+					<leftPen lineWidth="0.01"/>
+					<bottomPen lineWidth="0.01"/>
+					<rightPen lineWidth="0.01"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{justificacion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="508" y="0" width="46" height="12" uuid="530c5033-456a-4d1a-b182-2246de50c17f">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="69fd61f9-2a9c-463a-b255-98d47c87e66f"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.01" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.01" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.01" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.01" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{jornada}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

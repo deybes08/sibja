@@ -14,7 +14,7 @@ export class MarcadosCbService {
   
   constructor(private http: HttpClient) { }
 
-  getAllMarcadosProcesadosByPersona(fechaInicio: Date, fechaFin: Date, empCode: string): Observable<AsistenciaDto[]> {
+  getAllMarcadosProcesadosByPersona(fechaInicio: string, fechaFin: string, empCode: string): Observable<AsistenciaDto[]> {
     return this.http.get<AsistenciaDto[]>(`${this.host_appReloj}/iclockTransaction/asistenciaProcesadaCB/${fechaInicio}/${fechaFin}/${empCode}`);
   }
 
@@ -22,7 +22,7 @@ export class MarcadosCbService {
     return this.http.get<any>(`${this.host_appReloj}/iclockTransaction/sincronizarCB`);
   }
 
-  getSumatoriaMarcaldoCB(fechaInicio: Date, fechaFin: Date, empCode: string): Observable<SumatoriaDto> {
+  getSumatoriaMarcaldoCB(fechaInicio: string, fechaFin: string, empCode: string): Observable<SumatoriaDto> {
     return this.http.get<SumatoriaDto>(`${this.host_appReloj}/sumatoria/cb/${fechaInicio}/${fechaFin}/${empCode}`);
   }
 }

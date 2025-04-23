@@ -115,6 +115,9 @@ import { CompletedComponent } from './pages/views/suupv/formsManagement/inscript
 import { SubsidyDetailComponent } from './pages/views/suupv/formsManagement/subsidyDetail/subsidyDetail.component';
 import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
 import { BeneficiosComponent } from './pages/views/beneficios/beneficios.component';
+import { HistoricoSuppvComponent } from './pages/views/historico-suppv/historico-suppv.component';
+import { EditarHistoricoComponent } from './pages/views/editar-historico/editar-historico.component';
+import { UppercaseDirective } from './Directive/uppercase.directive';
 @NgModule({
   declarations: [
     AppComponent,
@@ -187,7 +190,10 @@ import { BeneficiosComponent } from './pages/views/beneficios/beneficios.compone
     AuthorizedPersonComponent,
     CompletedComponent,
     SubsidyDetailComponent,
-    BeneficiosComponent
+    BeneficiosComponent,
+    HistoricoSuppvComponent,
+    EditarHistoricoComponent,
+    UppercaseDirective,
   ],
   imports: [
     AppRoutingModule,

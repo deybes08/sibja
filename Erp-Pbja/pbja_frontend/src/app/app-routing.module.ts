@@ -62,6 +62,8 @@ import { RegistrationControlPackageComponent } from './pages/views/suupv/formsMa
 import { AuthorizedPersonComponent } from './pages/views/suupv/formsManagement/inscriptionPregnancy/authorizedPerson.component';
 import { CompletedComponent } from './pages/views/suupv/formsManagement/inscriptionPregnancy/completed.component';
 import { SubsidyDetailComponent } from './pages/views/suupv/formsManagement/subsidyDetail/subsidyDetail.component';
+import { HistoricoSuppvComponent } from './pages/views/historico-suppv/historico-suppv.component';
+import { EditarHistoricoComponent } from './pages/views/editar-historico/editar-historico.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -149,7 +151,9 @@ const routes: Routes = [
   { path: 'gestionFormularioSubsidio/finalizado/:idpersona/:idSubsidio', component: CompletedComponent, canActivate: [AuthGuard], data: { title: 'Finalizado' } },
   { path: 'gestionFormularioSubsidio/detalleSubsidio/:idpersona/:idSubsidio', component: SubsidyDetailComponent, canActivate: [AuthGuard], data: { title: 'Detalle Subsidio' } },
   
-
+  // Registro hsitorico de subsidio
+  { path: 'historico', component: HistoricoSuppvComponent, canActivate: [AuthGuard], data: { title: 'Registrar historico' } },
+  { path: 'editarHistorico', component: EditarHistoricoComponent, canActivate: [AuthGuard], data: { title: 'Editar Historico' } },
 ];
 
 @NgModule({

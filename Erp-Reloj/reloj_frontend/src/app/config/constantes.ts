@@ -11,6 +11,10 @@ export const eliminar = ({
     confirmButtonText: 'Si, elimínalo!'
 });
 
+export const httpOptionsPDF = {
+    responseType: 'arraybuffer' as 'json',
+};
+
 export const fecha = function(fecha) {
         
     var anio = fecha.getFullYear();

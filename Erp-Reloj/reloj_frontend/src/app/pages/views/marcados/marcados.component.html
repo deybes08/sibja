@@ -42,9 +42,14 @@
                 </a>
                 <a 
                 href="javascript:void(0)" 
-                class="btn btn-md btn-info mt-5" 
+                class="btn btn-md btn-purple mt-5 mr-1" 
                 (click)="vaciarCampos()">
                     Limpiar
+                </a>
+                <a 
+                class="btn btn-info mt-5 text-white"
+                (click)="getCargarReporte(fPdf)">
+                    <i class="fa fa-file-pdf"> Pdf</i>
                 </a>
             </div>
 
@@ -142,3 +147,26 @@
         </div>
     </div>
 </panel>
+
+<!-- Modal reporte asistencia -->
+<ng-template #fPdf let-c="close" let-d="dismiss">
+    <div class="modal-header bg-dark text-white">
+        <h4 class="modal-title text-white">Reporte Actividad</h4>
+    </div>
+    <div class="modal-body">
+        <div class="alert alert-info" *ngIf="cargando">
+            <span class="spinner align-bottom"></span> <br>
+            <p class="text text-center text-blue"><b>CARGANDO INFORMACION ...</b></p>  
+        </div>  
+        <div id="pdfvizualizador"></div>  
+    </div>
+    <div class="modal-footer">
+        <button 
+        class="btn btn-secondary" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cerrar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin reporte asistencia -->
