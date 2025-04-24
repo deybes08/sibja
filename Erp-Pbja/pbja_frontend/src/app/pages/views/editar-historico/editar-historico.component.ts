@@ -91,6 +91,7 @@ export class EditarHistoricoComponent implements OnInit {
     this.personaPostgres = persona;
     this.ngModal.open(mPersona, this.modalOptions);
     this.tituloModal = 'Editar Registro de Beneficiaria';
+    this.motivoEditarPersona.motivo = '';
   }
 
   modalPaquete(mPaquete, paquete) {
@@ -99,6 +100,7 @@ export class EditarHistoricoComponent implements OnInit {
     this.ngModal.open(mPaquete, this.modalOptions);
     this.tituloModal = 'Editar Registro de Paquete';
     this.getAllMunicipios(this.departamento.idDepartamento);
+    this.motivoEditarPaquete.motivo = '';
   }
 
   updatePersona(): void {

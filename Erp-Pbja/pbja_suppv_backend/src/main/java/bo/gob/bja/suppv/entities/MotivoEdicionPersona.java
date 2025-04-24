@@ -70,6 +70,10 @@ public class MotivoEdicionPersona implements Serializable{
         estadoRegistro = true;
         hostCreacion = request.getRemoteHost();
         usuarioCreacion = request.getUserPrincipal().getName();
+
+        if (motivo != null) {
+            motivo = motivo.toUpperCase();
+        }
     }
 
     @PreUpdate

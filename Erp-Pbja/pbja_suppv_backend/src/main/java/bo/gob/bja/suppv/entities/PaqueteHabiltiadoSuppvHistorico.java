@@ -98,6 +98,10 @@ public class PaqueteHabiltiadoSuppvHistorico implements Serializable{
         estadoRegistro = true;
         hostCreacion = request.getRemoteHost();
         usuarioCreacion = request.getUserPrincipal().getName();
+
+        if (nroFormulario != null) {
+            nroFormulario = nroFormulario.toUpperCase();
+        }
     }
 
     @PreUpdate
@@ -107,5 +111,9 @@ public class PaqueteHabiltiadoSuppvHistorico implements Serializable{
         fechaModificacion = LocalDateTime.now();
         hostModificacion = request.getRemoteHost();
         usuarioModificacion = request.getUserPrincipal().getName();
+
+        if (nroFormulario != null) {
+            nroFormulario = nroFormulario.toUpperCase();
+        }
     }
 }

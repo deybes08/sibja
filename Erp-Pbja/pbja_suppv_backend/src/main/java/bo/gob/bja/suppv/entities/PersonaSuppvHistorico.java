@@ -85,6 +85,34 @@ public class PersonaSuppvHistorico implements Serializable{
         estadoRegistro = true;
         hostCreacion = request.getRemoteHost();
         usuarioCreacion = request.getUserPrincipal().getName();
+
+        if (documentoIdentidad != null) {
+            documentoIdentidad = documentoIdentidad.toUpperCase();
+        }
+
+        if (primerNombre != null) {
+            primerNombre = primerNombre.toUpperCase();
+        }
+
+        if (segundoNombre != null) {
+            segundoNombre = segundoNombre.toUpperCase();
+        }
+
+        if (tercerNombre != null) {
+            tercerNombre = tercerNombre.toUpperCase();
+        }
+
+        if (primerApellido != null) {
+            primerApellido = primerApellido.toUpperCase();
+        }
+
+        if (segundoApellido != null) {
+            segundoApellido = segundoApellido.toUpperCase();
+        }
+
+        if (tercerApellido != null) {
+            tercerApellido = tercerApellido.toUpperCase();
+        }
     }
 
     @PreUpdate
@@ -94,5 +122,33 @@ public class PersonaSuppvHistorico implements Serializable{
         fechaModificacion = LocalDateTime.now();
         hostModificacion = request.getRemoteHost();
         usuarioModificacion = request.getUserPrincipal().getName();
+
+        if (documentoIdentidad != null) {
+            documentoIdentidad = documentoIdentidad.toUpperCase();
+        }
+
+        if (primerNombre != null) {
+            primerNombre = primerNombre.toUpperCase();
+        }
+
+        if (segundoNombre != null) {
+            segundoNombre = segundoNombre.toUpperCase();
+        }
+
+        if (tercerNombre != null) {
+            tercerNombre = tercerNombre.toUpperCase();
+        }
+
+        if (primerApellido != null) {
+            primerApellido = primerApellido.toUpperCase();
+        }
+
+        if (segundoApellido != null) {
+            segundoApellido = segundoApellido.toUpperCase();
+        }
+
+        if (tercerApellido != null) {
+            tercerApellido = tercerApellido.toUpperCase();
+        }
     }
 }
