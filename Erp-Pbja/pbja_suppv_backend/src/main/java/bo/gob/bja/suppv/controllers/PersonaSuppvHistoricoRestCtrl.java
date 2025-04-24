@@ -89,12 +89,14 @@ public class PersonaSuppvHistoricoRestCtrl {
             return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
         }
         
-        personaSuppvHistoricoActual.setPrimerApellido(personaSuppvHistorico.getPrimerApellido());
-        personaSuppvHistoricoActual.setSegundoApellido(personaSuppvHistorico.getSegundoApellido());
-        personaSuppvHistoricoActual.setTercerApellido(personaSuppvHistorico.getTercerApellido());
+        personaSuppvHistoricoActual.setDocumentoIdentidad(personaSuppvHistorico.getDocumentoIdentidad());
         personaSuppvHistoricoActual.setPrimerNombre(personaSuppvHistorico.getPrimerNombre());
         personaSuppvHistoricoActual.setSegundoNombre(personaSuppvHistorico.getSegundoNombre());
         personaSuppvHistoricoActual.setTercerNombre(personaSuppvHistorico.getTercerNombre());
+        personaSuppvHistoricoActual.setPrimerApellido(personaSuppvHistorico.getPrimerApellido());
+        personaSuppvHistoricoActual.setSegundoApellido(personaSuppvHistorico.getSegundoApellido());
+        personaSuppvHistoricoActual.setTercerApellido(personaSuppvHistorico.getTercerApellido());
+        personaSuppvHistoricoActual.setFechaNacimiento(personaSuppvHistorico.getFechaNacimiento());
         personaSuppvHistoricoActual.setCondicion(personaSuppvHistorico.getCondicion());
 
         try {

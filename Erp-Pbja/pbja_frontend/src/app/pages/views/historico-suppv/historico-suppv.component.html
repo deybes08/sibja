@@ -359,33 +359,14 @@
                     </div>
     
                     <div class="col-md-3">
-                        <label for="tipo_paquete">Mes Habilitación:</label>
-                        <select
-                        class="form-control"
-                        name="mesHabilitacion"
-                        [(ngModel)]="paqueteHabilitado.mesHabilitacion"
-                        #mesHabilitacion="ngModel"
-                        [ngClass]="{'is-invalid animated shake': mesHabilitacion?.errors && (mesHabilitacion?.touched || mesHabilitacion?.dirty), 'is-valid':mesHabilitacion?.valid}"
-                        required
-                        >
-                            <option disabled value="0">Seleccione</option>
-                            <option value="ENERO">ENERO</option>
-                            <option value="FEBRERO">FEBRERO</option>
-                            <option value="MARZO">MARZO</option>
-                            <option value="ABRIL">ABRIL</option>
-                            <option value="MAYO">MAYO</option>
-                            <option value="JUNIO">JUNIO</option>
-                            <option value="JULIO">JULIO</option>
-                            <option value="AGOSTO">AGOSTO</option>
-                            <option value="SEPTIEMBRE">SEPTIEMBRE</option>
-                            <option value="OCTUBRE">OCTUBRE</option>
-                            <option value="NOVIEMBRE">NOVIEMBRE</option>
-                            <option value="DICIEMBRE">DICIEMBRE</option>
-                        </select>
-                        <div class="invalid-feedback">
-                            <strong *ngIf="mesHabilitacion?.errors?.required">
-                            Campo requerido
-                            </strong>
+                        <div class="form-group">
+                            <label for="fechaUltimaMenstruacion">Numero Formulario</label>
+                            <input 
+                            type="text"
+                            [(ngModel)]="paqueteHabilitado.nroFormulario" 
+                            name="nroFormulario" 
+                            class="form-control"
+                            >
                         </div>
                     </div>
                 </div>
@@ -473,37 +454,24 @@
                 </div>
     
                 <div class="row">
-                    <div class="col-md-3">
-                        <div class="form-group">
-                            <label for="fechaUltimaMenstruacion">Numero Formulario</label>
-                            <input 
-                            type="text"
-                            [(ngModel)]="paqueteHabilitado.nroFormulario" 
-                            name="nroFormulario" 
-                            class="form-control"
-                            >
-                        </div>
-                    </div>
-    
-                    <div class="col-md-3">
+                    <div class="col-md-6">
+                        
                         <label for="tipo_paquete">Punto Distribucion:</label>
                         <div class="input-group">
-                            <select
-                            class="form-control"
+                            <nz-select                                                               
+                            nzShowSearch
+                            nzPlaceHolder="Seleccione el Establecimiento"
                             name="puntoDistribucion"
                             [(ngModel)]="paqueteHabilitado.puntoDistribucionHistorico"
-                            #puntoDistribucion="ngModel"
-                            [ngClass]="{'is-invalid animated shake': puntoDistribucion?.errors && (puntoDistribucion?.touched || puntoDistribucion?.dirty), 'is-valid':puntoDistribucion?.valid}"
-                            required
                             >
-                                <option disabled value="0">Seleccione</option>
-                                <option
-                                    *ngFor="let item of puntosDistribucion"
-                                    [ngValue]="item"
-                                >
-                                    {{ item.nombre }}
-                                </option>
-                            </select>
+                            <option disabled value="0">Seleccione</option>
+                                <nz-option
+                                *ngFor="let item of puntosDistribucion"
+                                [nzLabel]="item.nombre"
+                                [nzValue]="item"
+                                ></nz-option>
+                            </nz-select>
+                            
                             <span class="input-group-append">
                                 <button
                                 class="btn btn-primary"
@@ -513,11 +481,6 @@
                                     <i class="fa fa-plus"></i>
                                 </button>
                             </span>
-                            <div class="invalid-feedback">
-                                <strong *ngIf="puntoDistribucion?.errors?.required">
-                                Campo requerido
-                                </strong>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -552,7 +515,6 @@
                                         <th>SEGUIMIENTO</th>
                                         <th>MES GESTACION</th>
                                         <th>FECHA ENTREGA</th>
-                                        <th>MES HABILITACION</th>
                                         <th>DEPARTAMENTO</th>
                                         <th>MUNICIPIO</th>
                                         <th>NRO. PAQUETE</th>
@@ -567,7 +529,6 @@
                                         <td>{{item.seguimiento}}</td>
                                         <td>{{item.mesGestacion}}</td>
                                         <td>{{item.fechaEntrega | date:'dd-MM-yyyy'}}</td>
-                                        <td>{{item.mesHabilitacion}}</td>
                                         <td>{{item.municipio.provincia.departamento.descripcion}}</td>
                                         <td>{{item.municipio.descripcion}}</td>
                                         <td>{{item.nroPaquete}}</td>
@@ -647,7 +608,7 @@
     </div>
 </ng-template>
 
-<!-- TODO modal beneficia -->
+<!-- TODO modal nueva beneficia -->
 <ng-template #mNuevaPersona let-c="close" let-d="dismiss">
     <div class="modal-header bg-dark text-white">
         <h4 class="modal-title text-white">{{tituloModal}}</h4>
@@ -665,6 +626,7 @@
                     name="nroDocumento"
                     class="form-control"
                     placeholder="Ej.: 10805081"
+                    appUppercase
                     #ci="ngModel"
                     [ngClass]="{'is-invalid animated shake': ci?.errors && (ci?.touched || ci?.dirty), 'is-valid':ci?.valid}"
                     required
@@ -686,9 +648,9 @@
                     name="primerNombre"
                     class="form-control"
                     placeholder="Ej.: Lorena"
+                    appUppercase
                     #primerNombre="ngModel"
                     [ngClass]="{'is-invalid animated shake': primerNombre?.errors && (primerNombre?.touched || primerNombre?.dirty), 'is-valid':primerNombre?.valid}"
-                    (ngModelChange)="personaPostgres.primerNombre = $event.toUpperCase()"
                     required
                     >
                     <div class="invalid-feedback">
@@ -708,7 +670,7 @@
                     name="segundoNombre"
                     class="form-control"
                     placeholder="Ej.: Luisa"
-                    (ngModelChange)="personaPostgres.segundoNombre = $event.toUpperCase()"
+                    appUppercase
                     >
                 </div>
             </div>
@@ -724,7 +686,7 @@
                     name="tercerNombre"
                     class="form-control"
                     placeholder="Ej.: María"
-                    (ngModelChange)="personaPostgres.tercerNombre = $event.toUpperCase()"
+                    appUppercase
                     >
                 </div>
 
@@ -738,9 +700,9 @@
                     name="primerApellido"
                     class="form-control"
                     placeholder="Ej.: Lopez"
+                    appUppercase
                     #primerApellido="ngModel"
                     [ngClass]="{'is-invalid animated shake': primerApellido?.errors && (primerApellido?.touched || primerApellido?.dirty), 'is-valid':primerApellido?.valid}"
-                    (ngModelChange)="personaPostgres.primerApellido = $event.toUpperCase()"
                     required
                     >
                     <div class="invalid-feedback">
@@ -760,7 +722,7 @@
                     name="segundoApellido"
                     class="form-control"
                     placeholder="Ej.: Mamani"
-                    (ngModelChange)="personaPostgres.segundoApellido = $event.toUpperCase()"
+                    appUppercase
                     >
                 </div>
             </div>
@@ -776,7 +738,7 @@
                     name="tercerApellido"
                     class="form-control"
                     placeholder="Ej.: Huanca"
-                    (ngModelChange)="personaPostgres.tercerApellido = $event.toUpperCase()"
+                    appUppercase
                     >
                 </div>
 

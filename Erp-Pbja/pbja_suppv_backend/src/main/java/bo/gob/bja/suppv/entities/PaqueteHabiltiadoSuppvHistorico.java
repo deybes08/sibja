@@ -45,9 +45,6 @@ public class PaqueteHabiltiadoSuppvHistorico implements Serializable{
     @Column(name = "fecha_entrega")
     private LocalDate fechaEntrega;
 
-    @Column(name = "mes_habilitacion")
-    private String mesHabilitacion;
-
     @Column(name = "nro_formulario")
     private String nroFormulario;
 

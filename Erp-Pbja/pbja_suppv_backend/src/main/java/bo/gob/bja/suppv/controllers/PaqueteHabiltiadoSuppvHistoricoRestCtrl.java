@@ -78,24 +78,27 @@ public class PaqueteHabiltiadoSuppvHistoricoRestCtrl {
     @PutMapping("/paqueteHistorico/update/{id}")
     public ResponseEntity<?> updateActivity(@RequestBody PaqueteHabiltiadoSuppvHistorico paqueteHabiltiadoSuppvHistorico, @PathVariable Long id) {
 
-        PaqueteHabiltiadoSuppvHistorico paqueteHabiltiadoSuppvHistoricoActual = paqueteService.findById(id);
-        PaqueteHabiltiadoSuppvHistorico paqueteHabiltiadoSuppvHistoricoUpdate = null;
+        PaqueteHabiltiadoSuppvHistorico paqueteHabilitadoSuppvHistoricoActual = paqueteService.findById(id);
+        PaqueteHabiltiadoSuppvHistorico paqueteHabilitadoSuppvHistoricoUpdate = null;
         Map<String, Object> response = new HashMap<>();
 
-        if (paqueteHabiltiadoSuppvHistoricoActual == null) {
+        if (paqueteHabilitadoSuppvHistoricoActual == null) {
             response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
             return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
         }
         
-        paqueteHabiltiadoSuppvHistoricoActual.setFechaEntrega(paqueteHabiltiadoSuppvHistorico.getFechaEntrega());
-        paqueteHabiltiadoSuppvHistoricoActual.setMesGestacion(paqueteHabiltiadoSuppvHistorico.getMesGestacion());
-        paqueteHabiltiadoSuppvHistoricoActual.setNroFormulario(paqueteHabiltiadoSuppvHistorico.getNroFormulario());
-        paqueteHabiltiadoSuppvHistoricoActual.setSeguimiento(paqueteHabiltiadoSuppvHistorico.getSeguimiento());
-        paqueteHabiltiadoSuppvHistoricoActual.setTipoArea(paqueteHabiltiadoSuppvHistorico.getTipoArea());
+        paqueteHabilitadoSuppvHistoricoActual.setFechaEntrega(paqueteHabiltiadoSuppvHistorico.getFechaEntrega());
+        paqueteHabilitadoSuppvHistoricoActual.setMesGestacion(paqueteHabiltiadoSuppvHistorico.getMesGestacion());
+        paqueteHabilitadoSuppvHistoricoActual.setNroFormulario(paqueteHabiltiadoSuppvHistorico.getNroFormulario());
+        paqueteHabilitadoSuppvHistoricoActual.setSeguimiento(paqueteHabiltiadoSuppvHistorico.getSeguimiento());
+        paqueteHabilitadoSuppvHistoricoActual.setTipoArea(paqueteHabiltiadoSuppvHistorico.getTipoArea());
+        paqueteHabilitadoSuppvHistoricoActual.setMunicipio(paqueteHabiltiadoSuppvHistorico.getMunicipio());
+        paqueteHabilitadoSuppvHistoricoActual.setNroPaquete(paqueteHabiltiadoSuppvHistorico.getNroPaquete());
+        paqueteHabilitadoSuppvHistoricoActual.setPuntoDistribucionHistorico(paqueteHabiltiadoSuppvHistorico.getPuntoDistribucionHistorico());
 
         try {
 
-            paqueteHabiltiadoSuppvHistoricoUpdate = paqueteService.save(paqueteHabiltiadoSuppvHistoricoActual);
+            paqueteHabilitadoSuppvHistoricoUpdate = paqueteService.save(paqueteHabilitadoSuppvHistoricoActual);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
@@ -103,7 +106,7 @@ public class PaqueteHabiltiadoSuppvHistoricoRestCtrl {
         }
 
         response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
-        response.put("paquete", paqueteHabiltiadoSuppvHistoricoUpdate);
+        response.put("paquete", paqueteHabilitadoSuppvHistoricoUpdate);
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 

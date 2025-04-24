@@ -98,7 +98,6 @@
                                 <th>SEGUIMIENTO</th>
                                 <th>MES GESTACION</th>
                                 <th>FECHA ENTREGA</th>
-                                <th>MES HABILITACION</th>
                                 <th>DEPARTAMENTO</th>
                                 <th>MUNICIPIO</th>
                                 <th>NRO. PAQUETE</th>
@@ -114,7 +113,6 @@
                                 <td>{{item.seguimiento}}</td>
                                 <td>{{item.mesGestacion}}</td>
                                 <td>{{item.fechaEntrega | date:'dd-MM-yyyy'}}</td>
-                                <td>{{item.mesHabilitacion}}</td>
                                 <td>{{item.municipio.provincia.departamento.descripcion}}</td>
                                 <td>{{item.municipio.descripcion}}</td>
                                 <td>{{item.nroPaquete}}</td>
@@ -151,12 +149,12 @@
                         Nro. Documento:
                     </label>
                     <input
-                    appUppercase
                     type="text"
                     [(ngModel)]="personaPostgres.documentoIdentidad"
                     name="nroDocumento"
                     class="form-control"
                     placeholder="Ej.: 10805081"
+                    appUppercase
                     #ci="ngModel"
                     [ngClass]="{'is-invalid animated shake': ci?.errors && (ci?.touched || ci?.dirty), 'is-valid':ci?.valid}"
                     required
@@ -178,6 +176,7 @@
                     name="primerNombre"
                     class="form-control"
                     placeholder="Ej.: Lorena"
+                    appUppercase
                     #pNombre="ngModel"
                     [ngClass]="{'is-invalid animated shake': pNombre?.errors && (pNombre?.touched || pNombre?.dirty), 'is-valid':pNombre?.valid}"
                     required
@@ -199,6 +198,7 @@
                     name="segundoNombre"
                     class="form-control"
                     placeholder="Ej.: Luisa"
+                    appUppercase
                     >
                 </div>
             </div>
@@ -214,6 +214,7 @@
                     name="tercerNombre"
                     class="form-control"
                     placeholder="Ej.: María"
+                    appUppercase
                     >
                 </div>
 
@@ -227,6 +228,7 @@
                     name="primerApellido"
                     class="form-control"
                     placeholder="Ej.: Lopez"
+                    appUppercase
                     #pApellido="ngModel"
                     [ngClass]="{'is-invalid animated shake': pApellido?.errors && (pApellido?.touched || pApellido?.dirty), 'is-valid':pApellido?.valid}"
                     required
@@ -248,6 +250,7 @@
                     name="segundoApellido"
                     class="form-control"
                     placeholder="Ej.: Mamani"
+                    appUppercase
                     >
                 </div>
             </div>
@@ -263,6 +266,7 @@
                     name="tercerApellido"
                     class="form-control"
                     placeholder="Ej.: Huanca"
+                    appUppercase
                     >
                 </div>
 
@@ -318,6 +322,8 @@
                     [(ngModel)]="motivoEditarPersona.motivo"
                     name="motivo"
                     class="form-control"
+                    placeholder="Ej.: Actualización de datos"
+                    appUppercase
                     #motivo="ngModel"
                     [ngClass]="{'is-invalid animated shake': motivo?.errors && (motivo?.touched || motivo?.dirty), 'is-valid':motivo?.valid}"
                     required
@@ -437,6 +443,7 @@
                             [(ngModel)]="paqueteHabilitado.nroFormulario" 
                             name="nroFormulario" 
                             class="form-control"
+                            appUppercase
                             >
                         </div>
                     </div>
@@ -527,31 +534,22 @@
                 </div>
     
                 <div class="row">
-    
-                    <div class="col-md-3">
-                        <label for="tipo_paquete">Punto Distribucion:</label>
-                        <select
-                        class="form-control"
-                        name="puntoDistribucion"
+                    <div class="col-md-6">
+                        <label for="puntoDistribucion">Punto Distribucion:</label>
+                        <nz-select                                                               
+                        nzShowSearch
+                        nzPlaceHolder="Seleccione el Establecimiento"
                         [compareWith]="compararPuntoDistribucion"
+                        name="puntoDistribucion"
                         [(ngModel)]="paqueteHabilitado.puntoDistribucionHistorico"
-                        #puntoDistribucion="ngModel"
-                        [ngClass]="{'is-invalid animated shake': puntoDistribucion?.errors && (puntoDistribucion?.touched || puntoDistribucion?.dirty), 'is-valid':puntoDistribucion?.valid}"
-                        required
                         >
-                            <option disabled value="0">Seleccione</option>
-                            <option
-                                *ngFor="let item of puntosDistribucion"
-                                [ngValue]="item"
-                            >
-                                {{ item.nombre }}
-                            </option>
-                        </select>
-                        <div class="invalid-feedback">
-                            <strong *ngIf="puntoDistribucion?.errors?.required">
-                            Campo requerido
-                            </strong>
-                        </div>
+                        <option disabled value="0">Seleccione</option>
+                            <nz-option
+                            *ngFor="let item of puntosDistribucion"
+                            [nzLabel]="item.nombre"
+                            [nzValue]="item"
+                            ></nz-option>
+                        </nz-select>
                     </div>
                 </div>
 
@@ -565,6 +563,8 @@
                         [(ngModel)]="motivoEditarPaquete.motivo"
                         name="motivo"
                         class="form-control"
+                        placeholder="Ej.: Actualización de datos"
+                        appUppercase
                         #motivo="ngModel"
                         [ngClass]="{'is-invalid animated shake': motivo?.errors && (motivo?.touched || motivo?.dirty), 'is-valid':motivo?.valid}"
                         required
@@ -581,7 +581,7 @@
                     <div class="col-md-12 text text-right mt-2">
                         <button 
                         class="btn btn-success" 
-                        [disabled]="myForm.invalid"
+                        [disabled]="myForm.invalid && paqueteHabilitado.puntoDistribucionHistorico.idPuntoDistribucionHistorico != null"
                         (click)="updatePaquete()">
                             <i class="fas fa-save"></i> 
                             Registrar
@@ -607,7 +607,6 @@
                                         <th>SEGUIMIENTO</th>
                                         <th>MES GESTACION</th>
                                         <th>FECHA ENTREGA</th>
-                                        <th>MES HABILITACION</th>
                                         <th>DEPARTAMENTO</th>
                                         <th>MUNICIPIO</th>
                                         <th>NRO. PAQUETE</th>
@@ -622,7 +621,6 @@
                                         <td>{{item.seguimiento}}</td>
                                         <td>{{item.mesGestacion}}</td>
                                         <td>{{item.fechaEntrega | date:'dd-MM-yyyy'}}</td>
-                                        <td>{{item.mesHabilitacion}}</td>
                                         <td>{{item.municipio.provincia.departamento.descripcion}}</td>
                                         <td>{{item.municipio.descripcion}}</td>
                                         <td>{{item.nroPaquete}}</td>

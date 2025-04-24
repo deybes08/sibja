@@ -17,7 +17,10 @@ import { PuntoDistribucionHistorico } from '../../../entities/PuntoDistribucionH
 @Component({
   selector: 'app-historico-suppv',
   templateUrl: './historico-suppv.component.html',
-  styleUrls: ['./historico-suppv.component.css']
+  styleUrls: ['./historico-suppv.component.css'],
+  styles: [`nz-select {
+    width: 90%;
+  }`]
 })
 export class HistoricoSuppvComponent implements OnInit {
 
@@ -142,17 +145,23 @@ export class HistoricoSuppvComponent implements OnInit {
 
   registrarPaquete() {
     this.paqueteHabilitado.persona = this.personaPostgres;
-    this.historicoSuppvService.createPaquete(this.paqueteHabilitado)
+
+    if(this.paqueteHabilitado.puntoDistribucionHistorico == null){
+      swal.fire('Alerta!', `<b>Debe seleccionar un punto de distribución</b> `, 'warning');
+    } else {
+
+      this.historicoSuppvService.createPaquete(this.paqueteHabilitado)
       .subscribe((response) => {
-        if(response.status==200){
-          swal.fire('Alerta', response.mensaje, 'warning');
-        } else if (response.status==201) {
-          swal.fire('Creación!', `${response.mensaje}`, 'success');
-          this.getAllPaquetesHabilitadosByPersona();
-        } else {
-          swal.fire('Ocurrio un error', `<b>Contrato</b> : ${response.mensaje}`, 'error');
-        }
+          if(response.status==200){
+            swal.fire('Alerta', response.mensaje, 'warning');
+          } else if (response.status==201) {
+            swal.fire('Creación!', `${response.mensaje}`, 'success');
+            this.getAllPaquetesHabilitadosByPersona();
+          } else {
+            swal.fire('Ocurrio un error', `<b>Contrato</b> : ${response.mensaje}`, 'error');
+          }
       });
+    }
   }
 
   getAllPaquetesHabilitadosByPersona () {

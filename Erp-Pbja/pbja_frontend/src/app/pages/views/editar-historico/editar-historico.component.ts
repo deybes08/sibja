@@ -19,7 +19,10 @@ import { MotivoEditarPaquete } from '../../../entities/MotivoEditarPaquete';
 @Component({
   selector: 'app-editar-historico',
   templateUrl: './editar-historico.component.html',
-  styleUrls: ['./editar-historico.component.css']
+  styleUrls: ['./editar-historico.component.css'],
+  styles: [`nz-select {
+    width: 100%;
+  }`]
 })
 export class EditarHistoricoComponent implements OnInit {
 
@@ -168,10 +171,10 @@ export class EditarHistoricoComponent implements OnInit {
       : o1.idParametrica === o2.idParametrica;
   }
 
-  compararPuntoDistribucion(o1: TipoArea, o2: TipoArea): boolean {
+  compararPuntoDistribucion(o1: PuntoDistribucionHistorico, o2: PuntoDistribucionHistorico): boolean {
     return o1 === null || o2 === null || o1 === undefined || o2 === undefined
       ? false
-      : o1.idParametrica === o2.idParametrica;
+      : o1.idPuntoDistribucionHistorico === o2.idPuntoDistribucionHistorico;
   }
 
   getTipoAreaActivos() {

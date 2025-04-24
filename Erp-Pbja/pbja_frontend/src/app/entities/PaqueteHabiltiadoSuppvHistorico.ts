@@ -9,7 +9,6 @@ export class PaqueteHabiltiadoSuppvHistorico {
     seguimiento: string;
     mesGestacion: string;
     fechaEntrega: Date;
-    mesHabilitacion: string;
     nroFormulario: string;
     nroPaquete: number;
 
