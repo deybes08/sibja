@@ -92,8 +92,9 @@ public class PaqueteHabiltiadoSuppvHistoricoRestCtrl {
         paqueteHabilitadoSuppvHistoricoActual.setNroFormulario(paqueteHabiltiadoSuppvHistorico.getNroFormulario());
         paqueteHabilitadoSuppvHistoricoActual.setSeguimiento(paqueteHabiltiadoSuppvHistorico.getSeguimiento());
         paqueteHabilitadoSuppvHistoricoActual.setTipoArea(paqueteHabiltiadoSuppvHistorico.getTipoArea());
-        paqueteHabilitadoSuppvHistoricoActual.setMunicipio(paqueteHabiltiadoSuppvHistorico.getMunicipio());
         paqueteHabilitadoSuppvHistoricoActual.setNroPaquete(paqueteHabiltiadoSuppvHistorico.getNroPaquete());
+        paqueteHabilitadoSuppvHistoricoActual.setDepartamento(paqueteHabiltiadoSuppvHistorico.getDepartamento());
+        paqueteHabilitadoSuppvHistoricoActual.setTomo(paqueteHabiltiadoSuppvHistorico.getTomo());
         paqueteHabilitadoSuppvHistoricoActual.setPuntoDistribucionHistorico(paqueteHabiltiadoSuppvHistorico.getPuntoDistribucionHistorico());
 
         try {

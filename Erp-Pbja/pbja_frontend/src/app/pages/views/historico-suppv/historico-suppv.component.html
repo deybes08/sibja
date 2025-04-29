@@ -117,11 +117,18 @@
 
 <!-- TODO modal beneficia -->
 <ng-template #mPersona let-c="close" let-d="dismiss">
-    <div class="modal-header bg-dark text-white">
-        <h4 class="modal-title text-white">{{tituloModal}}</h4>
-    </div>
-    <div class="modal-body">
-        <form #myForm="ngForm">
+    <form #myForm="ngForm" (ngSubmit)="registrar(miFormulario)">
+        <div class="modal-header bg-dark text-white">
+            <h4 class="modal-title text-white">{{tituloModal}}</h4>
+        </div>
+        <div class="container mt-3 mb-2" *ngIf="formularioEnviado">
+            <ngx-skeleton-loader 
+            count="8" 
+            height="400px" 
+            [theme]="{ 'background-color': '#e5e8e8', 'border-radius': '8px' }">
+            </ngx-skeleton-loader>
+        </div>
+        <div class="modal-body" *ngIf="!formularioEnviado">
             <div class="row">
                 <div class="col-md-4">
                     <label class="font-weight-bold">
@@ -259,24 +266,72 @@
                     </div>
                 </div>
             </div>
-        </form>
-    </div>
-    <div class="modal-footer">
-        <button 
-        class="btn btn-success" 
-        [disabled]="myForm.invalid"
-        (click)="registrar()">
-            <i class="fas fa-save"></i> 
-            Registrar
-        </button>
 
-        <button 
-        class="btn btn-secondary" 
-        (click)="close()">
-            <i class="fas fa-times"></i> 
-            Cerrar
-        </button>
-    </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <label>Departamento:</label>
+                    <select 
+                    (change)="getAllMunicipios(departamento.idDepartamento)"
+                    class="form-control small p-l-5 p-r-5" 
+                    name="departamento"
+                    [(ngModel)]="departamento" 
+                    #tDepartamento="ngModel"
+                    [ngClass]="{'is-invalid animated shake': tDepartamento?.errors && (tDepartamento?.touched || tDepartamento?.dirty), 'is-valid':tDepartamento?.valid}"
+                    required>
+                        <option 
+                        *ngFor="let item of departamentos" 
+                        [ngValue]="item">
+                            {{item.descripcion}}
+                        </option>
+                    </select>
+
+                    <div class="invalid-feedback">
+                        <strong *ngIf="tDepartamento?.errors?.required">
+                        Campo requerido
+                        </strong>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <label>Municipio Procedencia:</label>
+                    <select  
+                        class="form-control small p-l-5 p-r-5" 
+                        name="municipio"
+                        [(ngModel)]="personaPostgres.municipio" 
+                        #tMunicipio="ngModel"
+                        [ngClass]="{'is-invalid animated shake': tMunicipio?.errors && (tMunicipio?.touched || tMunicipio?.dirty), 'is-valid':tMunicipio?.valid}"
+                        required>
+                            <option 
+                            *ngFor="let item of municipios" 
+                            [ngValue]="item">
+                                {{item.descripcion}}
+                            </option>
+                    </select>
+
+                    <div class="invalid-feedback">
+                        <strong *ngIf="tMunicipio?.errors?.required">
+                        Campo requerido
+                        </strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button 
+            class="btn btn-success" 
+            [disabled]="myForm.invalid">
+                <i class="fas fa-save"></i> 
+                Registrar
+            </button>
+
+            <a 
+            class="btn btn-secondary" 
+            (click)="close()">
+                <i class="fas fa-times"></i> 
+                Cerrar
+            </a>
+        </div>
+    </form>
 </ng-template>
 
 <!-- TODO modal paquete habilitado -->
@@ -285,8 +340,15 @@
         <h4 class="modal-title text-white">{{tituloModal}}</h4>
     </div>
     <div class="modal-body">
-        <form #myForm="ngForm">
-            <div *ngIf="!verRegistroPuntoDistribucion">
+        <form #myForm="ngForm" (ngSubmit)="registrarPaquete(miFormulario)">
+            <div class="container mt-3 mb-2" *ngIf="formularioEnviado">
+                <ngx-skeleton-loader 
+                count="8" 
+                height="400px" 
+                [theme]="{ 'background-color': '#e5e8e8', 'border-radius': '8px' }">
+                </ngx-skeleton-loader>
+            </div>
+            <div *ngIf="!verRegistroPuntoDistribucion || !formularioEnviado">
                 <div class="row">
                     <div class="col-md-3">
                         <label for="tipo_paquete">Tipo paquete:</label>
@@ -378,7 +440,7 @@
                             (change)="getAllMunicipios(departamento.idDepartamento)"
                             class="form-control small p-l-5 p-r-5" 
                             name="departamento"
-                            [(ngModel)]="departamento" 
+                            [(ngModel)]="paqueteHabilitado.departamento" 
                             #tDepartamento="ngModel"
                             [ngClass]="{'is-invalid animated shake': tDepartamento?.errors && (tDepartamento?.touched || tDepartamento?.dirty), 'is-valid':tDepartamento?.valid}"
                             required>
@@ -391,29 +453,6 @@
     
                         <div class="invalid-feedback">
                             <strong *ngIf="tDepartamento?.errors?.required">
-                            Campo requerido
-                            </strong>
-                        </div>
-                    </div>
-    
-                    <div class="col-md-3">
-                        <label>Municipio:</label>
-                        <select  
-                            class="form-control small p-l-5 p-r-5" 
-                            name="municipio"
-                            [(ngModel)]="paqueteHabilitado.municipio" 
-                            #tMunicipio="ngModel"
-                            [ngClass]="{'is-invalid animated shake': tMunicipio?.errors && (tMunicipio?.touched || tMunicipio?.dirty), 'is-valid':tMunicipio?.valid}"
-                            required>
-                                <option 
-                                *ngFor="let item of municipios" 
-                                [ngValue]="item">
-                                    {{item.descripcion}}
-                                </option>
-                        </select>
-    
-                        <div class="invalid-feedback">
-                            <strong *ngIf="tMunicipio?.errors?.required">
                             Campo requerido
                             </strong>
                         </div>
@@ -449,6 +488,25 @@
                             class="form-control"
                             [disabled]="true"
                             >
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="fechaUltimaMenstruacion">Nro. Tomo</label>
+                        <input 
+                        type="number"
+                        [(ngModel)]="paqueteHabilitado.tomo" 
+                        name="tomo" 
+                        class="form-control"
+                        min="1"
+                        #tomo="ngModel"
+                        [ngClass]="{'is-invalid animated shake': tomo?.errors && (tomo?.touched || tomo?.dirty), 'is-valid':tomo?.valid}"
+                        required
+                        >
+                        <div class="invalid-feedback">
+                            <strong *ngIf="tomo?.errors?.required">
+                            Campo requerido
+                            </strong>
                         </div>
                     </div>
                 </div>
@@ -489,8 +547,7 @@
                     <div class="col-md-12 text text-right">
                         <button 
                         class="btn btn-success" 
-                        [disabled]="myForm.invalid"
-                        (click)="registrarPaquete()">
+                        [disabled]="myForm.invalid">
                             <i class="fas fa-save"></i> 
                             Registrar
                         </button>
@@ -510,30 +567,30 @@
                             <table class="table table-hover table-stripet" *ngIf="paquetesHabilitados?.length>0">
                                 <thead>
                                     <tr>
-                                        <th>Nro.</th>
-                                        <th>TIPO PAQUETE</th>
-                                        <th>SEGUIMIENTO</th>
-                                        <th>MES GESTACION</th>
-                                        <th>FECHA ENTREGA</th>
-                                        <th>DEPARTAMENTO</th>
-                                        <th>MUNICIPIO</th>
-                                        <th>NRO. PAQUETE</th>
-                                        <th>NRO. FORMULARIO</th>
-                                        <th>PUNTO DISTRIBUCION</th>
+                                        <th>NRO.</th>
+                                        <th class="text-right">TOMO</th>
+                                        <th class="text-center">TIPO PAQUETE</th>
+                                        <th class="text-center">SEGUIMIENTO</th>
+                                        <th class="text-center">MES GESTACION</th>
+                                        <th class="text-center">FECHA ENTREGA</th>
+                                        <th class="text-center">DEPARTAMENTO</th>
+                                        <th class="text-right">NRO. PAQUETE</th>
+                                        <th class="text-right">NRO. FORMULARIO</th>
+                                        <th class="text-center">PUNTO DISTRIBUCION</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr *ngFor="let item of paquetesHabilitados; let i = index " >
                                         <td>{{i + 1}}</td>
-                                        <td>{{item.tipoArea.descripcion}}</td>
-                                        <td>{{item.seguimiento}}</td>
-                                        <td>{{item.mesGestacion}}</td>
-                                        <td>{{item.fechaEntrega | date:'dd-MM-yyyy'}}</td>
-                                        <td>{{item.municipio.provincia.departamento.descripcion}}</td>
-                                        <td>{{item.municipio.descripcion}}</td>
-                                        <td>{{item.nroPaquete}}</td>
-                                        <td>{{item.nroFormulario}}</td>
-                                        <td>{{item.puntoDistribucionHistorico.nombre}}</td>
+                                        <td class="text-right">{{item.tomo}}</td>
+                                        <td class="text-center">{{item.tipoArea.descripcion}}</td>
+                                        <td class="text-center">{{item.seguimiento}}</td>
+                                        <td class="text-center">{{item.mesGestacion}}</td>
+                                        <td class="text-center">{{item.fechaEntrega | date:'dd-MM-yyyy'}}</td>
+                                        <td class="text-center">{{item.departamento.descripcion}}</td>
+                                        <td class="text-right">{{item.nroPaquete}}</td>
+                                        <td class="text-right">{{item.nroFormulario}}</td>
+                                        <td class="text-center">{{item.puntoDistribucionHistorico.nombre}}</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -541,7 +598,9 @@
                     </div>
                 </div>
             </div>
+        </form>
 
+        <form #myFormPunto="ngForm">
             <div *ngIf="verRegistroPuntoDistribucion">
                 <div class="row">
                     <div class="col-md-3">
@@ -778,6 +837,55 @@
                     </select>
                     <div class="invalid-feedback">
                         <strong *ngIf="condicion?.errors?.required">
+                        Campo requerido
+                        </strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4">
+                    <label>Departamento:</label>
+                    <select 
+                    (change)="getAllMunicipios(departamento.idDepartamento)"
+                    class="form-control small p-l-5 p-r-5" 
+                    name="departamento"
+                    [(ngModel)]="departamento" 
+                    #tDepartamento="ngModel"
+                    [ngClass]="{'is-invalid animated shake': tDepartamento?.errors && (tDepartamento?.touched || tDepartamento?.dirty), 'is-valid':tDepartamento?.valid}"
+                    required>
+                        <option 
+                        *ngFor="let item of departamentos" 
+                        [ngValue]="item">
+                            {{item.descripcion}}
+                        </option>
+                    </select>
+
+                    <div class="invalid-feedback">
+                        <strong *ngIf="tDepartamento?.errors?.required">
+                        Campo requerido
+                        </strong>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <label>Municipio Procedencia:</label>
+                    <select  
+                        class="form-control small p-l-5 p-r-5" 
+                        name="municipio"
+                        [(ngModel)]="personaPostgres.municipio" 
+                        #tMunicipio="ngModel"
+                        [ngClass]="{'is-invalid animated shake': tMunicipio?.errors && (tMunicipio?.touched || tMunicipio?.dirty), 'is-valid':tMunicipio?.valid}"
+                        required>
+                            <option 
+                            *ngFor="let item of municipios" 
+                            [ngValue]="item">
+                                {{item.descripcion}}
+                            </option>
+                    </select>
+
+                    <div class="invalid-feedback">
+                        <strong *ngIf="tMunicipio?.errors?.required">
                         Campo requerido
                         </strong>
                     </div>

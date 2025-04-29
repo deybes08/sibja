@@ -97,6 +97,7 @@ public class PersonaSuppvHistoricoRestCtrl {
         personaSuppvHistoricoActual.setSegundoApellido(personaSuppvHistorico.getSegundoApellido());
         personaSuppvHistoricoActual.setTercerApellido(personaSuppvHistorico.getTercerApellido());
         personaSuppvHistoricoActual.setFechaNacimiento(personaSuppvHistorico.getFechaNacimiento());
+        personaSuppvHistoricoActual.setMunicipio(personaSuppvHistorico.getMunicipio());
         personaSuppvHistoricoActual.setCondicion(personaSuppvHistorico.getCondicion());
 
         try {

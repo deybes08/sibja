@@ -31,7 +31,7 @@
 
         <div class="mt-3 col-md-12" data-scrollbar="true" data-height="280px">
             <div class="table-responsive">
-                <div class="col-md-12 text text-center" *ngIf="!(personasPostgres?.length == 0)">
+                <div class="col-md-12 text text-center" *ngIf="personasPostgres?.length>0">
                     <h3 class="text text-center">BENEFICIARIA</h3>
                 </div>
                 <div class="alert alert-info mt-3" *ngIf="personasPostgres?.length == 0 && carga==false">
@@ -81,7 +81,7 @@
         </div>
 
         <div class="row mt-2">
-            <div class="col-md-12 text text-center" *ngIf="!(paquetesHabilitados?.length == 0)">
+            <div class="col-md-12 text text-center" *ngIf="paquetesHabilitados?.length>0">
                 <h3 class="text text-center">DETALLE DE PAQUETES</h3>
             </div>
 
@@ -94,31 +94,31 @@
                         <thead>
                             <tr>
                                 <th>Nro.</th>
-                                <th>TIPO PAQUETE</th>
-                                <th>SEGUIMIENTO</th>
-                                <th>MES GESTACION</th>
-                                <th>FECHA ENTREGA</th>
-                                <th>DEPARTAMENTO</th>
-                                <th>MUNICIPIO</th>
-                                <th>NRO. PAQUETE</th>
-                                <th>NRO. FORMULARIO</th>
-                                <th>PUNTO DISTRIBUCION</th>
-                                <th>OPCION</th>
+                                <th class="text-center">TOMO</th>
+                                <th class="text-center">TIPO PAQUETE</th>
+                                <th class="text-center">SEGUIMIENTO</th>
+                                <th class="text-center">MES GESTACION</th>
+                                <th class="text-center">FECHA ENTREGA</th>
+                                <th class="text-center">DEPARTAMENTO</th>
+                                <th class="text-right">NRO. PAQUETE</th>
+                                <th class="text-right">NRO. FORMULARIO</th>
+                                <th class="text-center">PUNTO DISTRIBUCION</th>
+                                <th class="text-center">OPCION</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr *ngFor="let item of paquetesHabilitados; let i = index " >
                                 <td>{{i + 1}}</td>
-                                <td>{{item.tipoArea.descripcion}}</td>
-                                <td>{{item.seguimiento}}</td>
-                                <td>{{item.mesGestacion}}</td>
-                                <td>{{item.fechaEntrega | date:'dd-MM-yyyy'}}</td>
-                                <td>{{item.municipio.provincia.departamento.descripcion}}</td>
-                                <td>{{item.municipio.descripcion}}</td>
-                                <td>{{item.nroPaquete}}</td>
-                                <td>{{item.nroFormulario}}</td>
-                                <td>{{item.puntoDistribucionHistorico.nombre}}</td>
-                                <td>
+                                <td class="text-center">{{item.tomo}}</td>
+                                <td class="text-center">{{item.tipoArea.descripcion}}</td>
+                                <td class="text-center">{{item.seguimiento}}</td>
+                                <td class="text-center">{{item.mesGestacion}}</td>
+                                <td class="text-center">{{item.fechaEntrega | date:'dd-MM-yyyy'}}</td>
+                                <td class="text-center">{{item.departamento.descripcion}}</td>
+                                <td class="text-right">{{item.nroPaquete}}</td>
+                                <td class="text-right">{{item.nroFormulario}}</td>
+                                <td class="text-center">{{item.puntoDistribucionHistorico.nombre}}</td>
+                                <td class="text-center">
                                     <a
                                     (click)="modalPaquete(mPaquete, item)"
                                     class="btn btn-sm btn-warning"
@@ -313,6 +313,57 @@
             </div>
 
             <div class="row">
+                <div class="col-md-4">
+                    <label>Departamento:</label>
+                    <select 
+                    (change)="getAllMunicipios(departamento.idDepartamento)"
+                    class="form-control small p-l-5 p-r-5" 
+                    name="departamento"
+                    [compareWith]="compararDepartamento"
+                    [(ngModel)]="departamento" 
+                    #tDepartamento="ngModel"
+                    [ngClass]="{'is-invalid animated shake': tDepartamento?.errors && (tDepartamento?.touched || tDepartamento?.dirty), 'is-valid':tDepartamento?.valid}"
+                    required>
+                        <option 
+                        *ngFor="let item of departamentos" 
+                        [ngValue]="item">
+                            {{item.descripcion}}
+                        </option>
+                    </select>
+
+                    <div class="invalid-feedback">
+                        <strong *ngIf="tDepartamento?.errors?.required">
+                        Campo requerido
+                        </strong>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <label>Municipio Procedencia:</label>
+                    <select  
+                        class="form-control small p-l-5 p-r-5" 
+                        name="municipio"
+                        [(ngModel)]="personaPostgres.municipio" 
+                        [compareWith]="compararMunicipio"
+                        #tMunicipio="ngModel"
+                        [ngClass]="{'is-invalid animated shake': tMunicipio?.errors && (tMunicipio?.touched || tMunicipio?.dirty), 'is-valid':tMunicipio?.valid}"
+                        required>
+                            <option 
+                            *ngFor="let item of municipios" 
+                            [ngValue]="item">
+                                {{item.descripcion}}
+                            </option>
+                    </select>
+
+                    <div class="invalid-feedback">
+                        <strong *ngIf="tMunicipio?.errors?.required">
+                        Campo requerido
+                        </strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
                 <div class="col-md-12 mt-2">
                     <label class="font-weight-bold">
                         Motivo:
@@ -456,7 +507,7 @@
                             (change)="getAllMunicipios(departamento.idDepartamento)"
                             class="form-control small p-l-5 p-r-5" 
                             name="departamento"
-                            [(ngModel)]="departamento"
+                            [(ngModel)]="paqueteHabilitado.departamento"
                             [compareWith]="compararDepartamento" 
                             #tDepartamento="ngModel"
                             [ngClass]="{'is-invalid animated shake': tDepartamento?.errors && (tDepartamento?.touched || tDepartamento?.dirty), 'is-valid':tDepartamento?.valid}"
@@ -470,30 +521,6 @@
     
                         <div class="invalid-feedback">
                             <strong *ngIf="tDepartamento?.errors?.required">
-                            Campo requerido
-                            </strong>
-                        </div>
-                    </div>
-    
-                    <div class="col-md-3">
-                        <label>Municipio:</label>
-                        <select  
-                            class="form-control small p-l-5 p-r-5" 
-                            name="municipio"
-                            [(ngModel)]="paqueteHabilitado.municipio" 
-                            [compareWith]="compararMunicipio" 
-                            #tMunicipio="ngModel"
-                            [ngClass]="{'is-invalid animated shake': tMunicipio?.errors && (tMunicipio?.touched || tMunicipio?.dirty), 'is-valid':tMunicipio?.valid}"
-                            required>
-                                <option 
-                                *ngFor="let item of municipios" 
-                                [ngValue]="item">
-                                    {{item.descripcion}}
-                                </option>
-                        </select>
-    
-                        <div class="invalid-feedback">
-                            <strong *ngIf="tMunicipio?.errors?.required">
                             Campo requerido
                             </strong>
                         </div>
@@ -529,6 +556,25 @@
                             class="form-control"
                             [disabled]="true"
                             >
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="fechaUltimaMenstruacion">Nro. Tomo</label>
+                        <input 
+                        type="number"
+                        [(ngModel)]="paqueteHabilitado.tomo" 
+                        name="tomo" 
+                        class="form-control"
+                        min="1"
+                        #tomo="ngModel"
+                        [ngClass]="{'is-invalid animated shake': tomo?.errors && (tomo?.touched || tomo?.dirty), 'is-valid':tomo?.valid}"
+                        required
+                        >
+                        <div class="invalid-feedback">
+                            <strong *ngIf="tomo?.errors?.required">
+                            Campo requerido
+                            </strong>
                         </div>
                     </div>
                 </div>
@@ -603,29 +649,29 @@
                                 <thead>
                                     <tr>
                                         <th>Nro.</th>
-                                        <th>TIPO PAQUETE</th>
-                                        <th>SEGUIMIENTO</th>
-                                        <th>MES GESTACION</th>
-                                        <th>FECHA ENTREGA</th>
-                                        <th>DEPARTAMENTO</th>
-                                        <th>MUNICIPIO</th>
-                                        <th>NRO. PAQUETE</th>
-                                        <th>NRO. FORMULARIO</th>
-                                        <th>PUNTO DISTRIBUCION</th>
+                                        <th class="text-center">TOMO</th>
+                                        <th class="text-center">TIPO PAQUETE</th>
+                                        <th class="text-center">SEGUIMIENTO</th>
+                                        <th class="text-center">MES GESTACION</th>
+                                        <th class="text-center">FECHA ENTREGA</th>
+                                        <th class="text-center">DEPARTAMENTO</th>
+                                        <th class="text-right">NRO. PAQUETE</th>
+                                        <th class="text-right">NRO. FORMULARIO</th>
+                                        <th class="text-center">PUNTO DISTRIBUCION</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr *ngFor="let item of paquetesHabilitados; let i = index " >
                                         <td>{{i + 1}}</td>
-                                        <td>{{item.tipoArea.descripcion}}</td>
-                                        <td>{{item.seguimiento}}</td>
-                                        <td>{{item.mesGestacion}}</td>
-                                        <td>{{item.fechaEntrega | date:'dd-MM-yyyy'}}</td>
-                                        <td>{{item.municipio.provincia.departamento.descripcion}}</td>
-                                        <td>{{item.municipio.descripcion}}</td>
-                                        <td>{{item.nroPaquete}}</td>
-                                        <td>{{item.nroFormulario}}</td>
-                                        <td>{{item.puntoDistribucionHistorico.nombre}}</td>
+                                        <td class="text-center">{{item.tomo}}</td>
+                                        <td class="text-center">{{item.tipoArea.descripcion}}</td>
+                                        <td class="text-center">{{item.seguimiento}}</td>
+                                        <td class="text-center">{{item.mesGestacion}}</td>
+                                        <td class="text-center">{{item.fechaEntrega | date:'dd-MM-yyyy'}}</td>
+                                        <td class="text-center">{{item.departamento.descripcion}}</td>
+                                        <td class="text-right">{{item.nroPaquete}}</td>
+                                        <td class="text-right">{{item.nroFormulario}}</td>
+                                        <td class="text-center">{{item.puntoDistribucionHistorico.nombre}}</td>
                                     </tr>
                                 </tbody>
                             </table>

@@ -1,4 +1,4 @@
-import { Municipio } from "./municipio";
+import { Departamento } from "./departamento";
 import { PersonaSuppvHistoricoPostgres } from "./PersonaSuppvHistoricoPostgres";
 import { PuntoDistribucionHistorico } from "./PuntoDistribucionHistorico";
 import { TipoArea } from "./suppv/TipoArea";
@@ -11,10 +11,11 @@ export class PaqueteHabiltiadoSuppvHistorico {
     fechaEntrega: Date;
     nroFormulario: string;
     nroPaquete: number;
+    tomo: number;
 
     tipoArea: TipoArea;
     persona: PersonaSuppvHistoricoPostgres;
-    municipio: Municipio;
+    departamento: Departamento;
     puntoDistribucionHistorico: PuntoDistribucionHistorico;
 
     // TODO Auditoria persona postgres frontend 

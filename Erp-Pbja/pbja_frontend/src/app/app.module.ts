@@ -118,6 +118,7 @@ import { BeneficiosComponent } from './pages/views/beneficios/beneficios.compone
 import { HistoricoSuppvComponent } from './pages/views/historico-suppv/historico-suppv.component';
 import { EditarHistoricoComponent } from './pages/views/editar-historico/editar-historico.component';
 import { UppercaseDirective } from './Directive/uppercase.directive';
+import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 @NgModule({
   declarations: [
     AppComponent,
@@ -225,7 +226,9 @@ import { UppercaseDirective } from './Directive/uppercase.directive';
       useFactory: adapterFactory
     }),
     FullCalendarModule,
-    NgMultiSelectDropDownModule.forRoot()
+    NgMultiSelectDropDownModule.forRoot(),
+    //efecto de carga
+    NgxSkeletonLoaderModule
   ],
   providers: [
     Title,

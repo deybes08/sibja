@@ -14,6 +14,8 @@ import { Departamento } from '../../../entities/departamento';
 import { Municipio } from '../../../entities/municipio';
 import { PuntoDistribucionHistorico } from '../../../entities/PuntoDistribucionHistorico';
 
+import { NgForm } from "@angular/forms";
+
 @Component({
   selector: 'app-historico-suppv',
   templateUrl: './historico-suppv.component.html',
@@ -47,6 +49,8 @@ export class HistoricoSuppvComponent implements OnInit {
   municipios: Municipio[];
 
   modalOptions: NgbModalOptions;
+
+  formularioEnviado = false;
 
   constructor(
     private historicoSuppvService: HistoricoSuppvService,
@@ -128,40 +132,50 @@ export class HistoricoSuppvComponent implements OnInit {
     this.tituloModal = 'Registro de Paquetes';
   }
 
-  registrar() {
-    this.historicoSuppvService.createPersona(this.personaPostgres)
-      .subscribe((response) => {
-        if(response.status==200){
-          swal.fire('Alerta', response.mensaje, 'warning');
-        } else if (response.status==201) {
-          swal.fire('Creación!', `${response.mensaje}`, 'success');
-          this.getBuscarPersonaPostgres();
-        } else {
-          swal.fire('Ocurrio un error', `<b>Contrato</b> : ${response.mensaje}`, 'error');
-        }
-        this.ngModal.dismissAll();
-      });
-  }
-
-  registrarPaquete() {
-    this.paqueteHabilitado.persona = this.personaPostgres;
-
-    if(this.paqueteHabilitado.puntoDistribucionHistorico == null){
-      swal.fire('Alerta!', `<b>Debe seleccionar un punto de distribución</b> `, 'warning');
-    } else {
-
-      this.historicoSuppvService.createPaquete(this.paqueteHabilitado)
-      .subscribe((response) => {
+  registrar(form: NgForm) {
+    if (!this.formularioEnviado) {
+      this.formularioEnviado = true;
+      this.historicoSuppvService.createPersona(this.personaPostgres)
+        .subscribe((response) => {
           if(response.status==200){
             swal.fire('Alerta', response.mensaje, 'warning');
           } else if (response.status==201) {
             swal.fire('Creación!', `${response.mensaje}`, 'success');
-            this.getAllPaquetesHabilitadosByPersona();
+            this.getBuscarPersonaPostgres();
           } else {
             swal.fire('Ocurrio un error', `<b>Contrato</b> : ${response.mensaje}`, 'error');
           }
-      });
+          this.formularioEnviado = false;
+          this.ngModal.dismissAll();
+        });
     }
+  }
+
+  registrarPaquete(from: NgForm) {
+
+    if (!this.formularioEnviado) {
+      this.paqueteHabilitado.persona = this.personaPostgres;
+  
+      if(this.paqueteHabilitado.puntoDistribucionHistorico == null){
+        swal.fire('Alerta!', `<b>Debe seleccionar un punto de distribución</b> `, 'warning');
+      } else {
+        this.formularioEnviado = true;
+        this.historicoSuppvService.createPaquete(this.paqueteHabilitado)
+        .subscribe((response) => {
+            if(response.status==200){
+              swal.fire('Alerta', response.mensaje, 'warning');
+            } else if (response.status==201) {
+              swal.fire('Creación!', `${response.mensaje}`, 'success');
+              this.getAllPaquetesHabilitadosByPersona();
+              this.paqueteHabilitado = new PaqueteHabiltiadoSuppvHistorico();
+            } else {
+              swal.fire('Ocurrio un error', `<b>Contrato</b> : ${response.mensaje}`, 'error');
+            }
+            this.formularioEnviado = false;
+        });
+      }
+    }
+    
   }
 
   getAllPaquetesHabilitadosByPersona () {

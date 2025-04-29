@@ -1,3 +1,5 @@
+import { Municipio } from "./municipio";
+
 export class PersonaSuppvHistoricoPostgres {
 
     id: number;
@@ -11,6 +13,7 @@ export class PersonaSuppvHistoricoPostgres {
     fechaNacimiento: Date;
     condicion: string;
 
+    municipio: Municipio;
     // TODO Auditoria persona postgres frontend 
     estadoRegistro: boolean;
     usuarioCreacion: string;

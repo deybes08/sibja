@@ -51,6 +51,9 @@ public class PaqueteHabiltiadoSuppvHistorico implements Serializable{
     @Column(name = "nro_paquete")
     private Integer nroPaquete;
 
+    @Column(name = "tomo")
+    private Integer tomo;
+
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_parametrica")
@@ -63,13 +66,13 @@ public class PaqueteHabiltiadoSuppvHistorico implements Serializable{
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_municipio")
-    private Municipio municipio;
+    @JoinColumn(name = "id_punto_distribucion_historico")
+    private PuntoDistribucionHistorico puntoDistribucionHistorico;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_punto_distribucion_historico")
-    private PuntoDistribucionHistorico puntoDistribucionHistorico;
+    @JoinColumn(name = "id_departamento")
+    private Departamento departamento;
 
     /**
      * ******************AUDITORIA*******************************

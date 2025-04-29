@@ -88,18 +88,18 @@ export class EditarHistoricoComponent implements OnInit {
   }
 
   modalPersona(mPersona, persona) {
+    this.departamento = persona.municipio.provincia.departamento;
     this.personaPostgres = persona;
     this.ngModal.open(mPersona, this.modalOptions);
     this.tituloModal = 'Editar Registro de Beneficiaria';
+    this.getAllMunicipios(this.departamento.idDepartamento);
     this.motivoEditarPersona.motivo = '';
   }
 
   modalPaquete(mPaquete, paquete) {
-    this.departamento = paquete.municipio.provincia.departamento;
     this.paqueteHabilitado = paquete;
     this.ngModal.open(mPaquete, this.modalOptions);
     this.tituloModal = 'Editar Registro de Paquete';
-    this.getAllMunicipios(this.departamento.idDepartamento);
     this.motivoEditarPaquete.motivo = '';
   }
 
