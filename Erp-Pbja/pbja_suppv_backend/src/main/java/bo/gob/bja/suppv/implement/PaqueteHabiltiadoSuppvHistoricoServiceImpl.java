@@ -44,4 +44,9 @@ public class PaqueteHabiltiadoSuppvHistoricoServiceImpl implements IPaqueteHabil
     public List<PaqueteHabiltiadoSuppvHistorico> findPaquetesByPersonaPostgres(Long id) {
         return paqueteHabiltiadoSuppvHistoricoDao.findPaquetesByPersonaPostgres(id);
     }
+
+    @Override
+    public List<PaqueteHabiltiadoSuppvHistorico> findPaquetesByUsuario(String usuario) {
+        return paqueteHabiltiadoSuppvHistoricoDao.findPaquetesByUsuario(usuario);
+    }
 }

@@ -119,6 +119,7 @@ import { HistoricoSuppvComponent } from './pages/views/historico-suppv/historico
 import { EditarHistoricoComponent } from './pages/views/editar-historico/editar-historico.component';
 import { UppercaseDirective } from './Directive/uppercase.directive';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
+import { DetallePaqueteHistoricoComponent } from './pages/views/detalle-paquete-historico/detalle-paquete-historico.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -195,6 +196,7 @@ import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
     HistoricoSuppvComponent,
     EditarHistoricoComponent,
     UppercaseDirective,
+    DetallePaqueteHistoricoComponent,
   ],
   imports: [
     AppRoutingModule,

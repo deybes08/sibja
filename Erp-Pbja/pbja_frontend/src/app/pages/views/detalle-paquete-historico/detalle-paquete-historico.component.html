@@ -1,0 +1,75 @@
+<panel title="{{tituloPanel}}" >
+    <div class="panel-body">
+
+        <div class="row">
+            <button
+            class="btn btn-primary mt-4"
+            type="button"
+            (click)="getAllPaquetesHabilitadosByUsuario()">
+                <i class="fa fa-history"> Actualizar</i>
+            </button>
+        </div>
+
+        <div class="row mt-2">
+            <div class="col-md-12 text text-center">
+                <h3 class="text text-center">DETALLE DE PAQUETES</h3>
+            </div>
+
+            <div class="mt-3 col-md-12" data-scrollbar="true" data-height="280px">
+                <div class="table-responsive">
+                    <div class="alert alert-info mt-3" *ngIf="!(paquetesHabilitados?.length > 0)">
+                        <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+                    </div>
+                    <table class="table table-hover table-stripet" *ngIf="paquetesHabilitados?.length>0">
+                        <thead>
+                            <tr>
+                                <th class="text-center">BENEFICIARIA</th>
+                                <th class="text-center">TOMO</th>
+                                <th class="text-center">TIPO PAQUETE</th>
+                                <th class="text-center">SEGUIMIENTO</th>
+                                <th class="text-center">MES GESTACION</th>
+                                <th class="text-center">FECHA ENTREGA</th>
+                                <th class="text-center">DEPARTAMENTO</th>
+                                <th class="text-right">NRO. PAQUETE</th>
+                                <th class="text-right">NRO. FORMULARIO</th>
+                                <th class="text-center">PUNTO DISTRIBUCION</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let item of paquetesHabilitados; let i = index " >
+                                <td>
+                                    <div class="width-260 font-weight-bold text-blue">
+                                        {{  item.persona.primerNombre + ' ' + 
+                                            (item.persona.segundoNombre!=null?item.persona.segundoNombre: '') + ' ' +
+                                            (item.persona.tercerApellido!=null?item.persona.tercerApellido: '') + ' ' +
+                                            item.persona.primerApellido + ' ' +
+                                            (item.persona.segundoApellido!=null?item.persona.segundoApellido: '') + ' ' +
+                                            (item.persona.tercerApellido!=null?item.persona.tercerApellido: '')
+                                        }}
+                                    </div>
+                                    <div class="mb-2px text-gray-500">
+                                        <span class="text-aqua">Nro. Documento:</span>
+                                        {{ item.persona.documentoIdentidad }}
+                                    </div>
+                                    <div class="mb-2px text-gray-500">
+                                        <span class="text-aqua">Fecha nacimiento:</span>
+                                        {{  item.persona.fechaNacimiento!=null ? item.persona.fechaNacimiento : '' }}
+                                    </div>
+                                </td>
+                                <td class="text-center">{{item.tomo}}</td>
+                                <td class="text-center">{{item.tipoArea.descripcion}}</td>
+                                <td class="text-center">{{item.seguimiento}}</td>
+                                <td class="text-center">{{item.mesGestacion}}</td>
+                                <td class="text-center">{{item.fechaEntrega | date:'dd-MM-yyyy'}}</td>
+                                <td class="text-center">{{item.departamento.descripcion}}</td>
+                                <td class="text-right">{{item.nroPaquete}}</td>
+                                <td class="text-right">{{item.nroFormulario}}</td>
+                                <td class="text-center">{{item.puntoDistribucionHistorico.nombre}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</panel>

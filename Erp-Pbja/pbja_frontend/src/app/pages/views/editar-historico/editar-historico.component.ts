@@ -76,12 +76,18 @@ export class EditarHistoricoComponent implements OnInit {
     this.historicoSuppvService.getBuscarPersonaPostgres(this.nroDocumento)
     .subscribe(response => {
       this.personasPostgres = response;
-      this.personaPostgres = this.personasPostgres[0];
-      this.getAllPaquetesHabilitadosByPersona();
+
+      if(this.personasPostgres.length > 0){
+        this.personaPostgres = this.personasPostgres[0];
+        this.getAllPaquetesHabilitadosByPersona();
+      } else {
+        this.paquetesHabilitados = [];
+      }
     });
   }
 
   getAllPaquetesHabilitadosByPersona () {
+    this.paquetesHabilitados = [];
     this.historicoSuppvService.getPaquetesHabilitadosByPersona(this.personaPostgres.id).subscribe((response) => {
       this.paquetesHabilitados = response;
     });

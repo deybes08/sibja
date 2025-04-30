@@ -22,6 +22,10 @@ export class HistoricoSuppvService {
     return this.http.get<PaqueteHabiltiadoSuppvHistorico[]>(`${this.host}/paqueteHistorico/persona/${id}`);
   }
 
+  getPaquetesHabilitadosByUsuario(): Observable<PaqueteHabiltiadoSuppvHistorico[]> {
+    return this.http.get<PaqueteHabiltiadoSuppvHistorico[]>(`${this.host}/paqueteHistorico/usuario`);
+  }
+
   getBuscarPersonaSqlServer(buscar: string): Observable<PersonaSuppvHistoricoSqlServer[]> {
       return this.http.get<PersonaSuppvHistoricoSqlServer[]>(`${this.host}/personaHistoricoSuppvSqlServer/${buscar}`);
   }

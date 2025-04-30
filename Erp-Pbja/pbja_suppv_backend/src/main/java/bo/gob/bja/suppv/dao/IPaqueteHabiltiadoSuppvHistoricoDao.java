@@ -13,4 +13,12 @@ public interface IPaqueteHabiltiadoSuppvHistoricoDao extends JpaRepository<Paque
             + "from historico.paquete_habilitado ph \n"
             + "where ph.estado_registro and ph.id = :id", nativeQuery = true)
     List<PaqueteHabiltiadoSuppvHistorico> findPaquetesByPersonaPostgres(Long id);
+
+    @Query(value = "select ph.* \n"
+            + "from historico.paquete_habilitado ph \n"
+            + "inner join historico.persona p on p.id = ph.id \n"
+            + "where ph.usuario_creacion = :usuario \n"
+            + "order by id_paquete_habilitado desc \n"
+            + "limit 15", nativeQuery = true)
+    List<PaqueteHabiltiadoSuppvHistorico> findPaquetesByUsuario(String usuario);
 }

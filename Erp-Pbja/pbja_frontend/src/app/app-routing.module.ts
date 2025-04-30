@@ -64,6 +64,7 @@ import { CompletedComponent } from './pages/views/suupv/formsManagement/inscript
 import { SubsidyDetailComponent } from './pages/views/suupv/formsManagement/subsidyDetail/subsidyDetail.component';
 import { HistoricoSuppvComponent } from './pages/views/historico-suppv/historico-suppv.component';
 import { EditarHistoricoComponent } from './pages/views/editar-historico/editar-historico.component';
+import { DetallePaqueteHistoricoComponent } from './pages/views/detalle-paquete-historico/detalle-paquete-historico.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -154,6 +155,7 @@ const routes: Routes = [
   // Registro hsitorico de subsidio
   { path: 'historico', component: HistoricoSuppvComponent, canActivate: [AuthGuard], data: { title: 'Registrar historico' } },
   { path: 'editarHistorico', component: EditarHistoricoComponent, canActivate: [AuthGuard], data: { title: 'Editar Historico' } },
+  { path: 'detalleRegistroPaquete', component: DetallePaqueteHistoricoComponent, canActivate: [AuthGuard], data: { title: 'Detalle Registro Paquete' } },
 ];
 
 @NgModule({

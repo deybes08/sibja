@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -18,7 +19,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.suppv.entities.PaqueteHabiltiadoSuppvHistorico;
+import bo.gob.bja.suppv.entities.Usuario;
 import bo.gob.bja.suppv.services.IPaqueteHabiltiadoSuppvHistoricoService;
+import bo.gob.bja.suppv.services.IUsuarioService;
+
+import org.springframework.security.core.Authentication;
 
 @RestController
 @RequestMapping("/api")
@@ -27,6 +32,9 @@ public class PaqueteHabiltiadoSuppvHistoricoRestCtrl {
     @Autowired
     private IPaqueteHabiltiadoSuppvHistoricoService paqueteService;
 
+    @Autowired
+    private IUsuarioService usuarioService;
+
     @GetMapping("/paqueteHistorico/persona/{id}")
     public List<PaqueteHabiltiadoSuppvHistorico> index(@PathVariable Long id) {
 
@@ -34,6 +42,15 @@ public class PaqueteHabiltiadoSuppvHistoricoRestCtrl {
         return paqueteHabiltiadoSuppvHistorico;
     }
     
+    @GetMapping("/paqueteHistorico/usuario")
+    public List<PaqueteHabiltiadoSuppvHistorico> listPaqueteByUsuario() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        Usuario usuario = usuarioService.findByUsuario(auth.getName());
+        
+        List<PaqueteHabiltiadoSuppvHistorico> paqueteHabiltiadoSuppvHistorico = paqueteService.findPaquetesByUsuario(usuario.getUsuario());
+        return paqueteHabiltiadoSuppvHistorico;
+    }
+
     @GetMapping("/paqueteHistorico/{id}")
     public ResponseEntity<?> show(@PathVariable Long id) {
 
