@@ -15,4 +15,6 @@ public interface IPaqueteHabiltiadoSuppvHistoricoService {
     public void delete(Long id);
 
     public List<PaqueteHabiltiadoSuppvHistorico> findPaquetesByPersonaPostgres(Long id);
+
+    public List<PaqueteHabiltiadoSuppvHistorico> findPaquetesByUsuario(String usuario);
 }
