@@ -27,10 +27,23 @@
       <div class="form-group m-b-20">
         <input [(ngModel)]="usuario.clave" name="clave" type="password" class="form-control form-control-lg" placeholder="Password" required />
       </div>
+        <!-- reCAPTCHA -->
+  <!-- reCAPTCHA -->
+   <div class="form-group m-b-20 d-flex justify-content-center">
+
+  <re-captcha
+    (resolved)="onRecaptchaResolved($event)"    
+     [siteKey]="siteKey" 
+  ></re-captcha>
+   
+   </div>
+    <div *ngIf="recaptchaError" class="text-danger mt-2">
+    {{ recaptchaError }}
+  </div>
       <!--div class="checkbox checkbox-css m-b-20">
         <input type="checkbox" id="remember_checkbox" />
         <label for="remember_checkbox">
-          Remember Me
+          Remember Me siteKey="6LfKNi0cAAAAACeYwFRY9_d_qjGhpiwYUo5gNW5-"
         </label>
       </div-->
       <div class="login-buttons">

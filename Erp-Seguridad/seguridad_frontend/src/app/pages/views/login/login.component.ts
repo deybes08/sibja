@@ -15,6 +15,11 @@ import { environment } from '../../../../environments/environment';
 })
 export class LoginComponent implements OnInit {
 
+  
+  siteKey =environment.recaptchaSiteKey
+  recaptchaToken: string | null = null;
+  recaptchaError: string | null = null;
+
   usuario:Usuario
 
   bg;
@@ -101,13 +106,36 @@ export class LoginComponent implements OnInit {
       this.loginService.guardarToken(response.access_token);
 
       let usuario = this.loginService.usuario;
-      window.location.href= "http://"+ this.dsistema.registeredRedirectUri+"/",true;
+      
+  
+   if (this.recaptchaToken) {
+     
+      
+          window.location.href= "http://"+ this.dsistema.registeredRedirectUri+"/",true;
 
       swal.fire('Ingreso!',`Hola! ${usuario.usuario}, has iniciado sesión con éxito! `, 'success');
+    } else {
+     // alert('Por favor completa todos los campos y el reCAPTCHA.');
+     this.recaptchaError = 'Por favor, completa el reCAPTCHA antes de continuar.';
+    return;
+    }
+ 
     },error =>{
       if(error.status == 400){
         swal.fire('Error Login', 'Usuario o Clave incorrectas!', 'error');
       }
     });
+  }
+
+    onRecaptchaResolved(token: string) {
+   // this.recaptchaToken = token;
+    //console.log('Token reCAPTCHA:', token);
+      if (token) {
+    this.recaptchaToken = token;
+    this.recaptchaError = null; // Limpiar error si se resolvió bien
+  } else {
+    this.recaptchaToken = null;
+    this.recaptchaError = 'Verificación reCAPTCHA fallida. Inténtalo de nuevo.';
+  }
   }
 }
