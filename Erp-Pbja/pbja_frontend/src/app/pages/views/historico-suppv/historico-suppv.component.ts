@@ -33,6 +33,7 @@ export class HistoricoSuppvComponent implements OnInit {
   carga: Boolean = false;
   cargaPostgres: Boolean = true;
   verRegistroPuntoDistribucion: Boolean = false;
+  verRegistroBeneficiaria: Boolean = false;
 
   personaSuppv: PersonaSuppvHistoricoSqlServer;
   personasSuppv: PersonaSuppvHistoricoSqlServer[];
@@ -153,6 +154,8 @@ export class HistoricoSuppvComponent implements OnInit {
 
   registrarPaquete(from: NgForm) {
 
+    this.verRegistroBeneficiaria = true;
+
     if (!this.formularioEnviado) {
       this.paqueteHabilitado.persona = this.personaPostgres;
   
@@ -167,11 +170,11 @@ export class HistoricoSuppvComponent implements OnInit {
             } else if (response.status==201) {
               swal.fire('Creación!', `${response.mensaje}`, 'success');
               this.getAllPaquetesHabilitadosByPersona();
-              this.paqueteHabilitado = new PaqueteHabiltiadoSuppvHistorico();
             } else {
               swal.fire('Ocurrio un error', `<b>Contrato</b> : ${response.mensaje}`, 'error');
             }
             this.formularioEnviado = false;
+            this.verRegistroBeneficiaria = false;
         });
       }
     }
@@ -228,6 +231,7 @@ export class HistoricoSuppvComponent implements OnInit {
         swal.fire('Creación!', `${response.mensaje}`, 'success');
         this.getAllPuntoDistribucionHistorico();
         this.verRegistroPuntoDistribucion = false;
+        this.verRegistroBeneficiaria = false;
       });
   }
 
@@ -239,10 +243,12 @@ export class HistoricoSuppvComponent implements OnInit {
 
   nuevoPuntoDistribucion () {
     this.verRegistroPuntoDistribucion = true;
+    this.verRegistroBeneficiaria = true;
   }
 
   cancelarRegistro () {
     this.verRegistroPuntoDistribucion = false;
+    this.verRegistroBeneficiaria = false;
   }
 
   close() {

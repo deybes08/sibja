@@ -11,6 +11,7 @@ public interface IPersonaSuppvHistoricoDao extends JpaRepository<PersonaSuppvHis
 
     @Query(value = "select * \n"
             + "from historico.persona p \n"
-            + "where p.documentoidentidad = :documentoIdentidad", nativeQuery = true)
+            + "where p.documentoidentidad = :documentoIdentidad \n"
+            + "and p.estado_registro", nativeQuery = true)
     List<PersonaSuppvHistorico> findPersonaPostgres(String documentoIdentidad);
 }
