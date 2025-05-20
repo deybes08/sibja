@@ -36,7 +36,7 @@ import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 // Pages
 import { LoginComponent } from './pages/views/login/login.component';
 import { AuthInterceptor } from './interceptors/auth.interceptor';
-import { RecaptchaModule } from 'ng-recaptcha';
+import { NgxCaptchaModule } from '@binssoft/ngx-captcha';
 @NgModule({
   declarations: [
     AppComponent,
@@ -65,7 +65,8 @@ import { RecaptchaModule } from 'ng-recaptcha';
     SweetAlert2Module.forRoot(),
     //http
     HttpClientModule,
-    RecaptchaModule
+    //Recaptcha
+    NgxCaptchaModule
   ],
   providers: [
     Title, 

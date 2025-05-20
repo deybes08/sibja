@@ -5,7 +5,7 @@
 
 <!-- begin login -->
 <div class="login login-v2" data-pageload-addclass="animated fadeIn">
-  <img class="logo_presidencia" src="{{logo}}"/>
+  <img class="logo_presidencia" src="{{logo}}" />
   <!-- begin brand -->
   <div class="login-header">
     <div class="brand">
@@ -22,16 +22,22 @@
   <div class="login-content">
     <form #f="ngForm" (ngSubmit)="login()" class="margin-bottom-0">
       <div class="form-group m-b-20">
-        <input [(ngModel)]="usuario.usuario" name="usuario" type="text" class="form-control form-control-lg" placeholder="Usuario" required />
+        <input [(ngModel)]="usuario.usuario" name="usuario" type="text" class="form-control form-control-lg"
+          placeholder="Usuario" required />
       </div>
       <div class="form-group m-b-20">
-        <input [(ngModel)]="usuario.clave" name="clave" type="password" class="form-control form-control-lg" placeholder="Password" required />
+        <input [(ngModel)]="usuario.clave" name="clave" type="password" class="form-control form-control-lg"
+          placeholder="Password" required />
       </div>
 
-        <!-- reCAPTCHA -->
-   <div class="form-group m-b-20 d-flex justify-content-center">
+      <div *ngIf="recaptchaError" class="text-danger mt-2">
+        {{ recaptchaError }}
+      </div>
+       <!-- reCAPTCHA -->
+      <ngx-captcha [config]="captchaConfig"></ngx-captcha>
+      <!-- <div class="form-group m-b-20 d-flex justify-content-center">|
 
-  <re-captcha
+ <re-captcha
     (resolved)="onRecaptchaResolved($event)"    
      [siteKey]="siteKey" 
   ></re-captcha>
@@ -39,7 +45,7 @@
    </div>
     <div *ngIf="recaptchaError" class="text-danger mt-2">
     {{ recaptchaError }}
-  </div>
+  </div>-->
       <!--div class="checkbox checkbox-css m-b-20">
         <input type="checkbox" id="remember_checkbox" />
         <label for="remember_checkbox">
