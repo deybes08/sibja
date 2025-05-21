@@ -91,7 +91,7 @@ export class InscripcionEmbarazoComponent implements OnInit {
   }
 
   verificaTalla() {
-    if (this.embarazo.talla > 200 || this.embarazo.talla < 101) {
+    if (this.embarazo.talla > 200 || this.embarazo.talla < 90) {
       return false;
     }
     return true;
@@ -200,7 +200,6 @@ export class InscripcionEmbarazoComponent implements OnInit {
   }
 
   registrarEmbarazo(form: NgForm) {
-    console.log('Ingreso al metodo deybes');
     this.embarazo.fechaControl = this.fechaControl;
     this.embarazo.idPersona = this.idpersona;
 
