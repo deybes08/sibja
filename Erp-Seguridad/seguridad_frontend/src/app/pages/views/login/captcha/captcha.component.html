@@ -2,12 +2,10 @@
     <canvas id="captcahCanvas" width="316" height="80"></canvas>
 
     <div class="captcha-actions">
-        <input type="text" [(ngModel)]="captch_input" />
-        <input type="button" value="Check" (click)="checkCaptcha()" />
-        <a href="javascript:void(0)" class="cpt-btn" (click)="playCaptcha()">🔈</a>
-        <a href="javascript:void(0)" class="cpt-btn reload" (click)="createCaptcha()">&#x21bb;</a>
+        <input type="text" [(ngModel)]="captch_input"  (change)="checkCaptcha()"  />
+        <a href="javascript:void(0)" class="cpt-btn reload" (click)="createCaptcha()" style="color: #eeeeee;font-size:16px">&#x21bb; Actualizar </a>
     </div>
     <div class="powered-by">
-       ......
+      
     </div>
 </div>

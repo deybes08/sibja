@@ -7,7 +7,8 @@ import { LoginService } from './login.service';
 import pageSettings from '../../../config/page-settings';
 import { Sistema } from '../../../entities/sistema';
 import { environment } from '../../../../environments/environment';
-import { NgxCaptchaService } from '@binssoft/ngx-captcha';
+//import { NgxCaptchaService } from '@binssoft/ngx-captcha';
+import { CaptchaService } from './captcha/captcha.service';
 
 @Component({
   selector: 'app-login',
@@ -20,7 +21,7 @@ export class LoginComponent implements OnInit {
 
   captchaConfig: any = {
     type: 1,
-    length: 6,
+    length: 4,
     cssClass: 'custom',
     back: {
       stroke: "#2F9688",
@@ -47,13 +48,14 @@ export class LoginComponent implements OnInit {
   usuarioWara;
   logo;
 
-  constructor(private loginService: LoginService, private router: Router, private captchaService: NgxCaptchaService) {
+ // constructor(private loginService: LoginService, private router: Router, private captchaService: NgxCaptchaService) {
+ constructor(private loginService: LoginService, private router: Router, private captchaService: CaptchaService) {
     this.pageSettings.pageEmpty = true;
 
     this.captchaService.captchStatus.subscribe((status) => {
       this.captchaStatus = status;
       if (status == false) {
-        this.recaptchaError = 'Por favor, completa el reCAPTCHA antes de continuar.';
+        this.recaptchaError = 'El Código Captcha es incorrecto.';
       } else if (status == true) {
         // alert("Success!\nYou are right")
         this.recaptchaError = null;
@@ -147,7 +149,7 @@ export class LoginComponent implements OnInit {
       });
     }
       else {
-          this.recaptchaError = 'Por favor, completa el reCAPTCHA antes de continuar.';
+          this.recaptchaError = 'El Código Captcha es incorrecto.';
         }
   }
 

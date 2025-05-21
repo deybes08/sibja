@@ -108,6 +108,7 @@ export class CaptchaComponent implements OnChanges {
   checkCaptcha() {
     if (this.captch_input != this.resultCode) {
       this.captchService.setCaptchaStatus(false);
+       this.createCaptcha();
       
     } else  {
       this.captchService.setCaptchaStatus(true);
