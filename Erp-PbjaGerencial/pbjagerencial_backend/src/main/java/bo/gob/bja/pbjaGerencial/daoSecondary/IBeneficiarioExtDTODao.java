@@ -78,7 +78,7 @@ public interface IBeneficiarioExtDTODao extends JpaRepository<Persona, Long>{
     		+ "		( ((cm.PesoKg >= 0 and cm.TallaCm >= 0 and cm.EstadoRegistro =1  and cm.NumeroControl = 6) or (cm.PesoKg <0 and cm.TallaCm < 0 and cm.EstadoRegistro =1 and cm.NumeroControl = 6)) \n"
     		+ "		and exists(select 1 from BJACENTRAL..ControlMadres where IdCorresponsabilidadMadre = cm.IdCorresponsabilidadMadre and NumeroControl = 5 and \n"
     		+ "		((PesoKg >= 0 and TallaCm >= 0 and EstadoRegistro = 1) or (PesoKg  <0 and TallaCm  <0 and EstadoRegistro = 1)) ) )	)		\n"
-    		+ "		and cm.EstadoPago in (5,7,8)\n"
+    		+ "		and cm.EstadoPago in (5,7,8) \n"
     		+ "	union 	\n"
     		+ "	select  cast(coalesce(corm.id ,null,0) as bigint) as IdCorresponsabilidad, cast(corm.FechaInscripcion as date) as FechaInscripcion, coalesce(corm.CodigoBeneficiario, null,'') CodigoBeneficiario, cast('1970-01-01'  as date) as FechaUltimaMenstruacion,\n"
     		+ "	cast(m.FechaNacimiento  as date) as FechaNacimiento, CONCAT(m.PrimerApellido, ' ' , m.SegundoApellido, ' ' , m.PrimerNombre, ' ', m.SegundoNombre, ' ', m.TercerNombre, ' ', m.CuartoNombre)  as NombreCompleto, \n"
@@ -114,11 +114,11 @@ public interface IBeneficiarioExtDTODao extends JpaRepository<Persona, Long>{
     		+ "		and isnull(ab.CodigoUnico,'') != '' and isnull(ab.CodigoBeneficiario,'') != ''	\n"
     		+ "		group by ab.IdCorresponsabilidad, ab.IdControl, mta.FechaPago\n"
     		+ "	) pagado on pagado.IdCorresponsabilidad=cm.IdCorresponsabilidadMenor and pagado.IdControl=cm.id\n"
-    		+ "	where m.estadoRegistro!=2  and cm.EstadoRegistro<>2 and cm.PesoKg > 0 and cm.TallaCm > 0 and cm.EstadoPago in (5,7,8)\n"
+    		+ "	where m.estadoRegistro!=2  and cm.EstadoRegistro<>2 and cm.PesoKg > 0 and cm.TallaCm > 0 and cm.EstadoPago in (5,7,8)  \n"
     		+ ") controles\n"
     		+ "left join BJAEnlaceSintesis.dbo.Activacion a  on a.IdActivacion =  controles.idactivacion \n"
     		+ "where year(a.FechaSolicitud) = year(GETDATE()) \n"
-    		+ "order by controles.IdCorresponsabilidad desc, controles.idControl ", 		nativeQuery = true)
+    		+ "order by controles.IdCorresponsabilidad desc, controles.idControl ", nativeQuery = true)
 	List<Object[]> findAllKardexBeneficiarioExtDTO(Long idbeneficiario); 
 
 }

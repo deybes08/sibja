@@ -3,6 +3,7 @@ package bo.gob.bja.suppv.controllers;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collections;
@@ -114,7 +115,12 @@ public class PaqueteHabilitadoRestCtrl {
 
                 paqueteHabilitado.setNumeroPaquete(nroPaquete);
                 paqueteHabilitado.setTipoArea(tipoArea);
-                paqueteHabilitado.setFechaVigente(paqueteHabilitadoDTO.getFechaVigente());
+                //paqueteHabilitado.setFechaVigente(paqueteHabilitadoDTO.getFechaVigente());
+
+                // Calculo de Fecha de vigencia casos Paquete 1
+                Date date = Date.from(paqueteHabilitadoDTO.getFechaControl().atStartOfDay(ZoneId.systemDefault()).toInstant());
+                paqueteHabilitado.setFechaVigente(LocalDate.parse(calcularFechaVigencia(paqueteHabilitadoDTO.getIdParametrica(), date)));
+
                 paqueteHabilitado.setMesGestacion(cronograma.get(0).getMesGestacion());
                 paqueteHabilitado.setEstado("ACTIVO");
                 paqueteHabilitado.setFechaDesde(cronograma.get(0).getDesde());
@@ -329,7 +335,10 @@ public class PaqueteHabilitadoRestCtrl {
             }
             System.out.println("paqueteHabilitado " + paqueteHabilitado);
             try {
-                paqueteHabilitadoActual.setFechaVigente(paqueteHabilitado.getFechaVigente());
+                //paqueteHabilitadoActual.setFechaVigente(paqueteHabilitado.getFechaVigente());
+                Date date = Date.from(paqueteHabilitado.getFechaControl().atStartOfDay(ZoneId.systemDefault()).toInstant());
+                paqueteHabilitadoActual.setFechaVigente(LocalDate.parse(calcularFechaVigencia(paqueteHabilitado.getIdParametrica(), date)));
+
                 paqueteHabilitadoActual.setAsignacionCentroSalud(asignacionCentrosalud);
                 paqueteHabilitadoActual.setTipoArea(tipoArea);
                 paqueteHabilitadoActual.setIdCentroSaludExterno(paqueteHabilitado.getIdCentroSaludExterno());
@@ -400,7 +409,11 @@ public class PaqueteHabilitadoRestCtrl {
         
                         paqueteHabilitado.setControlSubsidio(controlSubsidioNew);
                         paqueteHabilitado.setEstado("ACTIVO");
-                        paqueteHabilitado.setFechaVigente(paquetehabilitadoDTO.getFechaVigente());
+
+                        // Calculo de Fecha de vigencia casos Paquete 2 en adelante !
+                        Date date = Date.from(paquetehabilitadoDTO.getFechaControl().atStartOfDay(ZoneId.systemDefault()).toInstant());
+                        paqueteHabilitado.setFechaVigente(LocalDate.parse(calcularFechaVigencia(paquetehabilitadoDTO.getIdParametrica(), date)));
+
                         paqueteHabilitado.setNumeroPaquete(paquetehabilitadoDTO.getNumeroPaquete());
                         paqueteHabilitado.setTipoArea(tipoArea);
                         paqueteHabilitado.setMesGestacion(cronogramaGestacional.getMesGestacion());

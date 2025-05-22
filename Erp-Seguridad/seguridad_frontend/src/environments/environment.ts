@@ -8,5 +8,7 @@ export const environment = {
   host: `${serverHost}:8780/app-seguridad`,
   hostGerencial: `${serverHost}:8786/app-pbjaGerencial`,
   recurso: '../../../../assets/',
-  entorno: 'dev'
+  entorno: 'dev',
+  recaptchaSiteKey: '6LfKNi0cAAAAACeYwFRY9_d_qjGhpiwYUo5gNW5-',
+  
 };
