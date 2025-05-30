@@ -121,8 +121,8 @@ public class ReportePaquetesSuppvRestCtrl {
         datos.put("dirlogopie", dirlogopie.toString());
         datos.put("format", parametrosReporte.getTipo());        
         datos.put("usuario", parametrosReporte.getUsuario());
-        datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
-        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin())); 
+        datos.put("fecha_inicio", Date.valueOf(parametrosReporte.getFechaInicio()));
+        datos.put("fecha_fin", Date.valueOf(parametrosReporte.getFechaFin())); 
         datos.put("departamento", parametrosReporte.getDepartamento());
         datos.put("puntoSedem", parametrosReporte.getPuntoSedem()); 
 		datos.put("puntoSedem", parametrosReporte.getPuntoSedem()); 

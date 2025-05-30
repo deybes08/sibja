@@ -103,7 +103,4 @@ export class ActividadService {
   getReporteActividadBrigada(id:number, tipo:string): Observable<any> {
     return this.http.get<any>(`${this.hostReportes}/reportesActividadBrigada/${id}/${tipo}`, httpOptionsPDF);
   }
-
-
-
 }

@@ -33,7 +33,6 @@ export class LoginComponent implements OnInit {
     }
   };
 
-  siteKey = environment.recaptchaSiteKey
   recaptchaToken: string | null = null;
   recaptchaError: string | null = null;
 
