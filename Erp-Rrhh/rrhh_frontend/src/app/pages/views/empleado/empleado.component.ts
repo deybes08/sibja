@@ -17,9 +17,10 @@ import { TipoDocumento } from '../../../entities/tipodocumento';
 import { GeneroService } from '../genero/genero.service';
 import { TipodocumentoService } from '../tipodocumento/tipodocumento.service';
 import { EmpleadoService } from './empleado.service';
-import {catchError} from 'rxjs/operators';
-import {throwError} from 'rxjs';
-import {ParametrosReporteEmpleados} from '../../../entities/ParametrosReporteEmpleados';
+import { catchError } from 'rxjs/operators';
+import { throwError } from 'rxjs';
+import { ParametrosReporteEmpleados } from '../../../entities/ParametrosReporteEmpleados';
+import { getArchivoTamanioUnidad, getTamanioArchivo, validarArchivoXlsx } from '../experiencia-laboral/CalculosUploadFile';
 
 @Component({
   selector: "app-empleado",
@@ -60,36 +61,49 @@ export class EmpleadoComponent implements OnInit {
   complementoYaExiste: boolean = false;
 
   /*******Para paginador*******/
-  itemsPage:number;
-  currenPage:number;
-  totalElements:number;
-  totalPages:number;
-  pagina:number=0;
+  itemsPage: number;
+  currenPage: number;
+  totalElements: number;
+  totalPages: number;
+  pagina: number = 0;
 
-  buscar:string;
-  estado:string;
-  pageSize:number;
+  buscar: string;
+  estado: string;
+  pageSize: number;
   /****************************/
-  reporteUrl:string;
+  reporteUrl: string;
   cargando: boolean;
   nombreReporte: string;
 
   filtroNumeros: RegExp = /^[0-9]/;
   estadoBoton: boolean;
   date = new Date();
-  clonado : boolean;
+  clonado: boolean;
   estadoEmpleados: string = 'T';
 
   maxDate = new Date(
     this.date.getFullYear() -
-      16 +
-      "/" +
-      (this.date.getMonth() + 1) +
-      "/" +
-      this.date.getDay()
+    16 +
+    "/" +
+    (this.date.getMonth() + 1) +
+    "/" +
+    this.date.getDay()
   );
 
   private fotoSeleccionada: File;
+  private archivoSeleccionada: File | null = null;;
+
+
+  /*********** Cargar Archivos **************/
+  modalUploadOptions: NgbModalOptions;
+  //progreso: number;
+  archivos: any[] = [];
+  idExperienciaLaboral: number;
+  //cargando: boolean;
+  estaDesabilitado: boolean;
+  smsArchivoNoValido: string;
+  //rutaImagenDefault: string;
+
 
   constructor(
     private empleadoService: EmpleadoService,
@@ -107,6 +121,13 @@ export class EmpleadoComponent implements OnInit {
       backdrop: 'static',
       backdropClass: 'customBackdrop',
       keyboard: false,
+      size: 'xl'
+    };
+    this.modalUploadOptions = {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
+      keyboard: false,
+      centered: true,
       size: 'xl'
     };
   }
@@ -143,11 +164,11 @@ export class EmpleadoComponent implements OnInit {
     this.nombreReporte = this.tituloPanel;
   }
 
-  recuperaTipoPersonal (){
-    if(localStorage.getItem('tp')=='null' || localStorage.getItem('tp')==undefined){
+  recuperaTipoPersonal() {
+    if (localStorage.getItem('tp') == 'null' || localStorage.getItem('tp') == undefined) {
       this.tipoPersonal = 'ADMINISTRATIVO';
-    }else{
-      this.tipoPersonal=localStorage.getItem('tp');
+    } else {
+      this.tipoPersonal = localStorage.getItem('tp');
     }
   }
 
@@ -255,7 +276,7 @@ export class EmpleadoComponent implements OnInit {
       .subscribe((response) => {
         if (response == 1) {
           this.documentoYaExiste = true;
-        }else{
+        } else {
           this.documentoYaExiste = false;
         }
       });
@@ -289,7 +310,7 @@ export class EmpleadoComponent implements OnInit {
       .subscribe((response) => {
         if (response == 1) {
           this.documentoYaExiste = true;
-        }else{
+        } else {
           this.documentoYaExiste = false;
         }
       });
@@ -323,20 +344,20 @@ export class EmpleadoComponent implements OnInit {
 
       this.empleadoService.getDocumentoByNroDocumentoAndComplemento(this.administrativo.nroDocumento, this.administrativo.complemento)
         .subscribe((response) => {
-          if(response == 1){
+          if (response == 1) {
             this.complementoYaExiste = true;
-          }else{
+          } else {
             this.complementoYaExiste = false;
           }
         });
 
 
-        this.empleadoService.getByIdTipoDocumento(this.administrativo.tipoDocumento.idTipoDocumento)
-          .subscribe((response) => {
+      this.empleadoService.getByIdTipoDocumento(this.administrativo.tipoDocumento.idTipoDocumento)
+        .subscribe((response) => {
 
-            cadenaCodigo += (80000000 + response + 1).toString();
-            this.administrativo.codigo = parseInt(cadenaCodigo);
-          });
+          cadenaCodigo += (80000000 + response + 1).toString();
+          this.administrativo.codigo = parseInt(cadenaCodigo);
+        });
     } else {
       this.administrativo.codigo = parseInt(this.administrativo.nroDocumento);
     }
@@ -422,7 +443,7 @@ export class EmpleadoComponent implements OnInit {
           "success"
         );
       });
-      this.verDatoInfraestructura = true;
+    this.verDatoInfraestructura = true;
   }
 
   updateMedico(): void {
@@ -439,7 +460,7 @@ export class EmpleadoComponent implements OnInit {
           "success"
         );
       });
-      this.verDescripcionMunicipio = true;
+    this.verDescripcionMunicipio = true;
   }
 
   modalSubir(administrativo, modalSubir) {
@@ -548,9 +569,9 @@ export class EmpleadoComponent implements OnInit {
     }
   }
 
-  getEmpleados(tipo){
+  getEmpleados(tipo) {
     localStorage.setItem('tp', tipo);
-    if(tipo == 'ADMINISTRATIVO') {
+    if (tipo == 'ADMINISTRATIVO') {
       this.getEmpleadoAdminstrativoByDescripcion();
     } else {
       this.getEmpleadoMedicoByDescripcion();
@@ -562,16 +583,16 @@ export class EmpleadoComponent implements OnInit {
     this.administrativos = [];
 
     this.empleadoService.getEmpleadoAdministrativoByDescripcion(this.buscar == '' ? '*' : this.buscar, this.pagina, this.estadoEmpleados)
-    .subscribe((response) => {
-      this.administrativos = response.content;
+      .subscribe((response) => {
+        this.administrativos = response.content;
 
-      this.total = response.totalElements;
+        this.total = response.totalElements;
 
-      this.itemsPage = response.pageable.pageSize;
-      this.currenPage = response.pageable.pageNumber+1;
-      this.totalElements = response.totalElements;
-      this.totalPages = response.totalPages;
-    });
+        this.itemsPage = response.pageable.pageSize;
+        this.currenPage = response.pageable.pageNumber + 1;
+        this.totalElements = response.totalElements;
+        this.totalPages = response.totalPages;
+      });
   }
 
   getEmpleadoMedicoByDescripcion() {
@@ -579,20 +600,20 @@ export class EmpleadoComponent implements OnInit {
     this.medicos = [];
 
     this.empleadoService.getEmpleadoMedicoByDescripcion(this.buscar == '' ? '*' : this.buscar, this.pagina, this.estadoEmpleados)
-    .subscribe((response) => {
-      this.medicos = response.content;
+      .subscribe((response) => {
+        this.medicos = response.content;
 
-      this.total = response.totalElements;
+        this.total = response.totalElements;
 
-      this.itemsPage = response.pageable.pageSize;
-      this.currenPage = response.pageable.pageNumber+1;
-      this.totalElements = response.totalElements;
-      this.totalPages = response.totalPages;
-    });
+        this.itemsPage = response.pageable.pageSize;
+        this.currenPage = response.pageable.pageNumber + 1;
+        this.totalElements = response.totalElements;
+        this.totalPages = response.totalPages;
+      });
   }
 
   verificarCampoTercerApellido() {
-    if( this.administrativo.genero.idParametrica == 1 ) {
+    if (this.administrativo.genero.idParametrica == 1) {
       this.verTercerApellido = false;
     } else {
       this.verTercerApellido = true;
@@ -601,7 +622,7 @@ export class EmpleadoComponent implements OnInit {
   }
 
   verificarCampoTercerApellidoMedico() {
-    if( this.medico.genero.idParametrica == 1 ) {
+    if (this.medico.genero.idParametrica == 1) {
       this.verTercerApellido = false;
     } else {
       this.verTercerApellido = true;
@@ -610,9 +631,9 @@ export class EmpleadoComponent implements OnInit {
   }
 
   cambioPagina(event) {
-    this.pagina = event-1;
+    this.pagina = event - 1;
 
-    if( this.tipoPersonal === 'ADMINISTRATIVO') {
+    if (this.tipoPersonal === 'ADMINISTRATIVO') {
       this.getEmpleadoAdminstrativoByDescripcion();
     } else {
       this.getEmpleadoMedicoByDescripcion();
@@ -671,7 +692,7 @@ export class EmpleadoComponent implements OnInit {
     this.ngModal.dismissAll();
   }
 
-  getCargarReporte(tipoPersonal, reporteModal, tipo){
+  getCargarReporte(tipoPersonal, reporteModal, tipo) {
     if (tipo === 'pdf') {
       this.ngModal.open(reporteModal, this.modalOptionsReporte);
       this.deletehijo(tipo, tipoPersonal);
@@ -680,7 +701,7 @@ export class EmpleadoComponent implements OnInit {
     }
   }
 
-  getReportePersonal(tipo, tipoPersonal){
+  getReportePersonal(tipo, tipoPersonal) {
     this.cargando = true;
     this.empleadoService.getReporteEmpleados(tipo, tipoPersonal, this.estadoEmpleados).pipe(
       catchError(e => {
@@ -689,7 +710,7 @@ export class EmpleadoComponent implements OnInit {
         return throwError(e);
       })
     ).subscribe(data => {
-      const file = new Blob([data], {type: 'application/'+tipo});
+      const file = new Blob([data], { type: 'application/' + tipo });
       this.reporteUrl = window.URL.createObjectURL(file);
       this.cargando = false;
       this.visualizarReporte(tipo);
@@ -745,7 +766,7 @@ export class EmpleadoComponent implements OnInit {
         return throwError(e);
       })
     ).subscribe(data => {
-      const file = new Blob([data], {type: 'application/xlsx'});
+      const file = new Blob([data], { type: 'application/xlsx' });
       this.reporteUrl = window.URL.createObjectURL(file);
       this.cargando = false;
       this.visualizarReporte('xlsx');
@@ -767,11 +788,11 @@ export class EmpleadoComponent implements OnInit {
         this.mostrarCampos = false;
       }
 
-      this.empleadoService.getCodigoMaximoAdministrativo(this.administrativo.nroDocumento).subscribe((response)=>{
+      this.empleadoService.getCodigoMaximoAdministrativo(this.administrativo.nroDocumento).subscribe((response) => {
         this.administrativo.codigo = response.codigo;
-        if(response.codigo!==0){
+        if (response.codigo !== 0) {
           this.clonado = false;
-        }else{
+        } else {
           this.clonado = true;
         }
 
@@ -781,7 +802,7 @@ export class EmpleadoComponent implements OnInit {
 
   }
 
-  registrarClonadoMedico(){
+  registrarClonadoMedico() {
     console.log(this.medico.idpersona);
 
   }
@@ -800,11 +821,11 @@ export class EmpleadoComponent implements OnInit {
         this.mostrarCampos = false;
       }
 
-      this.empleadoService.getCodigoMaximoMedico(this.medico.nroDocumento).subscribe((response)=>{
+      this.empleadoService.getCodigoMaximoMedico(this.medico.nroDocumento).subscribe((response) => {
         this.medico.codigo = response.codigo;
-        if(response.codigo!==0){
+        if (response.codigo !== 0) {
           this.clonado = false;
-        }else{
+        } else {
           this.clonado = true;
         }
 
@@ -814,7 +835,7 @@ export class EmpleadoComponent implements OnInit {
 
   }
 
-  registrarClonadoAdministrativo(){
+  registrarClonadoAdministrativo() {
     console.log(this.medico.idpersona);
 
     if (
@@ -844,6 +865,94 @@ export class EmpleadoComponent implements OnInit {
             }
           });
       });
+  }
+
+  /******** METODOS PARA SUBIR ARCHIVOS *******/
+
+  modalUpload(subirArchivo) {
+    this.ngModal.open(subirArchivo, this.modalUploadOptions);
+    this.archivos = [];
+    this.progreso = 0;
+    this.estaDesabilitado = false;
+    this.smsArchivoNoValido = '';
+  }
+
+
+  seleccionarArchivo(event) {
+   
+    this.smsArchivoNoValido = '';
+    const reader = new FileReader();
+    if (event.target.files && event.target.files.length) {
+      if (!validarArchivoXlsx(event.target.files[0])) {
+        this.smsArchivoNoValido = 'El tipo de archivo no esta permitido';
+        // return;
+      }
+      const { name, size, type } = event.target.files[0];
+      const [file] = event.target.files;
+      reader.readAsDataURL(file);
+      // 
+      this.archivoSeleccionada = event.target.files[0];
+      
+      reader.onload = () => {
+        this.archivos.push({
+          nombre: name,
+          tamanio: getTamanioArchivo(size) + ' ' + getArchivoTamanioUnidad(size),
+          tipo: type,
+          progreso: 0,
+          img: this.smsArchivoNoValido.length > 0 ? '' : reader.result as string,
+          file: event.target.files[0],
+          error: this.smsArchivoNoValido
+        });
+      };
+    }
+  }
+
+  cancelarCarga(index: number) {
+    this.archivos.splice(index, 1);
+    this.progreso = 0;
+    this.smsArchivoNoValido = '';
+  }
+  cancelarTodasLasCargas() {
+    this.archivos.splice(0, this.archivos.length);
+    this.smsArchivoNoValido = '';
+  }
+
+  subirArchivoImportacion() {
+      if (!this.archivoSeleccionada) {
+    swal.fire("Error Upload", "Debe Seleccionar un archivo", "error");
+  } else {
+    this.empleadoService
+      .subirArchivoImportacion(this.archivoSeleccionada).subscribe({
+        next: (res:any) => {
+         /* swal.fire(
+            "Subida exitosa",
+            res.mensaje,
+            "success"
+          );*/
+
+          this.empleadoService
+             // .importacionDatosDependiente(this.archivoSeleccionada).subscribe({
+              .importacionDatosAdministrativos(this.archivoSeleccionada).subscribe({
+                next: (res:any) => {
+                 swal.fire(
+                    "Importación de datos exitosa",
+                    res.mensaje,
+                    "success"
+                  );
+
+                 this.archivoSeleccionada = null;
+                },
+                error: (err) => {
+                    swal.fire("Error!", err.mensaje, "error");
+                }
+              });
+        },
+        error: (err) => {
+            swal.fire("Error!", err.mensaje, "error");
+        }
+      });
+      
+    }
   }
 
 }

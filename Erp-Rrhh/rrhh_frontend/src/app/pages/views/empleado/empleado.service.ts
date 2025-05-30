@@ -8,8 +8,8 @@ import { Administrativo } from '../../../entities/Administrativo';
 import { Empleado } from '../../../entities/empleado';
 import { Medico } from '../../../entities/Medico';
 import { LoginService } from '../login/login.service';
-import {httpOptionsPDF} from '../../../config/constantes';
-import {ParametrosReporteEmpleados} from '../../../entities/ParametrosReporteEmpleados';
+import { httpOptionsPDF } from '../../../config/constantes';
+import { ParametrosReporteEmpleados } from '../../../entities/ParametrosReporteEmpleados';
 import { BirtDayEmpleadoDTO } from '../../../entitiesDto/BirtDayEmpleadoDTO';
 
 @Injectable({
@@ -62,9 +62,9 @@ export class EmpleadoService {
     /***************extraer variables del objeto******************/
     let nombre = parametrosBusqueda["nombre"];
     /*************************************************************/
-    return this.http.get(this.host + '/page/' + page  + '/' + nombre).pipe(
+    return this.http.get(this.host + '/page/' + page + '/' + nombre).pipe(
       tap((response: any) => {
-        (response.content as Empleado[]).forEach(empleado => {});
+        (response.content as Empleado[]).forEach(empleado => { });
       }),
       map((response: any) => {
         (response.content as Empleado[]).map(empleado => {
@@ -73,7 +73,7 @@ export class EmpleadoService {
         return response;
       }),
       tap(response => {
-        (response.content as Empleado[]).forEach(empleado => {});
+        (response.content as Empleado[]).forEach(empleado => { });
       })
     );
   }
@@ -207,6 +207,63 @@ export class EmpleadoService {
     return this.http.request(req);
   }
 
+  subirArchivoImportacion(archivo: File): Observable<HttpEvent<{}>> {
+    let formData = new FormData();
+    formData.append('file', archivo);
+
+    let httpHeaders = new HttpHeaders();
+    let token = this.loginService.token;
+    if (token != null) {
+      httpHeaders = httpHeaders.append('Authorization', 'Bearer' + token);
+    }
+
+    return this.http.post<any>(`${this.host}/uploadFile`, formData, { headers: httpHeaders }).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Crear', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  importacionDatosDependiente(archivo: File): Observable<HttpEvent<{}>> {
+    let formData = new FormData();
+    formData.append('file', archivo);
+
+    let httpHeaders = new HttpHeaders();
+    let token = this.loginService.token;
+    if (token != null) {
+      httpHeaders = httpHeaders.append('Authorization', 'Bearer' + token);
+    }
+
+    return this.http.post<any>(`${environment.host}/api/dependiente/upload`, formData, { headers: httpHeaders }).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Crear', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  importacionDatosAdministrativos(archivo: File): Observable<HttpEvent<{}>> {
+    let formData = new FormData();
+    formData.append('file', archivo);
+
+    let httpHeaders = new HttpHeaders();
+    let token = this.loginService.token;
+    if (token != null) {
+      httpHeaders = httpHeaders.append('Authorization', 'Bearer' + token);
+    }
+
+    return this.http.post<any>(`${this.host}/import/admin`, formData, { headers: httpHeaders }).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al importar datos', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
   getEmpleadoAdministrativoByDescripcion(buscar: string, page: number, estado: string): Observable<any> {
     return this.http.get<any>(`${this.host}/administrativo/page/${page}/${buscar}/${estado}`);
   }
@@ -223,16 +280,16 @@ export class EmpleadoService {
     return this.http.post<any>(`${this.host}/reporte/excel`, parametrosReporte, httpOptionsPDF);
   }
 
-  getEmpleadoMedicoInfraestructura(buscar: string, page: number, id:number): Observable<any> {
+  getEmpleadoMedicoInfraestructura(buscar: string, page: number, id: number): Observable<any> {
     return this.http.get<any>(`${this.host}/medico/infraestructura/${page}/${buscar}/${id}`);
   }
 
-  getEmpleadoAdministrativoInfraestructura(buscar: string, page: number, id:number): Observable<any> {
+  getEmpleadoAdministrativoInfraestructura(buscar: string, page: number, id: number): Observable<any> {
     return this.http.get<any>(`${this.host}/administrativo/infraestructura/${page}/${buscar}/${id}`);
   }
 
 
-  getReporteMedicosCoordinacion(tipo: string, id:number): Observable<any> {
+  getReporteMedicosCoordinacion(tipo: string, id: number): Observable<any> {
     return this.http.get<any>(`${this.host}/reporte/medico/${tipo}/${id}`, httpOptionsPDF);
   }
 
