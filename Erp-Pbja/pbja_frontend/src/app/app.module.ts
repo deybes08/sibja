@@ -120,6 +120,7 @@ import { EditarHistoricoComponent } from './pages/views/editar-historico/editar-
 import { UppercaseDirective } from './Directive/uppercase.directive';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { DetallePaqueteHistoricoComponent } from './pages/views/detalle-paquete-historico/detalle-paquete-historico.component';
+import { AmpliacionBrigadaComponent } from './pages/views/ampliacion-brigada/ampliacion-brigada.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -197,6 +198,7 @@ import { DetallePaqueteHistoricoComponent } from './pages/views/detalle-paquete-
     EditarHistoricoComponent,
     UppercaseDirective,
     DetallePaqueteHistoricoComponent,
+    AmpliacionBrigadaComponent,
   ],
   imports: [
     AppRoutingModule,

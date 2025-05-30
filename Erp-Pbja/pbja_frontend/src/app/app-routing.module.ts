@@ -65,6 +65,7 @@ import { SubsidyDetailComponent } from './pages/views/suupv/formsManagement/subs
 import { HistoricoSuppvComponent } from './pages/views/historico-suppv/historico-suppv.component';
 import { EditarHistoricoComponent } from './pages/views/editar-historico/editar-historico.component';
 import { DetallePaqueteHistoricoComponent } from './pages/views/detalle-paquete-historico/detalle-paquete-historico.component';
+import { AmpliacionBrigadaComponent } from './pages/views/ampliacion-brigada/ampliacion-brigada.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -124,6 +125,7 @@ const routes: Routes = [
   // TODO brigadas
   { path: 'actividades', component: ActividadesComponent, canActivate: [AuthGuard], data: { title: 'Actividades' } },
   { path: 'actividadesBeneficiarios/:idActividad', component: ActividadesBeneficiariosComponent, canActivate: [AuthGuard], data: { title: 'Actividades Beneficiarios' } },
+  { path: 'ampliacionBrigada', component: AmpliacionBrigadaComponent, canActivate: [AuthGuard], data: { title: 'Ampliación brigada' } },
   { path: 'testSedemBrigadas', component: TestSedemBrigadasComponent, canActivate: [AuthGuard], data: { title: 'Test SEDEM Brigadas' } },
   { path: 'entregaBrigadas', component: EntregaBrigadasComponent, canActivate: [AuthGuard], data: { title: 'Entrega brigadas' } },
 

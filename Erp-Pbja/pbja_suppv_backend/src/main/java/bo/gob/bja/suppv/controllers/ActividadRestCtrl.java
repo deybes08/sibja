@@ -240,6 +240,40 @@ public class ActividadRestCtrl {
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
+    @PutMapping("/actividad/updateInformatico/{id}")
+    public ResponseEntity<?> updateActivityInformatico(@RequestBody Actividad actividad, @PathVariable Long id) {
+
+        Actividad actividadActual = actividadService.findById(id);
+        Actividad actividadUpdate = null;
+        Map<String, Object> response = new HashMap<>();
+
+        if (actividadActual == null) {
+            response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
+        }
+        
+        actividadActual.setDesde(actividad.getDesde());
+        actividadActual.setHasta(actividad.getHasta());
+        actividadActual.setMes(actividad.getMes());
+        actividadActual.setLugar(actividad.getLugar());
+        actividadActual.setNombreBrigada(actividad.getNombreBrigada());
+        actividadActual.setTipoActividad(actividad.getTipoActividad());
+        actividadActual.setTipoArea(actividad.getTipoArea());
+
+        try {
+
+            actividadUpdate = actividadService.save(actividadActual);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al actualizar en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
+        response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
+        response.put("actividad", actividadUpdate);
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
+    }
+
     @DeleteMapping("/actividad/{id}")
     public ResponseEntity<?> delete(@PathVariable Long id) {
         Map<String, Object> response = new HashMap<>();

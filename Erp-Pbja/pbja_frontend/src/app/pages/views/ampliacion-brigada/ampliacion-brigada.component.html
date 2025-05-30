@@ -1,0 +1,354 @@
+<panel title="Actividades" >
+    <div class="panel-body">   
+        <div class="row mb-2">
+            <div class="col-lg-1">
+                <label class="font-weight-bold">
+                    Gestión:
+                </label>
+                <nz-select
+                nzShowSearch
+                nzPlaceHolder="Seleccione una gestión"
+                name="gestion"
+                [(ngModel)]="parameterBrigade.gestion"
+                >
+                    <nz-option
+                    *ngFor="let gestion of gestiones"
+                    [nzLabel]="gestion.gestion"
+                    [nzValue]="gestion"
+                    ></nz-option>
+                </nz-select>
+            </div>
+            <div class="col-lg-1">
+                <label class="font-weight-bold">Departamento:</label>
+                <select class="form-control" [(ngModel)]="parameterBrigade.departamento">
+                    <option 
+                        *ngFor="let item of departamentos" 
+                        [ngValue]="item">
+                            {{item.descripcion}}
+                    </option>
+                </select>
+            </div>
+            <div class="col-lg-1">
+                <label class="font-weight-bold">Mes:</label>
+                <select class="form-control" [(ngModel)]="parameterBrigade.mes">
+                    <option value="*">TODOS</option>
+                    <option 
+                        *ngFor="let item of meses" 
+                        [ngValue]="item.mes">
+                            {{item.mes}}
+                    </option>
+                </select>
+            </div>
+            <div class="col-lg-1">
+                <label class="font-weight-bold">Tipo:</label>
+                <select
+                    class="form-control small p-l-5 p-r-5" 
+                    name="tipoActividad"
+                    [(ngModel)]="parameterBrigade.tipoActividad" 
+                    required>
+                        <option 
+                        *ngFor="let item of tipoActividadesSearch" 
+                        [ngValue]="item">
+                            {{item.descripcion}}
+                        </option>
+                </select>
+            </div>
+            <div class="col-lg-8">
+                <label class="text-white">...</label><br>
+                <a 
+                class="btn btn-info text-white mr-2" 
+                (click)="listarActividades()">
+                    <i class="fa fa-search"></i>
+                </a>                 
+            </div>
+        </div>  
+        <div class="row">
+            <table class="table table-sm table-bordered table-condensed">
+                <thead>
+                    <tr class="table-secondary">
+                        <th>Nro</th>
+                        <th>Nomre Brigada</th>
+                        <th>Tipo</th>
+                        <th>Mes</th>
+                        <th>Ubicación</th>
+                        <th>Lugar</th>
+                        <th>Desde</th>
+                        <th>Hasta</th>
+                        <th>Estado</th>
+                        <th>Tipo brigada</th>
+                        <th>Opciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of actividades; let i = index ">
+                        <td>{{i+1}} </td>
+                        <td>{{item.nombreBrigada}}</td>
+                        <td>{{item.tipoActividad.descripcion}}</td>
+                        <td>{{item.mes}}</td>
+                        <td>{{item.municipio.provincia.departamento.descripcion}} - {{item.municipio.descripcion}}</td>
+                        <td>{{item.lugar}}</td>
+                        <td>{{item.desde}}</td>
+                        <td>{{item.hasta}}</td>
+                        <td>
+                            <span class="badge badge-warning" *ngIf="item.estadoActividad=='PENDIENTE'">{{item.estadoActividad}}</span>
+                            <span class="badge badge-success" *ngIf="item.estadoActividad=='FINALIZADO'">{{item.estadoActividad}}</span>
+                            <span class="badge badge-danger" *ngIf="item.estadoActividad=='ANULADO'">{{item.estadoActividad}}</span>
+                        </td>
+                        <td
+                        *ngIf="item.tipoArea.descripcion === 'URBANO'"
+                        class="text-center align-middle font-weight-bold text-white bg-lime">
+                            {{item.tipoArea.descripcion}}
+                        </td>
+                        <td
+                        *ngIf="item.tipoArea.descripcion === 'RURAL'"
+                        class="text-center align-middle font-weight-bold text-white bg-purple">
+                            {{item.tipoArea.descripcion}}
+                        </td>
+                        <td class="text-center">                                
+                            <a 
+                            class="btn btn-sm btn-warning text-white mr-1" 
+                            (click)="amActividad(modalActividad,item)"
+                            title="Editar registro">
+                                <i class="fa fa-edit"></i>
+                            </a>                    
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <ngb-pagination
+                class="d-flex justify-content-center table-responsive"
+                *ngIf="actividades?.length>0"
+                (pageChange)="cambioPagina($event)"
+                [collectionSize]="totalElements"
+                [(page)]="currenPage"
+                [pageSize]="itemsPage"
+                [maxSize]="10"
+                [rotate]="true"
+                [boundaryLinks]="true"
+                >
+                <ng-template ngbPaginationPrevious>Anterior</ng-template>
+                <ng-template ngbPaginationNext>Siguiente</ng-template>
+            </ngb-pagination>
+        </div>        
+    </div>
+</panel>
+
+<!-- Modal am actividad -->
+<ng-template #modalActividad let-c="close" let-d="dismiss">
+    <div class="modal-header bg-dark text-white">
+        <h4 class="modal-title text-white">{{tituloModal}}</h4>
+    </div>
+    <div class="modal-body">
+        <form #myForm="ngForm">
+            <div class="row">
+                <div class="col-md-12 text-right">
+                    <h3 class="mr-3 cssFont_1">{{'GESTION ' + parameterBrigade.gestion.gestion}}</h3>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <label>Nombre brigada:</label>
+                    <input 
+                        type="text"
+                        class="form-control"
+                        name="nombre"
+                        [(ngModel)]="actividad.nombreBrigada" 
+                        #nombreB="ngModel"
+                        [ngClass]="{'is-invalid animated shake': nombreB?.errors && (nombreB?.touched || nombreB?.dirty), 'is-valid':nombreB?.valid}"
+                        required>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="nombreB?.errors?.required">
+                        Campo requerido
+                        </strong>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        <label>Mes:</label>
+                        <select 
+                            class="form-control small p-l-5 p-r-5" 
+                            name="mes"
+                            [(ngModel)]="actividad.mes" 
+                            #tMes="ngModel"
+                            [ngClass]="{'is-invalid animated shake': tMes?.errors && (tMes?.touched || tMes?.dirty), 'is-valid':tMes?.valid}"
+                            required>
+                                <option 
+                                *ngFor="let item of meses" 
+                                [ngValue]="item.mes">
+                                    {{item.mes}}
+                                </option>
+                        </select>
+
+                        <div class="invalid-feedback">
+                            <strong *ngIf="tMes?.errors?.required">
+                            Campo requerido
+                            </strong>
+                        </div>
+                    </div>  
+                    <div class="form-group">
+                        <label>Tipo:</label>
+                        <select
+                            class="form-control small p-l-5 p-r-5" 
+                            name="tipo"
+                            [compareWith]="compararTipoActividad"
+                            [(ngModel)]="actividad.tipoActividad" 
+                            #tTipo="ngModel"
+                            [ngClass]="{'is-invalid animated shake': tTipo?.errors && (tTipo?.touched || tTipo?.dirty), 'is-valid':tTipo?.valid}"
+                            required>
+                                <option 
+                                *ngFor="let item of tipoActividades" 
+                                [ngValue]="item">
+                                    {{item.descripcion}}
+                                </option>
+                        </select>
+
+                        <div class="invalid-feedback">
+                            <strong *ngIf="tTipo?.errors?.required">
+                            Campo requerido
+                            </strong>
+                        </div>
+                    </div>   
+                    <div class="form-group">
+                        <label>Desde:</label>
+                        <input 
+                            type="date" 
+                            [(ngModel)]="actividad.desde" 
+                            name="desde" 
+                            class="form-control"
+                            #tDesde="ngModel"
+                            [ngClass]="{'is-invalid animated shake': tDesde?.errors && (tDesde?.touched || tDesde?.dirty), 'is-valid':tDesde?.valid}"
+                            required>
+                        <div class="invalid-feedback">
+                            <strong *ngIf="tDesde?.errors?.required">
+                            Campo requerido
+                            </strong>
+                        </div>
+                    </div>   
+                    <div class="form-group">
+                        <label>Hasta:</label>
+                        <input 
+                            type="date" 
+                            [(ngModel)]="actividad.hasta" 
+                            name="hasta" 
+                            class="form-control"
+                            #tHasta="ngModel"
+                            [ngClass]="{'is-invalid animated shake': tHasta?.errors && (tHasta?.touched || tHasta?.dirty), 'is-valid':tHasta?.valid}"
+                            required>
+                        <div class="invalid-feedback">
+                            <strong *ngIf="tHasta?.errors?.required">
+                            Campo requerido
+                            </strong>
+                        </div>
+                    </div>                   
+                </div>
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        <label>Departamento:</label>
+                        <select 
+                            (change)="getAllMunicipios(departamento.idDepartamento)"
+                            [compareWith]="compararDepartamento" 
+                            class="form-control small p-l-5 p-r-5" 
+                            name="departamento"
+                            [(ngModel)]="departamento" 
+                            #tDepartamento="ngModel"
+                            [ngClass]="{'is-invalid animated shake': tDepartamento?.errors && (tDepartamento?.touched || tDepartamento?.dirty), 'is-valid':tDepartamento?.valid}"
+                            required>
+                                <option 
+                                *ngFor="let item of departamentos" 
+                                [ngValue]="item">
+                                    {{item.descripcion}}
+                                </option>
+                        </select>
+
+                        <div class="invalid-feedback">
+                            <strong *ngIf="tDepartamento?.errors?.required">
+                            Campo requerido
+                            </strong>
+                        </div>
+                    </div>   
+                    <div class="form-group">
+                        <label>Municipio:</label>
+                        <select 
+                            [compareWith]="compararMunicipio" 
+                            class="form-control small p-l-5 p-r-5" 
+                            name="municipio"
+                            [(ngModel)]="actividad.municipio" 
+                            #tMunicipio="ngModel"
+                            [ngClass]="{'is-invalid animated shake': tMunicipio?.errors && (tMunicipio?.touched || tMunicipio?.dirty), 'is-valid':tMunicipio?.valid}"
+                            required>
+                                <option 
+                                *ngFor="let item of municipios" 
+                                [ngValue]="item">
+                                    {{item.descripcion}}
+                                </option>
+                        </select>
+
+                        <div class="invalid-feedback">
+                            <strong *ngIf="tMunicipio?.errors?.required">
+                            Campo requerido
+                            </strong>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Lugar:</label>
+                        <input 
+                            type="text"
+                            class="form-control"
+                            name="lugar"
+                            [(ngModel)]="actividad.lugar" 
+                            #tLugar="ngModel"
+                            [ngClass]="{'is-invalid animated shake': tLugar?.errors && (tLugar?.touched || tLugar?.dirty), 'is-valid':tLugar?.valid}"
+                            required>
+                        <div class="invalid-feedback">
+                            <strong *ngIf="tLugar?.errors?.required">
+                            Campo requerido
+                            </strong>
+                        </div>
+                    </div>  
+                    <div class="form-group">
+                        <label>Tipo Paquete:</label>
+                        <select 
+                            [compareWith]="compararTipoArea" 
+                            class="form-control small p-l-5 p-r-5" 
+                            name="tipoArea"
+                            [(ngModel)]="actividad.tipoArea" 
+                            #tArea="ngModel"
+                            [ngClass]="{'is-invalid animated shake': tArea?.errors && (tArea?.touched || tArea?.dirty), 'is-valid':tArea?.valid}"
+                            required>
+                                <option 
+                                *ngFor="let item of tipoAreas" 
+                                [ngValue]="item">
+                                    {{item.descripcion}}
+                                </option>
+                        </select>
+
+                        <div class="invalid-feedback">
+                            <strong *ngIf="tArea?.errors?.required">
+                            Campo requerido
+                            </strong>
+                        </div>
+                    </div>                   
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="modal-footer">
+        <button 
+        class="btn btn-warning" 
+        [disabled]="myForm.invalid"
+        (click)="update()">
+            <i class="fas fa-edit"></i> 
+            Editar
+        </button>
+        <button 
+        class="btn btn-secondary" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cerrar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin am actividad -->

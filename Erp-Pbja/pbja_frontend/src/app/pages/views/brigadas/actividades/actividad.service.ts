@@ -76,6 +76,16 @@ export class ActividadService {
     );
   }
 
+  updateActivityInformatico(actividad: Actividad): Observable<any> {
+    return this.http.put<any>(`${this.host}/updateInformatico/${actividad.idActividad}`, actividad).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Editar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
   deleteActividad(actividad: Actividad): Observable<any> {
     return this.http.delete<any>(`${this.host}/${actividad.idActividad}`).pipe(
       catchError(e => {

@@ -9,8 +9,8 @@ export class Actividad {
   tipo: string;
   municipio:Municipio;
   lugar: string;
-  desde:string;
-  hasta: string;
+  desde:Date;
+  hasta: Date;
   observacion:string;
   estadoActividad: string;
   gestion: Gestion;

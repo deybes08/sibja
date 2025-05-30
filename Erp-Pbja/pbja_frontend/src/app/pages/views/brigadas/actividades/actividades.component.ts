@@ -17,6 +17,7 @@ import { TipoActividad } from "../../../../entities/brigadas/TipoActividad";
 import { UsuarioService } from "../../usuario/usuario.service";
 import { TipoAreaService } from "../../suupv/tipo-area/tipo-area.service";
 import { TipoArea } from "../../../../entities/suppv/TipoArea";
+import { fecha } from "../../../../config/constantes";
 
 @Component({
   selector: "app-actividades",
@@ -233,7 +234,30 @@ export class ActividadesComponent implements OnInit {
 
   registrar() {
     this.actividad.gestion = this.parameterBrigade.gestion;
-    this.actividadService.createActividad(this.actividad)
+
+    const formatoFechaSeguro = (cadena) => {
+        const partes = cadena.split("-");
+        let anio = Number(partes[0]); // ⚠️ Aquí el año está en la primera posición, lo corregimos
+        const mes = Number(partes[1]) - 1; // Ajuste porque JavaScript usa base 0 para meses
+        const dia = Number(partes[2]); // ⚠️ Aquí el día está en la última posición, lo corregimos
+
+        if (anio < 100) {
+            anio += 2000; // Si el año es menor a 100, asumimos que pertenece al siglo XXI
+        }
+
+        return new Date(anio, mes, dia);
+    };
+
+    const fechaActual = new Date();
+    fechaActual.setHours(0, 0, 0, 0); // Asegurar que Fecha Actual esté bien
+
+    const desde = formatoFechaSeguro(this.actividad.desde);
+    const hasta = formatoFechaSeguro(this.actividad.hasta);
+
+    if (desde < fechaActual || hasta < fechaActual) {
+        swal.fire('Alerta:', `<b>Las fechas "desde" y "hasta" no pueden ser menores a la fecha actual</b>`, 'warning');
+    } else {
+      this.actividadService.createActividad(this.actividad)
       .subscribe((response) => {
         if(response.status==200){
           swal.fire('Alerta', response.mensaje, 'warning');
@@ -245,6 +269,7 @@ export class ActividadesComponent implements OnInit {
         }
         this.ngModal.dismissAll();
       });
+    }
   }
 
   update(): void {
