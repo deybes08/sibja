@@ -15,6 +15,7 @@ import java.util.Map;
 import javax.servlet.http.HttpServletResponse;
 import javax.sql.DataSource;
 
+import bo.gob.bja.rrhhbackend.services.*;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -27,6 +28,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.ui.Model;
 import org.springframework.util.ResourceUtils;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -49,12 +51,6 @@ import bo.gob.bja.rrhhbackend.entities.FilePersonal;
 import bo.gob.bja.rrhhbackend.entities.Medico;
 import bo.gob.bja.rrhhbackend.entities.ParametrosReporteEmpleados;
 import bo.gob.bja.rrhhbackend.entities.Usuario;
-import bo.gob.bja.rrhhbackend.services.IAdministrativoService;
-import bo.gob.bja.rrhhbackend.services.IEmpleadoService;
-import bo.gob.bja.rrhhbackend.services.IFilePersonalService;
-import bo.gob.bja.rrhhbackend.services.IMedicoService;
-import bo.gob.bja.rrhhbackend.services.IUploadFileService;
-import bo.gob.bja.rrhhbackend.services.IUsuarioService;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperCompileManager;
 import net.sf.jasperreports.engine.JasperExportManager;
@@ -69,6 +65,10 @@ import net.sf.jasperreports.export.SimpleXlsxReportConfiguration;
 @RestController
 @RequestMapping("/api")
 public class EmpleadoRestCtrl {
+
+
+    @Autowired
+    IFileUploaderService fileService;
 
     @Autowired
     private IEmpleadoService empleadoService;
@@ -90,7 +90,7 @@ public class EmpleadoRestCtrl {
 
     @Autowired
     DataSource localDataSource;
-    
+
     @Value("${ruta.logo}")
     private String rutalogo;
 
@@ -600,26 +600,26 @@ public class EmpleadoRestCtrl {
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();
         Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();
         Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();
-        
+
         Path reporte;
         if ("ADMINISTRATIVO".equals(tipoPersonal)) {
             reporte = Paths.get(rutareporte + "/personal").resolve("reporteEmpleadosAdministrativos.jrxml").toAbsolutePath();
         } else {
             reporte = Paths.get(rutareporte + "/personal").resolve("reporteEmpleadosMedicos.jrxml").toAbsolutePath();
         }
-        
+
         switch (estado) {
             case "A":
-                estado="true";
+                estado = "true";
                 break;
             case "P":
-                estado="false";
+                estado = "false";
                 break;
-            default:               
-                estado="%";
+            default:
+                estado = "%";
                 break;
         }
-        
+
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
 
@@ -630,9 +630,9 @@ public class EmpleadoRestCtrl {
         datos.put("format", tipo);
         datos.put("usuario", usuario.getUsuario());
         datos.put("estado", estado);
-        
 
-        try ( Connection conexion = localDataSource.getConnection();) {
+
+        try (Connection conexion = localDataSource.getConnection();) {
 
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
 
@@ -692,7 +692,7 @@ public class EmpleadoRestCtrl {
         datos.put("format", parametrosReporteEmpleados.getFormato());
         datos.put("usuario", usuario.getUsuario());
 
-        try ( Connection conexion = localDataSource.getConnection();) {
+        try (Connection conexion = localDataSource.getConnection();) {
 
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
 
@@ -772,7 +772,7 @@ public class EmpleadoRestCtrl {
         datos.put("usuario", usuario.getUsuario());
         datos.put("iduo", id);
 
-        try ( Connection conexion = localDataSource.getConnection();) {
+        try (Connection conexion = localDataSource.getConnection();) {
 
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
 
@@ -843,7 +843,7 @@ public class EmpleadoRestCtrl {
         datos.put("usuario", usuario.getUsuario());
         datos.put("iduo", id);
 
-        try ( Connection conexion = localDataSource.getConnection();) {
+        try (Connection conexion = localDataSource.getConnection();) {
 
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
 
@@ -866,12 +866,12 @@ public class EmpleadoRestCtrl {
             logger.error(e.toString());
         }
     }
-    
+
     @GetMapping("/empleado/medicoInfraestructura/{page}/{nombre}/{id}")
     public Page<MedicoDTO> EmpleadosMedicosPorInfraestructura(@PathVariable Integer page, @PathVariable String nombre, @PathVariable Long id) {
 
         Page<MedicoDTO> medico = null;
-        
+
         switch (id.intValue()) {
             case 0:
                 medico = medicoService.listarMedicos(nombre, PageRequest.of(page, 12));
@@ -886,21 +886,21 @@ public class EmpleadoRestCtrl {
                 }
                 break;
             default:
-                medico = medicoService.listarMedicosInfraestructura(nombre, PageRequest.of(page, 12), id);                
-                if (medico.isEmpty() && page != 0) { 
-                    medico = medicoService.listarMedicosInfraestructura(nombre, PageRequest.of(0, 12), id);    
+                medico = medicoService.listarMedicosInfraestructura(nombre, PageRequest.of(page, 12), id);
+                if (medico.isEmpty() && page != 0) {
+                    medico = medicoService.listarMedicosInfraestructura(nombre, PageRequest.of(0, 12), id);
                 }
         }
-        
+
         return medico;
 
     }
-    
+
     @GetMapping("/empleado/administrativoInfraestructura/{page}/{nombre}/{id}")
     public Page<AdministrativoDTO> EmpleadosAdministrativosPorInfraestructura(@PathVariable Integer page, @PathVariable String nombre, @PathVariable Long id) {
 
         Page<AdministrativoDTO> administrativo = null;
-        
+
         switch (id.intValue()) {
             case 0:
                 administrativo = administrativoService.listarAdministrativos(nombre, PageRequest.of(page, 12));
@@ -915,12 +915,12 @@ public class EmpleadoRestCtrl {
                 }
                 break;
             default:
-                administrativo = administrativoService.listarAdministrativosInfraestructura(nombre, PageRequest.of(page, 12), id);                
-                if (administrativo.isEmpty() && page != 0) { 
-                    administrativo = administrativoService.listarAdministrativosInfraestructura(nombre, PageRequest.of(0, 12), id);    
+                administrativo = administrativoService.listarAdministrativosInfraestructura(nombre, PageRequest.of(page, 12), id);
+                if (administrativo.isEmpty() && page != 0) {
+                    administrativo = administrativoService.listarAdministrativosInfraestructura(nombre, PageRequest.of(0, 12), id);
                 }
         }
-        
+
         return administrativo;
 
     }
@@ -940,6 +940,41 @@ public class EmpleadoRestCtrl {
         }
 
         return new ResponseEntity<>(empleadosBirtDay, HttpStatus.OK);
+    }
+
+    // import
+
+    @PostMapping("/empleado/uploadFile")
+    ResponseEntity<Map<String, Object>> uploadFile(@RequestParam("file") MultipartFile file) {
+        Map<String, Object> response = new HashMap<>();
+        try {
+            fileService.uploadFile(file);
+            response.put("mensaje", "Se cargó el archivo correctamente : " + file.getOriginalFilename());
+            return ResponseEntity.ok(response);
+        } catch (Exception e) {
+            response.put("mensaje", "No se pudo cargar el archivo : " + file.getOriginalFilename() + "!");
+            return new ResponseEntity<>(response, HttpStatus.EXPECTATION_FAILED);
+        }
+    }
+
+    @Autowired
+    IExcelAdminService excelAdminService;
+
+    @PostMapping("/empleado/import/admin")
+    public ResponseEntity<Map<String, Object>> importAdmin(@RequestParam("file") MultipartFile file) {
+        Map<String, Object> response = new HashMap<>();
+        try {
+            List<Administrativo> excelDataAsList = excelAdminService.readDataExcel(file.getInputStream());
+            excelDataAsList.remove(excelDataAsList.size() - 1);
+            int noOfRecords = excelAdminService.saveExcelData(excelDataAsList);
+        } catch (IOException e) {
+            response.put("mensaje", "No se pudo imporrtar datos !!");
+            return new ResponseEntity<>(response, HttpStatus.EXPECTATION_FAILED);
+        }
+
+        response.put("mensaje", "Datos guardados exitosamente !!");
+
+        return ResponseEntity.ok(response);
     }
 
 }
