@@ -39,6 +39,7 @@ export class HomeComponent implements OnInit {
 
   getAll(idusuario:number){
     this.sistemaService.getAllSistemaByUsuario(idusuario).subscribe((response) => {
+      console.log(response)
       this.dsistemas = response;
       this.total = response.length; 
     });

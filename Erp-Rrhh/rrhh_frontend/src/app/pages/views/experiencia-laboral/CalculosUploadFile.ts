@@ -78,4 +78,13 @@ export const validarTipoArchivoPdf = (archivo): boolean => {
   }
 };
 
+export const validarArchivoXlsx = (archivo): boolean => {
+  const esTipoValido = archivo.type === 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+  console.log('esTipoValido', esTipoValido);
+    const tieneExtensionValida = archivo.name.toLowerCase().endsWith('.xlsx');
+
+  console.log('tieneExtensionValida', tieneExtensionValida);
+
+  return esTipoValido && tieneExtensionValida ? true:false;
+}
 

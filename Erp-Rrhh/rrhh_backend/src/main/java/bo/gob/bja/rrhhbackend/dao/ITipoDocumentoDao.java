@@ -8,5 +8,6 @@ import java.util.List;
 public interface ITipoDocumentoDao extends JpaRepository<TipoDocumento, Long> {
     
     List<TipoDocumento> findByEstadoRegistro(Boolean estado_registro);
+
     
 }

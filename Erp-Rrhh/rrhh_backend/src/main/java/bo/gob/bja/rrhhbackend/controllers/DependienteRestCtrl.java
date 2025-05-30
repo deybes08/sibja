@@ -4,21 +4,16 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import bo.gob.bja.rrhhbackend.imp.DependienteExcelImport;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import bo.gob.bja.rrhhbackend.entities.Dependiente;
 import bo.gob.bja.rrhhbackend.services.IDependienteService;
+import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping("/api")
@@ -113,5 +108,27 @@ public class DependienteRestCtrl {
         response.put("mensaje", "Se ha eliminado correctamente en la Base de Datos");
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
         
+    }
+
+    // IMPORT EXCEL
+
+    @PostMapping("/dependiente/upload")
+    public ResponseEntity<Map<String, Object>> importPersonas(@RequestParam("file") MultipartFile file) {
+        Map<String, Object> response = new HashMap<>();
+
+        if (DependienteExcelImport.hasExcelFormat(file)) {
+            try {
+                dependienteService.importarPersonas(file);
+
+                response.put("mensaje", "Se cargó el archivo exitosamente: " + file.getOriginalFilename());
+                return ResponseEntity.ok(response);
+            } catch (Exception e) {
+                response.put("mensaje", "No se pudo cargar el archivo: " + file.getOriginalFilename() + "!");
+                return new ResponseEntity<>(response, HttpStatus.EXPECTATION_FAILED);
+            }
+        }
+        response.put("mensaje", "Por favor, cargue un archivo de Excel.!");
+        return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+
     }
 }
