@@ -3,6 +3,7 @@ package bo.gob.bja.suppv.controllers;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collections;
@@ -114,7 +115,13 @@ public class PaqueteHabilitadoRestCtrl {
 
                 paqueteHabilitado.setNumeroPaquete(nroPaquete);
                 paqueteHabilitado.setTipoArea(tipoArea);
-                paqueteHabilitado.setFechaVigente(paqueteHabilitadoDTO.getFechaVigente());
+                //paqueteHabilitado.setFechaVigente(paqueteHabilitadoDTO.getFechaVigente());
+
+                // Calculo de Fecha de vigencia casos Paquete 1
+               // obteneiendo datos del Subsidio
+                ControlSubsidio datoControlSubsidio = controlSubsidioService.findById(paqueteHabilitadoDTO.getIdControlSubsidio());
+               paqueteHabilitado.setFechaVigente(calcularFechaVigenciaBack(paqueteHabilitadoDTO.getIdParametrica(), datoControlSubsidio.getFechaControl()));
+
                 paqueteHabilitado.setMesGestacion(cronograma.get(0).getMesGestacion());
                 paqueteHabilitado.setEstado("ACTIVO");
                 paqueteHabilitado.setFechaDesde(cronograma.get(0).getDesde());
@@ -196,6 +203,13 @@ public class PaqueteHabilitadoRestCtrl {
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
 
         return simpleDateFormat.format(calendar.getTime());
+    }
+
+    public LocalDate calcularFechaVigenciaBack(Long idParametrica, LocalDate fechaControl) {
+
+        TipoArea tipoArea = tipoAreaService.findById(idParametrica);
+        int dias = tipoArea.getDiasLimiteRecojo();
+        return  fechaControl.plusDays(dias);
     }
 
     @GetMapping("/paqueteHabilitado/{idSubsidio}")
@@ -329,13 +343,15 @@ public class PaqueteHabilitadoRestCtrl {
             }
             System.out.println("paqueteHabilitado " + paqueteHabilitado);
             try {
-                paqueteHabilitadoActual.setFechaVigente(paqueteHabilitado.getFechaVigente());
+
                 paqueteHabilitadoActual.setAsignacionCentroSalud(asignacionCentrosalud);
                 paqueteHabilitadoActual.setTipoArea(tipoArea);
                 paqueteHabilitadoActual.setIdCentroSaludExterno(paqueteHabilitado.getIdCentroSaludExterno());
 
                 controlSubsidio.setFechaControl(paqueteHabilitado.getFechaControl());
                 controlSubsidioService.save(controlSubsidio);
+
+                paqueteHabilitadoActual.setFechaVigente(calcularFechaVigenciaBack(paqueteHabilitado.getIdParametrica(), controlSubsidio.getFechaControl()));
 
                 paqueteHabilitadoUpdate = paquetehabilitadoService.save(paqueteHabilitadoActual);
             } catch (DataAccessException e) {
@@ -400,7 +416,11 @@ public class PaqueteHabilitadoRestCtrl {
         
                         paqueteHabilitado.setControlSubsidio(controlSubsidioNew);
                         paqueteHabilitado.setEstado("ACTIVO");
-                        paqueteHabilitado.setFechaVigente(paquetehabilitadoDTO.getFechaVigente());
+
+                        // Calculo de Fecha de vigencia casos Paquete 2 en adelante !
+
+                        paqueteHabilitado.setFechaVigente(calcularFechaVigenciaBack(paquetehabilitadoDTO.getIdParametrica(), controlSubsidioNew.getFechaControl()));
+
                         paqueteHabilitado.setNumeroPaquete(paquetehabilitadoDTO.getNumeroPaquete());
                         paqueteHabilitado.setTipoArea(tipoArea);
                         paqueteHabilitado.setMesGestacion(cronogramaGestacional.getMesGestacion());
