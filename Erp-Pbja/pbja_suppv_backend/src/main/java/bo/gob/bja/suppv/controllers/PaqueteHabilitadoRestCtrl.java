@@ -120,7 +120,7 @@ public class PaqueteHabilitadoRestCtrl {
                 // Calculo de Fecha de vigencia casos Paquete 1
                // obteneiendo datos del Subsidio
                 ControlSubsidio datoControlSubsidio = controlSubsidioService.findById(paqueteHabilitadoDTO.getIdControlSubsidio());
-               paqueteHabilitado.setFechaVigente(calcularFechaVigenciaBack(paqueteHabilitadoDTO.getIdParametrica(), datoControlSubsidio.getFechaControl()));
+                paqueteHabilitado.setFechaVigente(calcularFechaVigenciaBack(paqueteHabilitadoDTO.getIdParametrica(), datoControlSubsidio.getFechaControl()));
 
                 paqueteHabilitado.setMesGestacion(cronograma.get(0).getMesGestacion());
                 paqueteHabilitado.setEstado("ACTIVO");
