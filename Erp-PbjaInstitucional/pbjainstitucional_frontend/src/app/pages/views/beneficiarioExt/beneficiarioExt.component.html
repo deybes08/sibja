@@ -43,28 +43,18 @@
             </div>
           </div>
 
-          <div class="row">
-              <div class="col-md-1 text-left" > </div>
+          <div class="row justify-content-center">
+             
   
               <div class="col-xs-12 col-md-12 col-lg-5 p-b-5">
                   <div class="input-group">
                       <label class="col-form-label text-right p-r-10">Beneficiaria :  </label>
                       <input type="text" class="form-control" name="carnet" [(ngModel)]="carnet" placeholder="Ingrese Ci.">
-                  </div>
-              </div>
-  
-              <div class="col-xs-12 col-md-12 col-lg-6">
-                  <div class="input-group">
-                      <label class="col-form-label text-right p-r-10">Fecha Nacimiento : </label>
-                      <input type="date" class="form-control" name="fechanacimiento" [(ngModel)]="fechanacimiento" placeholder="Ingrese Fecha de Nacimiento"
-                      (keyup.enter)="getPersonaBja(carnet,fechanacimiento)">
-                      <span class="input-group-append">
-                          <button class="btn btn-info" type="button" (click)="getPersonaBja(carnet,fechanacimiento)"><i class="fa fa-search"></i></button>
+                       <span class="input-group-append">
+                          <button class="btn btn-info" type="button" (click)="getPersonaCiBja(carnet)"><i class="fa fa-search"></i></button>
                       </span>
                   </div>
-              </div>
-  
-  
+              </div>  
           </div>
   
           <div class="alert alert-info m-t-10 text-center" *ngIf="carga">

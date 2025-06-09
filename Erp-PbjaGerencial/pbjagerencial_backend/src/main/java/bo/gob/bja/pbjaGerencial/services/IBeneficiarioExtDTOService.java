@@ -9,6 +9,8 @@ import bo.gob.bja.pbjaGerencial.entitiesDtos.BeneficiarioExtDTO;
 public interface IBeneficiarioExtDTOService {
 
 	public List<BeneficiarioExtDTO> findBeneficiarioExtDTO(String carnet,LocalDate fechaNacimiento);
-	
+
+	public List<BeneficiarioExtDTO> findBeneficiarioExtCiDTO(String carnet);
+
 	public List<CorresponsabilidadesBeneficiarioExtDTO> findAllKardexBeneficiarioExtDTO(Long idbeneficiario);
 }

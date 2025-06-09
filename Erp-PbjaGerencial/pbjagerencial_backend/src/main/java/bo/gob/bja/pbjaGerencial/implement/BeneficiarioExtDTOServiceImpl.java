@@ -42,6 +42,27 @@ public class BeneficiarioExtDTOServiceImpl implements IBeneficiarioExtDTOService
 	}
 
 	@Override
+	@Transactional(readOnly = true)
+	public List<BeneficiarioExtDTO> findBeneficiarioExtCiDTO(String carnet) {
+
+		List<Object[]> beneficiarioExt= personaBJADTODao.findBeneficiarioExtCiDTO(carnet);
+
+		List<BeneficiarioExtDTO> beneficiarioExtDTO = new ArrayList<BeneficiarioExtDTO>();
+		for( Object[] beneficario : beneficiarioExt ) {
+			BeneficiarioExtDTO benifi = new BeneficiarioExtDTO();
+			benifi.setId(Long.parseLong(beneficario[0].toString()));
+			benifi.setNombreCompleto(beneficario[1].toString());
+			benifi.setDocumentoIdentidad(beneficario[2].toString());
+			benifi.setExpedido(beneficario[3].toString());
+			benifi.setFechaNacimiento(LocalDate.parse(beneficario[4].toString()));
+			benifi.setAbonoCuenta(beneficario[5].toString());
+			beneficiarioExtDTO.add(benifi);
+		}
+
+		return beneficiarioExtDTO;
+	}
+
+	@Override
     @Transactional(readOnly = true)
 	public List<CorresponsabilidadesBeneficiarioExtDTO> findAllKardexBeneficiarioExtDTO(Long idbeneficiario) {
 		

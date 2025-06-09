@@ -16,4 +16,8 @@ export class BeneficiarioExtService {
         return this.http.get<any>(`${this.host}/findBeneficiario/${carnet}/${fechanacimiento}`);
     }
 
+     getfindAllBeneficiarioCiExtBJA(carnet:String): Observable<any> {
+        return this.http.get<any>(`${this.host}/findBeneficiarioCi/${carnet}`);
+    }
+
 }
