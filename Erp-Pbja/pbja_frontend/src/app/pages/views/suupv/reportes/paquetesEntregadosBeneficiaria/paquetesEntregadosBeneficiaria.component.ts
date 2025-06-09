@@ -164,6 +164,7 @@ export class PaquetesEntregadosBeneficiariaComponent implements OnInit {
 
   visualizarReporte(){
    if(this.dparametrosReporte.tipo == 'pdf'){
+    console.log('parametros reporte', this.dparametrosReporte);
 
       const reporte = document.createElement("embed");
       

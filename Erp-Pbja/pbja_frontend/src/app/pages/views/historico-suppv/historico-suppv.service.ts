@@ -8,6 +8,8 @@ import { catchError } from 'rxjs/operators';
 import swal from 'sweetalert2';
 import { PaqueteHabiltiadoSuppvHistorico } from '../../../entities/PaqueteHabiltiadoSuppvHistorico';
 import { PuntoDistribucionHistorico } from '../../../entities/PuntoDistribucionHistorico';
+import { ParametroReporteHistorico } from '../../../entities/ParametroReporteHistorico';
+import { httpOptionsPDF } from '../../../config/constantes';
 
 @Injectable({
   providedIn: 'root'
@@ -65,6 +67,26 @@ export class HistoricoSuppvService {
         swal.fire('Error al Crear', e.error.mensaje, 'error');
         return throwError(e);
       })
+    );
+  }
+
+  getDetallePaqueteHabilitadoByUsuario(parametroReporteHistorico: ParametroReporteHistorico): Observable<any> {
+    return this.http.post<any>(`${this.host}/paqueteHabilitadoHistorico`,parametroReporteHistorico, httpOptionsPDF).pipe(
+        catchError(e=>{
+          console.log(e.error.mensaje);
+          swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
+          return throwError(e);
+        })
+    );
+  }
+
+  getDetallePaqueteHabilitadoByUsuarioExcel(parametroReporteHistorico: ParametroReporteHistorico): Observable<any> {
+    return this.http.post<any>(`${this.host}/paqueteHabilitadoHistoricoExcel`,parametroReporteHistorico, httpOptionsPDF).pipe(
+        catchError(e=>{
+          console.log(e.error.mensaje);
+          swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
+          return throwError(e);
+        })
     );
   }
 }

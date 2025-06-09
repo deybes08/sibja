@@ -35,6 +35,10 @@ import net.sf.jasperreports.engine.JasperExportManager;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.JasperReport;
+import net.sf.jasperreports.engine.export.ooxml.JRXlsxExporter;
+import net.sf.jasperreports.export.SimpleExporterInput;
+import net.sf.jasperreports.export.SimpleOutputStreamExporterOutput;
+import net.sf.jasperreports.export.SimpleXlsxReportConfiguration;
 
 @RestController
 @RequestMapping("/api")
@@ -102,8 +106,6 @@ public class ReportePaquetesHistoricosRestCtrl {
         datos.put("fecha_inicio", Date.valueOf(parametroReporteHistorico.getFechaInicio()));
         datos.put("fecha_fin", Date.valueOf(parametroReporteHistorico.getFechaFin()));
 
-        // System.out.println("datosssssssssss: " + datos);
-
         try (Connection conexion = primaryDataSource.getConnection();) {
             OutputStream outStream = response.getOutputStream();
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
@@ -114,6 +116,74 @@ public class ReportePaquetesHistoricosRestCtrl {
 
             JasperExportManager.exportReportToPdfStream(jasperPrint,outStream);
         } catch (JRException | SQLException e) {
+            e.printStackTrace();
+            logger.error("Error");
+            logger.error(e.toString());
+        }
+    }
+
+    @PostMapping("/paqueteHabilitadoHistoricoExcel")
+    public void reporteTicketSubsidioExcel(HttpServletResponse response, @RequestBody ParametroReporteHistorico parametroReporteHistorico)
+            throws JRException, IOException, SQLException {
+
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        Usuario usuario = usuarioService.findByUsuario(auth.getName());
+
+        Path reporte = null;
+        String nameFile = "paqueteHabilitadoHistorico";
+
+        Path dirLogoBono = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();
+        Path dirLogoSubsidio = Paths.get(rutalogo).resolve("logoSubsidio.png").toAbsolutePath();
+
+        Map<String, Object> datos = new HashMap<>();
+
+        if (parametroReporteHistorico.getPuntoDistribucion() != 0) {
+            nameFile = "paqueteHistoricoPuntoDistribucion";
+            reporte = Paths.get(rutareporte + "/paquetes_historicos").resolve("paquetes_historicosExcel.jrxml")
+                    .toAbsolutePath();
+            datos.put("punto_distribucion", parametroReporteHistorico.getPuntoDistribucion());
+        }
+
+        if (parametroReporteHistorico.getPuntoDistribucion() == 0) {
+            nameFile = "paqueteHistoricoPuntoGeneral";
+            reporte = Paths.get(rutareporte + "/paquetes_historicos")
+                    .resolve("paquetes_historicos_generalExcel.jrxml").toAbsolutePath();
+        }
+
+        File file = ResourceUtils.getFile(reporte.toString());
+
+        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+
+        System.out.println("Parametros: " + parametroReporteHistorico);
+        System.out.println("LogoBono: " + dirLogoBono.toString());
+        System.out.println("LogoSubsidio: " + dirLogoSubsidio.toString());
+
+        datos.put("logoBono", dirLogoBono.toString());
+        datos.put("logoSubsidio", dirLogoSubsidio.toString());
+        datos.put("usuario", usuario.getUsuario());
+        datos.put("tipo", "pdf");
+        datos.put("departamento", parametroReporteHistorico.getDepartamento());
+        datos.put("fecha_inicio", Date.valueOf(parametroReporteHistorico.getFechaInicio()));
+        datos.put("fecha_fin", Date.valueOf(parametroReporteHistorico.getFechaFin()));
+
+        try (Connection conexion = primaryDataSource.getConnection();){
+
+            JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);    
+        
+            response.setContentType("application/vnd.ms-excel");
+            response.setHeader("Content-disposition", "inline; filename="+nameFile+"."+parametroReporteHistorico.getTipoReporte());
+    
+            OutputStream outStream = response.getOutputStream();
+            JRXlsxExporter exporter = new JRXlsxExporter();
+            exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+            exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+            SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+            configuration.setOnePagePerSheet(true);
+            configuration.setDetectCellType(true);
+            exporter.setConfiguration(configuration);
+            exporter.exportReport();    
+            
+        } catch (JRException| SQLException  e) {
             e.printStackTrace();
             logger.error("Error");
             logger.error(e.toString());
