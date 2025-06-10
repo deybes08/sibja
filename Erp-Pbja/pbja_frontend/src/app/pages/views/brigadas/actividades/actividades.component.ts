@@ -40,7 +40,8 @@ export class ActividadesComponent implements OnInit {
   modalOptionsMd: NgbModalOptions;
   urlActividadesBeneficiarios: string = "/actividadesBeneficiarios";
   agregarActividad: Boolean = false;
-  meses: any = [
+  
+  mesesCombo: any = [
     { mes: "ENERO" },
     { mes: "FEBRERO" },
     { mes: "MARZO" },
@@ -54,6 +55,9 @@ export class ActividadesComponent implements OnInit {
     { mes: "NOVIEMBRE" },
     { mes: "DICIEMBRE" },
   ];
+
+  meses: {mes: string}[] = [];
+  
   departamentos: Departamento[];
   departamento: Departamento;
   municipios: Municipio[];
@@ -119,6 +123,7 @@ export class ActividadesComponent implements OnInit {
     this.getAllTipoActivityEnableEdith();
     this.getTipoAreaActivos();
     this.parameterBrigade.mes = '*';
+    this.meses = this.actividadService.obtenerMesesRestantes();
   }
 
   getAllGestion() {
@@ -253,6 +258,31 @@ export class ActividadesComponent implements OnInit {
 
     const desde = formatoFechaSeguro(this.actividad.desde);
     const hasta = formatoFechaSeguro(this.actividad.hasta);
+
+    // Extraer solo los años
+    const anioDesde = new Date(desde).getFullYear();
+    const anioHasta = new Date(hasta).getFullYear();
+    const anioActual = fechaActual.getFullYear();
+
+    if(desde < fechaActual) {
+      swal.fire('Alerta:', `<b>La fecha "desde" no debe ser menor a la fecha Actual</b>`, 'warning');
+      return;
+    }
+
+    if(hasta < fechaActual) {
+      swal.fire('Alerta:', `<b>La fecha "hasta" no debe ser menor a la fecha Actual</b>`, 'warning');
+      return;
+    }
+
+    if(anioDesde > anioActual) {
+      swal.fire('Alerta:', `<b>El año de la fecha "desde" no debe ser mayor al año actual</b>`, 'warning');
+      return;
+    }
+
+    if(anioHasta > anioActual) {
+      swal.fire('Alerta:', `<b>El año de la fecha "hasta" no debe ser mayor al año actual</b>`, 'warning');
+      return;
+    }
 
     if (desde < fechaActual || hasta < fechaActual) {
         swal.fire('Alerta:', `<b>Las fechas "desde" y "hasta" no pueden ser menores a la fecha actual</b>`, 'warning');

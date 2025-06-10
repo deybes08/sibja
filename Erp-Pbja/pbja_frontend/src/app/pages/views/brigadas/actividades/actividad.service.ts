@@ -19,6 +19,16 @@ export class ActividadService {
 
   constructor(private http: HttpClient) { }
 
+  private meses = [
+    "ENERO", "FEBRERO", "MARZO", "ABRIL", "MAYO", "JUNIO",
+    "JULIO", "AGOSTO", "SEPTIEMBRE", "OCTUBRE", "NOVIEMBRE", "DICIEMBRE"
+  ];
+
+  obtenerMesesRestantes(): { mes: string }[] {
+    const mesActual = new Date().getMonth();
+    return this.meses.slice(mesActual).map(mes => ({ mes }));
+  }
+
   getAllActividad(parameterBrigade: ParameterBrigade): Observable<any> {
     return this.http.post(`${this.host}/search`, parameterBrigade).pipe(
       tap((response: any) => {

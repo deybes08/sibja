@@ -33,7 +33,7 @@
                 <select class="form-control" [(ngModel)]="parameterBrigade.mes">
                     <option value="*">TODOS</option>
                     <option 
-                        *ngFor="let item of meses" 
+                        *ngFor="let item of mesesCombo" 
                         [ngValue]="item.mes">
                             {{item.mes}}
                     </option>
