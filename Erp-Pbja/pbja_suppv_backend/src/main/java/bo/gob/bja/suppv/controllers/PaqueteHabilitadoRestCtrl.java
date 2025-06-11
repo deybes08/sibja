@@ -12,6 +12,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import bo.gob.bja.suppv.entities.*;
+import bo.gob.bja.suppv.services.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpStatus;
@@ -26,25 +28,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import bo.gob.bja.suppv.entities.AsignacionCentroSalud;
-import bo.gob.bja.suppv.entities.CentroSalud;
-import bo.gob.bja.suppv.entities.ControlSubsidio;
-import bo.gob.bja.suppv.entities.CronogramaGestacional;
-import bo.gob.bja.suppv.entities.PaqueteHabilitado;
-import bo.gob.bja.suppv.entities.Subsidio;
-import bo.gob.bja.suppv.entities.TipoArea;
-import bo.gob.bja.suppv.entities.Usuario;
 import bo.gob.bja.suppv.entitiesDtos.DetallePaqueteDTO;
 import bo.gob.bja.suppv.entitiesDtos.PaqueteHabilitadoDTO;
 import bo.gob.bja.suppv.entitiesDtos.PaqueteHabilitadoListDTO;
-import bo.gob.bja.suppv.services.IAsignacionCentroSaludService;
-import bo.gob.bja.suppv.services.ICentroSaludService;
-import bo.gob.bja.suppv.services.IControlSubsidioService;
-import bo.gob.bja.suppv.services.ICronogramaGestacionalService;
-import bo.gob.bja.suppv.services.IPaqueteHabilitadoService;
-import bo.gob.bja.suppv.services.ISubsidioService;
-import bo.gob.bja.suppv.services.ITipoAreaService;
-import bo.gob.bja.suppv.services.IUsuarioService;
 
 @RestController
 @RequestMapping("/api")
@@ -76,6 +62,10 @@ public class PaqueteHabilitadoRestCtrl {
 
     @Autowired
     private ICentroSaludService centroSaludService;
+
+    @Autowired
+    private IEmbarazoService embarazoService;
+
 
     @GetMapping("/paqueteHabilitado/detalle/{idSubsidio}")
     public List<DetallePaqueteDTO> listDetallePaqueteHabilitado(@PathVariable Long idSubsidio) {
@@ -343,8 +333,11 @@ public class PaqueteHabilitadoRestCtrl {
             }
             System.out.println("paqueteHabilitado " + paqueteHabilitado);
             try {
+                // dato edicion no Medico
+                if(asignacionCentrosalud != null){
+                    paqueteHabilitadoActual.setAsignacionCentroSalud(asignacionCentrosalud);
+                }
 
-                paqueteHabilitadoActual.setAsignacionCentroSalud(asignacionCentrosalud);
                 paqueteHabilitadoActual.setTipoArea(tipoArea);
                 paqueteHabilitadoActual.setIdCentroSaludExterno(paqueteHabilitado.getIdCentroSaludExterno());
 
@@ -354,6 +347,25 @@ public class PaqueteHabilitadoRestCtrl {
                 paqueteHabilitadoActual.setFechaVigente(calcularFechaVigenciaBack(paqueteHabilitado.getIdParametrica(), controlSubsidio.getFechaControl()));
 
                 paqueteHabilitadoUpdate = paquetehabilitadoService.save(paqueteHabilitadoActual);
+
+                // Caso: Paquete 1
+                if(paqueteHabilitado.getNumeroPaquete() == 1){
+
+                    //Fecha Inscricion
+                    Embarazo embarazo = embarazoService.findEmbarazoByIdSubsidio(paqueteHabilitado.getIdSubsidio());
+                    embarazo.setFechaInscripcionSistema(paqueteHabilitado.getFechaControl());
+                    embarazo = embarazoService.save(embarazo);
+
+                    //cronograma gestacional
+                    Subsidio subsidio = subsidioService.findById(paqueteHabilitado.getIdSubsidio());
+
+                    CronogramaGestacional cronogramaGestacional = cronogramaGestacionalService.findBySubsidioAndNroPaquete(subsidio, 1);
+                    cronogramaGestacional.setFechaControl(paqueteHabilitado.getFechaControl());
+                    cronogramaGestacional = cronogramaGestacionalService.save(cronogramaGestacional);
+
+                }
+
+
             } catch (DataAccessException e) {
                 response.put("mensaje", "Error al actualizar en la base de datos");
                 response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
