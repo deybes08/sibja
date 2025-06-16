@@ -12,10 +12,13 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import bo.gob.bja.suppv.configuration.Functions;
 import bo.gob.bja.suppv.entities.*;
+import bo.gob.bja.suppv.entitiesDtos.PackageToActivateDTO;
 import bo.gob.bja.suppv.services.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
@@ -65,6 +68,7 @@ public class PaqueteHabilitadoRestCtrl {
 
     @Autowired
     private IEmbarazoService embarazoService;
+
 
 
     @GetMapping("/paqueteHabilitado/detalle/{idSubsidio}")
@@ -649,4 +653,26 @@ public class PaqueteHabilitadoRestCtrl {
         }
         return true;
     }
+
+    //Listado Paquetes en vigencia = 0, no en vigencia = 1
+    @GetMapping("/paqueteHabilitado/paqueteHabilitadosVigentes/{param}")
+    public ResponseEntity<?> getPaquetesHabilitadosVigentes(@PathVariable("param") Integer param)  {
+
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        Usuario usuario = usuarioService.findByUsuario(auth.getName());
+        List<PackageToActivateDTO> packagesToActive = null;
+        Map<String, Object> response = new HashMap<>();
+
+        try {
+            packagesToActive = paquetehabilitadoService.paquetesHabilitadoNoVigentes(auth.getName(),param);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        response.put("mensaje", "Se ha obtenido los datos correctamente");
+        response.put("paquetesNoVigente", packagesToActive);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
+    }
+
 }

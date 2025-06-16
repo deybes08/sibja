@@ -158,4 +158,14 @@ export class PaqueteHabilitadoService {
     );
   }
 
+  getPaqueteHabilitadoVigentes(param: number): Observable<any> {
+    return this.http.get<any>(`${this.host}/paqueteHabilitadosVigentes/${param}`).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Obtener Datos', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
 }
