@@ -47,6 +47,104 @@
         </div>
       </div>
     </div>
+
+     <div class="row p-b-5">
+      <div class="col-md-12">
+        <div class="col-md-6">
+          <section class="wrapper mr-1">
+            <figure class="card">
+              <div data-scrollbar="true" data-height="280px">
+                <div class="table-responsive">
+                  <h3>PAQUETE HABILITADOS POR VENCER</h3>
+                  <div class="alert alert-info" *ngIf="paqueteVigentes.length == 0">
+                    <p class="text text-center">
+                      <b>NO TIENE PAQUETE HABILITADOS POR VENCER</b>
+                    </p>
+                  </div>
+                  <table class="table table-hover table-stripet" *ngIf="paqueteVigentes?.length>0">
+                    <thead class="bg-light text-black">
+                        <tr>
+                        <th>NRO.</th>
+                        <th>DOCUMENTO</th>
+                        <th>TITULAR</th>
+                        <th>FECHA VIGENCIA</th>
+                         <th># PAQUETE</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let item of paqueteVigentes; let i = index " >
+                        <td>{{i + 1}}</td>
+                        <td>
+                          <b class="text-blue">{{item.nroDocumento}}</b>
+                        </td>
+                        <td>
+                          <label><b>{{item.nombreCompleto}}</b></label>                    
+                        </td>
+                        <td>
+                          <label><b>{{item.fechaHabilitacion | date:'dd/MM/yyyy'}}</b></label>                         
+                        </td>
+                            <td>
+                          <label><b>{{item.numeroPaquete}}</b></label>                         
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </figure>
+          </section>
+        </div>
+      </div>
+    </div>
+
+     <div class="row p-b-5">
+      <div class="col-md-12">
+        <div class="col-md-6">
+          <section class="wrapper mr-1">
+            <figure class="card">
+              <div data-scrollbar="true" data-height="280px">
+                <div class="table-responsive">
+                  <h3>PAQUETE HABILITADOS VENCIDOS</h3>
+                  <div class="alert alert-info" *ngIf="paqueteNoVigentes.length == 0">
+                    <p class="text text-center">
+                      <b>NO TIENE PAQUETE HABILITADOS VENCIDOS</b>
+                    </p>
+                  </div>
+                  <table class="table table-hover table-stripet" *ngIf="paqueteNoVigentes?.length>0">
+                    <thead class="bg-light text-black">
+                        <tr>
+                        <th>NRO.</th>
+                        <th>DOCUMENTO</th>
+                        <th>TITULAR</th>
+                        <th>FECHA VIGENCIA</th>
+                         <th># PAQUETE</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let item of paqueteNoVigentes; let i = index " >
+                        <td>{{i + 1}}</td>
+                        <td>
+                          <b class="text-red">{{item.nroDocumento}}</b>
+                        </td>
+                        <td>
+                          <label><b>{{item.nombreCompleto}}</b></label>                    
+                        </td>
+                        <td>
+                          <label><b>{{item.fechaHabilitacion  |  date:'dd/MM/yyyy'}}</b></label>                         
+                        </td>
+                            <td>
+                          <label><b>{{item.numeroPaquete}}</b></label>                         
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </figure>
+          </section>
+        </div>
+      </div>
+    </div>
   </div> 
 </panel>
 <!-- end panel --> 

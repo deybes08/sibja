@@ -33,8 +33,32 @@ public interface IBeneficiarioExtDTODao extends JpaRepository<Persona, Long>{
     		+ "and cast(t.FechaNacimiento as date) = :fechaNacimiento  \n"
     		+ "and t.EstadoRegistro !=2 and not t.CodigoUnico is null", 		nativeQuery = true)
     List<Object[]> findBeneficiarioExtDTO(String carnet,LocalDate fechaNacimiento);
-    
-    @Query(value = "select controles.idCorresponsabilidad, controles.NombreCompleto,controles.tipo,controles.CodigoControl,controles.monto, coalesce(a.FechaSolicitud, null,'1970-01-01') as FechaSolicitud,controles.FechaPago,controles.tipoPago\n"
+
+	@Query(value = "select cast(coalesce(m.Id,null,0) as bigint) as Id, cast(coalesce(m.NombreCompleto,null,'') as text) as NombreCompleto, cast(coalesce(m.DocumentoIdentidad,null,'') as text) as DocumentoIdentidad, \n"
+			+ "(CASE m.IdLugarExpedido WHEN '1' THEN 'QR'	WHEN '2' THEN 'EXT' WHEN '1670488456229000000' THEN 'CH' WHEN '1670488456865000000' THEN 'LP'\n"
+			+ "WHEN '1670488458262000000' THEN 'CB' WHEN '1670488459166000000' THEN 'OR' WHEN '1670488459936000000' THEN 'PT' WHEN '1670488460804000000' THEN 'TJ'\n"
+			+ "WHEN '1670488461084000000' THEN 'SC' WHEN '1670488462270000000' THEN 'BE' WHEN '1670488462734000000' THEN 'PD' END) AS Expedido,	\n"
+			+ "cast(m.FechaNacimiento as date)  as FechaNacimiento, cast(m.AbonoCuenta as text) as AbonoCuenta\n"
+			+ "from BJACENTRAL.dbo.Madres m\n"
+			+ "inner join BJACENTRAL.dbo.GruposFamiliares gf on gf.IdMadre  = m.Id and gf.EstadoRegistro !=2\n"
+			+ "inner join BJACENTRAL.dbo.Familias f on f.id = gf.IdFamilia and f.EstadoRegistro !=2\n"
+			+ "where m.DocumentoIdentidad  like concat('%',replace(:carnet, ' ', '%'),'%')\n"
+			+ "and m.EstadoRegistro !=2 and not m.CodigoUnico is null\n"
+			+ "union all \n"
+			+ "select cast(coalesce(t.Id,null,0) as bigint) as Id, cast(coalesce(t.NombreCompleto,null,'') as text) as NombreCompleto, cast(coalesce(t.DocumentoIdentidad,null,'') as text) as DocumentoIdentidad, \n"
+			+ "(CASE t.IdLugarExpedido WHEN '1' THEN 'QR'	WHEN '2' THEN 'EXT' WHEN '1670488456229000000' THEN 'CH' WHEN '1670488456865000000' THEN 'LP'\n"
+			+ "WHEN '1670488458262000000' THEN 'CB' WHEN '1670488459166000000' THEN 'OR' WHEN '1670488459936000000' THEN 'PT' WHEN '1670488460804000000' THEN 'TJ'\n"
+			+ "WHEN '1670488461084000000' THEN 'SC' WHEN '1670488462270000000' THEN 'BE' WHEN '1670488462734000000' THEN 'PD' END) AS Expedido,	\n"
+			+ "cast(t.FechaNacimiento as date)  as FechaNacimiento, cast(t.AbonoCuenta as text) as AbonoCuenta\n"
+			+ "from BJACENTRAL.dbo.Tutores t \n"
+			+ "inner join BJACENTRAL.dbo.GruposFamiliares gf on gf.IdTutor = t.id  and gf.EstadoRegistro !=2 \n"
+			+ "inner join BJACENTRAL.dbo.Familias f on f.id = gf.IdFamilia and f.EstadoRegistro !=2\n"
+			+ "where t.DocumentoIdentidad  like concat('%',replace(:carnet, ' ', '%'),'%')\n"
+			+ "and t.EstadoRegistro !=2 and not t.CodigoUnico is null", 		nativeQuery = true)
+	List<Object[]> findBeneficiarioExtCiDTO(String carnet);
+
+
+	@Query(value = "select controles.idCorresponsabilidad, controles.NombreCompleto,controles.tipo,controles.CodigoControl,controles.monto, coalesce(a.FechaSolicitud, null,'1970-01-01') as FechaSolicitud,controles.FechaPago,controles.tipoPago\n"
     		+ "from (\n"
     		+ "	select cast(coalesce(corm.id ,null,0) as bigint) as idCorresponsabilidad, cast(corm.FechaInscripcion as date) as FechaInscripcion, coalesce(corm.CodigoBeneficiario, null,'') CodigoBeneficiario, cast(corm.FechaUltimaMenstruacion  as date) as FechaUltimaMenstruacion,\n"
     		+ "	cast(corm.FechaNacimiento  as date) as FechaNacimiento, corm.NombreCompleto, 'madre' as tipo, coalesce(activado.codigoTransferencia, null,0) as codigoTransferencia, corm.IdMadre as idtitular,	cm.Id as idControl, \n"

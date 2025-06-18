@@ -28,4 +28,6 @@ public interface IPaqueteHabilitadoService {
     public List<DetallePaqueteDTO> getDetallePaquetesHabilitados(Long idSubsidio);
 
     public List<PaqueteHabilitado> verificarPaqueteHabilitado(Long idSubsidio, Integer nroPaquete);
+
+    public List<PackageToActivateDTO> paquetesHabilitadoNoVigentes(String usuarioCreacion,Integer param);
 }

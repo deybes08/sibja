@@ -8,6 +8,8 @@ import { Sistema } from '../../../entities/sistema';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { CentroSalud } from '../../../entities/centroSalud';
 import { CentroSaludService } from '../services/centro-salud/centro-salud.service';
+import { PackageToActivate } from '../../../entities/suppv/Dto/PackageToActivate';
+import { PaqueteHabilitadoService } from '../services/paquete-habilitado/paquete-habilitado.service';
 
 @Component({
   selector: 'app-home',
@@ -23,13 +25,16 @@ export class HomeComponent implements OnInit {
   tituloPanel :String = "INICIO";
   url: String = "localhost:4207";
   establecimientos: CentroSalud[];
+  paqueteVigentes: PackageToActivate[];
+  paqueteNoVigentes: PackageToActivate[];
 
   constructor(
     private loginService: LoginService,
     private router: Router,
     private sistemaService: SistemaService, 
     private sanitizer:DomSanitizer,
-    private centroSaludService: CentroSaludService 
+    private centroSaludService: CentroSaludService,
+    private paqueteHabilitadoService: PaqueteHabilitadoService,
     ) { 
   }
 
@@ -39,6 +44,9 @@ export class HomeComponent implements OnInit {
     }
 
     this.listarEstablecimientos();
+    this.listarPaquetesVigentes();
+    this.listarPaquetesNoVigentes();
+
   }
 
   getLink(url:string):SafeUrl {
@@ -56,6 +64,20 @@ export class HomeComponent implements OnInit {
     this.establecimientos = [];
     this.centroSaludService.getCentrosSaludAsignadosMedico().subscribe((response)=>{
       this.establecimientos = response;
+    });
+  }
+
+  listarPaquetesVigentes(){
+    this.paqueteVigentes = [];
+    this.paqueteHabilitadoService.getPaqueteHabilitadoVigentes(0).subscribe((response)=>{
+      this.paqueteVigentes = response.paquetesNoVigente;
+    });
+  }
+
+  listarPaquetesNoVigentes(){
+    this.paqueteNoVigentes = [];
+       this.paqueteHabilitadoService.getPaqueteHabilitadoVigentes(1).subscribe((response)=>{
+      this.paqueteNoVigentes = response.paquetesNoVigente;
     });
   }
 }

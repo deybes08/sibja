@@ -48,6 +48,7 @@ export class BeneficiarioExtComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.carnet='';
   }
 
   @HostListener('window:resize', ['$event'])
@@ -78,6 +79,25 @@ export class BeneficiarioExtComponent implements OnInit {
       });
     }else{
       swal.fire('Atencion !', 'Debe Ingresar el Carnet y la Fecha de Nacimiento para proceder con la busqueda', 'warning');
+    }
+
+  }
+
+    getPersonaCiBja(carnet){
+    if(carnet !== ''){
+      this.mostrar = false;
+      this.carga = true;
+      this.beneficiarioExtService.getfindAllBeneficiarioCiExtBJA(carnet).subscribe((response) => {
+        this.mostrar = true;
+        this.carga = false;
+        this.dbeneficiarioBJADTOs = response.BeneficiarioExt;
+        this.dcorresponsabilidadesBeneficiarioExtDTOs = response.Corresponsabilidades;
+        this.dmensaje = response.mensaje;
+
+        this.carnet = '';
+      });
+    }else{
+      swal.fire('Atencion !', 'Debe Ingresar el Carnet para proceder con la busqueda', 'warning');
     }
 
   }

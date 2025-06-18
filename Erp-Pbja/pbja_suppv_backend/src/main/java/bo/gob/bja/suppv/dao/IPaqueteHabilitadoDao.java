@@ -136,4 +136,49 @@ public interface IPaqueteHabilitadoDao extends JpaRepository<PaqueteHabilitado, 
                         + "     and ph.estado <> 'ANULADO' \n"
                         + "	and ph.numero_paquete = :nroPaquete", nativeQuery = true)
         List<PaqueteHabilitado> verificarPaqueteHabilitado(Long idSubsidio, Integer nroPaquete);
+
+
+        @Query(value = "select   \n" +
+                "    p.nro_documento,  \n" +
+                "    p.fecha_nacimiento,  \n" +
+                "    concat(p.nombres, ' ', p.primer_apellido, ' ', p.segundo_apellido) as nombre_completo,  \n" +
+                "    ph.fecha_vigente as fecha_habilitacion,  \n" +
+                "    s.numero_formulario_suppv,  \n" +
+                "    ph.numero_paquete,  \n" +
+                "    s.estado_subsidio  \n" +
+                "from  \n" +
+                "    subsidio.paquete_habilitado ph  \n" +
+                "inner join subsidio.control_subsidio cs on  \n" +
+                "    cs.id_control_subsidio = ph.idcontrolsubsidio  \n" +
+                "inner join subsidio.subsidio s on  \n" +
+                "    s.id_subsidio = cs.idsubsidio  \n" +
+                "inner join nucleo_bono.embarazo e on  \n" +
+                "    e.id_inscripcion = s.idinscripcion  \n" +
+                "inner join nucleo_bono.beneficiario_condicion bc on  \n" +
+                "    bc.id_beneficiario_condicion = e.id_beneficiario_condicion  \n" +
+                "inner join nucleo_bono.beneficiario b on  \n" +
+                "    b.idpersona = bc.idpersona  \n" +
+                "inner join nucleo.persona p on  \n" +
+                "    p.idpersona = b.idpersona  \n" +
+                "where  \n" +
+                "    s.estado_subsidio = 'ACTIVO'                               \n" +
+                "    and s.estado_registro  \n" +
+                "    and ph.estado_registro  \n" +
+                "    and ph.estado = 'ACTIVO'\n" +
+                "    and \n" +
+                "\tCASE \n" +
+                "        WHEN :param = 0 \n" +
+                "        THEN ph.fecha_vigente BETWEEN CURRENT_DATE AND date(CURRENT_DATE + INTERVAL '7 days')\n" +
+                "        ELSE ph.fecha_vigente BETWEEN  date(CURRENT_DATE - INTERVAL '30 days')  AND date(CURRENT_DATE - INTERVAL '1 days')  \n" +
+                "     END\n" +
+                "    and \n" +
+                " \tCASE \n" +
+                "        WHEN :usuarioCreacion is null THEN true\n" +
+                "        ELSE ph.usuario_creacion=:usuarioCreacion \n" +
+                "     END"+
+                " ORDER BY \n" +
+                "    ph.fecha_vigente DESC, \n" +
+                "    nombre_completo ASC, \n" +
+                "    ph.numero_paquete ASC ", nativeQuery = true)
+        List<Object[]> paquetesHabilitadoNoVigentes(String usuarioCreacion,Integer param);
 }

@@ -106,4 +106,27 @@ public class PaqueteHabilitadoServiceImpl implements IPaqueteHabilitadoService {
     public List<PaqueteHabilitado> verificarPaqueteHabilitado(Long idSubsidio, Integer nroPaquete) {
         return paqueteHabilitadoDao.verificarPaqueteHabilitado(idSubsidio, nroPaquete);
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<PackageToActivateDTO> paquetesHabilitadoNoVigentes(String usuarioCreacion,Integer param) {
+
+        List<Object[]> packagesToActiveDTO = paqueteHabilitadoDao.paquetesHabilitadoNoVigentes(usuarioCreacion, param);
+        List<PackageToActivateDTO> packagesToActive = new ArrayList<PackageToActivateDTO>();
+
+        for (Object[] dataPackage : packagesToActiveDTO) {
+
+            PackageToActivateDTO packageToActive = new PackageToActivateDTO();
+
+            packageToActive.setNroDocumento(dataPackage[0].toString());
+            packageToActive.setFechaNacimiento(LocalDate.parse(dataPackage[1].toString()));
+            packageToActive.setNombreCompleto(dataPackage[2].toString());
+            packageToActive.setFechaHabilitacion(LocalDate.parse(dataPackage[3].toString()));
+            packageToActive.setNumeroFormulario(dataPackage[4].toString());
+            packageToActive.setNumeroPaquete(Integer.parseInt(dataPackage[5].toString()));
+
+            packagesToActive.add(packageToActive);
+        }
+        return packagesToActive;
+    }
 }
