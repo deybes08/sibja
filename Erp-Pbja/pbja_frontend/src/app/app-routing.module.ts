@@ -66,6 +66,7 @@ import { HistoricoSuppvComponent } from './pages/views/historico-suppv/historico
 import { EditarHistoricoComponent } from './pages/views/editar-historico/editar-historico.component';
 import { DetallePaqueteHistoricoComponent } from './pages/views/detalle-paquete-historico/detalle-paquete-historico.component';
 import { AmpliacionBrigadaComponent } from './pages/views/ampliacion-brigada/ampliacion-brigada.component';
+import { ReporteAvanceConsultorComponent } from './pages/views/reporte-avance-consultor/reporte-avance-consultor.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -158,6 +159,7 @@ const routes: Routes = [
   { path: 'historico', component: HistoricoSuppvComponent, canActivate: [AuthGuard], data: { title: 'Registrar historico' } },
   { path: 'editarHistorico', component: EditarHistoricoComponent, canActivate: [AuthGuard], data: { title: 'Editar Historico' } },
   { path: 'detalleRegistroPaquete', component: DetallePaqueteHistoricoComponent, canActivate: [AuthGuard], data: { title: 'Detalle Registro Paquete' } },
+  { path: 'reporteAvanceConsultor', component: ReporteAvanceConsultorComponent, canActivate: [AuthGuard], data: { title: 'Avance Consultor' } },
 ];
 
 @NgModule({

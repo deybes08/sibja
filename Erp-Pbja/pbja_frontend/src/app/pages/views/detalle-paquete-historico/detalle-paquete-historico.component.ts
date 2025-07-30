@@ -170,6 +170,42 @@ export class DetallePaqueteHistoricoComponent implements OnInit {
     })
   }
 
+  getCargarReporteResumen(tipo, mResumenPdf) {
+    this.parametroReporte.tipoReporte = tipo;
+    
+    if(this.parametroReporte.fechaInicio === undefined || this.parametroReporte.fechaFin === undefined) {
+      swal.fire('Alerta!', `Debe ingresar la Fecha de Inicio y la Fecha Fin`, 'warning');
+      return;
+    }
+
+    if (new Date(this.parametroReporte.fechaInicio) > new Date(this.parametroReporte.fechaFin)) {
+        swal.fire('Alerta!', `La Fecha de Inicio no puede ser mayor que la Fecha Fin`, 'warning');
+        return;
+    }
+
+    if(this.parametroReporte.departamento === undefined || this.parametroReporte.departamento === 0) {
+      swal.fire('Alerta!', `Debe seleccionar un Departamento`, 'warning');
+      return;
+    }
+    
+    this.ngModal.open(mResumenPdf, this.modalOptionsPdf);
+
+    this.cargandoReporte = true;
+
+    this.deletehijo();
+    
+    this.getPaquetesHabilitadosResumen();
+  }
+
+  getPaquetesHabilitadosResumen(){
+    this.historicoSuppvService.getDetallePaqueteHabilitadoResumenByUsuario(this.parametroReporte).subscribe( data=> {
+      const file = new Blob([data], { type: 'application/'+this.parametroReporte.tipoReporte });
+      this.reporteURL = window.URL.createObjectURL(file);
+      this.cargandoReporte = false;
+      this.visualizarReporte();
+    })
+  }
+
   close() {
     this.ngModal.dismissAll();
   }

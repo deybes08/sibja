@@ -154,31 +154,53 @@ export class HistoricoSuppvComponent implements OnInit {
 
   registrarPaquete(from: NgForm) {
 
-    this.verRegistroBeneficiaria = true;
+    const formatoFechaSeguro = (cadena) => {
+        const partes = cadena.split("-");
+        let anio = Number(partes[0]); // ⚠️ Aquí el año está en la primera posición, lo corregimos
+        const mes = Number(partes[1]) - 1; // Ajuste porque JavaScript usa base 0 para meses
+        const dia = Number(partes[2]); // ⚠️ Aquí el día está en la última posición, lo corregimos
 
-    if (!this.formularioEnviado) {
-      this.paqueteHabilitado.persona = this.personaPostgres;
-  
-      if(this.paqueteHabilitado.puntoDistribucionHistorico == null){
-        swal.fire('Alerta!', `<b>Debe seleccionar un punto de distribución</b> `, 'warning');
-      } else {
-        this.formularioEnviado = true;
-        this.historicoSuppvService.createPaquete(this.paqueteHabilitado)
-        .subscribe((response) => {
-            if(response.status==200){
-              swal.fire('Alerta', response.mensaje, 'warning');
-            } else if (response.status==201) {
-              swal.fire('Creación!', `${response.mensaje}`, 'success');
-              this.getAllPaquetesHabilitadosByPersona();
-            } else {
-              swal.fire('Ocurrio un error', `<b>Contrato</b> : ${response.mensaje}`, 'error');
-            }
-            this.formularioEnviado = false;
-            this.verRegistroBeneficiaria = false;
-        });
-      }
+        if (anio < 100) {
+            anio += 2000; // Si el año es menor a 100, asumimos que pertenece al siglo XXI
+        }
+
+        return new Date(anio, mes, dia);
+    };
+
+    const fechaEntrega = formatoFechaSeguro(this.paqueteHabilitado.fechaEntrega);
+
+    // Asumiendo que 'desde' ya es un objeto Date obtenido de tu función formatoFechaSeguro
+    const añoDesde = fechaEntrega.getFullYear();
+
+    if (añoDesde > 2018 && añoDesde < 2024) {
+        this.verRegistroBeneficiaria = true;
+
+        if (!this.formularioEnviado) {
+          this.paqueteHabilitado.persona = this.personaPostgres;
+      
+          if(this.paqueteHabilitado.puntoDistribucionHistorico == null){
+            swal.fire('Alerta!', `<b>Debe seleccionar un punto de distribución</b> `, 'warning');
+          } else {
+            this.paqueteHabilitado.fechaEntrega = fechaEntrega;
+            this.formularioEnviado = true;
+            this.historicoSuppvService.createPaquete(this.paqueteHabilitado)
+            .subscribe((response) => {
+                if(response.status==200){
+                  swal.fire('Alerta', response.mensaje, 'warning');
+                } else if (response.status==201) {
+                  swal.fire('Creación!', `${response.mensaje}`, 'success');
+                  this.getAllPaquetesHabilitadosByPersona();
+                } else {
+                  swal.fire('Ocurrio un error', `<b>Contrato</b> : ${response.mensaje}`, 'error');
+                }
+                this.formularioEnviado = false;
+                this.verRegistroBeneficiaria = false;
+            });
+          }
+        }
+    } else {
+        swal.fire('Alerta', `<b>Mensaje</b> : El año ${añoDesde} NO es válido. Debe ser mayor que 2018 y menor que 2024.`, 'warning');
     }
-    
   }
 
   getAllPaquetesHabilitadosByPersona () {

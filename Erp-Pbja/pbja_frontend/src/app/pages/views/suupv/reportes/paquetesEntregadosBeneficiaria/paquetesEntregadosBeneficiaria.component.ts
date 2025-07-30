@@ -116,7 +116,7 @@ export class PaquetesEntregadosBeneficiariaComponent implements OnInit {
     this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);
      this.carga = true;
     if(tipo === 'pdf'){
-      this.deletehijo();
+     this.deletehijo(); 
     }
     this.getPaquetesEntregadosBeneficiaria();
   }

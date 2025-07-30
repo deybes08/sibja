@@ -80,6 +80,16 @@ export class HistoricoSuppvService {
     );
   }
 
+  getDetallePaqueteHabilitadoResumenByUsuario(parametroReporteHistorico: ParametroReporteHistorico): Observable<any> {
+    return this.http.post<any>(`${this.host}/paqueteHabilitadoHistorico/resumen`,parametroReporteHistorico, httpOptionsPDF).pipe(
+        catchError(e=>{
+          console.log(e.error.mensaje);
+          swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
+          return throwError(e);
+        })
+    );
+  }
+
   getDetallePaqueteHabilitadoByUsuarioExcel(parametroReporteHistorico: ParametroReporteHistorico): Observable<any> {
     return this.http.post<any>(`${this.host}/paqueteHabilitadoHistoricoExcel`,parametroReporteHistorico, httpOptionsPDF).pipe(
         catchError(e=>{

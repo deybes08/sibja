@@ -214,12 +214,14 @@ export class AsignacionHorasComponent implements OnInit {
   }
 
   update(): void {
-    this.asignacionHorasService.updateAsignacionHoraNacionalLaPaz(this.asignacion)
-    .subscribe((response) => {
-      this.close();
-      this.getAllPersonnelAsignadosByBiometricos();
-      swal.fire('Actualizacion: ', `${response.mensaje}`, 'success');
-    });
+    if(this.idBiometrico == 1) {
+      this.asignacionHorasService.updateAsignacionHoraNacionalLaPaz(this.asignacion)
+      .subscribe((response) => {
+        this.close();
+        this.getAllPersonnelAsignadosByBiometricos();
+        swal.fire('Actualizacion: ', `${response.mensaje}`, 'success');
+      });
+    }
   }
 
   close(): void {

@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Paquetes_habilitados" pageWidth="612" pageHeight="792" columnWidth="572" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="9ff8ee96-3206-43e9-be14-9fcf093a49cd">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Produccion 30"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+	<style name="Crosstab_CH" mode="Opaque" backcolor="#FAEBD7">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Crosstab_CG" mode="Opaque" backcolor="#FFE4BF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Crosstab_CT" mode="Opaque" backcolor="#AF6400">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Crosstab_CD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<subDataset name="PaquetesHistoricos" uuid="084576e2-22fe-4b73-9714-7b0a577040e7">
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Produccion 30"/>
+		<queryString language="SQL">
+			<![CDATA[SELECT ph.usuario_creacion, pdh.nombre
+FROM historico.paquete_habilitado ph
+inner join historico.punto_distribucion_historico pdh on pdh.id_punto_distribucion_historico = ph.id_punto_distribucion_historico 
+WHERE ph.estado_registro = true]]>
+		</queryString>
+		<field name="usuario_creacion" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="usuario_creacion"/>
+			<property name="com.jaspersoft.studio.field.label" value="usuario_creacion"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="paquete_habilitado"/>
+		</field>
+		<field name="nombre" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="nombre"/>
+			<property name="com.jaspersoft.studio.field.label" value="nombre"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="punto_distribucion_historico"/>
+		</field>
+		<group name="nombre">
+			<groupExpression><![CDATA[$F{nombre}]]></groupExpression>
+		</group>
+		<group name="usuario_creacion">
+			<groupExpression><![CDATA[$F{usuario_creacion}]]></groupExpression>
+		</group>
+	</subDataset>
+	<parameter name="logoBono" class="java.lang.String"/>
+	<parameter name="logoSubsidio" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[SELECT
+    ph.usuario_creacion,
+    COUNT(*) AS cantidad,
+    ROUND((COUNT(*) * 100.0 / (SELECT COUNT(*) FROM historico.paquete_habilitado WHERE estado_registro = true)), 2) AS porcentaje
+FROM
+    historico.paquete_habilitado ph
+WHERE
+    estado_registro = true
+GROUP BY
+    ph.usuario_creacion
+ORDER BY
+    cantidad DESC;]]>
+	</queryString>
+	<field name="usuario_creacion" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="usuario_creacion"/>
+		<property name="com.jaspersoft.studio.field.label" value="usuario_creacion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="paquete_habilitado"/>
+	</field>
+	<field name="cantidad" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="cantidad"/>
+		<property name="com.jaspersoft.studio.field.label" value="cantidad"/>
+	</field>
+	<field name="porcentaje" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="porcentaje"/>
+		<property name="com.jaspersoft.studio.field.label" value="porcentaje"/>
+	</field>
+	<variable name="TOTAL_CANTIDAD" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA[$F{cantidad}]]></variableExpression>
+		<initialValueExpression><![CDATA[new Integer(0)]]></initialValueExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="79" splitType="Stretch">
+			<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
+			<staticText>
+				<reportElement x="130" y="0" width="320" height="25" uuid="f90a1216-7dca-4900-8f39-c50e6d01925f">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="16"/>
+				</textElement>
+				<text><![CDATA[PLANILLA DE SUBSIDIO UNIVERSAL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="130" y="25" width="320" height="15" uuid="b68e92d1-6875-4124-9de3-56f76cff37df">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[PAQUETES REGISTRADOS]]></text>
+			</staticText>
+			<image scaleImage="FillFrame">
+				<reportElement x="-10" y="-13" width="120" height="70" uuid="331b1e03-e520-4d5a-8e40-d49030fcf7a5"/>
+				<imageExpression><![CDATA[$P{logoBono}]]></imageExpression>
+			</image>
+			<image scaleImage="FillFrame">
+				<reportElement x="460" y="-10" width="120" height="70" uuid="3f5cd108-3117-4918-8dd1-f29debd8c900">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<imageExpression><![CDATA[$P{logoSubsidio}]]></imageExpression>
+			</image>
+		</band>
+	</title>
+	<summary>
+		<band height="618">
+			<pie3DChart>
+				<chart evaluationTime="Report">
+					<reportElement x="0" y="0" width="570" height="310" uuid="1b78c256-4f0f-4ccf-b4c0-c0983f7d6819"/>
+					<chartTitle/>
+					<chartSubtitle/>
+					<chartLegend/>
+				</chart>
+				<pieDataset>
+					<dataset resetType="Report"/>
+					<keyExpression><![CDATA[$F{usuario_creacion}.substring(0, $F{usuario_creacion}.indexOf("."))]]></keyExpression>
+					<valueExpression><![CDATA[$F{cantidad}]]></valueExpression>
+					<labelExpression><![CDATA[( $F{usuario_creacion}.contains(".") ?
+    $F{usuario_creacion}.substring(0, $F{usuario_creacion}.indexOf(".")) :
+    $F{usuario_creacion} ) + ": " +
+String.valueOf($F{cantidad}) + " (" + $F{porcentaje}  +
+" %)"]]></labelExpression>
+				</pieDataset>
+				<pie3DPlot>
+					<plot/>
+					<itemLabel/>
+				</pie3DPlot>
+			</pie3DChart>
+			<crosstab>
+				<reportElement x="0" y="369" width="570" height="180" uuid="0e1d6023-f3d3-4bb8-bcf7-ee985dbbe95c">
+					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+					<property name="com.jaspersoft.studio.crosstab.style.header" value="Crosstab_CH"/>
+					<property name="com.jaspersoft.studio.crosstab.style.group" value="Crosstab_CG"/>
+					<property name="com.jaspersoft.studio.crosstab.style.total" value="Crosstab_CT"/>
+					<property name="com.jaspersoft.studio.crosstab.style.detail" value="Crosstab_CD"/>
+				</reportElement>
+				<crosstabDataset>
+					<dataset resetType="Report">
+						<datasetRun subDataset="PaquetesHistoricos" uuid="e4d48827-77fa-4bbe-9490-72ba225cdd87">
+							<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+						</datasetRun>
+					</dataset>
+				</crosstabDataset>
+				<rowGroup name="nombre" width="170" totalPosition="End">
+					<bucket class="java.lang.String">
+						<bucketExpression><![CDATA[$F{nombre}]]></bucketExpression>
+					</bucket>
+					<crosstabRowHeader>
+						<cellContents mode="Opaque" style="Crosstab_CH">
+							<textField>
+								<reportElement x="0" y="0" width="170" height="20" uuid="c36692fa-64ff-4651-8d27-98ba98c20227">
+									<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+								</reportElement>
+								<textElement textAlignment="Right" verticalAlignment="Middle">
+									<paragraph rightIndent="3"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$V{nombre}]]></textFieldExpression>
+							</textField>
+						</cellContents>
+					</crosstabRowHeader>
+					<crosstabTotalRowHeader>
+						<cellContents mode="Opaque" style="Crosstab_CT">
+							<staticText>
+								<reportElement x="0" y="0" width="170" height="20" forecolor="#FFFFFF" uuid="0076e264-82b6-4930-af63-b50e7d4d7b67">
+									<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+								</reportElement>
+								<textElement textAlignment="Right" verticalAlignment="Middle">
+									<paragraph rightIndent="3"/>
+								</textElement>
+								<text><![CDATA[TOTALES]]></text>
+							</staticText>
+						</cellContents>
+					</crosstabTotalRowHeader>
+				</rowGroup>
+				<columnGroup name="usuario_creacion" height="30" totalPosition="End">
+					<bucket class="java.lang.String">
+						<bucketExpression><![CDATA[$F{usuario_creacion}]]></bucketExpression>
+					</bucket>
+					<crosstabColumnHeader>
+						<cellContents mode="Opaque" style="Crosstab_CH">
+							<textField textAdjust="ScaleFont">
+								<reportElement x="0" y="0" width="80" height="30" uuid="4d7805d7-765e-4916-b936-7e8a76982343"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<textFieldExpression><![CDATA[$V{usuario_creacion}]]></textFieldExpression>
+							</textField>
+						</cellContents>
+					</crosstabColumnHeader>
+					<crosstabTotalColumnHeader>
+						<cellContents mode="Opaque" style="Crosstab_CT">
+							<staticText>
+								<reportElement stretchType="RelativeToBandHeight" x="0" y="0" width="60" height="30" forecolor="#FFFFFF" uuid="c062a86e-25ca-43f8-9d2a-e484c85ea6f4"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<text><![CDATA[Total Usuario]]></text>
+							</staticText>
+						</cellContents>
+					</crosstabTotalColumnHeader>
+				</columnGroup>
+				<measure name="nombre_MEASURE" class="java.lang.Integer" calculation="Count">
+					<measureExpression><![CDATA[$F{nombre}]]></measureExpression>
+				</measure>
+				<crosstabCell width="80" height="20">
+					<cellContents mode="Opaque" style="Crosstab_CD">
+						<textField>
+							<reportElement x="0" y="0" width="80" height="20" uuid="8ac25d93-b9ad-405d-ad9d-6367dcfff663">
+								<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+							</reportElement>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<paragraph rightIndent="3"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$V{nombre_MEASURE}]]></textFieldExpression>
+						</textField>
+					</cellContents>
+				</crosstabCell>
+				<crosstabCell width="60" height="20" columnTotalGroup="usuario_creacion">
+					<cellContents mode="Opaque" style="Crosstab_CT">
+						<textField>
+							<reportElement x="0" y="0" width="60" height="20" forecolor="#FFFFFF" uuid="2281c16c-0c97-4041-b5ef-3ed426ae97b7">
+								<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+							</reportElement>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<paragraph rightIndent="3"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$V{nombre_MEASURE}]]></textFieldExpression>
+						</textField>
+					</cellContents>
+				</crosstabCell>
+				<crosstabCell width="80" height="20" rowTotalGroup="nombre">
+					<cellContents mode="Opaque" style="Crosstab_CT">
+						<textField>
+							<reportElement x="0" y="0" width="80" height="20" forecolor="#FFFFFF" uuid="d6832e05-423a-44f2-9743-4cfd136091cf">
+								<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+							</reportElement>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<paragraph rightIndent="3"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$V{nombre_MEASURE}]]></textFieldExpression>
+						</textField>
+					</cellContents>
+				</crosstabCell>
+				<crosstabCell width="60" height="20" rowTotalGroup="nombre" columnTotalGroup="usuario_creacion">
+					<cellContents mode="Opaque" style="Crosstab_CT">
+						<textField>
+							<reportElement x="0" y="0" width="60" height="20" forecolor="#FFFFFF" uuid="52ab5f55-99b9-463a-a7c0-8c71ebcbacfc">
+								<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+							</reportElement>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<paragraph rightIndent="3"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$V{nombre_MEASURE}]]></textFieldExpression>
+						</textField>
+					</cellContents>
+				</crosstabCell>
+			</crosstab>
+			<staticText>
+				<reportElement x="0" y="339" width="570" height="20" uuid="968c4bf7-c481-47d4-b750-c761260e3943"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="16"/>
+				</textElement>
+				<text><![CDATA[PAQUETES REGISTRADOS POR PUNTO DE DISTRIBUCIÓN Y USUARIO]]></text>
+			</staticText>
+		</band>
+	</summary>
+</jasperReport>

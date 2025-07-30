@@ -15,4 +15,6 @@ public interface IPersonnelEmployeeSpService {
     public void delete(Long id);
 
     public List<PersonnelEmployeeSp> personasDisponiblesAsignacionSp();
+
+    public List<PersonnelEmployeeSp> personasHorarioAsignadoSp();
 }

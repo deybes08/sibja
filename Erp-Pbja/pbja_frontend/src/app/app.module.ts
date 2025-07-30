@@ -121,6 +121,7 @@ import { UppercaseDirective } from './Directive/uppercase.directive';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { DetallePaqueteHistoricoComponent } from './pages/views/detalle-paquete-historico/detalle-paquete-historico.component';
 import { AmpliacionBrigadaComponent } from './pages/views/ampliacion-brigada/ampliacion-brigada.component';
+import { ReporteAvanceConsultorComponent } from './pages/views/reporte-avance-consultor/reporte-avance-consultor.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -199,6 +200,7 @@ import { AmpliacionBrigadaComponent } from './pages/views/ampliacion-brigada/amp
     UppercaseDirective,
     DetallePaqueteHistoricoComponent,
     AmpliacionBrigadaComponent,
+    ReporteAvanceConsultorComponent,
   ],
   imports: [
     AppRoutingModule,

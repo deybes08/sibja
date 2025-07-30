@@ -282,6 +282,60 @@ public class AsignacionHoraRestCtrl {
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
 
+    @PutMapping("/asignacionHora/sucrePotosi/{id}")
+    public ResponseEntity<?> updateSucrePotosi(@RequestBody AsignacionHoraSp asignacionHora, @PathVariable Long id) {
+        
+        AsignacionHoraSp asignacionHoraActual = asignacionHoraSpService.findById(id);
+        AsignacionHoraSp asignacionHoraUpdate = null;
+        Map<String, Object> response = new HashMap<>();
+
+        if (asignacionHoraActual==null) {
+            response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+        } 
+
+        try {
+            asignacionHoraActual.setFechaFin(asignacionHora.getFechaFin());
+
+            asignacionHoraUpdate = asignacionHoraSpService.save(asignacionHora);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al actualizar en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
+        response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
+        response.put("asignacionHora", asignacionHoraUpdate);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+    }
+
+    @PutMapping("/asignacionHora/santaCruzPando/{id}")
+    public ResponseEntity<?> updateSantaCruzPando(@RequestBody AsignacionHoraScP asignacionHora, @PathVariable Long id) {
+        
+        AsignacionHoraScP asignacionHoraActual = asignacionHoraScPService.findById(id);
+        AsignacionHoraScP asignacionHoraUpdate = null;
+        Map<String, Object> response = new HashMap<>();
+
+        if (asignacionHoraActual==null) {
+            response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+        } 
+
+        try {
+            asignacionHoraActual.setFechaFin(asignacionHora.getFechaFin());
+
+            asignacionHoraUpdate = asignacionHoraScPService.save(asignacionHora);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al actualizar en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
+        response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
+        response.put("asignacionHora", asignacionHoraUpdate);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+    }
+
     @DeleteMapping("/asignacionHora/{id}")
     public ResponseEntity<?> delete(@PathVariable Long id) {
         Map<String, Object> response = new HashMap<>();

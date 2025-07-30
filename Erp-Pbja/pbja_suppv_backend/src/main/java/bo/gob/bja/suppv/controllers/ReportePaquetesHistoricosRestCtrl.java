@@ -21,6 +21,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.util.ResourceUtils;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -63,7 +64,7 @@ public class ReportePaquetesHistoricosRestCtrl {
     private static org.slf4j.Logger logger = LoggerFactory.getLogger(ReporteTicketSubsidioRestCtrl.class);
 
     @PostMapping("/paqueteHabilitadoHistorico")
-    public void reporteTicketSubsidio(HttpServletResponse response, @RequestBody ParametroReporteHistorico parametroReporteHistorico)
+    public void reporteRegistroHistorico(HttpServletResponse response, @RequestBody ParametroReporteHistorico parametroReporteHistorico)
             throws JRException, IOException, SQLException {
 
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
@@ -94,10 +95,6 @@ public class ReportePaquetesHistoricosRestCtrl {
 
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
 
-        System.out.println("Parametros: " + parametroReporteHistorico);
-        System.out.println("LogoBono: " + dirLogoBono.toString());
-        System.out.println("LogoSubsidio: " + dirLogoSubsidio.toString());
-
         datos.put("logoBono", dirLogoBono.toString());
         datos.put("logoSubsidio", dirLogoSubsidio.toString());
         datos.put("usuario", usuario.getUsuario());
@@ -123,7 +120,7 @@ public class ReportePaquetesHistoricosRestCtrl {
     }
 
     @PostMapping("/paqueteHabilitadoHistoricoExcel")
-    public void reporteTicketSubsidioExcel(HttpServletResponse response, @RequestBody ParametroReporteHistorico parametroReporteHistorico)
+    public void reporteRegistroHistoricoExcel(HttpServletResponse response, @RequestBody ParametroReporteHistorico parametroReporteHistorico)
             throws JRException, IOException, SQLException {
 
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
@@ -154,10 +151,6 @@ public class ReportePaquetesHistoricosRestCtrl {
 
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
 
-        System.out.println("Parametros: " + parametroReporteHistorico);
-        System.out.println("LogoBono: " + dirLogoBono.toString());
-        System.out.println("LogoSubsidio: " + dirLogoSubsidio.toString());
-
         datos.put("logoBono", dirLogoBono.toString());
         datos.put("logoSubsidio", dirLogoSubsidio.toString());
         datos.put("usuario", usuario.getUsuario());
@@ -184,6 +177,91 @@ public class ReportePaquetesHistoricosRestCtrl {
             exporter.exportReport();    
             
         } catch (JRException| SQLException  e) {
+            e.printStackTrace();
+            logger.error("Error");
+            logger.error(e.toString());
+        }
+    }
+
+    @GetMapping("/paqueteHabilitadoHistorico/avance")
+    public void reporteAvanceConsultor(HttpServletResponse response)
+            throws JRException, IOException, SQLException {
+
+        Path reporte = null;
+        String nameFile = "paqueteHabilitadoHistorico";
+
+        Path dirLogoBono = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();
+        Path dirLogoSubsidio = Paths.get(rutalogo).resolve("logoSubsidio.png").toAbsolutePath();
+
+        Map<String, Object> datos = new HashMap<>();
+
+        nameFile = "paqueteHistoricoGrafico";
+        reporte = Paths.get(rutareporte + "/paquetes_historicos").resolve("paquetes_historicos_grafico.jrxml").toAbsolutePath();
+
+        File file = ResourceUtils.getFile(reporte.toString());
+
+        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+
+        datos.put("logoBono", dirLogoBono.toString());
+        datos.put("logoSubsidio", dirLogoSubsidio.toString());
+        datos.put("tipo", "pdf");
+
+        try (Connection conexion = primaryDataSource.getConnection();){
+            OutputStream outStream = response.getOutputStream();
+            JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);    
+        
+            response.setContentType("application/x-pdf");
+            
+            response.setHeader("Content-disposition", "inline; filename=" + nameFile.concat(".pdf"));
+            JasperExportManager.exportReportToPdfStream(jasperPrint,outStream);
+        } catch (JRException| SQLException  e) {
+            e.printStackTrace();
+            logger.error("Error");
+            logger.error(e.toString());
+        }
+    }
+
+    @PostMapping("/paqueteHabilitadoHistorico/resumen")
+    public void reporteRegistroHistoricoTotales(HttpServletResponse response, @RequestBody ParametroReporteHistorico parametroReporteHistorico)
+            throws JRException, IOException, SQLException {
+
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        Usuario usuario = usuarioService.findByUsuario(auth.getName());
+
+        Path reporte = null;
+        String nameFile = "paqueteHabilitadoHistorico";
+
+        Path dirLogoBono = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();
+        Path dirLogoSubsidio = Paths.get(rutalogo).resolve("logoSubsidio.png").toAbsolutePath();
+
+        Map<String, Object> datos = new HashMap<>();
+
+        
+        nameFile = "paqueteHistoricoResumen";
+        reporte = Paths.get(rutareporte + "/paquetes_historicos").resolve("paquetes_historico_resumen.jrxml").toAbsolutePath();
+
+        File file = ResourceUtils.getFile(reporte.toString());
+
+        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+
+        datos.put("logoBono", dirLogoBono.toString());
+        datos.put("logoSubsidio", dirLogoSubsidio.toString());
+        datos.put("usuario", usuario.getUsuario());
+        datos.put("tipo", "pdf");
+        datos.put("departamento", parametroReporteHistorico.getDepartamento());
+        datos.put("fecha_inicio", Date.valueOf(parametroReporteHistorico.getFechaInicio()));
+        datos.put("fecha_fin", Date.valueOf(parametroReporteHistorico.getFechaFin()));
+
+        try (Connection conexion = primaryDataSource.getConnection();) {
+            OutputStream outStream = response.getOutputStream();
+            JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
+
+            response.setContentType("application/x-pdf");
+            
+            response.setHeader("Content-disposition", "inline; filename=" + nameFile.concat(".pdf"));
+
+            JasperExportManager.exportReportToPdfStream(jasperPrint,outStream);
+        } catch (JRException | SQLException e) {
             e.printStackTrace();
             logger.error("Error");
             logger.error(e.toString());

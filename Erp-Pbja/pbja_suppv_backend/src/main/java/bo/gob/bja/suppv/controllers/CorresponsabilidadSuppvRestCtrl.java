@@ -42,17 +42,12 @@ public class CorresponsabilidadSuppvRestCtrl {
 
         for (int i = 0; i < corresponsabilidades.size(); i++) {
             if (!(subsidioService.findSubsidiosByCorresponsabilidad(corresponsabilidades.get(i).getId())).isEmpty()) {
-                System.out.println("IdCorresponsabilidad: " + corresponsabilidades.get(i).getId());
                 corresponsabilidadesExistente.add(corresponsabilidades.get(i));
-                System.out.println("Resultados: " + corresponsabilidadesExistente);
             }
         }
 
-        System.out.println("Resultados corresponsabilidad : " + corresponsabilidadesExistente);
-        System.out.println("Corresponsabilidades antes: " + corresponsabilidades);
         corresponsabilidades.removeAll(corresponsabilidadesExistente);
-        System.out.println("Corresponsabilidades despues: " + corresponsabilidades);
-        System.out.println("Cantidad Resultado: " + corresponsabilidades.size());
+        
         if (corresponsabilidades.size() >= 0) {
             contador = 0;
         } else {

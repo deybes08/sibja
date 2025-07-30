@@ -1,0 +1,26 @@
+<panel title="{{tituloPanel}}" >
+    <div class="panel-body">
+        <div class="row text-center">
+            <div class="col-md-12">
+                <b>Reporte de avance de Registros</b>
+            </div>
+
+            <div class="col-md-12 d-flex justify-content-end">
+                <button
+                    class="btn btn-info mt-4 ml-1"
+                    type="button"
+                    (click)="getCargarReporte()">
+                    <i class="fa fa-file-pdf"> Generar Pdf</i>
+                </button>
+            </div>
+        </div>
+        <div class="row-fluid p-t-10" data-scrollbar="true" data-height="280px">
+                <div class="alert alert-info m-t-10 text-center" *ngIf="carga">
+                    <span class="align-bottom"><i class="fa-pulse fa-spinner fas fa-2x"></i> <b>  CARGANDO INFORMACION ...</b> </span>   
+                </div> 
+
+                <div id="pdfvizualizador">          
+                </div>
+            </div>
+    </div>
+</panel>

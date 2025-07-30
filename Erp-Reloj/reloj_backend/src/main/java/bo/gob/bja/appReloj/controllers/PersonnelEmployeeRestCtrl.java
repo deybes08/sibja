@@ -167,7 +167,7 @@ public class PersonnelEmployeeRestCtrl {
 
             // Obtener la lisa completa de empleados Sucre y Potosí
             if(id == 2) {
-                List<PersonnelEmployeeSp> personasBiometricoPs = personnelEmployeeSpService.personasDisponiblesAsignacionSp();
+                List<PersonnelEmployeeSp> personasBiometricoPs = personnelEmployeeSpService.personasHorarioAsignadoSp();
 
                 if (personasBiometricoPs == null || personasBiometricoPs.isEmpty()) {
                     response.put("mensaje", "No se encontraron empleados en la base de datos.");

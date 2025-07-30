@@ -11,6 +11,7 @@ public class AsistenciaDto {
     private LocalDate fechaSerie;
 
     private String empCod;
+    private Long id;
     private String codEmp;
     private String nombreCompleto;
     private LocalDate punchTime;

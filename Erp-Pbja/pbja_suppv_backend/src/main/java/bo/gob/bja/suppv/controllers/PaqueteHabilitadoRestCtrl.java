@@ -3,7 +3,6 @@ package bo.gob.bja.suppv.controllers;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
-import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collections;
@@ -12,13 +11,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import bo.gob.bja.suppv.configuration.Functions;
-import bo.gob.bja.suppv.entities.*;
-import bo.gob.bja.suppv.entitiesDtos.PackageToActivateDTO;
-import bo.gob.bja.suppv.services.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
@@ -31,9 +25,28 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import bo.gob.bja.suppv.entities.AsignacionCentroSalud;
+import bo.gob.bja.suppv.entities.CentroSalud;
+import bo.gob.bja.suppv.entities.ControlSubsidio;
+import bo.gob.bja.suppv.entities.CronogramaGestacional;
+import bo.gob.bja.suppv.entities.Embarazo;
+import bo.gob.bja.suppv.entities.PaqueteHabilitado;
+import bo.gob.bja.suppv.entities.Subsidio;
+import bo.gob.bja.suppv.entities.TipoArea;
+import bo.gob.bja.suppv.entities.Usuario;
 import bo.gob.bja.suppv.entitiesDtos.DetallePaqueteDTO;
+import bo.gob.bja.suppv.entitiesDtos.PackageToActivateDTO;
 import bo.gob.bja.suppv.entitiesDtos.PaqueteHabilitadoDTO;
 import bo.gob.bja.suppv.entitiesDtos.PaqueteHabilitadoListDTO;
+import bo.gob.bja.suppv.services.IAsignacionCentroSaludService;
+import bo.gob.bja.suppv.services.ICentroSaludService;
+import bo.gob.bja.suppv.services.IControlSubsidioService;
+import bo.gob.bja.suppv.services.ICronogramaGestacionalService;
+import bo.gob.bja.suppv.services.IEmbarazoService;
+import bo.gob.bja.suppv.services.IPaqueteHabilitadoService;
+import bo.gob.bja.suppv.services.ISubsidioService;
+import bo.gob.bja.suppv.services.ITipoAreaService;
+import bo.gob.bja.suppv.services.IUsuarioService;
 
 @RestController
 @RequestMapping("/api")
