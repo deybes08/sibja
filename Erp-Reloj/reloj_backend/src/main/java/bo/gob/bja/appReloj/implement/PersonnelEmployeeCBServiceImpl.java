@@ -44,4 +44,9 @@ public class PersonnelEmployeeCBServiceImpl implements IPersonnelEmployeeCBServi
     public List<PersonnelEmployeeCB> personasDisponiblesAsignacionCB() {
         return personnelEmployeeCBDao.personasDisponiblesAsignacionCB();
     }
+
+    @Override
+    public List<PersonnelEmployeeCB> personasHorarioAsignadoCB() {
+        return personnelEmployeeCBDao.personasHorarioAsignadoCB();
+    }
 }

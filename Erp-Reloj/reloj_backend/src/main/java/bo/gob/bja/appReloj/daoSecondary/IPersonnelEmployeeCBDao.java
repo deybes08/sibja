@@ -20,4 +20,10 @@ public interface IPersonnelEmployeeCBDao extends JpaRepository<PersonnelEmployee
             + "					from public.asignacion_hora_cb ah \n"
             + "					where ah.emp_id = pe.id)", nativeQuery = true)
     List<PersonnelEmployeeCB> personasDisponiblesAsignacionCB();
+
+    @Query(value = "select pe.* \n"
+            + "from public.personnel_employee_cb pe \n"
+            + "inner join public.asignacion_hora_cb ah on ah.emp_id = pe.id \n"
+            + "where CURRENT_DATE <= ah.fecha_fin", nativeQuery = true)
+    List<PersonnelEmployeeCB> personasHorarioAsignadoCB();
 }

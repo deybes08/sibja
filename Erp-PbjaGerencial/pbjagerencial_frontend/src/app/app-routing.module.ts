@@ -41,6 +41,7 @@ import { PaquetesHabilitadosComponent } from './pages/views/suppv/paquetesHabili
 import { MujeresGestantesHabilitadasComponent } from './pages/views/suppv/mujeresGestantesHabilitadas/mujeresGestantesHabilitadas.component';
 import { SeguimientoPaquetesHabilitadosEntregadosComponent } from './pages/views/suppv/seguimiento-paquetes-habilitados-entregados/seguimiento-paquetes-habilitados-entregados.component';
 import { BeneficiaryComponent } from './pages/views/observations/beneficiary/beneficiary.component';
+import { ActividadesComponent } from './pages/views/actividades/actividades.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -89,6 +90,9 @@ const routes: Routes = [
 
   ///module observations
   { path: 'observacionBeneficiarios', component: BeneficiaryComponent, canActivate: [AuthGuard], data: { title: 'Observacion Beneficiarios'} },
+
+  //Reportes Operaciones
+  { path: 'actividades', component: ActividadesComponent, canActivate: [AuthGuard], data: { title: 'Actividades'} },
   
 ];
 

@@ -49,6 +49,8 @@ export class HistoricoSuppvComponent implements OnInit {
   departamento: Departamento
   municipios: Municipio[];
 
+  fechaEntregaAnterior: Date
+
   modalOptions: NgbModalOptions;
 
   formularioEnviado = false;
@@ -172,6 +174,8 @@ export class HistoricoSuppvComponent implements OnInit {
     // Asumiendo que 'desde' ya es un objeto Date obtenido de tu función formatoFechaSeguro
     const añoDesde = fechaEntrega.getFullYear();
 
+    this.fechaEntregaAnterior = this.paqueteHabilitado.fechaEntrega;
+
     if (añoDesde > 2018 && añoDesde < 2024) {
         this.verRegistroBeneficiaria = true;
 
@@ -193,6 +197,7 @@ export class HistoricoSuppvComponent implements OnInit {
                 } else {
                   swal.fire('Ocurrio un error', `<b>Contrato</b> : ${response.mensaje}`, 'error');
                 }
+                this.paqueteHabilitado.fechaEntrega = this.fechaEntregaAnterior;
                 this.formularioEnviado = false;
                 this.verRegistroBeneficiaria = false;
             });

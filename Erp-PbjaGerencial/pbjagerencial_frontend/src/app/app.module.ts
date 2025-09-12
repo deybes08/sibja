@@ -91,6 +91,7 @@ import { PaquetesEntregadosComponent } from './pages/views/suppv/paquetesEntrega
 import { SeguimientoPaquetesHabilitadosEntregadosComponent  } from './pages/views/suppv/seguimiento-paquetes-habilitados-entregados/seguimiento-paquetes-habilitados-entregados.component';
 import { BeneficiaryComponent } from './pages/views/observations/beneficiary/beneficiary.component';
 import { DoublePaymentsComponent } from './pages/views/observations/doublePayments/doublePayments.component';
+import { ActividadesComponent } from './pages/views/actividades/actividades.component';
 
 @NgModule({
   declarations: [
@@ -139,7 +140,8 @@ import { DoublePaymentsComponent } from './pages/views/observations/doublePaymen
     MontoInversionPaquetesHabilitadosEntregadosComponent,
     SeguimientoPaquetesHabilitadosEntregadosComponent,
     BeneficiaryComponent,
-    DoublePaymentsComponent
+    DoublePaymentsComponent,
+    ActividadesComponent
   ],
   imports: [
     AppRoutingModule,

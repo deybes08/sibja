@@ -50,6 +50,7 @@ public class IclockTransactionSpServiceImpl implements IIclockTransactionSpServi
             String codEmpParametro) {
         
         List<Object[]> datos = iclockTransactionSpDao.listaAsistenciaByEmpleadoSp(fechaInicioParametro, fechaFinParametro, codEmpParametro);
+        
         List<AsistenciaDto> asistencias = new ArrayList<>();
 
         for (Object[] objeto : datos) {

@@ -57,20 +57,21 @@ public class IclockTransactionCBServiceImpl implements IIclockTransactionCBServi
             
             asistencia.setFechaSerie(LocalDate.parse(objeto[0].toString()));
             asistencia.setCodEmp(objeto[1] != null ? objeto[1].toString(): null);
-            asistencia.setEmpCod(objeto[2] != null ? objeto[2].toString(): null);
-            asistencia.setNombreCompleto(objeto[3] != null ? objeto[3].toString(): null);
-            asistencia.setPunchTime(objeto[4] != null ? LocalDate.parse(objeto[4].toString()): null);
-            asistencia.setTipo(objeto[5] != null ? objeto[5].toString(): null);
-            asistencia.setHoraEntrada(objeto[6] != null ? LocalTime.parse(objeto[6].toString()): null);
-            asistencia.setHoraSalida(objeto[7] != null ? LocalTime.parse(objeto[7].toString()): null);
-            asistencia.setTolerancia(objeto[8] != null ? Integer.parseInt(objeto[8].toString()): null);
-            asistencia.setEntrada(objeto[9] != null ? objeto[9].toString(): null);
-            asistencia.setSalida(objeto[10] != null ? objeto[10].toString(): null);
-            asistencia.setAtraso(objeto[11] != null ? LocalTime.parse(objeto[11].toString()): null);
-            asistencia.setObservacion(objeto[12] != null ? objeto[12].toString(): null);
-            asistencia.setAusencia(objeto[13] != null ? LocalTime.parse(objeto[13].toString()): null);
-            asistencia.setJustificacion(objeto[14] != null ? objeto[14].toString(): null);
-            asistencia.setJornada(objeto[15] != null ? LocalTime.parse(objeto[15].toString()): null);
+            asistencia.setEmpCod(objeto[3] != null ? objeto[3].toString(): null);
+            asistencia.setId(((Number) objeto[2]).longValue());
+            asistencia.setNombreCompleto(objeto[4] != null ? objeto[4].toString(): null);
+            asistencia.setPunchTime(objeto[5] != null ? LocalDate.parse(objeto[5].toString()): null);
+            asistencia.setTipo(objeto[6] != null ? objeto[6].toString(): null);
+            asistencia.setHoraEntrada(objeto[7] != null ? LocalTime.parse(objeto[7].toString()): null);
+            asistencia.setHoraSalida(objeto[8] != null ? LocalTime.parse(objeto[8].toString()): null);
+            asistencia.setTolerancia(objeto[9] != null ? Integer.parseInt(objeto[9].toString()): null);
+            asistencia.setEntrada(objeto[10] != null ? objeto[10].toString(): null);
+            asistencia.setSalida(objeto[11] != null ? objeto[11].toString(): null);
+            asistencia.setAtraso(objeto[12] != null ? LocalTime.parse(objeto[12].toString()): null);
+            asistencia.setObservacion(objeto[13] != null ? objeto[13].toString(): null);
+            asistencia.setAusencia(objeto[14] != null ? LocalTime.parse(objeto[14].toString()): null);
+            asistencia.setJustificacion(objeto[15] != null ? objeto[15].toString(): null);
+            asistencia.setJornada(objeto[16] != null ? LocalTime.parse(objeto[16].toString()): null);
 
             asistencias.add(asistencia);
         }

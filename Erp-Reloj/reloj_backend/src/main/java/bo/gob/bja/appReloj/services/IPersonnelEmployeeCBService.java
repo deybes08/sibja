@@ -15,4 +15,6 @@ public interface IPersonnelEmployeeCBService {
     public void delete(Long id);
 
     public List<PersonnelEmployeeCB> personasDisponiblesAsignacionCB();
+
+    List<PersonnelEmployeeCB> personasHorarioAsignadoCB();
 }

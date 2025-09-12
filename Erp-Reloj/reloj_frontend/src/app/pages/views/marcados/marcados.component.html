@@ -62,7 +62,7 @@
                 </div>
             </div>
 
-            <div class="col-md-1 panel panel-success">
+            <div class="col-md-1 panel panel-success" [hidden]="true">
                 <div class="panel-heading justify-content-center">
                     <b>JORNADA</b>
                 </div>
@@ -85,7 +85,7 @@
                     <thead>
                         <tr>
                             <th>Nro.</th>
-                            <th class="text-center"><b>C.I.</b></th>
+                            <th class="text-center" [hidden]="true"><b>C.I.</b></th>
                             <th class="text-right"><b>FECHA</b></th>
                             <th class="text-right"><b>TURNO</b></th>
                             <th class="text-center"><b>ENTRADA</b></th>
@@ -94,13 +94,13 @@
                             <th class="text-center"><b>OBSERVACION</b></th>
                             <th class="text-right"><b>AUSENCIA</b></th>
                             <th class="text-center"><b>JUSTIFICACION</b></th>
-                            <th class="text-right"><b>JORNADA</b></th>
+                            <th class="text-right" [hidden]="true"><b>JORNADA</b></th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr *ngFor="let asistencia of asistencias; let i = index">
                             <td>{{i + 1}}</td>
-                            <td class="text-center">{{asistencia.codEmp}}</td>
+                            <td class="text-center" [hidden]="true">{{asistencia.codEmp}}</td>
                             <td class="text-right"><b>{{asistencia.fechaSerie}}</b></td>
                             <td class="text-right"><b>{{asistencia.tipo}}</b></td>
                             <td 
@@ -139,7 +139,7 @@
                             </td>
                             <td class="text-right"><b>{{asistencia.ausencia}}</b></td>
                             <td class="text-center">{{asistencia.justificacion}}</td>
-                            <td class="text-right"><b>{{asistencia.jornada}}</b></td>
+                            <td class="text-right" [hidden]="true"><b>{{asistencia.jornada}}</b></td>
                         </tr>
                     </tbody>
                 </table>

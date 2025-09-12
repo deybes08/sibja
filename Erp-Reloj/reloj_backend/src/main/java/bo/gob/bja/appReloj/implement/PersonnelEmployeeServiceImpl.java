@@ -44,4 +44,9 @@ public class PersonnelEmployeeServiceImpl implements IPersonnelEmployeeSecondary
     public List<PersonnelEmployee> personasDisponiblesAsignacion() {
         return personnelEmployeeDao.personasDisponiblesAsignacion();
     }
+
+    @Override
+    public List<PersonnelEmployee> personasHorarioAsignado() {
+        return personnelEmployeeDao.personasHorarioAsignado();
+    }
 }

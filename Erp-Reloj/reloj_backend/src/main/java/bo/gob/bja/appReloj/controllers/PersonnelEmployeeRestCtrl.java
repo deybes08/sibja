@@ -154,7 +154,7 @@ public class PersonnelEmployeeRestCtrl {
         try {
             // Obtener la lista completa de empleados Nacional y La Paz
             if(id == 1) {
-                List<PersonnelEmployee> personasBiometrico = personnelEmployeeService.personasDisponiblesAsignacion();
+                List<PersonnelEmployee> personasBiometrico = personnelEmployeeService.personasHorarioAsignado();
 
                 if (personasBiometrico == null || personasBiometrico.isEmpty()) {
                     response.put("mensaje", "No se encontraron empleados en la base de datos.");
@@ -180,7 +180,7 @@ public class PersonnelEmployeeRestCtrl {
 
             // Obtener la lisa completa de empleados Santa Cruz y Pando
             if(id == 3) {
-                List<PersonnelEmployeeScP> personasBiometricoScP = personnelEmployeeScPService.personasDisponiblesAsignacionScPs();
+                List<PersonnelEmployeeScP> personasBiometricoScP = personnelEmployeeScPService.personasHorarioAsignadoScP();
 
                 if (personasBiometricoScP == null || personasBiometricoScP.isEmpty()) {
                     response.put("mensaje", "No se encontraron empleados en la base de datos.");
@@ -193,7 +193,7 @@ public class PersonnelEmployeeRestCtrl {
 
             // Obtener la lisa completa de empleados Cochabamba y Beni
             if(id == 4) {
-                List<PersonnelEmployeeCB> personasBiometricoCB = personnelEmployeeCBService.personasDisponiblesAsignacionCB();
+                List<PersonnelEmployeeCB> personasBiometricoCB = personnelEmployeeCBService.personasHorarioAsignadoCB();
 
                 if (personasBiometricoCB == null || personasBiometricoCB.isEmpty()) {
                     response.put("mensaje", "No se encontraron empleados en la base de datos.");
@@ -206,7 +206,7 @@ public class PersonnelEmployeeRestCtrl {
 
             // Obtener la lisa completa de empleados Tarija y Oruro
             if(id == 5) {
-                List<PersonnelEmployeeTO> personasBiometricoTO = personnelEmployeeTOService.personasDisponiblesAsignacionTO();
+                List<PersonnelEmployeeTO> personasBiometricoTO = personnelEmployeeTOService.personasHorarioAsignadoTO();
 
                 if (personasBiometricoTO == null || personasBiometricoTO.isEmpty()) {
                     response.put("mensaje", "No se encontraron empleados en la base de datos.");

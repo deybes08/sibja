@@ -44,4 +44,9 @@ public class PersonnelEmployeeScPServiceImpl implements IPersonnelEmployeeScPSer
     public List<PersonnelEmployeeScP> personasDisponiblesAsignacionScPs() {
         return personnelEmployeeScpDao.personasDisponiblesAsignacionScPs();
     }
+
+    @Override
+    public List<PersonnelEmployeeScP> personasHorarioAsignadoScP() {
+        return personnelEmployeeScpDao.personasHorarioAsignadoScP();
+    }
 }

@@ -50,7 +50,7 @@ export class DetalleActivacionBeneficiarioComponent implements OnInit {
 
   constructor(private activacionService: ActivacionService, private loginService : LoginService,private usuarioService: UsuarioService,
     private departamentoService: DepartamentoService, private redSaludService: RedSaludService, private centroSaludService: CentroSaludService) {
-    }
+  }
 
   ngOnInit() {   
     this.dtipoactivacions = [{id:'Sintesis',desc:'Activacion por Sintesis'},{id:'Abono',desc:'Activacion por Abono'}];
@@ -114,7 +114,7 @@ export class DetalleActivacionBeneficiarioComponent implements OnInit {
       this.dcentroSaluds = [];
     }else{
       this.centroSaludService.getAllCentroSaludsRedSalud(redSalud.id)
-      .subscribe((response) => {edt 
+      .subscribe((response) => {
         this.dcentroSaluds = response;
       });
     }
@@ -124,7 +124,7 @@ export class DetalleActivacionBeneficiarioComponent implements OnInit {
   getCargarReporte(tipo:string){
     this.dparametrosReporte.tipo = tipo;
     this.dparametrosReporte.usuario = this.loginService.usuario.usuario;
-    this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);edt 
+    this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);
     this.carga = true;
     if(tipo === 'pdf'){
       this.deletehijo();
@@ -135,7 +135,7 @@ export class DetalleActivacionBeneficiarioComponent implements OnInit {
   deletehijo(){
     var removetag = document.getElementById("pdfvizualizador");
     while (removetag.firstChild) {
-      removetag.removeChild(removetag.firstChild);edt 
+      removetag.removeChild(removetag.firstChild);
     }
   }
 
